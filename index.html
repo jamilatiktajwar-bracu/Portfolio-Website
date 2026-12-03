@@ -33,7 +33,7 @@
       </a>
       <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
       <div class="nav-menu" id="navMenu">
-        <a href="#about">About</a><a href="#disciplines">Interests</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#signal-lab">Signal Lab</a><a href="#systems-lab">Systems Lab</a><a href="#journey">Journey</a>
+        <a href="#about">About</a><a href="#disciplines">Interests</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#systems-lab">Systems Lab</a><a href="#journey">Journey</a>
         <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-glyph" aria-hidden="true">☼</span><span class="theme-word">LIGHT</span></button>
         <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
       </div>
@@ -116,31 +116,6 @@
         </div>
       </div>
     </section>
-
-    <section class="section signal-lab-section" id="signal-lab">
-      <div class="wrap">
-        <div class="section-head reveal"><div><p class="eyebrow">04 / A SMALL INTERACTIVE EXPERIMENT</p><h2>See a signal<br><span class="gradient-text">come alive.</span></h2></div><p class="section-aside">A tiny engineering playground. Change the controls and watch how a signal responds — no specialist knowledge needed.</p></div>
-        <div class="signal-lab reveal">
-          <div class="signal-lab-top"><span><i class="status-dot"></i> LIVE SIGNAL PREVIEW</span><span class="lab-readout" id="signalReadout">SINE WAVE / 2.0 Hz</span></div>
-          <div class="signal-stage">
-            <div class="signal-axis axis-x"></div><div class="signal-axis axis-y"></div>
-            <svg class="live-signal" viewBox="0 0 720 230" role="img" aria-labelledby="signalTitle signalDescription" preserveAspectRatio="none">
-              <title id="signalTitle">Interactive signal waveform</title><desc id="signalDescription">A waveform that changes based on the amplitude, frequency and shape controls.</desc>
-              <path class="signal-path" id="signalPath" d="" />
-            </svg>
-            <div class="signal-stage-label label-top">+ AMPLITUDE</div><div class="signal-stage-label label-bottom">− AMPLITUDE</div>
-            <div class="signal-stage-foot"><span>0</span><span>TIME →</span><span>2π</span></div>
-          </div>
-          <div class="signal-controls">
-            <label class="signal-control" for="waveType"><span>WAVEFORM</span><select id="waveType"><option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option></select></label>
-            <label class="signal-control" for="frequencyControl"><span>FREQUENCY <output id="frequencyValue" for="frequencyControl">2.0 Hz</output></span><input id="frequencyControl" type="range" min="1" max="8" value="2" step="0.5"></label>
-            <label class="signal-control" for="amplitudeControl"><span>AMPLITUDE <output id="amplitudeValue" for="amplitudeControl">70%</output></span><input id="amplitudeControl" type="range" min="20" max="100" value="70" step="5"></label>
-          </div>
-          <p class="lab-footnote"><span>✳</span> An illustrative visualization for learning — not a measurement instrument.</p>
-        </div>
-      </div>
-    </section>
-
 
     <section class="section systems-section" id="systems-lab">
       <div class="wrap">
@@ -225,7 +200,6 @@
         <a class="command-item" href="#disciplines" data-command="interests disciplines ai software computer electrical"><span class="command-item-icon">⌘</span><span><b>Interests</b><small>Four engineering lenses</small></span><kbd>03</kbd></a>
         <a class="command-item" href="#projects" data-command="projects explorations work"><span class="command-item-icon">&lt;/&gt;</span><span><b>Projects</b><small>Experiments and learning concepts</small></span><kbd>04</kbd></a>
         <a class="command-item" href="#approach" data-command="approach workflow process"><span class="command-item-icon">↗</span><span><b>Approach</b><small>How ideas take shape</small></span><kbd>05</kbd></a>
-        <a class="command-item" href="#signal-lab" data-command="signal lab waveform electronics interactive"><span class="command-item-icon">⌁</span><span><b>Signal Lab</b><small>Explore a live waveform</small></span><kbd>06</kbd></a>
         <a class="command-item" href="#systems-lab" data-command="systems lab binary logic ohms law classifier computing"><span class="command-item-icon">⌘</span><span><b>Systems Lab</b><small>Four interactive engineering concepts</small></span><kbd>07</kbd></a>
         <a class="command-item" href="#journey" data-command="journey roadmap future"><span class="command-item-icon">∞</span><span><b>Journey</b><small>The road ahead</small></span><kbd>07</kbd></a>
         <a class="command-item" href="#contact" data-command="contact email collaborate hello"><span class="command-item-icon">@</span><span><b>Contact</b><small>Start a conversation</small></span><kbd>08</kbd></a>
