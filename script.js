@@ -478,7 +478,6 @@
 
 
 
-}
   // Premium pointer treatment and magnetic CTAs (fine-pointer devices only).
   if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const halo = document.createElement('span');
