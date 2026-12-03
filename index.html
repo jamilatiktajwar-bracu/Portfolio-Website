@@ -33,7 +33,7 @@
       </a>
       <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
       <div class="nav-menu" id="navMenu">
-        <a href="#about">About</a><a href="#disciplines">Interests</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#systems-lab">Systems Lab</a><a href="#journey">Journey</a>
+        <a href="#about">About</a><a href="#disciplines">Interests</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#journey">Journey</a>
         <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-glyph" aria-hidden="true">☼</span><span class="theme-word">LIGHT</span></button>
         <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
       </div>
@@ -117,52 +117,6 @@
       </div>
     </section>
 
-    <section class="section systems-section" id="systems-lab">
-      <div class="wrap">
-        <div class="section-head reveal"><div><p class="eyebrow">05 / LEARN BY INTERACTING</p><h2>Small systems.<br><span class="gradient-text">Big ideas.</span></h2></div><p class="section-aside">Four tiny, hands-on demonstrations — a playful way to explore concepts from AI, computing, digital logic and electrical engineering.</p></div>
-        <div class="systems-shell reveal">
-          <div class="systems-sidebar" role="tablist" aria-label="Engineering concept demonstrations">
-            <button class="system-tab active" id="system-ai-tab" type="button" role="tab" aria-selected="true" aria-controls="system-ai" data-system="ai"><span>01</span><b>AI classifier</b><i>✳</i></button>
-            <button class="system-tab" id="system-binary-tab" type="button" role="tab" aria-selected="false" aria-controls="system-binary" data-system="binary"><span>02</span><b>Binary converter</b><i>01</i></button>
-            <button class="system-tab" id="system-logic-tab" type="button" role="tab" aria-selected="false" aria-controls="system-logic" data-system="logic"><span>03</span><b>Logic gates</b><i>⌘</i></button>
-            <button class="system-tab" id="system-ohm-tab" type="button" role="tab" aria-selected="false" aria-controls="system-ohm" data-system="ohm"><span>04</span><b>Ohm's law</b><i>⌁</i></button>
-          </div>
-          <div class="systems-content">
-            <article class="system-panel active" id="system-ai" role="tabpanel" aria-labelledby="system-ai-tab">
-              <div class="system-panel-head"><div><span class="system-kicker">MACHINE LEARNING / CONCEPT 01</span><h3>A tiny threshold classifier.</h3><p>Move the input value and threshold. The simple rule assigns the sample to one of two classes.</p></div><span class="system-symbol">✳</span></div>
-              <div class="classifier-visual"><div class="classifier-track"><span class="classifier-zone zone-low">CLASS A</span><span class="classifier-zone zone-high">CLASS B</span><i class="classifier-threshold" id="classifierThreshold"></i><i class="classifier-point" id="classifierPoint"></i></div><div class="classifier-legend"><span>0</span><span>INPUT VALUE →</span><span>100</span></div></div>
-              <div class="system-controls two-controls"><label class="system-field"><span>INPUT VALUE <output id="classifierInputValue">68</output></span><input id="classifierInput" type="range" min="0" max="100" value="68"></label><label class="system-field"><span>DECISION THRESHOLD <output id="classifierThresholdValue">50</output></span><input id="classifierThresholdInput" type="range" min="10" max="90" value="50"></label></div>
-              <div class="system-result"><span>CLASSIFICATION RESULT</span><strong id="classifierResult">CLASS B</strong><small id="classifierExplanation">68 is greater than or equal to the threshold 50.</small></div>
-              <p class="system-note">Learning demo only: this is a hand-written threshold rule, not a trained machine-learning model.</p>
-            </article>
-            <article class="system-panel" id="system-binary" role="tabpanel" aria-labelledby="system-binary-tab" hidden>
-              <div class="system-panel-head"><div><span class="system-kicker">COMPUTER SYSTEMS / CONCEPT 02</span><h3>Think in bits.</h3><p>Enter a whole number from 0 to 255 and see its 8-bit binary representation.</p></div><span class="system-symbol">01</span></div>
-              <label class="system-field binary-entry"><span>DECIMAL INPUT <small>0–255</small></span><input id="decimalInput" type="number" min="0" max="255" step="1" value="42" inputmode="numeric"></label>
-              <div class="binary-output" id="binaryOutput" aria-live="polite"><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span></div>
-              <div class="binary-place-values"><span>128</span><span>64</span><span>32</span><span>16</span><span>8</span><span>4</span><span>2</span><span>1</span></div>
-              <div class="system-result"><span>BINARY REPRESENTATION</span><strong id="binaryResult">00101010</strong><small id="binaryExplanation">32 + 8 + 2 = 42</small></div>
-              <p class="system-note">Each bit represents a power of two. A bit is either 0 (off) or 1 (on).</p>
-            </article>
-            <article class="system-panel" id="system-logic" role="tabpanel" aria-labelledby="system-logic-tab" hidden>
-              <div class="system-panel-head"><div><span class="system-kicker">DIGITAL LOGIC / CONCEPT 03</span><h3>Make a logic decision.</h3><p>Choose a gate and toggle its two inputs to see the output update.</p></div><span class="system-symbol">⌘</span></div>
-              <div class="logic-controls"><label class="system-field"><span>LOGIC GATE</span><select id="logicGate"><option value="AND">AND</option><option value="OR">OR</option><option value="XOR">XOR</option><option value="NAND">NAND</option><option value="NOR">NOR</option></select></label><div class="logic-inputs"><button type="button" class="logic-toggle" id="logicA" aria-pressed="false"><small>INPUT A</small><strong>0</strong></button><button type="button" class="logic-toggle" id="logicB" aria-pressed="true"><small>INPUT B</small><strong>1</strong></button></div></div>
-              <div class="logic-equation"><span id="logicEquation">0 AND 1</span><b>=</b><strong id="logicOutput">0</strong></div>
-              <div class="logic-truth" id="logicTruth" aria-label="Truth table"></div>
-              <p class="system-note">A logic gate takes binary inputs and produces a binary output according to its rule.</p>
-            </article>
-            <article class="system-panel" id="system-ohm" role="tabpanel" aria-labelledby="system-ohm-tab" hidden>
-              <div class="system-panel-head"><div><span class="system-kicker">ELECTRICAL ENGINEERING / CONCEPT 04</span><h3>Explore Ohm's law.</h3><p>Adjust voltage and current to calculate resistance using R = V ÷ I.</p></div><span class="system-symbol">⌁</span></div>
-              <div class="ohm-formula"><span>V</span><b>=</b><span>I × R</span><i>VOLTAGE = CURRENT × RESISTANCE</i></div>
-              <div class="system-controls two-controls"><label class="system-field"><span>VOLTAGE <output id="voltageValue">12 V</output></span><input id="voltageInput" type="range" min="1" max="24" value="12" step="1"></label><label class="system-field"><span>CURRENT <output id="currentValue">2.0 A</output></span><input id="currentInput" type="range" min="0.5" max="6" value="2" step="0.5"></label></div>
-              <div class="ohm-result"><div><span>CALCULATED RESISTANCE</span><strong id="resistanceResult">6.0 <small>Ω</small></strong></div><div class="ohm-mini"><span>POWER</span><b id="powerResult">24 W</b></div></div>
-              <p class="system-note">Ideal DC calculation using Ohm's law. Real components may behave differently due to temperature, tolerances and operating conditions.</p>
-            </article>
-          </div>
-        </div>
-        <p class="systems-footnote"><span>✳</span> These are educational mini-simulations made for this portfolio — not claims of completed engineering projects.</p>
-      </div>
-    </section>
-
     <section class="section wrap" id="projects">
       <div class="section-head reveal"><div><p class="eyebrow">05 / THE THINGS I MAKE</p><h2>Ideas deserve<br><span class="gradient-text">to become real.</span></h2></div><p class="section-aside">A portfolio grows through doing. This is a home for experiments, projects and lessons learned.</p></div>
       <div class="project-heading reveal"><span>SELECTED EXPLORATIONS <i>— 04 ENTRIES</i></span><div class="filter-list" role="group" aria-label="Filter projects"><button class="filter-button active" data-filter="all" aria-pressed="true">All</button><button class="filter-button" data-filter="ai" aria-pressed="false">AI / ML</button><button class="filter-button" data-filter="software" aria-pressed="false">Software</button><button class="filter-button" data-filter="hardware" aria-pressed="false">Hardware</button></div></div>
@@ -200,7 +154,6 @@
         <a class="command-item" href="#disciplines" data-command="interests disciplines ai software computer electrical"><span class="command-item-icon">⌘</span><span><b>Interests</b><small>Four engineering lenses</small></span><kbd>03</kbd></a>
         <a class="command-item" href="#projects" data-command="projects explorations work"><span class="command-item-icon">&lt;/&gt;</span><span><b>Projects</b><small>Experiments and learning concepts</small></span><kbd>04</kbd></a>
         <a class="command-item" href="#approach" data-command="approach workflow process"><span class="command-item-icon">↗</span><span><b>Approach</b><small>How ideas take shape</small></span><kbd>05</kbd></a>
-        <a class="command-item" href="#systems-lab" data-command="systems lab binary logic ohms law classifier computing"><span class="command-item-icon">⌘</span><span><b>Systems Lab</b><small>Four interactive engineering concepts</small></span><kbd>07</kbd></a>
         <a class="command-item" href="#journey" data-command="journey roadmap future"><span class="command-item-icon">∞</span><span><b>Journey</b><small>The road ahead</small></span><kbd>07</kbd></a>
         <a class="command-item" href="#contact" data-command="contact email collaborate hello"><span class="command-item-icon">@</span><span><b>Contact</b><small>Start a conversation</small></span><kbd>08</kbd></a>
         <button class="command-item" type="button" id="commandTheme" data-command="theme dark light appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button>
