@@ -36,6 +36,7 @@ Open `index.html` in a modern browser. Google Fonts are loaded online; the rest 
 - Keyboard-friendly mobile navigation and skip-to-content link
 - Animated role text, ambient hero constellation, subtle reveal transitions and scrolling ticker
 - Interactive four-step engineering workflow with keyboard-accessible tabs
+- Live Signal Lab with adjustable sine, square and triangle waveforms, frequency and amplitude controls
 - Custom JT browser favicon and refined keyboard-focus styling
 - One-click email copy control
 - Filterable project cards
