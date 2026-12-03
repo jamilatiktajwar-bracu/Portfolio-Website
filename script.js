@@ -218,6 +218,7 @@
       if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
       else if (!frame) drawConstellation();
     });
+    window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); frame = 0; }, { once: true });
   }
 
   // Interactive engineering workflow tabs.
@@ -249,6 +250,7 @@
   };
   const workflowTabs = $('.workflow-step');
   const workflowPanel = $('#workflowPanel');
+  workflowTabs.forEach((tab, index) => { tab.tabIndex = index === 0 ? 0 : -1; });
   workflowTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const item = workflowContent[tab.dataset.step];
