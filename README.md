@@ -23,12 +23,12 @@ Open `index.html` in a modern browser. Google Fonts are loaded online; the rest 
 
 ## Personalize before sharing
 
-- Replace every instance of `YOUR.EMAIL@example.com` in `index.html` with the email address you want to publish.
-- Replace the generic LinkedIn destination with your actual profile URL.
+- The published contact email is `jamiltajwar2007@gmail.com`; change it in `index.html` if needed.
+- Add your LinkedIn profile URL when you create/share one; the site currently labels LinkedIn as “Coming soon” rather than linking to a generic profile.
 - Replace the starter project concepts with real projects, descriptions, screenshots, technologies and repository/demo links. The current cards are clearly marked as concepts/learning examples, not completed work.
 - Add your verified education, experience, achievements, skills and (if desired) a CV link.
-- Replace the initials graphic in the hero with a real portrait if you want a personal photo.
+- The hero currently uses a custom “JT” initials graphic, as requested.
 
 ## Notes
 
-The page includes responsive mobile navigation, animated role text, scroll reveal effects, project category filters, reading progress and a back-to-top control. It also respects the user's reduced-motion preference.
+The page includes a hybrid theme (dark default with a light/dark toggle and saved preference), responsive mobile navigation, animated role text, scroll reveal effects, project category filters, reading progress and a back-to-top control. It also respects the user's reduced-motion preference.
