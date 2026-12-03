@@ -266,3 +266,10 @@ html[data-theme="light"] .home-page .home-art-core{background:linear-gradient(14
 #projects .github-panel p:last-child{margin:0;color:var(--muted);font-size:12px}
 @media(max-width:760px){.page-intro{padding-top:66px}#about .manifesto{min-height:260px}#projects .project-art{min-height:190px}#projects .github-panel{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){#about .value-card,#projects .project-card{transition:none}#about .value-card:hover,#projects .project-card:hover{transform:none}}
+
+
+/* Final refinement: clearer filter feedback and calmer motion defaults. */
+.filter-status{min-height:18px;margin:10px 0 0;color:var(--muted);font:10px var(--mono);letter-spacing:.06em}
+.filter-button:focus-visible,.workflow-step:focus-visible,.theme-button:focus-visible,.menu-button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.project-card.is-hidden{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
