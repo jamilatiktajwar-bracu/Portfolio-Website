@@ -7,7 +7,7 @@
 
   // Mark the current standalone page in the shared navigation.
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  $('#navMenu a[href]').forEach(link => {
+  $( '#navMenu a[href]' ).forEach(link => {
     if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
   });
 
