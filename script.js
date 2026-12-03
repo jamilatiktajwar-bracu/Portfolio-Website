@@ -215,7 +215,7 @@
     drawConstellation();
     window.addEventListener('resize', resizeCanvas, { passive: true });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { cancelAnimationFrame(frame); }
+      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
       else if (!frame) drawConstellation();
     });
   }
