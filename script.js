@@ -161,4 +161,134 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
     sectionTargets.forEach(section => sectionObserver.observe(section));
   }
+
+  // Lightweight animated constellation in the hero. It pauses for reduced-motion users.
+  const ambientCanvas = $('#ambientCanvas');
+  if (ambientCanvas && !reduceMotion) {
+    const ctx = ambientCanvas.getContext('2d');
+    let points = [];
+    let frame = 0;
+    let width = 0;
+    let height = 0;
+    const resizeCanvas = () => {
+      const rect = ambientCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      ambientCanvas.width = Math.round(width * dpr);
+      ambientCanvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.max(22, Math.min(58, Math.round(width / 20)));
+      points = Array.from({ length: count }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+        r: Math.random() * 1.4 + .5
+      }));
+    };
+    const drawConstellation = () => {
+      ctx.clearRect(0, 0, width, height);
+      const light = document.documentElement.dataset.theme === 'light';
+      const lineColor = light ? '8,125,103' : '166,242,209';
+      points.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${lineColor},.55)`;
+        ctx.fill();
+        for (let j = i + 1; j < points.length; j++) {
+          const q = points[j];
+          const dx = p.x - q.x, dy = p.y - q.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 115) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${lineColor},${(1 - distance / 115) * .13})`;
+            ctx.lineWidth = .7; ctx.stroke();
+          }
+        }
+      });
+      frame = window.requestAnimationFrame(drawConstellation);
+    };
+    resizeCanvas();
+    drawConstellation();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(frame); }
+      else if (!frame) drawConstellation();
+    });
+  }
+
+  // Interactive engineering workflow tabs.
+  const workflowContent = {
+    question: {
+      title: 'Ask a better question.',
+      text: 'Every meaningful build starts by understanding the problem. Define what matters, who it helps and what a useful outcome could look like.',
+      note: 'Clarity before complexity.',
+      symbol: '?', kicker: 'THE FIRST PRINCIPLE / 01'
+    },
+    explore: {
+      title: 'Understand the system.',
+      text: 'Break the challenge into smaller pieces. Research the fundamentals, compare possible approaches and identify what you still need to learn.',
+      note: 'Curiosity creates direction.',
+      symbol: '⌕', kicker: 'THE DISCOVERY / 02'
+    },
+    prototype: {
+      title: 'Make an idea tangible.',
+      text: 'Build the smallest useful experiment. Test assumptions early, observe what happens and let evidence guide the next step.',
+      note: 'Small experiments teach quickly.',
+      symbol: '↗', kicker: 'THE FIRST BUILD / 03'
+    },
+    refine: {
+      title: 'Learn, improve, repeat.',
+      text: 'Review the result, find weak points and make thoughtful improvements. Good engineering is an ongoing cycle, not a one-time event.',
+      note: 'Progress is built through iteration.',
+      symbol: '∞', kicker: 'THE ITERATION / 04'
+    }
+  };
+  const workflowTabs = $('.workflow-step');
+  const workflowPanel = $('#workflowPanel');
+  workflowTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const item = workflowContent[tab.dataset.step];
+      if (!item) return;
+      workflowTabs.forEach(other => {
+        const active = other === tab;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-selected', String(active));
+        other.tabIndex = active ? 0 : -1;
+      });
+      workflowPanel?.setAttribute('aria-labelledby', tab.id);
+      $('#workflowTitle').textContent = item.title;
+      $('#workflowText').textContent = item.text;
+      $('#workflowNote').textContent = item.note;
+      $('.workflow-orbit > span').textContent = item.symbol;
+      $('.workflow-kicker').textContent = item.kicker;
+    });
+  });
+  workflowTabs.forEach((tab, index) => {
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? workflowTabs.length - 1 :
+        (index + (event.key === 'ArrowRight' ? 1 : -1) + workflowTabs.length) % workflowTabs.length;
+      workflowTabs[next].focus();
+      workflowTabs[next].click();
+    });
+  });
+
+  // One-click email copy with graceful fallback feedback.
+  const copyEmail = $('#copyEmail');
+  const copyFeedback = $('#copyFeedback');
+  copyEmail?.addEventListener('click', async () => {
+    const address = 'jamiltajwar2007@gmail.com';
+    try {
+      await navigator.clipboard.writeText(address);
+      copyFeedback.textContent = 'EMAIL COPIED TO CLIPBOARD';
+    } catch {
+      copyFeedback.textContent = 'COPY UNAVAILABLE — USE THE EMAIL LINK ABOVE';
+    }
+  });
+
 })();
