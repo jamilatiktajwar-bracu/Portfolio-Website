@@ -402,5 +402,47 @@
   });
 
 
+  // Header depth follows the page position without adding another scroll listener.
+  const header = $('.header');
+  const syncHeaderDepth = () => header?.classList.toggle('is-scrolled', window.scrollY > 18);
+  syncHeaderDepth();
+  window.addEventListener('scroll', syncHeaderDepth, { passive: true });
+
+  // Fine pointer tilt and a soft cursor spotlight on project cards.
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $('.project-card').forEach(card => {
+      let tiltFrame = 0;
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        if (tiltFrame) cancelAnimationFrame(tiltFrame);
+        tiltFrame = requestAnimationFrame(() => {
+          card.style.setProperty('--spot-x', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--spot-y', (y * 100).toFixed(1) + '%');
+          card.style.setProperty('--tilt-y', ((x - .5) * 2.2).toFixed(2) + 'deg');
+          card.style.setProperty('--tilt-x', ((.5 - y) * 2.2).toFixed(2) + 'deg');
+        });
+      });
+      card.addEventListener('pointerleave', () => {
+        if (tiltFrame) cancelAnimationFrame(tiltFrame);
+        card.style.setProperty('--spot-x', '50%');
+        card.style.setProperty('--spot-y', '50%');
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+      });
+    });
+  }
+
+  // Keep copy feedback helpful but temporary, and avoid stale status messages.
+  let copyFeedbackTimer = 0;
+  copyEmail?.addEventListener('click', () => {
+    window.clearTimeout(copyFeedbackTimer);
+    copyFeedbackTimer = window.setTimeout(() => {
+      if (copyFeedback) copyFeedback.textContent = '';
+    }, 3200);
+  });
+
+
 
 })();
