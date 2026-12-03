@@ -248,7 +248,7 @@
       symbol: '∞', kicker: 'THE ITERATION / 04'
     }
   };
-  const workflowTabs = $('.workflow-step');
+  const workflowTabs = $$('.workflow-step');
   const workflowPanel = $('#workflowPanel');
   workflowTabs.forEach((tab, index) => { tab.tabIndex = index === 0 ? 0 : -1; });
   workflowTabs.forEach(tab => {
