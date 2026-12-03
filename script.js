@@ -478,4 +478,84 @@
 
 
 
+  // Premium pointer treatment and magnetic CTAs (fine-pointer devices only).
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const halo = document.createElement('span');
+    const core = document.createElement('span');
+    halo.className = 'cursor-halo';
+    core.className = 'cursor-core';
+    halo.setAttribute('aria-hidden', 'true');
+    core.setAttribute('aria-hidden', 'true');
+    document.body.append(halo, core);
+    document.body.classList.add('has-custom-cursor');
+    let pointerX = -100, pointerY = -100, cursorFrame = 0;
+    const paintCursor = () => {
+      halo.style.transform = `translate3d(${pointerX - 17}px,${pointerY - 17}px,0)`;
+      core.style.transform = `translate3d(${pointerX - 2.5}px,${pointerY - 2.5}px,0)`;
+      cursorFrame = 0;
+    };
+    window.addEventListener('pointermove', event => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!cursorFrame) cursorFrame = requestAnimationFrame(paintCursor);
+    }, { passive: true });
+    document.addEventListener('pointerover', event => {
+      const target = event.target.closest('a,button,[role="button"],input,textarea,select');
+      document.body.classList.toggle('cursor-hover', Boolean(target));
+    });
+    document.addEventListener('pointerleave', () => document.body.classList.remove('cursor-hover'));
+    document.addEventListener('pointerdown', () => halo.classList.add('is-pressed'));
+    document.addEventListener('pointerup', () => halo.classList.remove('is-pressed'));
+
+    $$('.button,.nav-cta').forEach(button => {
+      button.classList.add('magnetic');
+      let frame = 0;
+      button.addEventListener('pointermove', event => {
+        const rect = button.getBoundingClientRect();
+        const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
+        const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          button.style.transform = `translate3d(${dx * 5}px,${dy * 5}px,0)`;
+        });
+      });
+      button.addEventListener('pointerleave', () => {
+        if (frame) cancelAnimationFrame(frame);
+        button.style.transform = '';
+      });
+    });
+    window.addEventListener('pagehide', () => {
+      if (cursorFrame) cancelAnimationFrame(cursorFrame);
+    }, { once: true });
+  }
+
+  // Make standalone page headings enter gently without delaying their content.
+  const pageIntro = $('.page-intro');
+  if (pageIntro && !reduceMotion) {
+    pageIntro.classList.add('intro-ready');
+    requestAnimationFrame(() => pageIntro.classList.add('intro-visible'));
+  }
+
+}
+  // Homepage artwork responds gently to pointer movement; never affects touch layouts.
+  const homeArt = $('.home-page .home-art');
+  if (homeArt && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let artFrame = 0;
+    homeArt.addEventListener('pointermove', event => {
+      const rect = homeArt.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      if (artFrame) cancelAnimationFrame(artFrame);
+      artFrame = requestAnimationFrame(() => {
+        homeArt.style.setProperty('--art-x', (x * 7).toFixed(2) + 'px');
+        homeArt.style.setProperty('--art-y', (y * 7).toFixed(2) + 'px');
+      });
+    }, { passive: true });
+    homeArt.addEventListener('pointerleave', () => {
+      if (artFrame) cancelAnimationFrame(artFrame);
+      homeArt.style.setProperty('--art-x', '0px');
+      homeArt.style.setProperty('--art-y', '0px');
+    });
+  }
+
 })();
