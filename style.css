@@ -273,3 +273,48 @@ html[data-theme="light"] .home-page .home-art-core{background:linear-gradient(14
 .filter-button:focus-visible,.workflow-step:focus-visible,.theme-button:focus-visible,.menu-button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 .project-card.is-hidden{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Premium finishing pass: responsive filters, page transitions and tactile polish. */
+html{scroll-padding-top:92px}
+body{isolation:isolate}
+body::after{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;background:var(--bg);opacity:0;transition:opacity .18s ease}
+body.page-leaving::after{opacity:1}
+.page-intro{position:relative}
+.page-intro:after{content:"";display:block;width:min(100%,100px);height:1px;margin-top:34px;background:linear-gradient(90deg,var(--mint),transparent);opacity:.7}
+#projects .project-heading{align-items:center;flex-wrap:wrap;gap:18px}
+#projects .filter-list{display:flex;align-items:center;gap:7px;max-width:100%;overflow-x:auto;padding:5px 3px 9px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#projects .filter-button{flex:0 0 auto;min-height:38px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:10px var(--mono);letter-spacing:.04em;transition:background .2s ease,color .2s ease,border-color .2s ease}
+#projects .filter-button:hover{border-color:var(--mint);color:var(--text)}
+#projects .filter-button.active{background:var(--mint);border-color:var(--mint);color:#07120f}
+#projects .filter-status{margin:4px 0 18px}
+#projects .project-art{display:grid;place-items:center;background-image:radial-gradient(circle at 50% 48%,#a6f2d110,transparent 58%),linear-gradient(135deg,#122330,#0b141f)}
+#projects .project-card{transform-style:preserve-3d;will-change:transform}
+#projects .project-card:focus-within{border-color:var(--mint)}
+#projects .project-content h3{letter-spacing:-.035em}
+#projects .project-live-link{display:inline-flex;align-items:center;gap:6px}
+#projects .project-disclaimer{border-radius:3px}
+@media(max-width:760px){
+  .wrap{width:min(100% - 36px, var(--wrap, 1120px))}
+  .page-intro{padding-top:76px;padding-bottom:34px}
+  .page-intro h1{font-size:clamp(42px,11vw,64px);letter-spacing:-.055em}
+  .section{padding-block:76px}
+  .section-head{display:block;margin-bottom:32px}
+  .section-aside{max-width:100%;margin-top:18px}
+  #projects .project-heading{align-items:flex-start;flex-direction:column}
+  #projects .filter-list{width:calc(100% + 18px);max-width:calc(100vw - 18px);padding-right:18px}
+  #projects .project-grid{grid-template-columns:1fr}
+  #projects .project-art{min-height:205px}
+  #projects .project-foot{flex-wrap:wrap;row-gap:14px}
+  #projects .project-state{white-space:normal}
+}
+@media(max-width:420px){
+  .wordmark-copy{font-size:9px}
+  .wordmark-copy small{font-size:7px}
+  .home-actions{align-items:flex-start;flex-direction:column}
+  #projects .project-disclaimer{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  body::after{display:none}
+  #projects .project-card{will-change:auto}
+}
