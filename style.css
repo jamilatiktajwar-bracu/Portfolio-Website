@@ -94,7 +94,7 @@ html{scrollbar-color:var(--faint) var(--bg)}
 html{scrollbar-gutter:stable}
 body{ text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased }
 .header{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom-color:var(--line)}
-.hero-visual{isolation:isolate}
+.hero-visual{isolation:isolate;transform:translate3d(var(--pointer-x,0px),var(--pointer-y,0px),0);transition:transform .25s ease-out}
 .monogram-card{backdrop-filter:blur(14px)}
 .section{scroll-margin-top:100px}
 .section-head h2{ text-wrap:balance }
@@ -119,4 +119,4 @@ body{ text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased }
 }
 @media(max-width:380px){h1{font-size:clamp(58px,17vw,72px);letter-spacing:-4px}.hero-buttons .button{gap:12px;padding-inline:12px}.filter-button{padding-inline:9px}}
 @media(hover:none){.project-card:hover,.discipline-card:hover,.value-card:hover{transform:none;box-shadow:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.hero-visual{transform:none!important}html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
