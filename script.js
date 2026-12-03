@@ -425,7 +425,7 @@
 
   // Fine pointer tilt and a soft cursor spotlight on project cards.
   if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    $('.project-card').forEach(card => {
+    $( '.project-card' ).forEach(card => {
       let tiltFrame = 0;
       card.addEventListener('pointermove', event => {
         const rect = card.getBoundingClientRect();
