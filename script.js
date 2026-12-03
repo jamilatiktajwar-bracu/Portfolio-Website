@@ -536,4 +536,26 @@
     requestAnimationFrame(() => pageIntro.classList.add('intro-visible'));
   }
 
+}
+  // Homepage artwork responds gently to pointer movement; never affects touch layouts.
+  const homeArt = $('.home-page .home-art');
+  if (homeArt && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let artFrame = 0;
+    homeArt.addEventListener('pointermove', event => {
+      const rect = homeArt.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      if (artFrame) cancelAnimationFrame(artFrame);
+      artFrame = requestAnimationFrame(() => {
+        homeArt.style.setProperty('--art-x', (x * 7).toFixed(2) + 'px');
+        homeArt.style.setProperty('--art-y', (y * 7).toFixed(2) + 'px');
+      });
+    }, { passive: true });
+    homeArt.addEventListener('pointerleave', () => {
+      if (artFrame) cancelAnimationFrame(artFrame);
+      homeArt.style.setProperty('--art-x', '0px');
+      homeArt.style.setProperty('--art-y', '0px');
+    });
+  }
+
 })();
