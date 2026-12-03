@@ -36,6 +36,7 @@ Open `index.html` in a modern browser. Google Fonts are loaded online; the rest 
 - Keyboard-friendly mobile navigation and skip-to-content link
 - Animated role text, ambient hero constellation, subtle reveal transitions and scrolling ticker
 - Interactive four-step engineering workflow with keyboard-accessible tabs
+- Custom JT browser favicon and refined keyboard-focus styling
 - One-click email copy control
 - Filterable project cards
 - Reading progress indicator, active section navigation and back-to-top control
