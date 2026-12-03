@@ -166,7 +166,6 @@
   const ambientCanvas = $('#ambientCanvas');
   if (ambientCanvas && !reduceMotion) {
     const ctx = ambientCanvas.getContext('2d');
-    if (!ctx) return;
     let points = [];
     let frame = 0;
     let width = 0;
