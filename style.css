@@ -66,3 +66,25 @@ html[data-theme="light"] .workflow-orbit>span{color:#fff}
 @media(max-width:850px){.workflow-panel{padding:27px;gap:22px}.workflow-orbit{width:145px}}
 @media(max-width:650px){.workflow-shell{grid-template-columns:1fr}.workflow-steps{grid-template-columns:repeat(4,1fr);padding:9px;border-right:0;border-bottom:1px solid var(--line)}.workflow-step{grid-template-columns:1fr;justify-items:center;gap:5px;padding:12px 5px;border-bottom:0;border-right:1px solid var(--line)}.workflow-step:last-child{border-right:0}.workflow-step b{font-size:11px}.workflow-step i{display:none}.workflow-panel{grid-template-columns:1fr;padding:27px 22px}.workflow-orbit{width:132px}.workflow-caption{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.gradient-text{animation:none}.ambient-canvas{display:none}.value-card:hover,.discipline-card:hover,.manifesto:hover,.journey-card:hover,.button:hover,.nav-cta:hover{transform:none}}
+
+
+/* === Refinement pass: navigation clarity, focus states and smoother micro-interactions === */
+:where(a,button):focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:3px}
+::selection{background:var(--mint);color:#07131a}
+.nav-menu a{transition:color .2s ease}
+.nav-menu a[aria-current="location"]{position:relative}
+.nav-menu a[aria-current="location"]::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:1px;background:var(--mint)}
+.filter-button{min-width:56px}
+.filter-button:focus-visible,.workflow-step:focus-visible{outline-offset:2px}
+.project-card{transform:translateZ(0)}
+.project-card.is-hidden{display:none}
+.project-art{overflow:hidden}
+.project-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 25%,#ffffff0b 48%,transparent 70%);transform:translateX(-120%);transition:transform .8s ease}
+.project-card:hover .project-art::after{transform:translateX(120%)}
+.contact-card{position:relative;overflow:hidden}
+.contact-card::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--mint),var(--cyan),var(--violet));opacity:.8}
+.workflow-orbit{animation:orbitBreathe 7s ease-in-out infinite}
+@keyframes orbitBreathe{50%{box-shadow:0 0 55px #83d8ee0b;transform:scale(1.025)}}
+html{scrollbar-color:var(--faint) var(--bg)}
+@media(max-width:720px){.nav-menu a[aria-current="location"]::after{display:none}}
+@media(prefers-reduced-motion:reduce){.workflow-orbit{animation:none}.project-art::after{display:none}}
