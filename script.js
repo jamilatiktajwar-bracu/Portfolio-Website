@@ -166,6 +166,7 @@
   const ambientCanvas = $('#ambientCanvas');
   if (ambientCanvas && !reduceMotion) {
     const ctx = ambientCanvas.getContext('2d');
+    if (!ctx) return;
     let points = [];
     let frame = 0;
     let width = 0;
@@ -280,12 +281,34 @@
     });
   });
 
+  // Subtle pointer parallax gives the hero artwork depth without moving page content.
+  const heroVisual = $('.hero-visual');
+  if (heroVisual && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let pointerFrame = 0;
+    heroVisual.addEventListener('pointermove', event => {
+      const rect = heroVisual.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      pointerFrame = requestAnimationFrame(() => {
+        heroVisual.style.setProperty('--pointer-x', (x * 9).toFixed(2) + 'px');
+        heroVisual.style.setProperty('--pointer-y', (y * 9).toFixed(2) + 'px');
+      });
+    });
+    heroVisual.addEventListener('pointerleave', () => {
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      heroVisual.style.setProperty('--pointer-x', '0px');
+      heroVisual.style.setProperty('--pointer-y', '0px');
+    });
+  }
+
   // One-click email copy with graceful fallback feedback.
   const copyEmail = $('#copyEmail');
   const copyFeedback = $('#copyFeedback');
   copyEmail?.addEventListener('click', async () => {
     const address = 'jamiltajwar2007@gmail.com';
     try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
       await navigator.clipboard.writeText(address);
       copyFeedback.textContent = 'EMAIL COPIED TO CLIPBOARD';
     } catch {
