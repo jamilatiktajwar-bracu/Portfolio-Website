@@ -301,6 +301,41 @@
     });
   }
 
+  // Interactive signal laboratory: waveform is generated from the visitor's controls.
+  const signalPath = $('#signalPath');
+  const waveType = $('#waveType');
+  const frequencyControl = $('#frequencyControl');
+  const amplitudeControl = $('#amplitudeControl');
+  const signalReadout = $('#signalReadout');
+  const frequencyValue = $('#frequencyValue');
+  const amplitudeValue = $('#amplitudeValue');
+  const drawSignal = () => {
+    if (!signalPath || !waveType || !frequencyControl || !amplitudeControl) return;
+    const frequency = Number(frequencyControl.value);
+    const amplitude = Number(amplitudeControl.value) / 100;
+    const shape = waveType.value;
+    const width = 720, center = 115, height = 92;
+    const points = [];
+    for (let x = 0; x <= width; x += 3) {
+      const phase = (x / width) * Math.PI * 2 * frequency;
+      const sine = Math.sin(phase);
+      let value = sine;
+      if (shape === 'square') value = sine >= 0 ? 1 : -1;
+      if (shape === 'triangle') value = (2 / Math.PI) * Math.asin(sine);
+      const y = center - value * height * amplitude;
+      points.push((x === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1));
+    }
+    signalPath.setAttribute('d', points.join(' '));
+    if (frequencyValue) frequencyValue.textContent = frequency.toFixed(1) + ' Hz';
+    if (amplitudeValue) amplitudeValue.textContent = Math.round(amplitude * 100) + '%';
+    if (signalReadout) signalReadout.textContent = shape.toUpperCase() + ' WAVE / ' + frequency.toFixed(1) + ' Hz';
+  };
+  [waveType, frequencyControl, amplitudeControl].forEach(control => {
+    control?.addEventListener('input', drawSignal);
+    control?.addEventListener('change', drawSignal);
+  });
+  drawSignal();
+
   // One-click email copy with graceful fallback feedback.
   const copyEmail = $('#copyEmail');
   const copyFeedback = $('#copyFeedback');
