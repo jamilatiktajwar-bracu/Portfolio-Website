@@ -370,3 +370,83 @@ img,svg,canvas{max-width:100%}
   :root{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   POLISH PASS — depth, motion, focus and responsive details
+   ========================================================= */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.2,.8,.2,1)}
+html{scroll-behavior:smooth}
+body{isolation:isolate}
+::selection{background:var(--mint);color:#07131b}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.header{transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.header.is-scrolled{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom-color:color-mix(in srgb,var(--mint) 20%,var(--line));box-shadow:0 12px 38px #00000018}
+.nav-menu>a[aria-current="page"]:not(.nav-cta){color:var(--mint);position:relative}
+.nav-menu>a[aria-current="page"]:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:1px;background:var(--mint);transform-origin:left;animation:navLineIn .35s var(--ease-out) both}
+@keyframes navLineIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.button,.nav-cta,.filter-button,.theme-button,.workflow-step,.command-item{transition:transform .28s var(--ease-out),background .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease}
+.button-primary{box-shadow:0 8px 28px #a6f2d018}
+.button-primary:hover{box-shadow:0 12px 34px #a6f2d02c}
+.nav-cta:hover{background:#a6f2d012;transform:translateY(-2px)}
+.page-intro{position:relative;isolation:isolate;padding-top:clamp(76px,10vw,132px);padding-bottom:clamp(58px,8vw,100px)}
+.page-intro:after{content:"";position:absolute;z-index:-1;right:4%;top:12%;width:clamp(180px,27vw,360px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--mint) 10%,transparent);border-radius:50%;box-shadow:0 0 0 34px color-mix(in srgb,var(--cyan) 3%,transparent),0 0 0 72px color-mix(in srgb,var(--violet) 2%,transparent);mask-image:linear-gradient(135deg,#000,transparent 75%);pointer-events:none}
+.page-intro h1{position:relative;z-index:1;max-width:900px;text-wrap:balance}
+.page-intro>p:last-child{max-width:560px;color:var(--muted);font-size:clamp(13px,1.5vw,16px)}
+.home-hero{isolation:isolate}
+.home-hero-copy,.home-art{animation:heroArrive .9s var(--ease-out) both}
+.home-art{animation-delay:.12s}
+@keyframes heroArrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.home-art{transition:transform .5s var(--ease-out),filter .5s ease}
+.home-art:hover{filter:drop-shadow(0 22px 55px #00000035)}
+.home-art-core{transition:transform .6s var(--ease-out)}
+.home-art:hover .home-art-core{transform:scale(1.035)}
+.home-link-list a{transition:background .3s ease,padding .3s var(--ease-out),border-color .3s ease}
+.home-link-list a:hover{padding-inline:14px;background:color-mix(in srgb,var(--mint) 4%,transparent)}
+.value-card,.discipline-card,.project-card,.contact-card,.manifesto,.journey-card{transform-style:preserve-3d}
+.value-card:focus-within,.discipline-card:focus-within,.project-card:focus-within{border-color:var(--mint)}
+.project-card{will-change:transform}
+.project-card:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),color-mix(in srgb,var(--mint) 10%,transparent),transparent 70%);transition:opacity .3s ease}
+.project-card:hover:before{opacity:1}
+.project-card .project-art{isolation:isolate}
+.project-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff08,transparent 42%,#00000012)}
+.reveal{transition:opacity .75s var(--ease-out),transform .75s var(--ease-out),filter .75s var(--ease-out)}
+.reveal.in-view{filter:blur(0)}
+.back-top{transition:opacity .25s ease,transform .35s var(--ease-out),background .25s ease,border-color .25s ease}
+.back-top:hover{transform:translateY(-5px);background:var(--mint);color:#07131b;border-color:var(--mint)}
+.command-dialog{box-shadow:0 35px 110px #0008;border:1px solid color-mix(in srgb,var(--mint) 18%,var(--line))}
+.command-item.selected{background:color-mix(in srgb,var(--mint) 9%,transparent);border-color:color-mix(in srgb,var(--mint) 35%,var(--line))}
+.footer{position:relative}
+.footer:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+/* Fine pointer enhancement: decorative cursor stays out of the way of touch users. */
+.cursor-halo,.cursor-core{position:fixed;left:0;top:0;z-index:100;pointer-events:none;border-radius:50%;opacity:0;transform:translate3d(-100px,-100px,0);will-change:transform,opacity}
+.cursor-halo{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--mint) 72%,transparent);transition:width .25s ease,height .25s ease,border-color .25s ease,background .25s ease}
+.cursor-core{width:5px;height:5px;background:var(--mint)}
+body.has-custom-cursor,body.has-custom-cursor a,body.has-custom-cursor button{cursor:none}
+body.has-custom-cursor .cursor-halo,body.has-custom-cursor .cursor-core{opacity:1}
+body.cursor-hover .cursor-halo{width:52px;height:52px;background:color-mix(in srgb,var(--mint) 8%,transparent);border-color:var(--cyan)}
+[data-theme="light"] .header{background:#f4f7fae8}
+[data-theme="light"] .header.is-scrolled{background:#f4f7faed;box-shadow:0 12px 38px #1b334014}
+[data-theme="light"] .page-intro:after{border-color:#087d671c;box-shadow:0 0 0 34px #087d6708,0 0 0 72px #4265a006}
+[data-theme="light"] .home-link-list a:hover{background:#087d6708}
+@media(hover:hover) and (pointer:fine){
+  .magnetic{will-change:transform}
+  .home-art:hover .home-art-ring{animation-play-state:paused}
+}
+@media(max-width:900px){
+  .page-intro:after{right:2%;opacity:.65}
+  .home-art{transform:scale(.94)}
+}
+@media(max-width:720px){
+  .page-intro{padding-top:76px;padding-bottom:58px}
+  .page-intro:after{width:150px;right:0;top:9%;opacity:.45}
+  .home-hero-copy,.home-art{animation-duration:.7s}
+  .home-link-list a:hover{padding-inline:8px}
+  body.has-custom-cursor,body.has-custom-cursor a,body.has-custom-cursor button{cursor:auto}
+  .cursor-halo,.cursor-core{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .cursor-halo,.cursor-core{display:none!important}
+}
