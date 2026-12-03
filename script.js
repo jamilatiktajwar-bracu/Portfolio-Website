@@ -3,6 +3,30 @@
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
+  // Hybrid theme switch: dark is the default; remember the visitor's choice.
+  const themeToggle = $('#themeToggle');
+  const themeMeta = $('#themeColorMeta');
+  const savedTheme = (() => {
+    try { return localStorage.getItem('portfolio-theme'); } catch { return null; }
+  })();
+  const applyTheme = theme => {
+    const light = theme === 'light';
+    document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    themeToggle?.setAttribute('aria-pressed', String(light));
+    themeToggle?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    const label = $('.theme-label', themeToggle || document);
+    const icon = $('.theme-icon', themeToggle || document);
+    if (label) label.textContent = light ? 'DARK' : 'LIGHT';
+    if (icon) icon.textContent = light ? '☾' : '☼';
+    themeMeta?.setAttribute('content', light ? '#f4f7fb' : '#080b12');
+  };
+  applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+  themeToggle?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try { localStorage.setItem('portfolio-theme', next); } catch { /* Storage may be unavailable. */ }
+  });
+
   // Current year in the footer.
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
