@@ -167,6 +167,26 @@
   </main>
 
   <footer class="footer"><div class="wrap footer-main"><a class="wordmark" href="#home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>ENGINEER IN PROGRESS</small></span></a><p>Curiosity today. Possibility tomorrow.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>DESIGNED WITH INTENTION · BUILT WITH CURIOSITY</span></div></footer>
+
+  <div class="command-overlay" id="commandOverlay" hidden>
+    <section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="commandTitle" aria-describedby="commandHint">
+      <div class="command-search"><span aria-hidden="true">⌕</span><input id="commandInput" type="search" placeholder="Where would you like to go?" autocomplete="off" spellcheck="false"><kbd>ESC</kbd></div>
+      <div class="command-heading"><span id="commandTitle">QUICK NAVIGATION</span><span id="commandHint">Choose a destination · ↑ ↓ to move · ↵ to open</span></div>
+      <div class="command-results" id="commandResults">
+        <a class="command-item" href="#home" data-command="home hero top"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Back to the beginning</small></span><kbd>01</kbd></a>
+        <a class="command-item" href="#about" data-command="about profile philosophy"><span class="command-item-icon">✳</span><span><b>About</b><small>The person behind the ideas</small></span><kbd>02</kbd></a>
+        <a class="command-item" href="#disciplines" data-command="interests disciplines ai software computer electrical"><span class="command-item-icon">⌘</span><span><b>Interests</b><small>Four engineering lenses</small></span><kbd>03</kbd></a>
+        <a class="command-item" href="#projects" data-command="projects explorations work"><span class="command-item-icon">&lt;/&gt;</span><span><b>Projects</b><small>Experiments and learning concepts</small></span><kbd>04</kbd></a>
+        <a class="command-item" href="#approach" data-command="approach workflow process"><span class="command-item-icon">↗</span><span><b>Approach</b><small>How ideas take shape</small></span><kbd>05</kbd></a>
+        <a class="command-item" href="#signal-lab" data-command="signal lab waveform electronics interactive"><span class="command-item-icon">⌁</span><span><b>Signal Lab</b><small>Explore a live waveform</small></span><kbd>06</kbd></a>
+        <a class="command-item" href="#journey" data-command="journey roadmap future"><span class="command-item-icon">∞</span><span><b>Journey</b><small>The road ahead</small></span><kbd>07</kbd></a>
+        <a class="command-item" href="#contact" data-command="contact email collaborate hello"><span class="command-item-icon">@</span><span><b>Contact</b><small>Start a conversation</small></span><kbd>08</kbd></a>
+        <button class="command-item" type="button" id="commandTheme" data-command="theme dark light appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button>
+      </div>
+      <div class="command-footer"><span><kbd>⌘</kbd> <kbd>K</kbd> TO OPEN</span><span>JAMIL ATIK TAJWAR <i>·</i> PORTFOLIO 2026</span></div>
+    </section>
+  </div>
+
   <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 </body>
 </html>
