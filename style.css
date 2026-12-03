@@ -391,6 +391,8 @@ body{isolation:isolate}
 .nav-cta:hover{background:#a6f2d012;transform:translateY(-2px)}
 .page-intro{position:relative;isolation:isolate;padding-top:clamp(76px,10vw,132px);padding-bottom:clamp(58px,8vw,100px)}
 .page-intro:after{content:"";position:absolute;z-index:-1;right:4%;top:12%;width:clamp(180px,27vw,360px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--mint) 10%,transparent);border-radius:50%;box-shadow:0 0 0 34px color-mix(in srgb,var(--cyan) 3%,transparent),0 0 0 72px color-mix(in srgb,var(--violet) 2%,transparent);mask-image:linear-gradient(135deg,#000,transparent 75%);pointer-events:none}
+.page-intro.intro-ready{opacity:0;transform:translateY(18px)}
+.page-intro.intro-visible{opacity:1;transform:translateY(0);transition:opacity .75s var(--ease-out),transform .75s var(--ease-out)}
 .page-intro h1{position:relative;z-index:1;max-width:900px;text-wrap:balance}
 .page-intro>p:last-child{max-width:560px;color:var(--muted);font-size:clamp(13px,1.5vw,16px)}
 .home-hero{isolation:isolate}
@@ -405,7 +407,7 @@ body{isolation:isolate}
 .home-link-list a:hover{padding-inline:14px;background:color-mix(in srgb,var(--mint) 4%,transparent)}
 .value-card,.discipline-card,.project-card,.contact-card,.manifesto,.journey-card{transform-style:preserve-3d}
 .value-card:focus-within,.discipline-card:focus-within,.project-card:focus-within{border-color:var(--mint)}
-.project-card{will-change:transform}
+.project-card{position:relative;overflow:hidden;will-change:transform}
 .project-card:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),color-mix(in srgb,var(--mint) 10%,transparent),transparent 70%);transition:opacity .3s ease}
 .project-card:hover:before{opacity:1}
 .project-card .project-art{isolation:isolate}
