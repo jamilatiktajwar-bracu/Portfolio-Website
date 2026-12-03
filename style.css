@@ -170,3 +170,5 @@ html[data-theme="light"] .command-overlay{background:rgba(22,35,42,.42)}html[dat
 @keyframes commandFade{to{opacity:1}}@keyframes commandLift{to{transform:translateY(0) scale(1)}}
 @media(max-width:520px){.command-overlay{padding-top:10vh}.command-heading{align-items:flex-start;flex-direction:column}.command-heading span:last-child{text-align:left}.command-item{padding:10px 8px}.command-footer{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.command-overlay,.command-dialog{animation:none;opacity:1;transform:none}}
+
+body.command-open{overflow:hidden}
