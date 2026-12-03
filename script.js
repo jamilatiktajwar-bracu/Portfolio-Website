@@ -11,6 +11,9 @@
     if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
   });
 
+  // Footer year and consistent page identity. 
+  document.documentElement.classList.add('js-enabled');
+
   // Footer year.
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
