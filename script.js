@@ -120,10 +120,16 @@
         item.classList.toggle('active', active);
         item.setAttribute('aria-pressed', String(active));
       });
+      let visibleCount = 0;
       projectCards.forEach(card => {
         const visible = category === 'all' || card.dataset.category === category;
         card.classList.toggle('is-hidden', !visible);
+        if (visible) visibleCount++;
       });
+      const filterStatus = $('#filterStatus');
+      if (filterStatus) filterStatus.textContent = visibleCount
+        ? `Showing ${visibleCount} ${visibleCount === 1 ? 'entry' : 'entries'}.`
+        : 'No entries in this category yet — more explorations will appear here.';
     });
   });
 
