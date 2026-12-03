@@ -34,7 +34,9 @@ Open `index.html` in a modern browser. Google Fonts are loaded online; the rest 
 - Responsive desktop, tablet and mobile layouts
 - Dark-first hybrid theme with a light/dark toggle and saved preference
 - Keyboard-friendly mobile navigation and skip-to-content link
-- Animated role text, subtle reveal transitions and scrolling ticker
+- Animated role text, ambient hero constellation, subtle reveal transitions and scrolling ticker
+- Interactive four-step engineering workflow with keyboard-accessible tabs
+- One-click email copy control
 - Filterable project cards
 - Reading progress indicator, active section navigation and back-to-top control
 - Reduced-motion preference support
