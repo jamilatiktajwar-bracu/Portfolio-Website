@@ -350,4 +350,90 @@
     }
   });
 
+
+  // Keyboard command palette: quick navigation without leaving the keyboard.
+  const commandOverlay = $('#commandOverlay');
+  const commandInput = $('#commandInput');
+  const commandItems = $$('.command-item', commandOverlay || document);
+  const commandTheme = $('#commandTheme');
+  let commandReturnFocus = null;
+  let commandIndex = 0;
+  const visibleCommandItems = () => commandItems.filter(item => !item.hidden);
+  const paintCommandSelection = () => {
+    const visible = visibleCommandItems();
+    commandIndex = Math.max(0, Math.min(commandIndex, visible.length - 1));
+    commandItems.forEach(item => {
+      const selected = visible[commandIndex] === item;
+      item.classList.toggle('selected', selected);
+      if (selected) item.scrollIntoView?.({ block: 'nearest' });
+    });
+  };
+  const closeCommandPalette = () => {
+    if (!commandOverlay || commandOverlay.hidden) return;
+    commandOverlay.hidden = true;
+    document.body.classList.remove('command-open');
+    commandReturnFocus?.focus?.();
+  };
+  const openCommandPalette = () => {
+    if (!commandOverlay) return;
+    commandReturnFocus = document.activeElement;
+    commandOverlay.hidden = false;
+    document.body.classList.add('command-open');
+    commandInput.value = '';
+    commandItems.forEach(item => { item.hidden = false; });
+    commandIndex = 0;
+    paintCommandSelection();
+    commandInput.focus();
+  };
+  commandInput?.addEventListener('input', () => {
+    const query = commandInput.value.trim().toLowerCase();
+    commandItems.forEach(item => {
+      item.hidden = !((item.textContent + ' ' + (item.dataset.command || '')).toLowerCase().includes(query));
+    });
+    commandIndex = 0;
+    paintCommandSelection();
+  });
+  commandItems.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      const index = visibleCommandItems().indexOf(item);
+      if (index >= 0) { commandIndex = index; paintCommandSelection(); }
+    });
+    if (item.tagName === 'A') item.addEventListener('click', closeCommandPalette);
+  });
+  commandTheme?.addEventListener('click', () => {
+    themeToggle?.click();
+    closeCommandPalette();
+  });
+  commandOverlay?.addEventListener('click', event => {
+    if (event.target === commandOverlay) closeCommandPalette();
+  });
+  document.addEventListener('keydown', event => {
+    const shortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+    if (shortcut) {
+      event.preventDefault();
+      if (commandOverlay?.hidden) openCommandPalette();
+      else closeCommandPalette();
+      return;
+    }
+    if (!commandOverlay || commandOverlay.hidden) return;
+    if (event.key === 'Escape') { event.preventDefault(); closeCommandPalette(); }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const count = visibleCommandItems().length;
+      if (!count) return;
+      commandIndex = (commandIndex + (event.key === 'ArrowDown' ? 1 : -1) + count) % count;
+      paintCommandSelection();
+    }
+    if (event.key === 'Enter') {
+      const selected = visibleCommandItems()[commandIndex];
+      if (selected) { event.preventDefault(); selected.click(); }
+    }
+    if (event.key === 'Tab') {
+      const focusable = [commandInput, ...visibleCommandItems()].filter(Boolean);
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    }
+  });
+
 })();
