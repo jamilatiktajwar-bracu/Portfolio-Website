@@ -318,3 +318,55 @@ body.page-leaving::after{opacity:1}
   body::after{display:none}
   #projects .project-card{will-change:auto}
 }
+
+
+/* Portfolio-wide finishing system — consistent, accessible and responsive. */
+:root{scroll-behavior:smooth;scroll-padding-top:96px}
+::selection{background:var(--mint);color:#07120f}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+a{-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+img,svg,canvas{max-width:100%}
+.page-intro>p:last-child{max-width:610px}
+.header{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav-menu a[aria-current="page"]{color:var(--text)}
+.nav-menu a[aria-current="page"]:not(.nav-cta)::after{transform:scaleX(1);transform-origin:left}
+.footer a:focus-visible,.home-link-list a:focus-visible{outline-offset:6px}
+#about .value-card,#about .discipline-card,#journey .journey-card,#contact .contact-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+#about .value-card:hover,#about .discipline-card:hover,#journey .journey-card:hover,#contact .contact-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--mint) 38%,var(--line));box-shadow:0 18px 45px #0002}
+#journey .timeline-entry{position:relative}
+#journey .timeline-entry h4{letter-spacing:-.025em}
+#contact .email-address{overflow-wrap:anywhere}
+#contact .copy-feedback{min-height:16px}
+#contact .social-list a{transition:color .2s ease,transform .2s ease}
+#contact .social-list a:hover{transform:translateX(3px);color:var(--mint)}
+#projects .project-card .project-art>*{transition:transform .35s ease}
+#projects .project-card:hover .project-art .mini-browser{transform:translateY(-4px) scale(1.025)}
+@media(max-width:760px){
+  :root{scroll-padding-top:78px}
+  .nav{min-height:68px}
+  .nav-menu{max-height:calc(100dvh - 78px);overflow-y:auto}
+  .page-intro{overflow:hidden}
+  .section{padding-block:clamp(64px,12vw,88px)}
+  .section-head h2,.contact-copy h2{letter-spacing:-.055em}
+  .about-grid{gap:28px}
+  .values-grid,.discipline-grid{gap:14px}
+  #journey .journey-grid{gap:34px}
+  #contact .contact-grid{gap:34px}
+}
+@media(max-width:480px){
+  .wrap{width:calc(100% - 32px)}
+  .footer-main{gap:18px}
+  .footer-bottom{gap:10px;align-items:flex-start;flex-direction:column}
+  .home-link-list a{gap:12px}
+  .home-link-main small{max-width:230px}
+  #about .manifesto{padding:26px}
+  #projects .github-panel{width:100%}
+}
+@media(hover:none){
+  #about .value-card:hover,#about .discipline-card:hover,#journey .journey-card:hover,#contact .contact-card:hover{transform:none;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
