@@ -1,4 +1,4 @@
-# Jamila Tiktajwar — Portfolio
+# Jamil Atik Tajwar — Portfolio
 
 A responsive, editorial-style personal portfolio built with **HTML5, CSS3 and vanilla JavaScript**. It uses no framework, package manager or build step.
 
