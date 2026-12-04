@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import posixpath
+import re
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -180,11 +181,68 @@ try:
 except Exception as exc:
     errors.append(f"sitemap.xml: could not parse sitemap: {exc}")
 
+def relative_luminance(color: str) -> float:
+    channels = [int(color[index : index + 2], 16) / 255 for index in (1, 3, 5)]
+    linear = [
+        value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+        for value in channels
+    ]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def contrast_ratio(foreground: str, background: str) -> float:
+    first, second = relative_luminance(foreground), relative_luminance(background)
+    return (max(first, second) + 0.05) / (min(first, second) + 0.05)
+
+
+def css_color(block: str, variable: str) -> str | None:
+    match = re.search(rf"--{re.escape(variable)}:\s*(#[0-9a-fA-F]{{6}})", block)
+    return match.group(1) if match else None
+
+
 try:
     css = (ROOT / "style.css").read_text(encoding="utf-8")
     check(css.count("{") == css.count("}"), "style.css: unbalanced curly braces")
+
+    theme_blocks = [
+        ("dark", re.search(r":root\s*\{([^}]*)\}", css)),
+        ("light", re.search(r'html\[data-theme="light"\]\s*\{([^}]*)\}', css)),
+    ]
+    for theme_name, match in theme_blocks:
+        check(match is not None, f"style.css: missing {theme_name} theme tokens")
+        if not match:
+            continue
+        block = match.group(1)
+        background = css_color(block, "bg")
+        check(background is not None, f"style.css: {theme_name} theme is missing its background token")
+        if not background:
+            continue
+        for token in ("text", "muted", "subtle", "accent", "cool"):
+            foreground = css_color(block, token)
+            readable = bool(foreground and contrast_ratio(foreground, background) >= 4.5)
+            check(readable, f"style.css: {theme_name} --{token} contrast is below 4.5:1")
+
+    coarse = re.search(r"@media\s*\(hover:none\)\s*,\s*\(pointer:coarse\)\s*\{([^}]*)\}", css)
+    check(coarse is not None, "style.css: missing coarse-pointer touch-target rules")
+    if coarse:
+        for selector in (r"\.filter-button", r"\.theme-button,\.copy-email"):
+            rule = re.search(selector + r"\s*\{([^}]*)\}", coarse.group(1))
+            height = re.search(r"min-height:\s*(\d+)px", rule.group(1)) if rule else None
+            check(bool(height and int(height.group(1)) >= 40), f"style.css: {selector} touch target is smaller than 40px")
+        back_top = re.search(r"\.back-top\s*\{([^}]*)\}", coarse.group(1))
+        dimensions = [
+            re.search(rf"{dimension}:\s*(\d+)px", back_top.group(1)) if back_top else None
+            for dimension in ("width", "height")
+        ]
+        check(all(item and int(item.group(1)) >= 44 for item in dimensions), "style.css: back-to-top touch target is smaller than 44px")
 except Exception as exc:
     errors.append(f"style.css: could not read stylesheet: {exc}")
+
+try:
+    script = (ROOT / "script.js").read_text(encoding="utf-8")
+    check("addEventListener('pageshow'" in script, "script.js: missing back-forward cache transition reset")
+except Exception as exc:
+    errors.append(f"script.js: could not read script: {exc}")
 
 robots_path = ROOT / "robots.txt"
 check(robots_path.is_file() and "sitemap.xml" in robots_path.read_text(encoding="utf-8"), "robots.txt: missing sitemap declaration")
