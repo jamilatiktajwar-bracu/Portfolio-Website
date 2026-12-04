@@ -251,6 +251,9 @@ except Exception as exc:
 try:
     script = (ROOT / "script.js").read_text(encoding="utf-8")
     check("addEventListener('pageshow'" in script, "script.js: missing back-forward cache transition reset")
+    check("new URLSearchParams(window.location.search)" in script, "script.js: project filters are not initialized from the URL")
+    check("url.searchParams.set('category',category)" in script, "script.js: selected project filter is not shareable")
+    check("addEventListener('popstate'" in script, "script.js: project filters do not respond to browser history navigation")
 except Exception as exc:
     errors.append(f"script.js: could not read script: {exc}")
 
