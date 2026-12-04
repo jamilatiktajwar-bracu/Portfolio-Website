@@ -174,20 +174,24 @@
   // Reading progress and back-to-top affordance.
   const readingLine = $('#readingLine');
   const backTop = $('#backTop');
+  const header = $('.header');
   let scrollQueued = false;
   const updateScrollUI = () => {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
+    const scrollable = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    const progress = scrollable > 0 ? Math.min(100, (scrollY / scrollable) * 100) : 0;
     if (readingLine) readingLine.style.width = progress + '%';
-    backTop?.classList.toggle('visible', window.scrollY > 560);
+    backTop?.classList.toggle('visible', scrollY > 560);
+    header?.classList.toggle('is-scrolled', scrollY > 18);
     scrollQueued = false;
   };
-  window.addEventListener('scroll', () => {
-    if (!scrollQueued) {
-      window.requestAnimationFrame(updateScrollUI);
-      scrollQueued = true;
-    }
-  }, { passive: true });
+  const queueScrollUI = () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(updateScrollUI);
+  };
+  window.addEventListener('scroll', queueScrollUI, { passive: true });
+  window.addEventListener('resize', queueScrollUI, { passive: true });
   updateScrollUI();
   backTop?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -462,17 +466,19 @@
     if (event.key === 'Tab') {
       const focusable = [commandInput, ...visibleCommandItems()].filter(Boolean);
       const first = focusable[0], last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      const activeIndex = focusable.indexOf(document.activeElement);
+      if (event.shiftKey && (activeIndex <= 0)) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && (activeIndex === -1 || activeIndex === focusable.length - 1)) {
+        event.preventDefault();
+        first?.focus();
+      }
     }
   });
 
 
-  // Header depth follows the page position without adding another scroll listener.
-  const header = $('.header');
-  const syncHeaderDepth = () => header?.classList.toggle('is-scrolled', window.scrollY > 18);
-  syncHeaderDepth();
-  window.addEventListener('scroll', syncHeaderDepth, { passive: true });
+  // Header depth is updated in the same animation-frame scroll pass above.
 
   // Fine pointer tilt and a soft cursor spotlight on project cards.
   if (!reduceMotion && finePointer) {
@@ -552,7 +558,8 @@
       if (!cursorFrame) cursorFrame = requestAnimationFrame(paintCursor);
     }, { passive: true });
     document.addEventListener('pointerover', event => {
-      const target = event.target.closest('a,button,[role="button"],input,textarea,select');
+      const origin = event.target instanceof Element ? event.target : event.target?.parentElement;
+      const target = origin?.closest('a,button,[role="button"],input,textarea,select');
       document.body.classList.toggle('cursor-hover', Boolean(target));
     });
     document.addEventListener('pointerleave', () => document.body.classList.remove('cursor-hover'));
