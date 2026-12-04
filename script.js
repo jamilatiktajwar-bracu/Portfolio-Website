@@ -554,7 +554,6 @@
   }
 
   // Smooth same-site page transitions; preserve browser-native modified clicks and hash links.
-  let navigationTimer = 0;
   if (!reduceMotion) {
     document.addEventListener('click', event => {
       const clickOrigin = event.target instanceof Element ? event.target : event.target?.parentElement;
@@ -570,7 +569,7 @@
           destination.pathname !== '/' && !destination.pathname.endsWith('/')) return;
       event.preventDefault();
       document.body.classList.add('page-leaving');
-      navigationTimer = window.setTimeout(() => {
+      window.setTimeout(() => {
         window.location.href = destination.href;
       }, 150);
     });
