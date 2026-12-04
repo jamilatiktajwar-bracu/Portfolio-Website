@@ -682,3 +682,201 @@ html[data-theme="light"] .home-page .home-art:hover .home-art-core{box-shadow:0 
     filter: none;
   }
 }
+
+
+/* =========================================================
+   INTERACTION FINISH — keyboard, viewport and reading comfort
+   ========================================================= */
+html {
+  scroll-padding-top: 92px;
+  scrollbar-gutter: stable;
+}
+body {
+  overscroll-behavior-x: none;
+  -webkit-text-size-adjust: 100%;
+}
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
+}
+.reading-line {
+  pointer-events: none;
+  transform: translateZ(0);
+}
+.command-overlay {
+  padding-top: max(5vh, env(safe-area-inset-top, 0px));
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+}
+.command-dialog {
+  width: min(560px, calc(100vw - 28px));
+  max-height: min(680px, 84vh);
+  max-height: min(680px, 84dvh);
+  border-radius: 10px;
+}
+.command-search {
+  min-height: 58px;
+}
+.command-search input {
+  min-width: 0;
+  width: 100%;
+  font: 14px var(--body);
+}
+.command-results {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--faint) transparent;
+}
+.command-item {
+  min-height: 58px;
+  border-radius: 6px;
+}
+.command-item[hidden] {
+  display: none !important;
+}
+.command-item:focus-visible {
+  outline-offset: -2px;
+}
+.command-item.selected {
+  border-color: color-mix(in srgb, var(--mint) 42%, var(--line));
+  background: color-mix(in srgb, var(--mint) 8%, var(--bg2));
+}
+[data-theme="light"] .command-item.selected {
+  background: #087d670d;
+}
+.filter-button[aria-pressed="true"] {
+  border-color: var(--mint);
+}
+.project-card,
+.value-card,
+.discipline-card,
+.journey-card,
+.contact-card {
+  backface-visibility: hidden;
+}
+.email-address,
+.project-content,
+.home-link-main {
+  min-width: 0;
+}
+.home-contact-strip,
+.footer,
+.footer-main,
+.footer-bottom {
+  min-width: 0;
+}
+.home-contact-strip a,
+.footer-top-link {
+  overflow-wrap: anywhere;
+}
+::selection {
+  background: var(--mint);
+  color: #07131b;
+}
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 78px;
+  }
+  .command-overlay {
+    place-items: start center;
+    padding: max(4vh, env(safe-area-inset-top, 0px)) 12px max(16px, env(safe-area-inset-bottom, 0px));
+  }
+  .command-dialog {
+    width: 100%;
+    max-height: 88vh;
+    max-height: 88dvh;
+    border-radius: 8px;
+  }
+  .command-heading {
+    padding-inline: 14px;
+  }
+  .command-results {
+    max-height: 55vh;
+    max-height: 55dvh;
+  }
+  .command-footer {
+    padding-inline: 14px;
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .home-link-list > a:focus-visible {
+    outline-offset: -3px;
+  }
+  .reading-line {
+    height: 3px;
+  }
+}
+@media (max-width: 420px) {
+  .command-search {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .command-search input {
+    font-size: 13px;
+  }
+  .command-item {
+    gap: 9px;
+    min-height: 54px;
+  }
+  .command-item-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+}
+@media print {
+  .page-noise,
+  .reading-line,
+  .header,
+  .back-top,
+  .command-overlay,
+  .cursor-halo,
+  .cursor-core,
+  .ambient-canvas {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    overflow: visible !important;
+  }
+  .wrap {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: underline;
+  }
+  .reveal,
+  .reveal.in-view {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .command-item,
+  .nav-menu,
+  .button,
+  .filter-button {
+    transition: none !important;
+  }
+  .project-card:hover,
+  .button:hover,
+  .nav-cta:hover {
+    transform: none !important;
+  }
+}
