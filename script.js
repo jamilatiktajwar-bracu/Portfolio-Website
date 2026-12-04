@@ -3,6 +3,7 @@
  const $=(selector,scope=document)=>scope.querySelector(selector);
  const $$=(selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
  const root=document.documentElement;
+ root.classList.add('js-enabled');
  const mediaMatches=query=>{try{return window.matchMedia?.(query).matches??false}catch{return false}};
  const reduceMotion=mediaMatches('(prefers-reduced-motion: reduce)');
  const finePointer=mediaMatches('(hover: hover) and (pointer: fine)');
@@ -68,9 +69,9 @@
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&menuIsOpen()){event.preventDefault();closeMenu(true);return}
   if(!menuIsOpen()||event.key!=='Tab')return;
-  const items=[menuButton,...menuFocusables()].filter(Boolean),first=items[0],last=items[items.length-1];
-  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
-  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+  const items=menuFocusables(),first=items[0],last=items[items.length-1];
+  if(event.shiftKey&&(document.activeElement===menuButton||document.activeElement===first)){event.preventDefault();last?.focus()}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();menuButton?.focus()}
  });
 
  // Home role typewriter; pause while the tab is in the background.
@@ -111,7 +112,7 @@
   projectCards.forEach(card=>{
    const show=category==='all'||card.dataset.category===category;
    card.hidden=!show;card.classList.toggle('is-hidden',!show);card.setAttribute('aria-hidden',String(!show));
-   if(show)visible++;
+   if(show){card.classList.add('in-view');visible++}
   });
   if(filterStatus){
    const label=button.textContent.trim();
@@ -134,7 +135,10 @@
   const total=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   const position=Math.max(0,window.scrollY||window.pageYOffset||0);
   if(readingLine)readingLine.style.width=(total?Math.min(100,position/total*100):0)+'%';
-  backTop?.classList.toggle('visible',position>560);header?.classList.toggle('is-scrolled',position>14);scrollFrame=0;
+  const showBackTop=position>560;
+  backTop?.classList.toggle('visible',showBackTop);
+  if(backTop)backTop.disabled=!showBackTop;
+  header?.classList.toggle('is-scrolled',position>14);scrollFrame=0;
  };
  const queueScroll=()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(updateScroll)};
  window.addEventListener('scroll',queueScroll,{passive:true});window.addEventListener('resize',queueScroll,{passive:true});updateScroll();
