@@ -3,7 +3,12 @@
 
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mediaMatches = query => {
+    try { return typeof window.matchMedia === 'function' && window.matchMedia(query).matches; }
+    catch { return false; }
+  };
+  const reduceMotion = mediaMatches('(prefers-reduced-motion: reduce)');
+  const finePointer = mediaMatches('(hover: hover) and (pointer: fine)');
 
   // Mark the current standalone page in the shared navigation.
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
@@ -50,11 +55,13 @@
   // Mobile navigation with Escape and outside-link dismissal.
   const menuButton = $('#menuButton');
   const navMenu = $('#navMenu');
-  const closeMenu = () => {
+  const closeMenu = (restoreFocus = false) => {
+    const wasOpen = menuButton?.getAttribute('aria-expanded') === 'true';
     menuButton?.setAttribute('aria-expanded', 'false');
     menuButton?.setAttribute('aria-label', 'Open navigation');
     navMenu?.classList.remove('open');
     document.body.classList.remove('menu-open');
+    if (restoreFocus && wasOpen) menuButton?.focus({ preventScroll: true });
   };
   menuButton?.addEventListener('click', () => {
     const opening = menuButton.getAttribute('aria-expanded') !== 'true';
@@ -63,13 +70,20 @@
     navMenu?.classList.toggle('open', opening);
     document.body.classList.toggle('menu-open', opening);
   });
-  $$('#navMenu a').forEach(link => link.addEventListener('click', closeMenu));
+  $('#navMenu a').forEach(link => link.addEventListener('click', () => closeMenu()));
+  document.addEventListener('click', event => {
+    if (!navMenu || !menuButton || menuButton.getAttribute('aria-expanded') !== 'true') return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target && !navMenu.contains(target) && !menuButton.contains(target)) closeMenu();
+  });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+      closeMenu(true);
+    }
   });
   window.addEventListener('resize', () => {
     if (window.innerWidth > 720) closeMenu();
-  });
+  }, { passive: true });
 
   // Typewriter role rotation.
   const typedRole = $('#typedRole');
@@ -193,14 +207,22 @@
       ambientCanvas.width = Math.round(width * dpr);
       ambientCanvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.max(22, Math.min(58, Math.round(width / 20)));
+      const mobileCanvas = mediaMatches('(max-width: 720px)');
+      const count = Math.max(mobileCanvas ? 14 : 22, Math.min(mobileCanvas ? 28 : 58, Math.round(width / (mobileCanvas ? 26 : 20))));
       points = Array.from({ length: count }, () => ({
         x: Math.random() * width, y: Math.random() * height,
         vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
         r: Math.random() * 1.4 + .5
       }));
     };
-    const drawConstellation = () => {
+    let lastFrameAt = 0;
+    const drawConstellation = (timestamp = 0) => {
+      if (document.hidden) { frame = 0; return; }
+      if (timestamp - lastFrameAt < 1000 / 30) {
+        frame = window.requestAnimationFrame(drawConstellation);
+        return;
+      }
+      lastFrameAt = timestamp;
       ctx.clearRect(0, 0, width, height);
       const light = document.documentElement.dataset.theme === 'light';
       const lineColor = light ? '8,125,103' : '166,242,209';
@@ -297,7 +319,7 @@
 
   // Subtle pointer parallax gives the hero artwork depth without moving page content.
   const heroVisual = $('.hero-visual');
-  if (heroVisual && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (heroVisual && !reduceMotion && finePointer) {
     let pointerFrame = 0;
     heroVisual.addEventListener('pointermove', event => {
       const rect = heroVisual.getBoundingClientRect();
@@ -424,7 +446,7 @@
   window.addEventListener('scroll', syncHeaderDepth, { passive: true });
 
   // Fine pointer tilt and a soft cursor spotlight on project cards.
-  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (!reduceMotion && finePointer) {
     $$( '.project-card' ).forEach(card => {
       let tiltFrame = 0;
       card.addEventListener('pointermove', event => {
@@ -452,14 +474,15 @@
   // Smooth same-site page transitions; preserve browser-native modified clicks and hash links.
   if (!reduceMotion) {
     document.addEventListener('click', event => {
-      const link = event.target.closest('a[href]');
+      const clickOrigin = event.target instanceof Element ? event.target : event.target?.parentElement;
+      const link = clickOrigin?.closest('a[href]');
       if (!link || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
           link.target || link.hasAttribute('download')) return;
       const destination = new URL(link.href, window.location.href);
       if (destination.origin !== window.location.origin ||
           destination.pathname === window.location.pathname && destination.hash) return;
-      if (!/\\.html?$/.test(destination.pathname) &&
+      if (!/\.html?$/.test(destination.pathname) &&
           destination.pathname !== '/' && !destination.pathname.endsWith('/')) return;
       event.preventDefault();
       document.body.classList.add('page-leaving');
@@ -479,7 +502,7 @@
 
 
   // Premium pointer treatment and magnetic CTAs (fine-pointer devices only).
-  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (!reduceMotion && finePointer) {
     const halo = document.createElement('span');
     const core = document.createElement('span');
     halo.className = 'cursor-halo';
@@ -536,10 +559,9 @@
     requestAnimationFrame(() => pageIntro.classList.add('intro-visible'));
   }
 
-}
   // Homepage artwork responds gently to pointer movement; never affects touch layouts.
   const homeArt = $('.home-page .home-art');
-  if (homeArt && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (homeArt && !reduceMotion && finePointer) {
     let artFrame = 0;
     homeArt.addEventListener('pointermove', event => {
       const rect = homeArt.getBoundingClientRect();
