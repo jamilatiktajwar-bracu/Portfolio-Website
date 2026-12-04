@@ -203,7 +203,7 @@
  };
  const openCommand=()=>{
   if(!commandOverlay)return;
-  commandReturnFocus=document.activeElement;if(menuIsOpen())closeMenu(true);
+  const menuWasOpen=menuIsOpen();commandReturnFocus=menuWasOpen?menuButton:document.activeElement;if(menuWasOpen)closeMenu(true);
   commandOverlay.hidden=false;document.body.classList.add('command-open');
   if(commandInput)commandInput.value='';
   commandItems.forEach(item=>{item.hidden=false});commandIndex=0;paintCommandSelection();
