@@ -932,3 +932,91 @@ select:focus-visible,
     transition: none !important;
   }
 }
+
+
+/* Compact-screen workflow controls and high-contrast accessibility. */
+@media (max-width: 480px) {
+  .workflow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workflow-step {
+    min-width: 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 8px;
+  }
+  .workflow-step:nth-child(2n) {
+    border-right: 0;
+  }
+  .workflow-step:nth-child(n + 3) {
+    border-bottom: 0;
+  }
+  .workflow-step b {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  #projects .filter-list {
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #projects .filter-button {
+    scroll-snap-align: start;
+  }
+  .home-hero h1 {
+    max-width: 100%;
+    overflow-wrap: normal;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --line: color-mix(in srgb, var(--text) 45%, var(--bg));
+    --muted: color-mix(in srgb, var(--text) 82%, var(--bg));
+    --faint: color-mix(in srgb, var(--text) 68%, var(--bg));
+  }
+  .button-ghost,
+  .nav-cta,
+  .filter-button,
+  .theme-button,
+  .workflow-step {
+    border-width: 2px;
+  }
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline-width: 3px;
+    outline-offset: 3px;
+  }
+}
+@media (forced-colors: active) {
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+  .filter-button.active,
+  .workflow-step.active {
+    border: 2px solid Highlight;
+    color: Highlight;
+  }
+  .status-dot {
+    background: Highlight;
+    box-shadow: none;
+  }
+  .gradient-text {
+    color: LinkText;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .header,
+  .command-overlay {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .header {
+    background: var(--bg);
+  }
+  .command-overlay {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+}
