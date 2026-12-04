@@ -71,7 +71,7 @@
   const menuButton = $('#menuButton');
   const navMenu = $('#navMenu');
   const menuFocusables = () => navMenu
-    ? $('a[href], button:not([disabled])', navMenu).filter(item => item.getClientRects().length)
+    ? $$('a[href], button:not([disabled])', navMenu).filter(item => item.getClientRects().length)
     : [];
   const closeMenu = (restoreFocus = false) => {
     const wasOpen = menuButton?.getAttribute('aria-expanded') === 'true';
@@ -168,8 +168,8 @@
   }
 
   // Project category filters.
-  const filterButtons = $('.filter-button');
-  const projectCards = $('.project-card');
+  const filterButtons = $$('.filter-button');
+  const projectCards = $$('.project-card');
   const filterStatus = $('#filterStatus');
   const applyProjectFilter = activeButton => {
     const category = activeButton.dataset.filter || 'all';
