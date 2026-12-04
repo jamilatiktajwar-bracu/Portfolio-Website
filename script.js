@@ -11,7 +11,8 @@
   const finePointer = mediaMatches('(hover: hover) and (pointer: fine)');
 
   // Mark the current standalone page in the shared navigation.
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  const pathSegment = window.location.pathname.split('/').pop() || '';
+  const currentPage = pathSegment.endsWith('.html') ? pathSegment : 'index.html';
   $$( '#navMenu a[href]' ).forEach(link => {
     if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
   });
@@ -299,12 +300,25 @@
     };
     resizeCanvas();
     drawConstellation();
-    window.addEventListener('resize', resizeCanvas, { passive: true });
+    let canvasResizeFrame = 0;
+    const queueCanvasResize = () => {
+      if (canvasResizeFrame) cancelAnimationFrame(canvasResizeFrame);
+      canvasResizeFrame = window.requestAnimationFrame(() => {
+        canvasResizeFrame = 0;
+        resizeCanvas();
+      });
+    };
+    window.addEventListener('resize', queueCanvasResize, { passive: true });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
       else if (!frame) drawConstellation();
     });
-    window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); frame = 0; }, { once: true });
+    window.addEventListener('pagehide', () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(canvasResizeFrame);
+      frame = 0;
+      canvasResizeFrame = 0;
+    }, { once: true });
     }
   }
 
@@ -540,6 +554,7 @@
   }
 
   // Smooth same-site page transitions; preserve browser-native modified clicks and hash links.
+  let navigationTimer = 0;
   if (!reduceMotion) {
     document.addEventListener('click', event => {
       const clickOrigin = event.target instanceof Element ? event.target : event.target?.parentElement;
@@ -549,12 +564,15 @@
           link.target || link.hasAttribute('download')) return;
       const destination = new URL(link.href, window.location.href);
       if (destination.origin !== window.location.origin ||
-          destination.pathname === window.location.pathname) return;
+          destination.pathname === window.location.pathname ||
+          document.body.classList.contains('page-leaving')) return;
       if (!/\.html?$/.test(destination.pathname) &&
           destination.pathname !== '/' && !destination.pathname.endsWith('/')) return;
       event.preventDefault();
       document.body.classList.add('page-leaving');
-      window.setTimeout(() => { window.location.href = destination.href; }, 150);
+      navigationTimer = window.setTimeout(() => {
+        window.location.href = destination.href;
+      }, 150);
     });
   }
 
