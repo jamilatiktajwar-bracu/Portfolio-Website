@@ -880,3 +880,55 @@ select:focus-visible,
     transform: none !important;
   }
 }
+
+
+/* Navigation and command-palette accessibility refinement. */
+.command-empty {
+  margin: 0;
+  padding: 24px 16px;
+  color: var(--muted);
+  text-align: center;
+  font: 11px/1.7 var(--mono);
+}
+.command-empty[hidden] {
+  display: none !important;
+}
+.command-item:focus-visible,
+.filter-button:focus-visible,
+.workflow-step:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -2px;
+}
+.nav-menu a:focus-visible,
+.nav-menu button:focus-visible {
+  outline-offset: 3px;
+}
+.menu-button[aria-expanded="true"] {
+  border-color: var(--mint);
+  background: color-mix(in srgb, var(--mint) 8%, transparent);
+}
+.project-card[aria-hidden="true"] {
+  pointer-events: none;
+}
+.filter-status {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .nav-menu a:focus-visible,
+  .nav-menu button:focus-visible {
+    outline-offset: -2px;
+  }
+  .nav-menu.open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-menu,
+  .command-dialog,
+  .command-overlay {
+    animation: none !important;
+    transition: none !important;
+  }
+}
