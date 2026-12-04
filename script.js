@@ -45,7 +45,21 @@
     if (word) word.textContent = light ? 'DARK' : 'LIGHT';
     themeMeta?.setAttribute('content', light ? '#f4f7fa' : '#080d16');
   };
-  applyTheme(readTheme() === 'light' ? 'light' : 'dark');
+  const preferredTheme = () => mediaMatches('(prefers-color-scheme: light)') ? 'light' : 'dark';
+  const storedTheme = readTheme();
+  applyTheme(storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : preferredTheme());
+  window.addEventListener('storage', event => {
+    if (event.key !== 'portfolio-theme') return;
+    applyTheme(event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : preferredTheme());
+  });
+  const colorScheme = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-color-scheme: light)')
+    : null;
+  const syncSystemTheme = () => {
+    if (!readTheme()) applyTheme(preferredTheme());
+  };
+  if (colorScheme?.addEventListener) colorScheme.addEventListener('change', syncSystemTheme);
+  else colorScheme?.addListener?.(syncSystemTheme);
   themeToggle?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(next);
@@ -92,7 +106,9 @@
     let roleIndex = 0;
     let charIndex = roles[0].length;
     let deleting = false;
+    let typeTimer = 0;
     const typeNext = () => {
+      if (document.hidden) return;
       const phrase = roles[roleIndex];
       typedRole.textContent = phrase.slice(0, charIndex);
       let delay = deleting ? 34 : 72;
@@ -105,9 +121,14 @@
         delay = 320;
       }
       charIndex += deleting ? -1 : 1;
-      window.setTimeout(typeNext, delay);
+      typeTimer = window.setTimeout(typeNext, delay);
     };
-    window.setTimeout(typeNext, 1500);
+    typeTimer = window.setTimeout(typeNext, 1500);
+    document.addEventListener('visibilitychange', () => {
+      window.clearTimeout(typeTimer);
+      if (!document.hidden) typeTimer = window.setTimeout(typeNext, 450);
+    });
+    window.addEventListener('pagehide', () => window.clearTimeout(typeTimer), { once: true });
   }
 
   // Scroll reveal; fall back to visible content on older browsers.
@@ -194,7 +215,9 @@
   // Lightweight animated constellation in the hero. It pauses for reduced-motion users.
   const ambientCanvas = $('#ambientCanvas');
   if (ambientCanvas && !reduceMotion) {
-    const ctx = ambientCanvas.getContext('2d');
+    let ctx = null;
+    try { ctx = ambientCanvas.getContext('2d'); } catch { /* Static hero remains useful without canvas. */ }
+    if (ctx) {
     let points = [];
     let frame = 0;
     let width = 0;
@@ -256,6 +279,7 @@
       else if (!frame) drawConstellation();
     });
     window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); frame = 0; }, { once: true });
+    }
   }
 
   // Interactive engineering workflow tabs.
@@ -299,11 +323,16 @@
         other.tabIndex = active ? 0 : -1;
       });
       workflowPanel?.setAttribute('aria-labelledby', tab.id);
-      $('#workflowTitle').textContent = item.title;
-      $('#workflowText').textContent = item.text;
-      $('#workflowNote').textContent = item.note;
-      $('.workflow-orbit > span').textContent = item.symbol;
-      $('.workflow-kicker').textContent = item.kicker;
+      const title = $('#workflowTitle');
+      const text = $('#workflowText');
+      const note = $('#workflowNote');
+      const symbol = $('.workflow-orbit > span');
+      const kicker = $('.workflow-kicker');
+      if (title) title.textContent = item.title;
+      if (text) text.textContent = item.text;
+      if (note) note.textContent = item.note;
+      if (symbol) symbol.textContent = item.symbol;
+      if (kicker) kicker.textContent = item.kicker;
     });
   });
   workflowTabs.forEach((tab, index) => {
