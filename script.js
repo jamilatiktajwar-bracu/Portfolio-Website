@@ -69,6 +69,9 @@
   // Mobile navigation with Escape and outside-link dismissal.
   const menuButton = $('#menuButton');
   const navMenu = $('#navMenu');
+  const menuFocusables = () => navMenu
+    ? $('a[href], button:not([disabled])', navMenu).filter(item => item.getClientRects().length)
+    : [];
   const closeMenu = (restoreFocus = false) => {
     const wasOpen = menuButton?.getAttribute('aria-expanded') === 'true';
     menuButton?.setAttribute('aria-expanded', 'false');
@@ -83,6 +86,8 @@
     menuButton.setAttribute('aria-label', opening ? 'Close navigation' : 'Open navigation');
     navMenu?.classList.toggle('open', opening);
     document.body.classList.toggle('menu-open', opening);
+    if (opening) menuFocusables()[0]?.focus({ preventScroll: true });
+    else menuButton.focus({ preventScroll: true });
   });
   $$('#navMenu a').forEach(link => link.addEventListener('click', () => closeMenu()));
   document.addEventListener('click', event => {
@@ -91,8 +96,22 @@
     if (target && !navMenu.contains(target) && !menuButton.contains(target)) closeMenu();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    if (menuButton?.getAttribute('aria-expanded') !== 'true') return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
       closeMenu(true);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusables = [menuButton, ...menuFocusables()];
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
     }
   });
   window.addEventListener('resize', () => {
@@ -148,28 +167,31 @@
   }
 
   // Project category filters.
-  const filterButtons = $$('.filter-button');
-  const projectCards = $$('.project-card');
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const category = button.dataset.filter;
-      filterButtons.forEach(item => {
-        const active = item === button;
-        item.classList.toggle('active', active);
-        item.setAttribute('aria-pressed', String(active));
-      });
-      let visibleCount = 0;
-      projectCards.forEach(card => {
-        const visible = category === 'all' || card.dataset.category === category;
-        card.classList.toggle('is-hidden', !visible);
-        if (visible) visibleCount++;
-      });
-      const filterStatus = $('#filterStatus');
-      if (filterStatus) filterStatus.textContent = visibleCount
-        ? `Showing ${visibleCount} ${visibleCount === 1 ? 'entry' : 'entries'}.`
-        : 'No entries in this category yet — more explorations will appear here.';
+  const filterButtons = $('.filter-button');
+  const projectCards = $('.project-card');
+  const filterStatus = $('#filterStatus');
+  const applyProjectFilter = activeButton => {
+    const category = activeButton.dataset.filter || 'all';
+    let visibleCount = 0;
+    filterButtons.forEach(button => {
+      const active = button === activeButton;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
     });
-  });
+    projectCards.forEach(card => {
+      const visible = category === 'all' || card.dataset.category === category;
+      card.classList.toggle('is-hidden', !visible);
+      card.setAttribute('aria-hidden', String(!visible));
+      if (visible) visibleCount++;
+    });
+    if (filterStatus) {
+      const label = activeButton.textContent.trim();
+      filterStatus.textContent = visibleCount
+        ? `Showing ${visibleCount} of ${projectCards.length} entries · ${label}.`
+        : `No entries in “${label}” yet — more explorations will appear here.`;
+    }
+  };
+  filterButtons.forEach(button => button.addEventListener('click', () => applyProjectFilter(button)));
 
   // Reading progress and back-to-top affordance.
   const readingLine = $('#readingLine');
@@ -393,15 +415,23 @@
   const commandTheme = $('#commandTheme');
   let commandReturnFocus = null;
   let commandIndex = 0;
+  const commandResults = $('.command-results', commandOverlay || document);
+  const commandEmpty = document.createElement('p');
+  commandEmpty.className = 'command-empty';
+  commandEmpty.setAttribute('role', 'status');
+  commandEmpty.textContent = 'No matching destinations. Try another keyword.';
+  commandEmpty.hidden = true;
+  commandResults?.append(commandEmpty);
   const visibleCommandItems = () => commandItems.filter(item => !item.hidden);
   const paintCommandSelection = () => {
     const visible = visibleCommandItems();
-    commandIndex = Math.max(0, Math.min(commandIndex, visible.length - 1));
+    commandIndex = visible.length ? Math.max(0, Math.min(commandIndex, visible.length - 1)) : 0;
     commandItems.forEach(item => {
       const selected = visible[commandIndex] === item;
       item.classList.toggle('selected', selected);
       if (selected) item.scrollIntoView?.({ block: 'nearest' });
     });
+    commandEmpty.hidden = visible.length > 0;
   };
   const closeCommandPalette = () => {
     if (!commandOverlay || commandOverlay.hidden) return;
@@ -411,14 +441,15 @@
   };
   const openCommandPalette = () => {
     if (!commandOverlay) return;
+    closeMenu();
     commandReturnFocus = document.activeElement;
     commandOverlay.hidden = false;
     document.body.classList.add('command-open');
-    commandInput.value = '';
+    if (commandInput) commandInput.value = '';
     commandItems.forEach(item => { item.hidden = false; });
     commandIndex = 0;
     paintCommandSelection();
-    commandInput.focus();
+    commandInput?.focus();
   };
   commandInput?.addEventListener('input', () => {
     const query = commandInput.value.trim().toLowerCase();
@@ -516,7 +547,7 @@
           link.target || link.hasAttribute('download')) return;
       const destination = new URL(link.href, window.location.href);
       if (destination.origin !== window.location.origin ||
-          destination.pathname === window.location.pathname && destination.hash) return;
+          destination.pathname === window.location.pathname) return;
       if (!/\.html?$/.test(destination.pathname) &&
           destination.pathname !== '/' && !destination.pathname.endsWith('/')) return;
       event.preventDefault();
