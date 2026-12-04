@@ -163,9 +163,6 @@ project_anchor_ids = {
 project_page = parsers["projects.html"]
 for anchor in project_anchor_ids:
     check(anchor in project_page.ids, f"projects.html: missing shareable project anchor #{anchor}")
-check(all(project_page.ids.count(anchor) if hasattr(project_page.ids, "count") else anchor in project_page.ids for anchor in project_anchor_ids),
-      "projects.html: project anchor validation failed")
-
 for path in PUBLIC_PAGES:
     page = parsers[path]
     check(page.has_title, f"{path}: missing <title>")
