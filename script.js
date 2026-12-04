@@ -119,7 +119,7 @@
   });
   if(filterStatus){
    const label=button.textContent.trim();
-   filterStatus.textContent=visible?'Showing '+visible+' of '+projectCards.length+' entries · '+label+'.':'No entries in “'+label+'” yet. More explorations will appear here.';
+   filterStatus.textContent=visible?'Showing '+visible+' '+(visible===1?'entry':'entries')+' · '+label+'.':'No entries in “'+label+'” yet. More explorations will appear here.';
   }
  };
  filterButtons.forEach(button=>button.addEventListener('click',()=>applyFilter(button)));
@@ -180,10 +180,19 @@
  const copyEmail=$('#copyEmail'),copyFeedback=$('#copyFeedback');let copyTimer=0;
  copyEmail?.addEventListener('click',async()=>{
   const address='jamiltajwar2007@gmail.com';
+  let copied=false;
   try{
-   if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
-   await navigator.clipboard.writeText(address);if(copyFeedback)copyFeedback.textContent='EMAIL COPIED TO CLIPBOARD';
-  }catch{if(copyFeedback)copyFeedback.textContent='COPY UNAVAILABLE — USE THE EMAIL LINK ABOVE'}
+   if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(address);copied=true}
+  }catch{/* Fall back for browsers without clipboard permission. */}
+  if(!copied){
+   const fallback=document.createElement('textarea');
+   fallback.value=address;fallback.setAttribute('readonly','');
+   fallback.style.position='fixed';fallback.style.opacity='0';fallback.style.pointerEvents='none';
+   document.body.append(fallback);fallback.select();
+   try{copied=document.execCommand('copy')}catch{copied=false}
+   fallback.remove();
+  }
+  if(copyFeedback)copyFeedback.textContent=copied?'EMAIL COPIED TO CLIPBOARD':'COPY UNAVAILABLE — USE THE EMAIL LINK ABOVE';
   window.clearTimeout(copyTimer);copyTimer=window.setTimeout(()=>{if(copyFeedback)copyFeedback.textContent=''},3200);
  });
 
@@ -249,7 +258,7 @@
  if(canvas&&!reduceMotion){
   let context=null;try{context=canvas.getContext('2d')}catch{/* Decorative only. */}
   if(context){
-   let width=0,height=0,points=[],frame=0,lastFrame=0,resizeFrame=0;
+   let width=0,height=0,points=[],frame=0,lastFrame=0,resizeFrame=0,inViewport=true,canvasObserver=null;
    const resizeCanvas=()=>{
     const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);
     width=rect.width;height=rect.height;canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
@@ -274,14 +283,22 @@
     frame=requestAnimationFrame(draw);
    };
    const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0};
-   const start=()=>{if(!frame&&!document.hidden)frame=requestAnimationFrame(draw)};
-   resizeCanvas();start();
+   const start=()=>{if(!frame&&!document.hidden&&inViewport)frame=requestAnimationFrame(draw)};
+   resizeCanvas();
+   if('IntersectionObserver'in window){
+    canvasObserver=new IntersectionObserver(entries=>{
+     inViewport=entries[0]?.isIntersecting??true;
+     if(inViewport)start();else stop();
+    },{rootMargin:'120px'});
+    canvasObserver.observe(canvas);
+   }
+   start();
    window.addEventListener('resize',()=>{
     if(resizeFrame)cancelAnimationFrame(resizeFrame);
     resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resizeCanvas()});
    },{passive:true});
    document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
-   window.addEventListener('pagehide',()=>{stop();if(resizeFrame)cancelAnimationFrame(resizeFrame)},{once:true});
+   window.addEventListener('pagehide',()=>{stop();canvasObserver?.disconnect();if(resizeFrame)cancelAnimationFrame(resizeFrame)},{once:true});
   }
  }
 
