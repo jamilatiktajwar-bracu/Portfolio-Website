@@ -164,7 +164,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .discipline-card h3{margin:17px 0 9px;font:500 20px/1.15 var(--display);letter-spacing:-.03em}
 .discipline-card>p{margin:0 0 17px;color:var(--muted);font-size:11px;line-height:1.8}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.chips span{display:inline-flex;min-height:23px;align-items:center;padding:3px 7px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font:7px var(--mono)}
+.chips span{display:inline-flex;min-height:24px;align-items:center;padding:3px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font:8px var(--mono)}
 .discipline-code{position:static;align-self:flex-end;margin-top:8px;color:var(--subtle);font:700 8px var(--mono);letter-spacing:.65px;pointer-events:none}
 .fine-print{margin:16px 0 0;color:var(--subtle);font-size:10px}
 .workflow-section{padding-top:82px}
@@ -205,7 +205,18 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
 .project-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:transform .22s,border-color .22s,box-shadow .22s}
 .project-card:hover,.project-card:focus-within{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 38%,var(--line));box-shadow:var(--shadow)}
+.project-card-featured:hover,.project-card-featured:focus-within{transform:translateY(-3px)}
 .project-card.is-hidden,.project-card[hidden]{display:none!important}
+.project-card-featured{display:grid;grid-column:1/-1;grid-template-columns:minmax(300px,.86fr) minmax(0,1.14fr);align-items:stretch}
+.project-card-featured .project-art{min-height:290px;border-right:1px solid var(--line);border-bottom:0}
+.project-card-featured .mini-browser{width:min(70%,330px)}
+.project-card-featured .browser-body{min-height:125px}
+.project-card-featured .project-content{min-height:290px;justify-content:center;padding:clamp(25px,4vw,42px)}
+.project-card-featured .project-content h3{font-size:clamp(24px,3vw,34px)}
+.project-card-featured .project-content>p{max-width:570px;font-size:13px}
+.project-status{color:var(--accent)!important}
+.project-highlight{margin:-7px 0 21px!important;color:var(--subtle)!important;font:8px/1.8 var(--mono)!important;letter-spacing:.35px}
+.project-highlight i{padding-inline:4px;color:var(--accent);font-style:normal}
 .project-art{position:relative;display:grid;min-height:205px;place-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 52% 48%,color-mix(in srgb,var(--cool) 8%,transparent),transparent 60%),var(--bg-elevated)}
 .project-art::after{position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,white 3%,transparent),transparent 50%,rgba(0,0,0,.035));content:"";pointer-events:none}
 .art-index,.art-caption{position:absolute;z-index:1;color:var(--subtle);font:7px var(--mono);letter-spacing:.9px}
@@ -231,7 +242,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .art-signals{background:radial-gradient(ellipse at 48% 50%,color-mix(in srgb,var(--cool) 8%,transparent),transparent 62%),var(--bg-elevated)}
 .signal-graphic{width:80%;overflow:visible;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .project-content{display:flex;min-height:245px;flex-direction:column;padding:22px 23px 20px}
-.project-meta{display:flex;justify-content:space-between;gap:13px;color:var(--subtle);font:7px var(--mono);letter-spacing:.8px}
+.project-meta{display:flex;justify-content:space-between;gap:13px;color:var(--subtle);font:8px var(--mono);letter-spacing:.8px}
 .project-meta span:last-child{color:var(--accent)}
 .project-content h3{margin:12px 0 7px;font:500 21px/1.25 var(--display);letter-spacing:-.025em}
 .project-content>p{margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.8}
@@ -321,6 +332,9 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .command-heading,.command-footer{display:flex;justify-content:space-between;gap:13px;padding:12px 18px;color:var(--subtle);font:7px var(--mono);letter-spacing:.55px}
 .command-heading>span:first-child{color:var(--accent)}
 .command-results{max-height:min(430px,55dvh);overflow-y:auto;padding:0 8px 8px}
+.command-item[aria-current="page"] .command-item-icon{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.command-item[aria-current="page"] b::after{margin-left:8px;color:var(--accent);content:"CURRENT";font:7px var(--mono);letter-spacing:.5px}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .command-item{display:flex;width:100%;min-height:55px;align-items:center;gap:12px;padding:8px 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--text);cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
 .command-item:hover,.command-item.selected{border-color:color-mix(in srgb,var(--accent) 29%,var(--line));background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .command-item-icon{display:grid;width:33px;height:33px;flex:0 0 33px;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--accent);font:11px var(--mono)}
@@ -428,6 +442,11 @@ body.page-leaving #main{opacity:.85;transition:opacity .13s ease}
  .workflow-orbit{width:110px;height:110px}
  .workflow-copy h3{font-size:24px}
  .project-grid{grid-template-columns:1fr;gap:13px}
+ .project-card-featured{grid-template-columns:1fr}
+ .project-card-featured .project-art{min-height:195px;border-right:0;border-bottom:1px solid var(--line)}
+ .project-card-featured .project-content{min-height:0;padding:21px}
+ .project-card-featured .project-content h3{font-size:22px}
+ .project-highlight{font-size:7px!important}
  .project-art{min-height:180px}.project-content{min-height:0;padding:19px}
  .project-content h3{font-size:19px}
  .project-foot{align-items:flex-start;flex-direction:column}
