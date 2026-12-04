@@ -119,7 +119,9 @@
 
  // Project filters use the real category values in the page markup.
  const filterButtons=$$('.filter-button'),projectCards=$$('.project-card'),filterStatus=$('#filterStatus');
- const applyFilter=button=>{
+ const allowedFilters=new Set(filterButtons.map(button=>button.dataset.filter||'all'));
+ const filterFromUrl=new URLSearchParams(window.location.search).get('category');
+ const applyFilter=(button,syncUrl=false)=>{
   const category=button.dataset.filter||'all';let visible=0;
   filterButtons.forEach(item=>{
    const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));
@@ -133,8 +135,20 @@
    const label=button.textContent.trim();
    filterStatus.textContent=visible?'Showing '+visible+' '+(visible===1?'entry':'entries')+' · '+label+'.':'No entries in “'+label+'” yet. More explorations will appear here.';
   }
+  if(syncUrl){
+   const url=new URL(window.location.href);
+   if(category==='all')url.searchParams.delete('category');else url.searchParams.set('category',category);
+   window.history.replaceState(window.history.state,'',url);
+  }
  };
- filterButtons.forEach(button=>button.addEventListener('click',()=>applyFilter(button)));
+ const initialFilter=filterButtons.find(button=>(button.dataset.filter||'all')===filterFromUrl)||filterButtons.find(button=>(button.dataset.filter||'all')==='all');
+ if(initialFilter)applyFilter(initialFilter);
+ filterButtons.forEach(button=>button.addEventListener('click',()=>applyFilter(button,true)));
+ window.addEventListener('popstate',()=>{
+  const category=new URLSearchParams(window.location.search).get('category');
+  const target=filterButtons.find(button=>allowedFilters.has(category)&&(button.dataset.filter||'all')===category)||filterButtons.find(button=>(button.dataset.filter||'all')==='all');
+  if(target)applyFilter(target);
+ });
  $('.filter-list')?.addEventListener('keydown',event=>{
   if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
   const available=filterButtons.filter(button=>!button.hidden),current=available.indexOf(document.activeElement);
