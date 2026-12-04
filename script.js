@@ -231,17 +231,17 @@
   if(!visible.length){commandIndex=0;commandEmpty.hidden=false;commandItems.forEach(item=>item.classList.remove('selected'));if(commandAnnouncement)commandAnnouncement.textContent='No matching destinations.';return}
   commandIndex=Math.max(0,Math.min(commandIndex,visible.length-1));commandEmpty.hidden=true;
   commandItems.forEach(item=>item.classList.toggle('selected',item===visible[commandIndex]));
-  if(commandAnnouncement)commandAnnouncement.textContent=(commandIndex+1)+' of '+visible.length+': '+visible[commandIndex].textContent.replace(/\\s+/g,' ').trim();
+  if(commandAnnouncement)commandAnnouncement.textContent=(commandIndex+1)+' of '+visible.length+': '+visible[commandIndex].textContent.replace(/\s+/g,' ').trim();
  };
  const closeCommand=()=>{
   if(!commandOverlay||commandOverlay.hidden)return;
-  commandOverlay.hidden=true;commandInput?.setAttribute('aria-expanded','false');document.body.classList.remove('command-open');
+  commandOverlay.hidden=true;document.body.classList.remove('command-open');
   commandReturnFocus?.focus?.({preventScroll:true});
  };
  const openCommand=()=>{
   if(!commandOverlay)return;
   const menuWasOpen=menuIsOpen();commandReturnFocus=menuWasOpen?menuButton:document.activeElement;if(menuWasOpen)closeMenu(true);
-  commandOverlay.hidden=false;commandInput?.setAttribute('aria-expanded','true');document.body.classList.add('command-open');
+  commandOverlay.hidden=false;document.body.classList.add('command-open');
   if(commandInput)commandInput.value='';
   commandItems.forEach(item=>{item.hidden=false});commandIndex=0;paintCommandSelection();
   commandInput?.focus({preventScroll:true});
