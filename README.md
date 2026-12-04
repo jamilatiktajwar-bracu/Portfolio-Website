@@ -1,45 +1,52 @@
 # Jamil Atik Tajwar — Portfolio
 
-A responsive, editorial-style personal portfolio built with **HTML5, CSS3 and vanilla JavaScript**. It uses no framework, package manager or build step.
+A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla JavaScript**. It is published with GitHub Pages and has no package manager or build step.
 
-## Project structure
+**Live website:** https://jamilatiktajwar-bracu.github.io/Portfolio-Website/
 
-- `index.html` — semantic page structure, metadata, sections and contact details
-- `style.css` — responsive visual system, dark/light themes, motion and layout
-- `script.js` — theme preference, mobile navigation, typewriter, reveal effects, project filters and scroll UI
+## Pages
+
+- `index.html` — Home and portfolio overview
+- `about.html` — Profile, interests and working approach
+- `projects.html` — The published portfolio project and clearly labelled learning directions
+- `journey.html` — Learning direction and milestones
+- `contact.html` — Email and public profile links
+- `404.html` — Branded recovery page for missing URLs
+
+## Project files
+
+- `style.css` — Shared design system, responsive layouts, themes and motion
+- `script.js` — Theme preference, navigation, project filtering, section tracking, command palette and contact interactions
+- `favicon.svg` — JT monogram favicon
+- `sitemap.xml` and `robots.txt` — Search-engine discovery files
+- `scripts/validate_site.py` — Dependency-free static quality checks
+- `.github/workflows/site-quality.yml` — Runs quality checks on pushes to `main`
 
 ## Run locally
 
-Open `index.html` in a modern browser. Google Fonts are loaded online; the rest of the site is plain HTML, CSS and JavaScript.
+From the repository root:
 
-## Deploy with GitHub Pages
+```bash
+python -m http.server 8000
+```
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then save.
-4. After GitHub Pages finishes publishing, visit:
+Open http://localhost:8000/ in a browser. Google Fonts require an internet connection; the site itself is static HTML, CSS and JavaScript.
 
-   https://jamilatiktajwar-bracu.github.io/Portfolio-Website/
+## Quality checks
 
-## Personalization
+Run before committing:
 
-- The hero uses a custom **JT initials mark** rather than a personal photo.
-- The public contact email is `jamiltajwar2007@gmail.com`.
-- LinkedIn is intentionally marked **Coming soon** until a real profile URL is available.
-- Replace the four clearly labelled starter project concepts with actual projects, screenshots, technologies, repository/demo links and outcomes. They are not claims of completed work.
-- Add verified education, experience, achievements, skills or a CV link when those details are ready.
+```bash
+python scripts/validate_site.py
+node --check script.js
+```
 
-## Features
+GitHub Actions runs both checks automatically when code is pushed to `main`. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
 
-- Responsive desktop, tablet and mobile layouts
-- Dark-first hybrid theme with a light/dark toggle and saved preference
-- Keyboard-friendly mobile navigation and skip-to-content link
-- Animated role text, ambient hero constellation, subtle reveal transitions and scrolling ticker
-- Interactive four-step engineering workflow with keyboard-accessible tabs
-- Live Signal Lab with adjustable sine, square and triangle waveforms, frequency and amplitude controls
-- Custom JT browser favicon and refined keyboard-focus styling
-- One-click email copy control
-- Filterable project cards
-- Reading progress indicator, active section navigation and back-to-top control
-- Reduced-motion preference support
-- Semantic landmarks, labels and accessible interaction states
+## Design and interaction
+
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), project category filters, section-aware page navigation, keyboard-friendly workflow tabs, email copy, reduced-motion support and a branded 404 page.
+
+## Content accuracy
+
+The personal portfolio website is the completed project currently showcased. Other project cards are learning directions, not completed builds. LinkedIn remains marked “Coming soon” until a real profile URL is available. Education, experience, achievements and credentials should be added only when verified.
