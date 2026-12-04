@@ -15,6 +15,11 @@
   if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
   else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
  });
+ const commandPageLinks=$$('.command-item[href]');
+ commandPageLinks.forEach(link=>{
+  if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
  const currentYear=String(new Date().getFullYear());
  const year=$('#year'),commandYear=$('#commandYear');
  if(year)year.textContent=currentYear;
@@ -213,6 +218,9 @@
  const commandItems=$$('.command-item',commandOverlay||document),commandTheme=$('#commandTheme');
  const commandResults=$('.command-results',commandOverlay||document);
  let commandReturnFocus=null,commandIndex=0;
+ const commandAnnouncement=document.createElement('p');
+ commandAnnouncement.className='visually-hidden';commandAnnouncement.setAttribute('aria-live','polite');commandAnnouncement.setAttribute('aria-atomic','true');
+ commandOverlay?.append(commandAnnouncement);
  const commandEmpty=document.createElement('p');
  commandEmpty.className='command-empty';commandEmpty.setAttribute('role','status');
  commandEmpty.textContent='No matching destinations. Try another keyword.';commandEmpty.hidden=true;
@@ -220,19 +228,20 @@
  const visibleCommandItems=()=>commandItems.filter(item=>!item.hidden);
  const paintCommandSelection=()=>{
   const visible=visibleCommandItems();
-  if(!visible.length){commandIndex=0;commandEmpty.hidden=false;commandItems.forEach(item=>item.classList.remove('selected'));return}
+  if(!visible.length){commandIndex=0;commandEmpty.hidden=false;commandItems.forEach(item=>item.classList.remove('selected'));if(commandAnnouncement)commandAnnouncement.textContent='No matching destinations.';return}
   commandIndex=Math.max(0,Math.min(commandIndex,visible.length-1));commandEmpty.hidden=true;
   commandItems.forEach(item=>item.classList.toggle('selected',item===visible[commandIndex]));
+  if(commandAnnouncement)commandAnnouncement.textContent=(commandIndex+1)+' of '+visible.length+': '+visible[commandIndex].textContent.replace(/\\s+/g,' ').trim();
  };
  const closeCommand=()=>{
   if(!commandOverlay||commandOverlay.hidden)return;
-  commandOverlay.hidden=true;document.body.classList.remove('command-open');
+  commandOverlay.hidden=true;commandInput?.setAttribute('aria-expanded','false');document.body.classList.remove('command-open');
   commandReturnFocus?.focus?.({preventScroll:true});
  };
  const openCommand=()=>{
   if(!commandOverlay)return;
   const menuWasOpen=menuIsOpen();commandReturnFocus=menuWasOpen?menuButton:document.activeElement;if(menuWasOpen)closeMenu(true);
-  commandOverlay.hidden=false;document.body.classList.add('command-open');
+  commandOverlay.hidden=false;commandInput?.setAttribute('aria-expanded','true');document.body.classList.add('command-open');
   if(commandInput)commandInput.value='';
   commandItems.forEach(item=>{item.hidden=false});commandIndex=0;paintCommandSelection();
   commandInput?.focus({preventScroll:true});
@@ -240,6 +249,7 @@
  commandInput?.addEventListener('input',()=>{
   const query=commandInput.value.trim().toLowerCase();
   commandItems.forEach(item=>{item.hidden=!(item.textContent+' '+(item.dataset.command||'')).toLowerCase().includes(query)});
+  if(commandItems.includes(document.activeElement)&&document.activeElement.hidden)commandInput.focus({preventScroll:true});
   commandIndex=0;paintCommandSelection();
  });
  commandItems.forEach(item=>{
