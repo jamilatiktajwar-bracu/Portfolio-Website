@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1216" id="themeColorMeta">
   <meta name="color-scheme" content="dark light">
   <meta name="robots" content="noindex,follow">
-  <script>(()=>{try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=saved==="light"||saved==="dark"?saved:preferred}catch{}})();</script>
+  <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
   <meta name="description" content="The requested page could not be found. Return to Jamil Atik Tajwar's portfolio.">
   <title>Page not found — Jamil Atik Tajwar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
