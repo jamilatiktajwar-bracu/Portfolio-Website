@@ -9,8 +9,8 @@
 }
 html[data-theme="light"]{
  color-scheme:light;--bg:#f5f7f4;--bg-elevated:#eef2ed;--surface:#fff;--surface-raised:#f8faf7;
- --text:#17271f;--muted:#56665c;--subtle:#77877e;--line:rgba(31,57,45,.14);
- --line-strong:rgba(31,57,45,.24);--accent:#287b55;--accent-deep:#1f6848;--cool:#4d838b;
+ --text:#17271f;--muted:#56665c;--subtle:#5f7066;--line:rgba(31,57,45,.14);
+ --line-strong:rgba(31,57,45,.24);--accent:#287b55;--accent-deep:#1f6848;--cool:#3d7077;
  --shadow:0 20px 55px rgba(34,61,47,.1)
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -417,10 +417,10 @@ body.page-leaving #main{opacity:.85;transition:opacity .13s ease}
  .js-enabled .menu-button{display:grid}
  .js-enabled .nav-menu{position:absolute;top:calc(100% - 1px);right:0;left:0;display:grid;flex:none;gap:3px;padding:13px;border:1px solid var(--line);border-radius:0 0 11px 11px;background:var(--surface);box-shadow:var(--shadow);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-7px);transition:opacity .18s,transform .18s,visibility .18s}
  .js-enabled .nav-menu.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
- .nav-menu>a:not(.nav-cta){padding:11px 10px}
+ .nav-menu>a:not(.nav-cta){min-height:44px;padding:11px 10px}
  .nav-menu>a:not(.nav-cta)::after{display:none}
- .nav-menu .theme-button{justify-content:flex-start;min-height:41px}
- .nav-menu .nav-cta{justify-content:space-between;margin-top:5px}
+ .nav-menu .theme-button{justify-content:flex-start;min-height:44px}
+ .nav-menu .nav-cta{min-height:44px;justify-content:space-between;margin-top:5px}
  .home-page .home-hero{min-height:auto;grid-template-columns:1fr;padding-block:58px 33px}
  .home-page .home-hero-copy{max-width:650px}
  .home-page .home-hero h1{font-size:clamp(60px,12vw,86px)}
@@ -513,6 +513,10 @@ body.page-leaving #main{opacity:.85;transition:opacity .13s ease}
 /* Accessibility */
 @media(hover:none),(pointer:coarse){
  .value-card:hover,.discipline-card:hover,.project-card:hover,.button:hover{transform:none}
+ .filter-button{min-height:42px;padding-inline:13px}
+ .theme-button,.copy-email{min-height:42px}
+ .page-index a{display:inline-flex;min-height:40px;align-items:center}
+ .back-top{width:44px;height:44px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
