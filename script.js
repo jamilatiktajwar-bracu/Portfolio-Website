@@ -15,7 +15,10 @@
   if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
   else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
  });
- const year=$('#year');if(year)year.textContent=String(new Date().getFullYear());
+ const currentYear=String(new Date().getFullYear());
+ const year=$('#year'),commandYear=$('#commandYear');
+ if(year)year.textContent=currentYear;
+ if(commandYear)commandYear.textContent=currentYear;
 
  // Theme: saved visitor choice takes priority over the operating-system preference.
  const themeToggle=$('#themeToggle'),themeMeta=$('#themeColorMeta'),themeKey='portfolio-theme';
