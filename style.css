@@ -345,7 +345,8 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
 .footer-link-group{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px}
 .footer-link-label{width:100%;color:var(--subtle);font:7px var(--mono);letter-spacing:1px}
 .footer-link-group>a{color:var(--muted);font:10px var(--body);transition:color .18s}
-.footer-link-group>a:hover{color:var(--accent)}
+.footer-link-group>a:hover,.footer-link-group>a[aria-current="page"]{color:var(--accent)}
+.footer-link-group>a[aria-current="page"]{font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 48%,transparent);text-underline-offset:4px}
 .footer-link-group>a span{color:var(--accent);font-family:var(--mono)}
 .footer-shortcut{display:flex;align-items:center;gap:5px;color:var(--subtle);font:7px var(--mono);letter-spacing:.65px;white-space:nowrap}
 .footer-shortcut kbd{padding:4px 6px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font:7px var(--mono)}
