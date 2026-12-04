@@ -32,7 +32,7 @@
   const glyph=$('.theme-glyph',themeToggle||document),word=$('.theme-word',themeToggle||document);
   if(glyph)glyph.textContent=light?'☾':'☼';
   if(word)word.textContent=light?'DARK':'LIGHT';
-  themeMeta?.setAttribute('content',light?'#f4f6f3':'#0d151b');
+  themeMeta?.setAttribute('content',light?'#f5f7f4':'#0b1216');
  };
  applyTheme(readTheme()||(colorScheme?.matches?'light':'dark'));
  themeToggle?.addEventListener('click',()=>{
@@ -133,11 +133,23 @@
  });
 
  // Reading progress and back-to-top.
- const readingLine=$('#readingLine'),backTop=$('#backTop'),header=$('.header');let scrollFrame=0;
+ const readingLine=$('#readingLine'),backTop=$('#backTop'),header=$('.header');
+ const pageIndexLinks=$$('.page-index a[href^="#"]');let scrollFrame=0;
  const updateScroll=()=>{
   const total=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   const position=Math.max(0,window.scrollY||window.pageYOffset||0);
   if(readingLine)readingLine.style.width=(total?Math.min(100,position/total*100):0)+'%';
+  if(pageIndexLinks.length){
+   const marker=(header?.offsetHeight||0)+105;let active=pageIndexLinks[0];
+   pageIndexLinks.forEach(link=>{
+    const target=document.getElementById(link.getAttribute('href').slice(1));
+    if(target&&target.getBoundingClientRect().top<=marker)active=link;
+   });
+   pageIndexLinks.forEach(link=>{
+    if(link===active)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+   });
+  }
   const showBackTop=position>560;
   backTop?.classList.toggle('visible',showBackTop);
   if(backTop)backTop.disabled=!showBackTop;
