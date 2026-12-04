@@ -368,4 +368,7 @@
    window.setTimeout(()=>{window.location.href=destination.href},130);
   });
  }
+
+ // Clear transition state when a page is restored from the back-forward cache.
+ window.addEventListener('pageshow',()=>document.body.classList.remove('page-leaving'));
 })();
