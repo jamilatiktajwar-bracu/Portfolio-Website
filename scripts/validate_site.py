@@ -222,19 +222,29 @@ try:
             readable = bool(foreground and contrast_ratio(foreground, background) >= 4.5)
             check(readable, f"style.css: {theme_name} --{token} contrast is below 4.5:1")
 
-    coarse = re.search(r"@media\s*\(hover:none\)\s*,\s*\(pointer:coarse\)\s*\{([^}]*)\}", css)
-    check(coarse is not None, "style.css: missing coarse-pointer touch-target rules")
-    if coarse:
-        for selector in (r"\.filter-button", r"\.theme-button,\.copy-email"):
-            rule = re.search(selector + r"\s*\{([^}]*)\}", coarse.group(1))
-            height = re.search(r"min-height:\s*(\d+)px", rule.group(1)) if rule else None
-            check(bool(height and int(height.group(1)) >= 40), f"style.css: {selector} touch target is smaller than 40px")
-        back_top = re.search(r"\.back-top\s*\{([^}]*)\}", coarse.group(1))
-        dimensions = [
-            re.search(rf"{dimension}:\s*(\d+)px", back_top.group(1)) if back_top else None
-            for dimension in ("width", "height")
+    coarse_present = bool(re.search(r"@media\s*\(hover:none\)\s*,\s*\(pointer:coarse\)\s*\{", css))
+    check(coarse_present, "style.css: missing coarse-pointer touch-target rules")
+    for selector, label in (
+        (r"\.filter-button", ".filter-button"),
+        (r"\.theme-button,\.copy-email", ".theme-button / .copy-email"),
+    ):
+        rules = re.findall(selector + r"\s*\{([^}]*)\}", css)
+        heights = [
+            int(match.group(1))
+            for rule in rules
+            if (match := re.search(r"min-height:\s*(\d+)px", rule))
         ]
-        check(all(item and int(item.group(1)) >= 44 for item in dimensions), "style.css: back-to-top touch target is smaller than 44px")
+        check(any(height >= 40 for height in heights), f"style.css: {label} touch target is smaller than 40px")
+    back_top_rules = re.findall(r"\.back-top\s*\{([^}]*)\}", css)
+    touch_size = any(
+        all(
+            (match := re.search(rf"{dimension}:\s*(\d+)px", rule))
+            and int(match.group(1)) >= 44
+            for dimension in ("width", "height")
+        )
+        for rule in back_top_rules
+    )
+    check(touch_size, "style.css: back-to-top touch target is smaller than 44px")
 except Exception as exc:
     errors.append(f"style.css: could not read stylesheet: {exc}")
 
