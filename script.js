@@ -1,608 +1,318 @@
 (() => {
-  'use strict';
+ 'use strict';
+ const $=(selector,scope=document)=>scope.querySelector(selector);
+ const $$=(selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
+ const root=document.documentElement;
+ const mediaMatches=query=>{try{return window.matchMedia?.(query).matches??false}catch{return false}};
+ const reduceMotion=mediaMatches('(prefers-reduced-motion: reduce)');
+ const finePointer=mediaMatches('(hover: hover) and (pointer: fine)');
 
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-  const mediaMatches = query => {
-    try { return typeof window.matchMedia === 'function' && window.matchMedia(query).matches; }
-    catch { return false; }
+ // Active page and shared footer.
+ const pathName=decodeURIComponent(window.location.pathname.split('/').pop()||'index.html');
+ const currentPage=pathName.endsWith('.html')?pathName:'index.html';
+ $$('#navMenu a[href]').forEach(link=>{
+  if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
+  else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
+ });
+ const year=$('#year');if(year)year.textContent=String(new Date().getFullYear());
+
+ // Theme: saved visitor choice takes priority over the operating-system preference.
+ const themeToggle=$('#themeToggle'),themeMeta=$('#themeColorMeta'),themeKey='portfolio-theme';
+ const colorScheme=window.matchMedia?.('(prefers-color-scheme: light)');
+ const readTheme=()=>{try{const value=localStorage.getItem(themeKey);return value==='light'||value==='dark'?value:null}catch{return null}};
+ const saveTheme=value=>{try{localStorage.setItem(themeKey,value)}catch{/* optional storage */}};
+ const applyTheme=value=>{
+  const light=value==='light';root.dataset.theme=light?'light':'dark';
+  themeToggle?.setAttribute('aria-pressed',String(light));
+  themeToggle?.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+  const glyph=$('.theme-glyph',themeToggle||document),word=$('.theme-word',themeToggle||document);
+  if(glyph)glyph.textContent=light?'☾':'☼';
+  if(word)word.textContent=light?'DARK':'LIGHT';
+  themeMeta?.setAttribute('content',light?'#f4f6f3':'#0d151b');
+ };
+ applyTheme(readTheme()||(colorScheme?.matches?'light':'dark'));
+ themeToggle?.addEventListener('click',()=>{
+  const next=root.dataset.theme==='light'?'dark':'light';applyTheme(next);saveTheme(next);
+ });
+ window.addEventListener('storage',event=>{
+  if(event.key!==themeKey)return;
+  applyTheme(event.newValue==='light'||event.newValue==='dark'?event.newValue:(colorScheme?.matches?'light':'dark'));
+ });
+ colorScheme?.addEventListener?.('change',()=>{if(!readTheme())applyTheme(colorScheme?.matches?'light':'dark')});
+
+ // Mobile navigation.
+ const menuButton=$('#menuButton'),navMenu=$('#navMenu');
+ const menuIsOpen=()=>menuButton?.getAttribute('aria-expanded')==='true';
+ const menuFocusables=()=>navMenu?$$('a[href],button:not([disabled])',navMenu).filter(item=>!item.hidden):[];
+ const closeMenu=(restoreFocus=false)=>{
+  if(!menuButton||!menuIsOpen())return;
+  menuButton.setAttribute('aria-expanded','false');
+  menuButton.setAttribute('aria-label','Open navigation');
+  navMenu?.classList.remove('open');document.body.classList.remove('menu-open');
+  if(restoreFocus)menuButton.focus({preventScroll:true});
+ };
+ menuButton?.addEventListener('click',()=>{
+  const opening=!menuIsOpen();
+  menuButton.setAttribute('aria-expanded',String(opening));
+  menuButton.setAttribute('aria-label',opening?'Close navigation':'Open navigation');
+  navMenu?.classList.toggle('open',opening);document.body.classList.toggle('menu-open',opening);
+  if(opening)menuFocusables()[0]?.focus({preventScroll:true});else menuButton.focus({preventScroll:true});
+ });
+ $$('#navMenu a').forEach(link=>link.addEventListener('click',()=>closeMenu()));
+ document.addEventListener('pointerdown',event=>{
+  if(!menuIsOpen())return;
+  const target=event.target;
+  if(target instanceof Node&&!navMenu?.contains(target)&&!menuButton?.contains(target))closeMenu();
+ });
+ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu()},{passive:true});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&menuIsOpen()){event.preventDefault();closeMenu(true);return}
+  if(!menuIsOpen()||event.key!=='Tab')return;
+  const items=[menuButton,...menuFocusables()].filter(Boolean),first=items[0],last=items[items.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+ });
+
+ // Home role typewriter; pause while the tab is in the background.
+ const typedRole=$('#typedRole'),roles=['Artificial Intelligence','Software Engineering','Computer Systems','Electrical Engineering'];
+ if(typedRole&&!reduceMotion){
+  let roleIndex=0,character=roles[0].length,deleting=false,timer=0;
+  const stop=()=>window.clearTimeout(timer);
+  const tick=()=>{
+   if(document.hidden)return;
+   const phrase=roles[roleIndex];typedRole.textContent=phrase.slice(0,character);
+   let delay=deleting?35:70;
+   if(!deleting&&character>=phrase.length){deleting=true;delay=1450}
+   else if(deleting&&character<=0){deleting=false;roleIndex=(roleIndex+1)%roles.length;delay=320}
+   character+=deleting?-1:1;timer=window.setTimeout(tick,delay);
   };
-  const reduceMotion = mediaMatches('(prefers-reduced-motion: reduce)');
-  const finePointer = mediaMatches('(hover: hover) and (pointer: fine)');
+  timer=window.setTimeout(tick,1400);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{stop();timer=window.setTimeout(tick,450)}});
+  window.addEventListener('pagehide',stop,{once:true});
+ }
 
-  // Mark the current standalone page in the shared navigation.
-  const pathSegment = window.location.pathname.split('/').pop() || '';
-  const currentPage = pathSegment.endsWith('.html') ? pathSegment : 'index.html';
-  $$( '#navMenu a[href]' ).forEach(link => {
-    if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
-  });
+ // Scroll reveals are enhancement only: content remains visible without JS support.
+ const revealItems=$$('.reveal');
+ if(!reduceMotion&&'IntersectionObserver'in window&&revealItems.length){
+  root.classList.add('has-reveal');
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{if(!entry.isIntersecting)return;entry.target.classList.add('in-view');observer.unobserve(entry.target)});
+  },{threshold:.1,rootMargin:'0px 0px -24px 0px'});
+  revealItems.forEach(item=>observer.observe(item));
+ }else revealItems.forEach(item=>item.classList.add('in-view'));
 
-  // Footer year and consistent page identity. 
-  document.documentElement.classList.add('js-enabled');
-
-  // Footer year.
-  const year = $('#year');
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Theme switch: dark is the default; save the visitor's preference when possible.
-  const themeToggle = $('#themeToggle');
-  const themeMeta = $('#themeColorMeta');
-  const readTheme = () => {
-    try { return localStorage.getItem('portfolio-theme'); }
-    catch { return null; }
-  };
-  const saveTheme = value => {
-    try { localStorage.setItem('portfolio-theme', value); }
-    catch { /* Private browsing or storage restrictions should not break the page. */ }
-  };
-  const applyTheme = value => {
-    const light = value === 'light';
-    document.documentElement.dataset.theme = light ? 'light' : 'dark';
-    themeToggle?.setAttribute('aria-pressed', String(light));
-    themeToggle?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-    const glyph = $('.theme-glyph', themeToggle || document);
-    const word = $('.theme-word', themeToggle || document);
-    if (glyph) glyph.textContent = light ? '☾' : '☼';
-    if (word) word.textContent = light ? 'DARK' : 'LIGHT';
-    themeMeta?.setAttribute('content', light ? '#f4f7fa' : '#080d16');
-  };
-  const preferredTheme = () => mediaMatches('(prefers-color-scheme: light)') ? 'light' : 'dark';
-  const storedTheme = readTheme();
-  applyTheme(storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : preferredTheme());
-  window.addEventListener('storage', event => {
-    if (event.key !== 'portfolio-theme') return;
-    applyTheme(event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : preferredTheme());
+ // Project filters use the real category values in the page markup.
+ const filterButtons=$$('.filter-button'),projectCards=$$('.project-card'),filterStatus=$('#filterStatus');
+ const applyFilter=button=>{
+  const category=button.dataset.filter||'all';let visible=0;
+  filterButtons.forEach(item=>{
+   const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));
   });
-  const colorScheme = typeof window.matchMedia === 'function'
-    ? window.matchMedia('(prefers-color-scheme: light)')
-    : null;
-  const syncSystemTheme = () => {
-    if (!readTheme()) applyTheme(preferredTheme());
-  };
-  if (colorScheme?.addEventListener) colorScheme.addEventListener('change', syncSystemTheme);
-  else colorScheme?.addListener?.(syncSystemTheme);
-  themeToggle?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    saveTheme(next);
+  projectCards.forEach(card=>{
+   const show=category==='all'||card.dataset.category===category;
+   card.hidden=!show;card.classList.toggle('is-hidden',!show);card.setAttribute('aria-hidden',String(!show));
+   if(show)visible++;
   });
-
-  // Mobile navigation with Escape and outside-link dismissal.
-  const menuButton = $('#menuButton');
-  const navMenu = $('#navMenu');
-  const menuFocusables = () => navMenu
-    ? $$('a[href], button:not([disabled])', navMenu).filter(item => item.getClientRects().length)
-    : [];
-  const closeMenu = (restoreFocus = false) => {
-    const wasOpen = menuButton?.getAttribute('aria-expanded') === 'true';
-    menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', 'Open navigation');
-    navMenu?.classList.remove('open');
-    document.body.classList.remove('menu-open');
-    if (restoreFocus && wasOpen) menuButton?.focus({ preventScroll: true });
-  };
-  menuButton?.addEventListener('click', () => {
-    const opening = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(opening));
-    menuButton.setAttribute('aria-label', opening ? 'Close navigation' : 'Open navigation');
-    navMenu?.classList.toggle('open', opening);
-    document.body.classList.toggle('menu-open', opening);
-    if (opening) menuFocusables()[0]?.focus({ preventScroll: true });
-    else menuButton.focus({ preventScroll: true });
-  });
-  $$('#navMenu a').forEach(link => link.addEventListener('click', () => closeMenu()));
-  document.addEventListener('click', event => {
-    if (!navMenu || !menuButton || menuButton.getAttribute('aria-expanded') !== 'true') return;
-    const target = event.target instanceof Element ? event.target : null;
-    if (target && !navMenu.contains(target) && !menuButton.contains(target)) closeMenu();
-  });
-  document.addEventListener('keydown', event => {
-    if (menuButton?.getAttribute('aria-expanded') !== 'true') return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      closeMenu(true);
-      return;
-    }
-    if (event.key !== 'Tab') return;
-    const focusables = [menuButton, ...menuFocusables()];
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last?.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first?.focus();
-    }
-  });
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 760) closeMenu();
-  }, { passive: true });
-
-  // Typewriter role rotation.
-  const typedRole = $('#typedRole');
-  const roles = ['Artificial Intelligence', 'Software Engineering', 'Computer Systems', 'Electrical Engineering'];
-  if (typedRole && !reduceMotion) {
-    let roleIndex = 0;
-    let charIndex = roles[0].length;
-    let deleting = false;
-    let typeTimer = 0;
-    const typeNext = () => {
-      if (document.hidden) return;
-      const phrase = roles[roleIndex];
-      typedRole.textContent = phrase.slice(0, charIndex);
-      let delay = deleting ? 34 : 72;
-      if (!deleting && charIndex >= phrase.length) {
-        deleting = true;
-        delay = 1450;
-      } else if (deleting && charIndex <= 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        delay = 320;
-      }
-      charIndex += deleting ? -1 : 1;
-      typeTimer = window.setTimeout(typeNext, delay);
-    };
-    typeTimer = window.setTimeout(typeNext, 1500);
-    document.addEventListener('visibilitychange', () => {
-      window.clearTimeout(typeTimer);
-      if (!document.hidden) typeTimer = window.setTimeout(typeNext, 450);
-    });
-    window.addEventListener('pagehide', () => window.clearTimeout(typeTimer), { once: true });
+  if(filterStatus){
+   const label=button.textContent.trim();
+   filterStatus.textContent=visible?'Showing '+visible+' of '+projectCards.length+' entries · '+label+'.':'No entries in “'+label+'” yet. More explorations will appear here.';
   }
+ };
+ filterButtons.forEach(button=>button.addEventListener('click',()=>applyFilter(button)));
+ $('.filter-list')?.addEventListener('keydown',event=>{
+  if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+  const available=filterButtons.filter(button=>!button.hidden),current=available.indexOf(document.activeElement);
+  if(current<0||!available.length)return;
+  event.preventDefault();
+  const next=event.key==='Home'?0:event.key==='End'?available.length-1:(current+(event.key==='ArrowRight'?1:-1)+available.length)%available.length;
+  available[next].focus();
+ });
 
-  // Scroll reveal; fall back to visible content on older browsers.
-  const revealItems = $$('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
-    revealItems.forEach(item => revealObserver.observe(item));
-  } else {
-    revealItems.forEach(item => item.classList.add('in-view'));
+ // Reading progress and back-to-top.
+ const readingLine=$('#readingLine'),backTop=$('#backTop'),header=$('.header');let scrollFrame=0;
+ const updateScroll=()=>{
+  const total=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  const position=Math.max(0,window.scrollY||window.pageYOffset||0);
+  if(readingLine)readingLine.style.width=(total?Math.min(100,position/total*100):0)+'%';
+  backTop?.classList.toggle('visible',position>560);header?.classList.toggle('is-scrolled',position>14);scrollFrame=0;
+ };
+ const queueScroll=()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(updateScroll)};
+ window.addEventListener('scroll',queueScroll,{passive:true});window.addEventListener('resize',queueScroll,{passive:true});updateScroll();
+ backTop?.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'}));
+
+ // About-page workflow tabs with arrow-key support.
+ const workflowTabs=$$('.workflow-step'),workflowPanel=$('#workflowPanel');
+ const workflowContent={
+  question:{title:'Ask a better question.',text:'Every meaningful build starts by understanding the problem. Define what matters, who it helps and what a useful outcome could look like.',note:'Clarity before complexity.',symbol:'?',kicker:'THE FIRST PRINCIPLE / 01'},
+  explore:{title:'Understand the system.',text:'Break the challenge into smaller pieces. Research the fundamentals, compare possible approaches and identify what you still need to learn.',note:'Curiosity creates direction.',symbol:'⌕',kicker:'THE DISCOVERY / 02'},
+  prototype:{title:'Make an idea tangible.',text:'Build the smallest useful experiment. Test assumptions early, observe what happens and let evidence guide the next step.',note:'Small experiments teach quickly.',symbol:'↗',kicker:'THE FIRST BUILD / 03'},
+  refine:{title:'Learn, improve, repeat.',text:'Review the result, find weak points and make thoughtful improvements. Good engineering is an ongoing cycle, not a one-time event.',note:'Progress is built through iteration.',symbol:'∞',kicker:'THE ITERATION / 04'}
+ };
+ const updateWorkflow=tab=>{
+  const item=workflowContent[tab?.dataset.step];if(!item)return;
+  workflowTabs.forEach(other=>{
+   const active=other===tab;other.classList.toggle('active',active);other.setAttribute('aria-selected',String(active));other.tabIndex=active?0:-1;
+  });
+  workflowPanel?.setAttribute('aria-labelledby',tab.id);
+  const title=$('#workflowTitle'),text=$('#workflowText'),note=$('#workflowNote'),symbol=$('.workflow-orbit>span'),kicker=$('.workflow-kicker');
+  if(title)title.textContent=item.title;if(text)text.textContent=item.text;if(note)note.textContent=item.note;
+  if(symbol)symbol.textContent=item.symbol;if(kicker)kicker.textContent=item.kicker;
+ };
+ workflowTabs.forEach(tab=>{
+  tab.tabIndex=tab.getAttribute('aria-selected')==='true'?0:-1;
+  tab.addEventListener('click',()=>updateWorkflow(tab));
+  tab.addEventListener('keydown',event=>{
+   if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+   event.preventDefault();const current=workflowTabs.indexOf(tab);
+   const next=event.key==='Home'?0:event.key==='End'?workflowTabs.length-1:(current+(event.key==='ArrowRight'?1:-1)+workflowTabs.length)%workflowTabs.length;
+   const target=workflowTabs[next];target?.focus();if(target)updateWorkflow(target);
+  });
+ });
+
+ // Copy email address.
+ const copyEmail=$('#copyEmail'),copyFeedback=$('#copyFeedback');let copyTimer=0;
+ copyEmail?.addEventListener('click',async()=>{
+  const address='jamiltajwar2007@gmail.com';
+  try{
+   if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+   await navigator.clipboard.writeText(address);if(copyFeedback)copyFeedback.textContent='EMAIL COPIED TO CLIPBOARD';
+  }catch{if(copyFeedback)copyFeedback.textContent='COPY UNAVAILABLE — USE THE EMAIL LINK ABOVE'}
+  window.clearTimeout(copyTimer);copyTimer=window.setTimeout(()=>{if(copyFeedback)copyFeedback.textContent=''},3200);
+ });
+
+ // Searchable command palette.
+ const commandOverlay=$('#commandOverlay'),commandInput=$('#commandInput');
+ const commandItems=$$('.command-item',commandOverlay||document),commandTheme=$('#commandTheme');
+ const commandResults=$('.command-results',commandOverlay||document);
+ let commandReturnFocus=null,commandIndex=0;
+ const commandEmpty=document.createElement('p');
+ commandEmpty.className='command-empty';commandEmpty.setAttribute('role','status');
+ commandEmpty.textContent='No matching destinations. Try another keyword.';commandEmpty.hidden=true;
+ commandResults?.append(commandEmpty);
+ const visibleCommandItems=()=>commandItems.filter(item=>!item.hidden);
+ const paintCommandSelection=()=>{
+  const visible=visibleCommandItems();
+  if(!visible.length){commandIndex=0;commandEmpty.hidden=false;commandItems.forEach(item=>item.classList.remove('selected'));return}
+  commandIndex=Math.max(0,Math.min(commandIndex,visible.length-1));commandEmpty.hidden=true;
+  commandItems.forEach(item=>item.classList.toggle('selected',item===visible[commandIndex]));
+ };
+ const closeCommand=()=>{
+  if(!commandOverlay||commandOverlay.hidden)return;
+  commandOverlay.hidden=true;document.body.classList.remove('command-open');
+  commandReturnFocus?.focus?.({preventScroll:true});
+ };
+ const openCommand=()=>{
+  if(!commandOverlay)return;
+  commandReturnFocus=document.activeElement;if(menuIsOpen())closeMenu(true);
+  commandOverlay.hidden=false;document.body.classList.add('command-open');
+  if(commandInput)commandInput.value='';
+  commandItems.forEach(item=>{item.hidden=false});commandIndex=0;paintCommandSelection();
+  commandInput?.focus({preventScroll:true});
+ };
+ commandInput?.addEventListener('input',()=>{
+  const query=commandInput.value.trim().toLowerCase();
+  commandItems.forEach(item=>{item.hidden=!(item.textContent+' '+(item.dataset.command||'')).toLowerCase().includes(query)});
+  commandIndex=0;paintCommandSelection();
+ });
+ commandItems.forEach(item=>{
+  item.addEventListener('mouseenter',()=>{const index=visibleCommandItems().indexOf(item);if(index>=0){commandIndex=index;paintCommandSelection()}});
+  if(item.tagName==='A')item.addEventListener('click',closeCommand);
+ });
+ commandTheme?.addEventListener('click',()=>{themeToggle?.click();closeCommand()});
+ commandOverlay?.addEventListener('pointerdown',event=>{if(event.target===commandOverlay)closeCommand()});
+ document.addEventListener('keydown',event=>{
+  const shortcut=(event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k';
+  if(shortcut){event.preventDefault();if(commandOverlay?.hidden)openCommand();else closeCommand();return}
+  if(event.key==='Escape'&&commandOverlay&&!commandOverlay.hidden){event.preventDefault();closeCommand();return}
+  if(!commandOverlay||commandOverlay.hidden)return;
+  if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+   event.preventDefault();const count=visibleCommandItems().length;if(!count)return;
+   commandIndex=(commandIndex+(event.key==='ArrowDown'?1:-1)+count)%count;paintCommandSelection();
+  }else if(event.key==='Enter'){
+   const selected=visibleCommandItems()[commandIndex];if(selected){event.preventDefault();selected.click()}
+  }else if(event.key==='Tab'){
+   const focusables=[commandInput,...visibleCommandItems()].filter(Boolean),first=focusables[0],last=focusables[focusables.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
+   else if(!event.shiftKey&&(document.activeElement===last||!focusables.includes(document.activeElement))){event.preventDefault();first?.focus()}
   }
+ });
 
-  // Project category filters.
-  const filterButtons = $$('.filter-button');
-  const projectCards = $$('.project-card');
-  const filterStatus = $('#filterStatus');
-  const applyProjectFilter = activeButton => {
-    const category = activeButton.dataset.filter || 'all';
-    let visibleCount = 0;
-    filterButtons.forEach(button => {
-      const active = button === activeButton;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
+ // Low-intensity ambient dots on the homepage, paused in hidden tabs.
+ const canvas=$('#ambientCanvas');
+ if(canvas&&!reduceMotion){
+  let context=null;try{context=canvas.getContext('2d')}catch{/* Decorative only. */}
+  if(context){
+   let width=0,height=0,points=[],frame=0,lastFrame=0,resizeFrame=0;
+   const resizeCanvas=()=>{
+    const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);
+    width=rect.width;height=rect.height;canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
+    context.setTransform(dpr,0,0,dpr,0,0);
+    const mobile=mediaMatches('(max-width:760px)'),count=Math.max(12,Math.min(mobile?21:34,Math.round(width/(mobile?37:28))));
+    points=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.16,r:Math.random()*1.1+.4}));
+   };
+   const draw=timestamp=>{
+    if(document.hidden){frame=0;return}
+    if(timestamp-lastFrame<1000/24){frame=requestAnimationFrame(draw);return}
+    lastFrame=timestamp;context.clearRect(0,0,width,height);
+    const rgb=root.dataset.theme==='light'?'37,120,83':'155,216,183';
+    points.forEach((point,index)=>{
+     point.x+=point.vx;point.y+=point.vy;
+     if(point.x<0||point.x>width)point.vx*=-1;if(point.y<0||point.y>height)point.vy*=-1;
+     context.beginPath();context.arc(point.x,point.y,point.r,0,Math.PI*2);context.fillStyle='rgba('+rgb+',.4)';context.fill();
+     for(let next=index+1;next<points.length;next++){
+      const other=points[next],dx=point.x-other.x,dy=point.y-other.y,distance=Math.hypot(dx,dy);
+      if(distance<105){context.beginPath();context.moveTo(point.x,point.y);context.lineTo(other.x,other.y);context.strokeStyle='rgba('+rgb+','+((1-distance/105)*.08)+')';context.lineWidth=.7;context.stroke()}
+     }
     });
-    projectCards.forEach(card => {
-      const visible = category === 'all' || card.dataset.category === category;
-      card.classList.toggle('is-hidden', !visible);
-      card.setAttribute('aria-hidden', String(!visible));
-      if (visible) visibleCount++;
-    });
-    if (filterStatus) {
-      const label = activeButton.textContent.trim();
-      filterStatus.textContent = visibleCount
-        ? `Showing ${visibleCount} of ${projectCards.length} entries · ${label}.`
-        : `No entries in “${label}” yet — more explorations will appear here.`;
-    }
-  };
-  filterButtons.forEach(button => button.addEventListener('click', () => applyProjectFilter(button)));
-
-  // Arrow keys move between project filters without requiring extra Tab presses.
-  const filterList = $('.filter-list');
-  filterList?.addEventListener('keydown', event => {
-    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
-    const available = filterButtons.filter(button => !button.hidden);
-    const current = available.indexOf(document.activeElement);
-    if (current < 0 || !available.length) return;
-    event.preventDefault();
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? available.length - 1
-      : (current + (event.key === 'ArrowRight' ? 1 : -1) + available.length) % available.length;
-    available[next].focus();
-  });
-
-  // Reading progress and back-to-top affordance.
-  const readingLine = $('#readingLine');
-  const backTop = $('#backTop');
-  const header = $('.header');
-  let scrollQueued = false;
-  const updateScrollUI = () => {
-    const scrollable = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const scrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
-    const progress = scrollable > 0 ? Math.min(100, (scrollY / scrollable) * 100) : 0;
-    if (readingLine) readingLine.style.width = progress + '%';
-    backTop?.classList.toggle('visible', scrollY > 560);
-    header?.classList.toggle('is-scrolled', scrollY > 18);
-    scrollQueued = false;
-  };
-  const queueScrollUI = () => {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    window.requestAnimationFrame(updateScrollUI);
-  };
-  window.addEventListener('scroll', queueScrollUI, { passive: true });
-  window.addEventListener('resize', queueScrollUI, { passive: true });
-  updateScrollUI();
-  backTop?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
-
-  // Highlight the current section in the navigation.
-  const navAnchors = $$('#navMenu a[href^="#"]');
-  const sectionTargets = navAnchors
-    .map(anchor => $(anchor.getAttribute('href')))
-    .filter(Boolean);
-  if ('IntersectionObserver' in window) {
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        navAnchors.forEach(anchor => {
-          const selected = anchor.getAttribute('href') === '#' + entry.target.id;
-          if (selected) anchor.setAttribute('aria-current', 'location');
-          else anchor.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    sectionTargets.forEach(section => sectionObserver.observe(section));
+    frame=requestAnimationFrame(draw);
+   };
+   const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0};
+   const start=()=>{if(!frame&&!document.hidden)frame=requestAnimationFrame(draw)};
+   resizeCanvas();start();
+   window.addEventListener('resize',()=>{
+    if(resizeFrame)cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resizeCanvas()});
+   },{passive:true});
+   document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+   window.addEventListener('pagehide',()=>{stop();if(resizeFrame)cancelAnimationFrame(resizeFrame)},{once:true});
   }
+ }
 
-  // Lightweight animated constellation in the hero. It pauses for reduced-motion users.
-  const ambientCanvas = $('#ambientCanvas');
-  if (ambientCanvas && !reduceMotion) {
-    let ctx = null;
-    try { ctx = ambientCanvas.getContext('2d'); } catch { /* Static hero remains useful without canvas. */ }
-    if (ctx) {
-    let points = [];
-    let frame = 0;
-    let width = 0;
-    let height = 0;
-    const resizeCanvas = () => {
-      const rect = ambientCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      ambientCanvas.width = Math.round(width * dpr);
-      ambientCanvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const mobileCanvas = mediaMatches('(max-width: 760px)');
-      const count = Math.max(mobileCanvas ? 14 : 22, Math.min(mobileCanvas ? 28 : 58, Math.round(width / (mobileCanvas ? 26 : 20))));
-      points = Array.from({ length: count }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
-        r: Math.random() * 1.4 + .5
-      }));
-    };
-    let lastFrameAt = 0;
-    const drawConstellation = (timestamp = 0) => {
-      if (document.hidden) { frame = 0; return; }
-      if (timestamp - lastFrameAt < 1000 / 30) {
-        frame = window.requestAnimationFrame(drawConstellation);
-        return;
-      }
-      lastFrameAt = timestamp;
-      ctx.clearRect(0, 0, width, height);
-      const light = document.documentElement.dataset.theme === 'light';
-      const lineColor = light ? '8,125,103' : '166,242,209';
-      points.forEach((p, i) => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${lineColor},.55)`;
-        ctx.fill();
-        for (let j = i + 1; j < points.length; j++) {
-          const q = points[j];
-          const dx = p.x - q.x, dy = p.y - q.y;
-          const distance = Math.hypot(dx, dy);
-          if (distance < 115) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(${lineColor},${(1 - distance / 115) * .13})`;
-            ctx.lineWidth = .7; ctx.stroke();
-          }
-        }
-      });
-      frame = window.requestAnimationFrame(drawConstellation);
-    };
-    resizeCanvas();
-    drawConstellation();
-    let canvasResizeFrame = 0;
-    const queueCanvasResize = () => {
-      if (canvasResizeFrame) cancelAnimationFrame(canvasResizeFrame);
-      canvasResizeFrame = window.requestAnimationFrame(() => {
-        canvasResizeFrame = 0;
-        resizeCanvas();
-      });
-    };
-    window.addEventListener('resize', queueCanvasResize, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
-      else if (!frame) drawConstellation();
-    });
-    window.addEventListener('pagehide', () => {
-      cancelAnimationFrame(frame);
-      cancelAnimationFrame(canvasResizeFrame);
-      frame = 0;
-      canvasResizeFrame = 0;
-    }, { once: true });
-    }
-  }
-
-  // Interactive engineering workflow tabs.
-  const workflowContent = {
-    question: {
-      title: 'Ask a better question.',
-      text: 'Every meaningful build starts by understanding the problem. Define what matters, who it helps and what a useful outcome could look like.',
-      note: 'Clarity before complexity.',
-      symbol: '?', kicker: 'THE FIRST PRINCIPLE / 01'
-    },
-    explore: {
-      title: 'Understand the system.',
-      text: 'Break the challenge into smaller pieces. Research the fundamentals, compare possible approaches and identify what you still need to learn.',
-      note: 'Curiosity creates direction.',
-      symbol: '⌕', kicker: 'THE DISCOVERY / 02'
-    },
-    prototype: {
-      title: 'Make an idea tangible.',
-      text: 'Build the smallest useful experiment. Test assumptions early, observe what happens and let evidence guide the next step.',
-      note: 'Small experiments teach quickly.',
-      symbol: '↗', kicker: 'THE FIRST BUILD / 03'
-    },
-    refine: {
-      title: 'Learn, improve, repeat.',
-      text: 'Review the result, find weak points and make thoughtful improvements. Good engineering is an ongoing cycle, not a one-time event.',
-      note: 'Progress is built through iteration.',
-      symbol: '∞', kicker: 'THE ITERATION / 04'
-    }
-  };
-  const workflowTabs = $$('.workflow-step');
-  const workflowPanel = $('#workflowPanel');
-  workflowTabs.forEach((tab, index) => { tab.tabIndex = index === 0 ? 0 : -1; });
-  workflowTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const item = workflowContent[tab.dataset.step];
-      if (!item) return;
-      workflowTabs.forEach(other => {
-        const active = other === tab;
-        other.classList.toggle('active', active);
-        other.setAttribute('aria-selected', String(active));
-        other.tabIndex = active ? 0 : -1;
-      });
-      workflowPanel?.setAttribute('aria-labelledby', tab.id);
-      const title = $('#workflowTitle');
-      const text = $('#workflowText');
-      const note = $('#workflowNote');
-      const symbol = $('.workflow-orbit > span');
-      const kicker = $('.workflow-kicker');
-      if (title) title.textContent = item.title;
-      if (text) text.textContent = item.text;
-      if (note) note.textContent = item.note;
-      if (symbol) symbol.textContent = item.symbol;
-      if (kicker) kicker.textContent = item.kicker;
-    });
+ // Subtle monogram response only on precise pointers.
+ const homeArt=$('.home-page .home-art');
+ if(homeArt&&finePointer&&!reduceMotion){
+  let frame=0;
+  homeArt.addEventListener('pointermove',event=>{
+   const rect=homeArt.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;
+   if(frame)cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    homeArt.style.setProperty('--art-x',(x*4).toFixed(2)+'px');
+    homeArt.style.setProperty('--art-y',(y*4).toFixed(2)+'px');
+   });
+  },{passive:true});
+  homeArt.addEventListener('pointerleave',()=>{
+   if(frame)cancelAnimationFrame(frame);homeArt.style.setProperty('--art-x','0px');homeArt.style.setProperty('--art-y','0px');
   });
-  workflowTabs.forEach((tab, index) => {
-    tab.addEventListener('keydown', event => {
-      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? workflowTabs.length - 1 :
-        (index + (event.key === 'ArrowRight' ? 1 : -1) + workflowTabs.length) % workflowTabs.length;
-      workflowTabs[next].focus();
-      workflowTabs[next].click();
-    });
+ }
+
+ // Intro motion is optional; the markup itself remains readable.
+ const pageIntro=$('.page-intro');
+ if(pageIntro&&!reduceMotion){
+  pageIntro.classList.add('intro-ready');
+  requestAnimationFrame(()=>pageIntro.classList.add('intro-visible'));
+ }
+
+ // Short transitions for normal same-site document links only.
+ if(!reduceMotion){
+  document.addEventListener('click',event=>{
+   const origin=event.target instanceof Element?event.target:event.target?.parentElement;
+   const link=origin?.closest('a[href]');
+   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download')||link.getAttribute('href')?.startsWith('#'))return;
+   const destination=new URL(link.href,window.location.href);
+   if(destination.origin!==window.location.origin||destination.pathname===window.location.pathname||document.body.classList.contains('page-leaving'))return;
+   if(!/\.html?$/.test(destination.pathname)&&destination.pathname!=='/'&&!destination.pathname.endsWith('/'))return;
+   event.preventDefault();document.body.classList.add('page-leaving');
+   window.setTimeout(()=>{window.location.href=destination.href},130);
   });
-
-  // Subtle pointer parallax gives the hero artwork depth without moving page content.
-  const heroVisual = $('.hero-visual');
-  if (heroVisual && !reduceMotion && finePointer) {
-    let pointerFrame = 0;
-    heroVisual.addEventListener('pointermove', event => {
-      const rect = heroVisual.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      if (pointerFrame) cancelAnimationFrame(pointerFrame);
-      pointerFrame = requestAnimationFrame(() => {
-        heroVisual.style.setProperty('--pointer-x', (x * 9).toFixed(2) + 'px');
-        heroVisual.style.setProperty('--pointer-y', (y * 9).toFixed(2) + 'px');
-      });
-    });
-    heroVisual.addEventListener('pointerleave', () => {
-      if (pointerFrame) cancelAnimationFrame(pointerFrame);
-      heroVisual.style.setProperty('--pointer-x', '0px');
-      heroVisual.style.setProperty('--pointer-y', '0px');
-    });
-  }
-
-  // One-click email copy with graceful fallback feedback.
-  const copyEmail = $('#copyEmail');
-  const copyFeedback = $('#copyFeedback');
-  copyEmail?.addEventListener('click', async () => {
-    const address = 'jamiltajwar2007@gmail.com';
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
-      await navigator.clipboard.writeText(address);
-      copyFeedback.textContent = 'EMAIL COPIED TO CLIPBOARD';
-    } catch {
-      copyFeedback.textContent = 'COPY UNAVAILABLE — USE THE EMAIL LINK ABOVE';
-    }
-  });
-
-
-  // Keyboard command palette: quick navigation without leaving the keyboard.
-  const commandOverlay = $('#commandOverlay');
-  const commandInput = $('#commandInput');
-  const commandItems = $$('.command-item', commandOverlay || document);
-  const commandTheme = $('#commandTheme');
-  let commandReturnFocus = null;
-  let commandIndex = 0;
-  const commandResults = $('.command-results', commandOverlay || document);
-  const commandEmpty = document.createElement('p');
-  commandEmpty.className = 'command-empty';
-  commandEmpty.setAttribute('role', 'status');
-  commandEmpty.textContent = 'No matching destinations. Try another keyword.';
-  commandEmpty.hidden = true;
-  commandResults?.append(commandEmpty);
-  const visibleCommandItems = () => commandItems.filter(item => !item.hidden);
-  const paintCommandSelection = () => {
-    const visible = visibleCommandItems();
-    commandIndex = visible.length ? Math.max(0, Math.min(commandIndex, visible.length - 1)) : 0;
-    commandItems.forEach(item => {
-      const selected = visible[commandIndex] === item;
-      item.classList.toggle('selected', selected);
-      if (selected) item.scrollIntoView?.({ block: 'nearest' });
-    });
-    commandEmpty.hidden = visible.length > 0;
-  };
-  const closeCommandPalette = () => {
-    if (!commandOverlay || commandOverlay.hidden) return;
-    commandOverlay.hidden = true;
-    document.body.classList.remove('command-open');
-    commandReturnFocus?.focus?.();
-  };
-  const openCommandPalette = () => {
-    if (!commandOverlay) return;
-    const returnTarget = document.activeElement;
-    const menuWasOpen = menuButton?.getAttribute('aria-expanded') === 'true';
-    if (menuWasOpen) closeMenu(true);
-    commandReturnFocus = menuWasOpen ? menuButton : returnTarget;
-    commandOverlay.hidden = false;
-    document.body.classList.add('command-open');
-    if (commandInput) commandInput.value = '';
-    commandItems.forEach(item => { item.hidden = false; });
-    commandIndex = 0;
-    paintCommandSelection();
-    commandInput?.focus();
-  };
-  commandInput?.addEventListener('input', () => {
-    const query = commandInput.value.trim().toLowerCase();
-    commandItems.forEach(item => {
-      item.hidden = !((item.textContent + ' ' + (item.dataset.command || '')).toLowerCase().includes(query));
-    });
-    commandIndex = 0;
-    paintCommandSelection();
-  });
-  commandItems.forEach(item => {
-    item.addEventListener('mouseenter', () => {
-      const index = visibleCommandItems().indexOf(item);
-      if (index >= 0) { commandIndex = index; paintCommandSelection(); }
-    });
-    if (item.tagName === 'A') item.addEventListener('click', closeCommandPalette);
-  });
-  commandTheme?.addEventListener('click', () => {
-    themeToggle?.click();
-    closeCommandPalette();
-  });
-  commandOverlay?.addEventListener('click', event => {
-    if (event.target === commandOverlay) closeCommandPalette();
-  });
-  document.addEventListener('keydown', event => {
-    const shortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
-    if (shortcut) {
-      event.preventDefault();
-      if (commandOverlay?.hidden) openCommandPalette();
-      else closeCommandPalette();
-      return;
-    }
-    if (!commandOverlay || commandOverlay.hidden) return;
-    if (event.key === 'Escape') { event.preventDefault(); closeCommandPalette(); }
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      const count = visibleCommandItems().length;
-      if (!count) return;
-      commandIndex = (commandIndex + (event.key === 'ArrowDown' ? 1 : -1) + count) % count;
-      paintCommandSelection();
-    }
-    if (event.key === 'Enter') {
-      const selected = visibleCommandItems()[commandIndex];
-      if (selected) { event.preventDefault(); selected.click(); }
-    }
-    if (event.key === 'Tab') {
-      const focusable = [commandInput, ...visibleCommandItems()].filter(Boolean);
-      const first = focusable[0], last = focusable[focusable.length - 1];
-      const activeIndex = focusable.indexOf(document.activeElement);
-      if (event.shiftKey && (activeIndex <= 0)) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && (activeIndex === -1 || activeIndex === focusable.length - 1)) {
-        event.preventDefault();
-        first?.focus();
-      }
-    }
-  });
-
-
-  // Header depth is updated in the same animation-frame scroll pass above.
-
-    // Project cards use a stable hover treatment instead of pointer-driven tilt.
-
-  // Smooth same-site page transitions; preserve browser-native modified clicks and hash links.
-  if (!reduceMotion) {
-    document.addEventListener('click', event => {
-      const clickOrigin = event.target instanceof Element ? event.target : event.target?.parentElement;
-      const link = clickOrigin?.closest('a[href]');
-      if (!link || event.defaultPrevented || event.button !== 0 ||
-          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-          link.target || link.hasAttribute('download')) return;
-      const destination = new URL(link.href, window.location.href);
-      if (destination.origin !== window.location.origin ||
-          destination.pathname === window.location.pathname ||
-          document.body.classList.contains('page-leaving')) return;
-      if (!/\.html?$/.test(destination.pathname) &&
-          destination.pathname !== '/' && !destination.pathname.endsWith('/')) return;
-      event.preventDefault();
-      document.body.classList.add('page-leaving');
-      window.setTimeout(() => {
-        window.location.href = destination.href;
-      }, 150);
-    });
-  }
-
-  // Keep copy feedback helpful but temporary, and avoid stale status messages.
-  let copyFeedbackTimer = 0;
-  copyEmail?.addEventListener('click', () => {
-    window.clearTimeout(copyFeedbackTimer);
-    copyFeedbackTimer = window.setTimeout(() => {
-      if (copyFeedback) copyFeedback.textContent = '';
-    }, 3200);
-  });
-
-
-
-    // Keep pointer interactions native and predictable; no custom cursor or magnetic controls.
-
-  // Make standalone page headings enter gently without delaying their content.
-  const pageIntro = $('.page-intro');
-  if (pageIntro && !reduceMotion) {
-    pageIntro.classList.add('intro-ready');
-    requestAnimationFrame(() => pageIntro.classList.add('intro-visible'));
-  }
-
-  // Homepage artwork responds gently to pointer movement; never affects touch layouts.
-  const homeArt = $('.home-page .home-art');
-  if (homeArt && !reduceMotion && finePointer) {
-    let artFrame = 0;
-    homeArt.addEventListener('pointermove', event => {
-      const rect = homeArt.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      if (artFrame) cancelAnimationFrame(artFrame);
-      artFrame = requestAnimationFrame(() => {
-        homeArt.style.setProperty('--art-x', (x * 4).toFixed(2) + 'px');
-        homeArt.style.setProperty('--art-y', (y * 4).toFixed(2) + 'px');
-      });
-    }, { passive: true });
-    homeArt.addEventListener('pointerleave', () => {
-      if (artFrame) cancelAnimationFrame(artFrame);
-      homeArt.style.setProperty('--art-x', '0px');
-      homeArt.style.setProperty('--art-y', '0px');
-    });
-  }
-
+ }
 })();
