@@ -84,7 +84,7 @@
     navMenu?.classList.toggle('open', opening);
     document.body.classList.toggle('menu-open', opening);
   });
-  $('#navMenu a').forEach(link => link.addEventListener('click', () => closeMenu()));
+  $$('#navMenu a').forEach(link => link.addEventListener('click', () => closeMenu()));
   document.addEventListener('click', event => {
     if (!navMenu || !menuButton || menuButton.getAttribute('aria-expanded') !== 'true') return;
     const target = event.target instanceof Element ? event.target : null;
