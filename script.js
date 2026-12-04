@@ -540,31 +540,7 @@
 
   // Header depth is updated in the same animation-frame scroll pass above.
 
-  // Fine pointer tilt and a soft cursor spotlight on project cards.
-  if (!reduceMotion && finePointer) {
-    $$( '.project-card' ).forEach(card => {
-      let tiltFrame = 0;
-      card.addEventListener('pointermove', event => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-        if (tiltFrame) cancelAnimationFrame(tiltFrame);
-        tiltFrame = requestAnimationFrame(() => {
-          card.style.setProperty('--spot-x', (x * 100).toFixed(1) + '%');
-          card.style.setProperty('--spot-y', (y * 100).toFixed(1) + '%');
-          card.style.setProperty('--tilt-y', ((x - .5) * 2.2).toFixed(2) + 'deg');
-          card.style.setProperty('--tilt-x', ((.5 - y) * 2.2).toFixed(2) + 'deg');
-        });
-      });
-      card.addEventListener('pointerleave', () => {
-        if (tiltFrame) cancelAnimationFrame(tiltFrame);
-        card.style.setProperty('--spot-x', '50%');
-        card.style.setProperty('--spot-y', '50%');
-        card.style.setProperty('--tilt-x', '0deg');
-        card.style.setProperty('--tilt-y', '0deg');
-      });
-    });
-  }
+    // Project cards use a stable hover treatment instead of pointer-driven tilt.
 
   // Smooth same-site page transitions; preserve browser-native modified clicks and hash links.
   if (!reduceMotion) {
