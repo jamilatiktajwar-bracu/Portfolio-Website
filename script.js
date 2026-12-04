@@ -441,8 +441,10 @@
   };
   const openCommandPalette = () => {
     if (!commandOverlay) return;
-    closeMenu();
-    commandReturnFocus = document.activeElement;
+    const returnTarget = document.activeElement;
+    const menuWasOpen = menuButton?.getAttribute('aria-expanded') === 'true';
+    if (menuWasOpen) closeMenu(true);
+    commandReturnFocus = menuWasOpen ? menuButton : returnTarget;
     commandOverlay.hidden = false;
     document.body.classList.add('command-open');
     if (commandInput) commandInput.value = '';
