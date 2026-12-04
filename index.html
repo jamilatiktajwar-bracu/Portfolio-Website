@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light"><script>(()=>{try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=saved==="light"||saved==="dark"?saved:preferred}catch{}})();</script>
+  <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light"><script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
   <meta name="description" content="Jamil Atik Tajwar — aspiring AI, software, computer and electrical engineer.">
   <meta name="author" content="Jamil Atik Tajwar">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
   <meta property="og:title" content="Jamil Atik Tajwar — Aspiring Engineer">
   <meta property="og:description" content="Exploring intelligence, software and the systems that connect them.">
