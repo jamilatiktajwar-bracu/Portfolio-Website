@@ -9,10 +9,17 @@
  const finePointer=mediaMatches('(hover: hover) and (pointer: fine)');
 
  // Active page and shared footer.
- const pathName=decodeURIComponent(window.location.pathname.split('/').pop()||'index.html');
- const currentPage=pathName.endsWith('.html')?pathName:'index.html';
+ const rawPath=window.location.pathname.split('/').pop()||'index.html';
+ let pathName=rawPath;
+ try{pathName=decodeURIComponent(rawPath)}catch{/* Keep the raw path on malformed URL encoding. */}
+ const currentPage=pathName.toLowerCase().endsWith('.html')?pathName.toLowerCase():'index.html';
  $$('#navMenu a[href]').forEach(link=>{
   if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
+  else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
+ });
+ $$('.footer-link-group a[href]').forEach(link=>{
+  const href=link.getAttribute('href');
+  if(href===currentPage)link.setAttribute('aria-current','page');
   else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
  });
  const commandPageLinks=$$('.command-item[href]');
