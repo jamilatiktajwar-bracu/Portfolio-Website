@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
@@ -154,7 +154,7 @@ for path, page in parsers.items():
             check(fragment in target_page.ids, f"{path}: broken fragment '{href}'")
 
 # The completed-project record has a stable, directly addressable anchor.
-project_anchor_ids = {"portfolio-website"}
+project_anchor_ids = {"storyspace", "mac-os", "portfolio-website"}
 project_page = parsers["projects.html"]
 for anchor in project_anchor_ids:
     check(anchor in project_page.ids, f"projects.html: missing shareable project anchor #{anchor}")
