@@ -3,7 +3,16 @@
  const $=(selector,scope=document)=>scope.querySelector(selector);
  const $$=(selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
  const root=document.documentElement;
- root.classList.add('js-enabled');
+ // Keep the non-JavaScript layout usable if initialization encounters an error.
+ const restoreStaticLayout=()=>{
+  root.classList.remove('js-enabled','has-reveal');
+  $('.reveal').forEach(item=>item.classList.add('in-view'));
+  $('.page-intro')?.classList.remove('intro-ready');
+  document.body?.classList.remove('page-leaving','menu-open','command-open');
+ };
+ window.addEventListener('error',restoreStaticLayout);
+ window.addEventListener('unhandledrejection',restoreStaticLayout);
+ let enableRevealEnhancement=false;
  const mediaMatches=query=>{try{return window.matchMedia?.(query).matches??false}catch{return false}};
  const reduceMotion=mediaMatches('(prefers-reduced-motion: reduce)');
  const finePointer=mediaMatches('(hover: hover) and (pointer: fine)');
@@ -110,7 +119,7 @@
  // Scroll reveals are enhancement only: content remains visible without JS support.
  const revealItems=$$('.reveal');
  if(!reduceMotion&&'IntersectionObserver'in window&&revealItems.length){
-  root.classList.add('has-reveal');
+  enableRevealEnhancement=true;
   const observer=new IntersectionObserver(entries=>{
    entries.forEach(entry=>{if(!entry.isIntersecting)return;entry.target.classList.add('in-view');observer.unobserve(entry.target)});
   },{threshold:.1,rootMargin:'0px 0px -24px 0px'});
@@ -361,6 +370,10 @@
    if(frame)cancelAnimationFrame(frame);homeArt.style.setProperty('--art-x','0px');homeArt.style.setProperty('--art-y','0px');
   });
  }
+
+ // Enable enhanced navigation and reveal styles only after setup succeeds.
+ root.classList.add('js-enabled');
+ if(enableRevealEnhancement)root.classList.add('has-reveal');
 
  // Intro motion is optional; the markup itself remains readable.
  const pageIntro=$('.page-intro');
