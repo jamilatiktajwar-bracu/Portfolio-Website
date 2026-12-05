@@ -163,6 +163,10 @@ project_anchor_ids = {
 project_page = parsers["projects.html"]
 for anchor in project_anchor_ids:
     check(anchor in project_page.ids, f"projects.html: missing shareable project anchor #{anchor}")
+
+# The featured project includes a concise, verifiable implementation breakdown.
+for anchor in ("buildNotes", "build-structure", "build-interactions", "build-quality"):
+    check(anchor in project_page.ids, f"projects.html: missing build-notes anchor #{anchor}")
 for path in PUBLIC_PAGES:
     page = parsers[path]
     check(page.has_title, f"{path}: missing <title>")
