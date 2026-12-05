@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=20261205-2" defer></script>
+  <script src="script.js?v=20261205-3" defer></script>
 </head>
 <body class="error-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,11 +26,7 @@
         <span class="wordmark-copy">JAMIL ATIK TAJWAR<small>ASPIRING ENGINEER</small></span>
       </a>
       <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
-      <div class="nav-menu" id="navMenu">
-        <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a>
-        <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-glyph">☼</span><span class="theme-word">LIGHT</span></button>
-        <a class="nav-cta" href="contact.html">Contact <span>↗</span></a>
-      </div>
+      <div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a><a href="focus.html">Focus</a><a href="notebook.html">Notebook</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div>
     </nav>
   </header>
   <main id="main">
@@ -59,7 +55,7 @@
       <p>Curiosity today. Possibility tomorrow.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a>
     </div>
     <div class="wrap footer-links">
-      <nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
+      <nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="journey.html">Journey</a><a href="focus.html">Focus</a><a href="notebook.html">Notebook</a><a href="contact.html">Contact</a></nav>
       <div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
       <div class="footer-shortcut" aria-label="Open quick navigation with Control or Command and K"><span>QUICK NAVIGATION</span><kbd>CTRL</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></div>
     </div>
@@ -69,14 +65,7 @@
     <section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
       <div class="command-search"><span>⌕</span><input id="commandInput" type="search" aria-controls="commandResults" aria-label="Search portfolio pages" placeholder="Where would you like to go?"><kbd>ESC</kbd></div>
       <div class="command-heading"><span id="commandTitle">QUICK NAVIGATION</span><span>Choose a destination · ↑ ↓ to move · ↵ to open</span></div>
-      <div class="command-results" id="commandResults" role="group" aria-label="Navigation results">
-        <a class="command-item" href="index.html" data-command="home"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Back to the beginning</small></span><kbd>01</kbd></a>
-        <a class="command-item" href="about.html" data-command="about interests"><span class="command-item-icon">✳</span><span><b>About</b><small>Profile and interests</small></span><kbd>02</kbd></a>
-        <a class="command-item" href="projects.html" data-command="projects"><span class="command-item-icon">&lt;/&gt;</span><span><b>Projects</b><small>Selected explorations</small></span><kbd>03</kbd></a>
-        <a class="command-item" href="journey.html" data-command="journey"><span class="command-item-icon">∞</span><span><b>Journey</b><small>The road ahead</small></span><kbd>04</kbd></a>
-        <a class="command-item" href="contact.html" data-command="contact email"><span class="command-item-icon">@</span><span><b>Contact</b><small>Start a conversation</small></span><kbd>05</kbd></a>
-        <button class="command-item" type="button" id="commandTheme" data-command="theme"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button>
-      </div>
+      <div class="command-results" id="commandResults" role="group" aria-label="Navigation results"><a class="command-item" href="index.html" data-command="home"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Back to the beginning</small></span><kbd>01</kbd></a><a class="command-item" href="about.html" data-command="about interests"><span class="command-item-icon">✳</span><span><b>About</b><small>Profile and interests</small></span><kbd>02</kbd></a><a class="command-item" href="projects.html" data-command="projects work"><span class="command-item-icon"></></span><span><b>Projects</b><small>Selected work and explorations</small></span><kbd>03</kbd></a><a class="command-item" href="journey.html" data-command="journey"><span class="command-item-icon">∞</span><span><b>Journey</b><small>The learning direction</small></span><kbd>04</kbd></a><a class="command-item" href="focus.html" data-command="focus learning interests"><span class="command-item-icon">↗</span><span><b>Focus</b><small>Current areas of curiosity</small></span><kbd>05</kbd></a><a class="command-item" href="notebook.html" data-command="notebook notes ideas"><span class="command-item-icon">≡</span><span><b>Notebook</b><small>Short engineering reflections</small></span><kbd>06</kbd></a><a class="command-item" href="contact.html" data-command="contact email"><span class="command-item-icon">@</span><span><b>Contact</b><small>Start a conversation</small></span><kbd>07</kbd></a><button class="command-item" type="button" id="commandTheme" data-command="theme appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button></div>
       <div class="command-footer"><span><kbd>⌘</kbd> <kbd>K</kbd> TO OPEN</span><span>JAMIL ATIK TAJWAR · PORTFOLIO <span id="commandYear">2026</span></span></div>
     </section>
   </div>
