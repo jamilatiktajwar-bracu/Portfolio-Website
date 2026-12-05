@@ -99,7 +99,7 @@
  });
 
  // Home role typewriter; pause while the tab is in the background.
- const typedRole=$('#typedRole'),roles=['Web Application Development','Java & Spring Boot','Linux Desktop Systems','AI & Data Systems'];
+ const typedRole=$('#typedRole'),roles=['C++20 & Virtual Machines','Java & Spring Boot','Linux Desktop Systems','Cross-platform Engineering'];
  if(typedRole&&!reduceMotion){
   let roleIndex=0,character=roles[0].length,deleting=false,timer=0;
   const stop=()=>window.clearTimeout(timer);
