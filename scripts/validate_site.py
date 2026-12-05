@@ -153,20 +153,15 @@ for path, page in parsers.items():
             fragment = unquote(parsed.fragment)
             check(fragment in target_page.ids, f"{path}: broken fragment '{href}'")
 
-# Project cards have stable, directly addressable anchors for sharing individual work.
-project_anchor_ids = {
-    "portfolio-website",
-    "interface-design-exploration",
-    "embedded-systems-exploration",
-    "circuits-signals-learning",
-}
+# The completed-project record has a stable, directly addressable anchor.
+project_anchor_ids = {"portfolio-website"}
 project_page = parsers["projects.html"]
 for anchor in project_anchor_ids:
     check(anchor in project_page.ids, f"projects.html: missing shareable project anchor #{anchor}")
 
-# The featured project includes a concise, verifiable implementation breakdown.
-for anchor in ("buildNotes", "build-structure", "build-interactions", "build-quality"):
-    check(anchor in project_page.ids, f"projects.html: missing build-notes anchor #{anchor}")
+# The project page has an explicit implementation breakdown and separate future-work section.
+for anchor in ("build-notes", "next-projects"):
+    check(anchor in project_page.ids, f"projects.html: missing section anchor #{anchor}")
 for path in PUBLIC_PAGES:
     page = parsers[path]
     check(page.has_title, f"{path}: missing <title>")
@@ -178,6 +173,7 @@ for path in PUBLIC_PAGES:
     check("twitter:card" in page.meta_names, f"{path}: missing Twitter card metadata")
 
 check("noindex" in parsers["404.html"].robots.lower(), "404.html: expected noindex metadata")
+check("LEARNING PATH" not in (ROOT / "projects.html").read_text(encoding="utf-8"), "projects.html: placeholder learning paths must not be presented as project cards")
 
 try:
     sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
