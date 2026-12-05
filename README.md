@@ -8,10 +8,12 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 
 - `index.html` — Home and portfolio overview
 - `about.html` — Profile, interests and working approach
-- `projects.html` — The published portfolio project, implementation notes and future ideas
-- `journey.html` — A transparent learning roadmap and milestone criteria
-- `focus.html` — Specific questions across AI, software, computer and electrical engineering
-- `notebook.html` — Technical and design notes from building this portfolio
+- `projects.html` — Overview of three public projects and their current status
+- `storyspace.html` — Case study for the adaptive discovery platform prototype
+- `mac-os.html` — Case study for the Debian/GNOME desktop experiment
+- `journey.html` — Project progress, evidence and remaining validation work
+- `focus.html` — Applied technical areas and future engineering interests
+- `notebook.html` — Technical notes from StorySpace, MAC and the portfolio
 - `contact.html` — Email and public profile links
 - `404.html` — Branded recovery page for missing URLs
 
@@ -49,6 +51,10 @@ GitHub Actions runs both checks automatically when code is pushed to `main`. The
 
 The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support and a branded 404 page.
 
-## Content accuracy
+## Project status and content accuracy
 
-The personal portfolio website is the only completed project currently showcased. Future project directions are listed separately and are not presented as completed work. LinkedIn remains marked “Coming soon” until a real profile URL is available. Education, experience, achievements and credentials should be added only when verified.
+- **StorySpace** is an adaptive story-discovery prototype with a web client, Java/Spring Boot API, data persistence and Android/iOS CI build workflows. It is not a production streaming service; licensed media delivery, production security and physical-device validation remain separate requirements.
+- **MAC OS** is a macOS-inspired desktop experiment layered on Debian 13 and GNOME. It is not Apple's macOS or a custom kernel. Live-session VM boot and hardware validation remain unfinished.
+- **Portfolio Website** is the published static website, built with HTML, CSS and vanilla JavaScript.
+
+The portfolio distinguishes implemented features, CI checks, runtime verification and release readiness. LinkedIn remains unlisted until a real profile URL is available; education, experience and credentials should be added only when verified. LinkedIn remains marked “Coming soon” until a real profile URL is available. Education, experience, achievements and credentials should be added only when verified.
