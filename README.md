@@ -8,10 +8,10 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 
 - `index.html` — Home and portfolio overview
 - `about.html` — Profile, interests and working approach
-- `projects.html` — The published portfolio project and clearly labelled learning directions
-- `journey.html` — Learning direction and milestones
-- `focus.html` — Current areas of curiosity and learning approach
-- `notebook.html` — Short working notes on engineering and learning
+- `projects.html` — The published portfolio project, implementation notes and future ideas
+- `journey.html` — A transparent learning roadmap and milestone criteria
+- `focus.html` — Specific questions across AI, software, computer and electrical engineering
+- `notebook.html` — Technical and design notes from building this portfolio
 - `contact.html` — Email and public profile links
 - `404.html` — Branded recovery page for missing URLs
 
@@ -47,8 +47,8 @@ GitHub Actions runs both checks automatically when code is pushed to `main`. The
 
 ## Design and interaction
 
-The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), project category filters, section-aware page navigation, keyboard-friendly workflow tabs, email copy, reduced-motion support and a branded 404 page.
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support and a branded 404 page.
 
 ## Content accuracy
 
-The personal portfolio website is the completed project currently showcased. Other project cards are learning directions, not completed builds. LinkedIn remains marked “Coming soon” until a real profile URL is available. Education, experience, achievements and credentials should be added only when verified.
+The personal portfolio website is the only completed project currently showcased. Future project directions are listed separately and are not presented as completed work. LinkedIn remains marked “Coming soon” until a real profile URL is available. Education, experience, achievements and credentials should be added only when verified.
