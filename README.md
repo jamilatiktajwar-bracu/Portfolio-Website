@@ -10,6 +10,8 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `about.html` — Profile, interests and working approach
 - `projects.html` — The published portfolio project and clearly labelled learning directions
 - `journey.html` — Learning direction and milestones
+- `focus.html` — Current areas of curiosity and learning approach
+- `notebook.html` — Short working notes on engineering and learning
 - `contact.html` — Email and public profile links
 - `404.html` — Branded recovery page for missing URLs
 
