@@ -8,10 +8,11 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 
 - `index.html` — Home and portfolio overview
 - `about.html` — Profile, interests and working approach
-- `projects.html` — Overview of three public projects and their current status
+- `projects.html` — Overview of four public projects and their current status
+- `nexa-machine.html` — C++20 virtual-machine and OS-kernel simulator case study
 - `storyspace.html` — Case study for the adaptive discovery platform prototype
 - `mac-os.html` — Case study for the Debian/GNOME desktop experiment
-- `journey.html` — Project progress, evidence and remaining validation work
+- `journey.html` — Project progress, CI evidence and remaining validation work
 - `focus.html` — Applied technical areas and future engineering interests
 - `notebook.html` — Technical notes from StorySpace, MAC and the portfolio
 - `contact.html` — Email and public profile links
