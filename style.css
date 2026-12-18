@@ -922,6 +922,15 @@ body.page-leaving #main{opacity:.85;transition:opacity .13s ease}
 }
 
 
+/* Project questions and additional homepage routes */
+.home-work-question{display:block;margin:0 0 8px;color:var(--accent);font:8px/1.6 var(--mono);letter-spacing:.55px;text-transform:uppercase}
+.home-work-more{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:15px;padding-top:17px;border-top:1px solid var(--line);color:var(--subtle);font-size:11px}
+.home-work-more a{color:var(--accent);font-weight:700;white-space:nowrap}
+.home-work-more a b{margin-left:5px}
+.home-link-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:760px){.home-work-more{align-items:flex-start;flex-direction:column}.home-link-list{grid-template-columns:1fr}}
+
 /* Three featured project cards on the About page */
 .about-project-grid-three{
  display:grid;
