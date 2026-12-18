@@ -1035,7 +1035,7 @@ body.page-leaving #main{opacity:.85;transition:opacity .13s ease}
 .home-work-copy>small{min-height:91px;color:var(--muted);font-size:11px;line-height:1.85}
 .home-work-copy .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .home-work-copy .chips i{padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:color-mix(in srgb,var(--bg) 28%,transparent);color:var(--subtle);font:7px var(--mono);font-style:normal}
-.home-link-arrow{position:absolute;top:22px;right:21px;display:grid;width:27px;height:27px;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--accent);font-size:12px}
+.home-work-item>.home-link-arrow{position:absolute;top:22px;right:21px;display:grid;width:27px;height:27px;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--accent);font-size:12px}
 .home-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:23px;padding-top:13px;border-top:1px solid var(--line);color:var(--subtle);font:7px var(--mono);letter-spacing:1px}
 .home-card-bottom b{color:var(--accent);font-size:12px}
 .home-work-more{margin-top:17px;padding-top:18px;font-size:11px}
@@ -1064,6 +1064,11 @@ body.page-leaving #main{opacity:.85;transition:opacity .13s ease}
  .home-work-copy>small{min-height:115px}
  .home-work-copy>b{font-size:22px}
  .home-link-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .home-page .home-hero{grid-template-columns:1fr;min-height:auto;padding-block:52px 38px;gap:22px}
+ .home-hero-copy{max-width:700px}
+ .home-art{height:400px;max-width:550px;justify-self:center}
 }
 @media(max-width:760px){
  .home-page .home-hero{grid-template-columns:1fr;min-height:auto;padding-block:48px 35px;gap:24px}
