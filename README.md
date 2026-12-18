@@ -58,4 +58,4 @@ The site includes responsive desktop/tablet/mobile layouts, saved dark/light the
 - **MAC OS** is a macOS-inspired desktop experiment layered on Debian 13 and GNOME. It is not Apple's macOS or a custom kernel. Live-session VM boot and hardware validation remain unfinished.
 - **Portfolio Website** is the published static website, built with HTML, CSS and vanilla JavaScript.
 
-The portfolio distinguishes implemented features, CI checks, runtime verification and release readiness. LinkedIn remains unlisted until a real profile URL is available; education, experience and credentials should be added only when verified. LinkedIn remains marked “Coming soon” until a real profile URL is available. Education, experience, achievements and credentials should be added only when verified.
+The portfolio distinguishes implemented features, CI checks, runtime verification and release readiness. LinkedIn remains unlisted until a real profile URL is available. Education, experience, achievements and credentials should be added only when verified.
