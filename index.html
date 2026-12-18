@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light"><script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
-  <meta name="description" content="Jamil Atik Tajwar’s portfolio of software, systems and experiments, including Nexa Machine, StorySpace and MAC.">
+  <meta name="description" content="Jamil Atik Tajwar builds software projects exploring virtual machines, story discovery and Linux desktop design.">
   <meta name="author" content="Jamil Atik Tajwar">
   <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
   <meta property="og:title" content="Jamil Atik Tajwar — Portfolio">
-  <meta property="og:description" content="A collection of software projects, experiments and things I’m learning along the way.">
+  <meta property="og:description" content="Three projects exploring different sides of computing.">
   <meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Jamil Atik Tajwar — Engineering Portfolio">
@@ -41,31 +41,30 @@
 <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
 <div class="home-hero-copy">
 <p class="home-kicker"><span class="status-dot"></span> JAMIL ATIK TAJWAR / PORTFOLIO</p>
-<p class="home-greeting">Hi, I’m Jamil.</p>
-<h1>I build software.<br><span class="gradient-text">I explore systems.</span><span class="hero-dot">.</span></h1>
-<div class="home-role"><span>Lately, I’ve been exploring</span><strong id="typedRole">C++20 & Virtual Machines</strong><i class="typing-caret" aria-hidden="true"></i></div>
-<p class="home-description">I enjoy making things with code and understanding how they work. My projects range from a virtual computer and an operating-system simulator to a story-discovery app and an experiment in rethinking the Linux desktop. This is where I share what I’ve made, what I’m learning and what I’m still figuring out.</p>
-<div class="home-actions"><a class="button button-primary" href="projects.html">See what I’ve made <span>↗</span></a><a class="home-text-link" href="about.html">About me <span>→</span></a></div>
+<p class="home-greeting">Hi, I’m Jamil Atik Tajwar.</p>
+<h1>I like looking<br><span class="gradient-text">under the hood.</span><span class="hero-dot">.</span></h1>
+<div class="home-role"><span>Currently exploring</span><strong id="typedRole">C++20 & Virtual Machines</strong><i class="typing-caret" aria-hidden="true"></i></div>
+<p class="home-description">A virtual machine. A story-discovery app. A Linux desktop experiment. I build projects like these to understand what happens behind the screen—and to turn those questions into working software.</p>
+<div class="home-actions"><a class="button button-primary" href="projects.html">Explore my projects <span>↗</span></a><a class="home-text-link" href="about.html">About me <span>→</span></a></div>
 </div>
-<div class="home-art" role="img" aria-label="JT monogram representing Jamil Atik Tajwar"><div class="home-art-top"><span>APPLICATIONS / SYSTEMS</span><span>JT / 001</span></div><div class="home-art-grid"></div><div class="home-art-ring ring-outer"></div><div class="home-art-ring ring-inner"></div><div class="home-art-core"><span>J<span>T</span><i>.</i></span></div><div class="home-art-orbit orbit-top"><b>⌘</b></div><div class="home-art-orbit orbit-bottom"><b>⌁</b></div><div class="home-art-label label-one"><i>01</i> SOFTWARE</div><div class="home-art-label label-two"><i>02</i> SYSTEMS</div><div class="home-art-coordinate">C++ <span>·</span> JAVA <span>·</span> LINUX</div></div>
-<div class="home-bottomline"><span>A FEW THINGS I’VE MADE</span><a href="#selected-work">THE PROJECTS <b>↓</b></a></div>
+<div class="home-art" role="img" aria-label="JT monogram representing Jamil Atik Tajwar"><div class="home-art-top"><span>SOFTWARE / SYSTEMS</span><span>JT / 001</span></div><div class="home-art-grid"></div><div class="home-art-ring ring-outer"></div><div class="home-art-ring ring-inner"></div><div class="home-art-core"><span>J<span>T</span><i>.</i></span></div><div class="home-art-orbit orbit-top"><b>⌘</b></div><div class="home-art-orbit orbit-bottom"><b>⌁</b></div><div class="home-art-label label-one"><i>01</i> SOFTWARE</div><div class="home-art-label label-two"><i>02</i> SYSTEMS</div><div class="home-art-coordinate">C++ <span>·</span> JAVA <span>·</span> LINUX</div></div>
+<div class="home-bottomline"><span>SELECTED PROJECTS</span><a href="#selected-work">THE PROJECTS <b>↓</b></a></div>
 </section>
 <section class="home-work wrap" id="selected-work">
-<div class="home-explore-heading"><span>01 — SELECTED WORK</span><p>Different ideas, different challenges—and plenty to learn from each one.</p></div>
+<div class="home-explore-heading"><span>01 — THE WORK</span><p>Three projects, each asking a different question.</p></div>
 <div class="home-work-list">
-<a class="home-work-item" href="nexa-machine.html"><span class="home-work-index">01 / C++20 · VM & KERNEL</span><span class="home-work-copy"><b>Nexa Machine</b><small>A virtual computer built in C++20 to explore how programs run, how memory is managed and how operating-system ideas fit together.</small><span class="chips"><i>C++20</i><i>CMake</i><i>Qt6</i><i>Android / iOS</i></span></span><span class="home-link-arrow">↗</span></a>
-<a class="home-work-item" href="storyspace.html"><span class="home-work-index">02 / FULL-STACK APPLICATION</span><span class="home-work-copy"><b>StorySpace</b><small>A story-discovery app that uses personal preferences to help people find something to watch and keep track of what they like.</small><span class="chips"><i>JavaScript</i><i>Java 17</i><i>Spring Boot</i><i>PostgreSQL</i></span></span><span class="home-link-arrow">↗</span></a>
-<a class="home-work-item" href="mac-os.html"><span class="home-work-index">03 / LINUX DESKTOP</span><span class="home-work-copy"><b>MAC OS</b><small>An experiment in creating a calmer, more cohesive desktop experience on top of Debian and GNOME.</small><span class="chips"><i>Debian</i><i>GNOME</i><i>GTK4</i><i>libadwaita</i></span></span><span class="home-link-arrow">↗</span></a>
-<a class="home-work-item" href="projects.html#portfolio-website"><span class="home-work-index">04 / WEB DEVELOPMENT</span><span class="home-work-copy"><b>Portfolio Website</b><small>The website you’re looking at: built to bring my projects together and make them easy to explore.</small><span class="chips"><i>HTML</i><i>CSS</i><i>JavaScript</i></span></span><span class="home-link-arrow">↗</span></a>
+<a class="home-work-item" href="nexa-machine.html"><span class="home-work-index">01 / C++20 · VM & KERNEL</span><span class="home-work-copy"><b>Nexa Machine</b><small>A virtual computer with its own instruction set, processes and memory management—built to explore how an operating system fits together.</small><span class="chips"><i>C++20</i><i>CMake</i><i>Qt6</i><i>Android / iOS</i></span></span><span class="home-link-arrow">↗</span></a>
+<a class="home-work-item" href="storyspace.html"><span class="home-work-index">02 / FULL-STACK APPLICATION</span><span class="home-work-copy"><b>StorySpace</b><small>A discovery app built around personal taste, with tailored feeds, saved titles and playback progress.</small><span class="chips"><i>JavaScript</i><i>Java 17</i><i>Spring Boot</i><i>PostgreSQL</i></span></span><span class="home-link-arrow">↗</span></a>
+<a class="home-work-item" href="mac-os.html"><span class="home-work-index">03 / LINUX DESKTOP</span><span class="home-work-copy"><b>MAC OS</b><small>An attempt to give a Linux desktop its own visual language, built on Debian and GNOME.</small><span class="chips"><i>Debian</i><i>GNOME</i><i>GTK4</i><i>libadwaita</i></span></span><span class="home-link-arrow">↗</span></a>
 </div>
 </section>
-<section class="home-explore wrap" id="explore"><div class="home-explore-heading"><span>MORE ABOUT ME</span><p>A little context about me and how I work.</p></div><div class="home-link-list">
-<a href="about.html"><span class="home-link-number">01</span><span class="home-link-main"><b>About</b><small>What I enjoy building and why.</small></span><span class="home-link-arrow">↗</span></a>
-<a href="journey.html"><span class="home-link-number">02</span><span class="home-link-main"><b>Journey</b><small>What’s working, what I’m improving and what comes next.</small></span><span class="home-link-arrow">↗</span></a>
+<section class="home-explore wrap" id="explore"><div class="home-explore-heading"><span>MORE ABOUT ME</span><p>The person behind the projects.</p></div><div class="home-link-list">
+<a href="about.html"><span class="home-link-number">01</span><span class="home-link-main"><b>About</b><small>The ideas that keep me curious.</small></span><span class="home-link-arrow">↗</span></a>
+<a href="journey.html"><span class="home-link-number">02</span><span class="home-link-main"><b>Journey</b><small>An honest look at progress and what still needs work.</small></span><span class="home-link-arrow">↗</span></a>
 
 
 </div></section>
-<section class="home-contact-strip"><div class="wrap"><span>HAVE A QUESTION OR AN IDEA TO SHARE?</span><a href="contact.html">Get in touch <b>↗</b></a></div></section>
+<section class="home-contact-strip"><div class="wrap"><span>WANT TO TALK ABOUT A PROJECT?</span><a href="contact.html">Say hello <b>↗</b></a></div></section>
 </main>
 
   <footer class="footer">
