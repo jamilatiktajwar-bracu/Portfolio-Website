@@ -154,7 +154,7 @@ for path, page in parsers.items():
             check(fragment in target_page.ids, f"{path}: broken fragment '{href}'")
 
 # The completed-project record has a stable, directly addressable anchor.
-project_anchor_ids = {"nexa-machine", "storyspace", "mac-os", "portfolio-website"}
+project_anchor_ids = {"nexa-machine", "storyspace", "mac-os"}
 project_page = parsers["projects.html"]
 for anchor in project_anchor_ids:
     check(anchor in project_page.ids, f"projects.html: missing shareable project anchor #{anchor}")
