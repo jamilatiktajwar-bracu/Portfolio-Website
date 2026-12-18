@@ -267,6 +267,17 @@ try:
 except Exception as exc:
     errors.append(f"script.js: could not read script: {exc}")
 
+home_html = (ROOT / "index.html").read_text(encoding="utf-8")
+check("home-work-question" in home_html, "index.html: featured projects must explain the question behind each build")
+check('href="focus.html"' in home_html, "index.html: Focus page must be discoverable from the homepage")
+check('href="notebook.html"' in home_html, "index.html: Notebook page must be discoverable from the homepage")
+check("focus.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Focus page is missing from quick navigation")
+check("notebook.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Notebook page is missing from quick navigation")
+for path in ALL_PAGES:
+    page_text = (ROOT / path).read_text(encoding="utf-8")
+    check("style.css?v=20261218-1" in page_text, f"{path}: shared stylesheet cache version is stale")
+    check("script.js?v=20261218-1" in page_text, f"{path}: shared script cache version is stale")
+
 robots_path = ROOT / "robots.txt"
 check(robots_path.is_file() and "sitemap.xml" in robots_path.read_text(encoding="utf-8"), "robots.txt: missing sitemap declaration")
 
