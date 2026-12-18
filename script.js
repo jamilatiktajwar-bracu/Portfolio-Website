@@ -197,10 +197,10 @@
  // About-page workflow tabs with arrow-key support.
  const workflowTabs=$$('.workflow-step'),workflowPanel=$('#workflowPanel');
  const workflowContent={
-  question:{title:'Ask a better question.',text:'Every meaningful build starts by understanding the problem. Define what matters, who it helps and what a useful outcome could look like.',note:'Clarity before complexity.',symbol:'?',kicker:'THE FIRST PRINCIPLE / 01'},
-  explore:{title:'Understand the system.',text:'Break the challenge into smaller pieces. Research the fundamentals, compare possible approaches and identify what you still need to learn.',note:'Curiosity creates direction.',symbol:'⌕',kicker:'THE DISCOVERY / 02'},
-  prototype:{title:'Make an idea tangible.',text:'Build the smallest useful experiment. Test assumptions early, observe what happens and let evidence guide the next step.',note:'Small experiments teach quickly.',symbol:'↗',kicker:'THE FIRST BUILD / 03'},
-  refine:{title:'Learn, improve, repeat.',text:'Review the result, find weak points and make thoughtful improvements. Good engineering is an ongoing cycle, not a one-time event.',note:'Progress is built through iteration.',symbol:'∞',kicker:'THE ITERATION / 04'}
+  question:{title:'Write the question down.',text:'Nexa began with a tiny virtual CPU. StorySpace began with a discovery problem. MAC began with a desktop layout. Naming the question keeps the first build focused.',note:'One clear question is a useful scope.',symbol:'?',kicker:'THE FIRST PRINCIPLE / 01'},
+  explore:{title:'Separate the moving parts.',text:'Map the pieces before connecting them: CPU, kernel and memory in Nexa; preferences, catalogue and library in StorySpace; GNOME shell and desktop tools in MAC.',note:'Clear boundaries make systems easier to reason about.',symbol:'⌕',kicker:'THE DISCOVERY / 02'},
+  prototype:{title:'Build one complete path.',text:'Get one useful journey working end to end before adding more features: run a guest program, save a title, or open and use a desktop tool.',note:'A complete path reveals missing pieces.',symbol:'↗',kicker:'THE FIRST BUILD / 03'},
+  refine:{title:'Check the edges, not just the demo.',text:'Test failure cases, permissions, recovery and the target environment. Record what passed and what remains unverified instead of calling every build finished.',note:'Evidence matters more than a polished demo.',symbol:'∞',kicker:'THE ITERATION / 04'}
  };
  const updateWorkflow=tab=>{
   const item=workflowContent[tab?.dataset.step];if(!item)return;
@@ -245,8 +245,21 @@
 
  // Searchable command palette.
  const commandOverlay=$('#commandOverlay'),commandInput=$('#commandInput');
- const commandItems=$$('.command-item',commandOverlay||document),commandTheme=$('#commandTheme');
  const commandResults=$('.command-results',commandOverlay||document);
+ const additionalPages=[
+  {href:'focus.html',name:'Focus',detail:'Tools, current practice and subjects to explore',keywords:'focus technologies learning interests'},
+  {href:'notebook.html',name:'Notebook',detail:'Engineering decisions and project trade-offs',keywords:'notebook notes architecture decisions tradeoffs'}
+ ];
+ if(commandResults){
+  additionalPages.forEach((page,index)=>{
+   if(Array.from(commandResults.querySelectorAll('a.command-item')).some(item=>item.getAttribute('href')===page.href))return;
+   const item=document.createElement('a');item.className='command-item';item.href=page.href;item.dataset.command=page.keywords;
+   item.innerHTML='<span class="command-item-icon">'+(index===0?'⌘':'▤')+'</span><span><b>'+page.name+'</b><small>'+page.detail+'</small></span><kbd>'+String(8+index).padStart(2,'0')+'</kbd>';
+   if(page.href===currentPage)item.setAttribute('aria-current','page');
+   const themeItem=$('#commandTheme',commandResults);commandResults.insertBefore(item,themeItem||null);
+  });
+ }
+ const commandItems=$('.command-item',commandOverlay||document),commandTheme=$('#commandTheme');
  let commandReturnFocus=null,commandIndex=0;
  const commandAnnouncement=document.createElement('p');
  commandAnnouncement.className='visually-hidden';commandAnnouncement.setAttribute('aria-live','polite');commandAnnouncement.setAttribute('aria-atomic','true');
