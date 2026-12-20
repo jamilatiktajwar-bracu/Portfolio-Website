@@ -280,7 +280,7 @@ check("focus.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.
 check("notebook.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Notebook page is missing from quick navigation")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
-    check("style.css?v=20261218-2" in page_text, f"{path}: shared stylesheet cache version is stale")
+    check("style.css?v=20261220-1" in page_text, f"{path}: shared stylesheet cache version is stale")
     check("script.js?v=20261218-1" in page_text, f"{path}: shared script cache version is stale")
 
 robots_path = ROOT / "robots.txt"
