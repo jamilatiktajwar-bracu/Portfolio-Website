@@ -1,0 +1,174 @@
+/* Signature refinement — editorial contrast, intentional spacing and polished states. */
+.home-page{overflow-x:clip}
+.home-page .showcase{
+  gap:clamp(34px,6vw,88px);
+  padding-top:clamp(76px,9vw,116px);
+  padding-bottom:clamp(28px,4vw,46px);
+}
+.home-page .showcase-copy{max-width:610px}
+.home-page .showcase-eyebrow{
+  width:max-content;max-width:100%;padding:9px 13px;
+  border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));
+  border-radius:999px;background:color-mix(in srgb,var(--surface) 64%,transparent);
+  font-size:9px;letter-spacing:.16em;
+}
+.home-page .showcase-eyebrow span{flex:0 0 7px;width:7px;height:7px}
+.home-page .showcase-intro{margin-top:clamp(25px,3vw,38px);font-size:clamp(18px,2vw,23px)}
+.home-page .showcase h1{
+  margin-top:12px;margin-bottom:25px;
+  font-size:clamp(68px,8.4vw,116px);line-height:.88;
+  letter-spacing:-.09em;text-wrap:balance;
+}
+.home-page .showcase h1 span{
+  background:linear-gradient(105deg,#a4f0ce 0%,#9bcaf8 56%,#c3b3f6 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 12px 26px color-mix(in srgb,var(--accent) 15%,transparent));
+}
+.home-page .showcase-description{max-width:430px;line-height:1.85}
+.home-page .showcase-focus{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  width:max-content;max-width:100%;margin-top:22px;
+  padding:10px 13px;border:1px solid var(--line);
+  border-radius:10px;background:color-mix(in srgb,var(--surface) 75%,transparent);
+  color:var(--muted);font-size:10px;
+}
+.home-page .showcase-focus-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.home-page .showcase-focus-label{color:var(--subtle);font:8px var(--mono);letter-spacing:.12em}
+.home-page .showcase-focus i{width:3px;height:3px;border-radius:50%;background:var(--subtle)}
+.home-page .showcase-actions{margin-top:27px;margin-bottom:30px;gap:12px}
+.home-page .showcase-actions a{min-height:49px;padding:0 19px;border-radius:9px;font-size:11px}
+.home-page .showcase-primary{background:linear-gradient(110deg,#a5edce,#a8d3f5);box-shadow:0 10px 26px #83daba24}
+.home-page .showcase-secondary{border-color:var(--line-strong);background:color-mix(in srgb,var(--surface) 44%,transparent)}
+.home-page .showcase-meta{gap:9px 18px;font-size:8px;letter-spacing:.13em}
+.home-page .showcase-art{
+  min-height:clamp(480px,43vw,570px);padding:clamp(18px,2.1vw,26px);
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 48% 28%,rgba(126,226,194,.23),transparent 37%),
+    radial-gradient(ellipse at 86% 78%,rgba(164,151,255,.17),transparent 34%),
+    linear-gradient(145deg,#183740 0%,#142833 55%,#111a29 100%);
+  box-shadow:0 32px 90px #0004,0 0 0 1px #c5f6e31a,inset 0 1px #ffffff24;
+}
+.home-page .showcase-art:after{
+  content:"";position:absolute;inset:10px;z-index:1;pointer-events:none;
+  border:1px solid #d6fff011;border-radius:18px;
+}
+.home-page .showcase-art-top{z-index:2;font-size:8px;letter-spacing:.19em}
+.home-page .showcase-orbit{top:34%;width:60%;border-color:#a3efd044}
+.home-page .showcase-orbit.orbit-b{width:78%;border-color:#b8b1ff38}
+.home-page .showcase-monogram{
+  z-index:2;margin-block:12px 27px;
+  font-size:clamp(140px,17vw,220px);letter-spacing:-.14em;
+  background:linear-gradient(180deg,#f3fff9 8%,#b5f0d8 58%,#a8c9f1);
+  color:transparent;-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 18px 30px #0007) drop-shadow(0 0 26px #8de9c533);
+}
+.home-page .showcase-projects{
+  z-index:3;width:min(100%,420px);align-self:center;gap:7px;
+  padding:7px;border:1px solid #c1f3dc26;border-radius:15px;
+  background:#09171edb;box-shadow:0 22px 58px #0005,inset 0 1px #ffffff17;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.home-page .showcase-projects a{
+  min-height:64px;padding:11px 13px;border:1px solid transparent;
+  border-radius:10px;background:#ffffff06;
+}
+.home-page .showcase-projects a:hover{border-color:#a7ebd13b;background:#a7ebd112}
+.home-page .showcase-projects a b{font-size:12px}
+.home-page .showcase-projects a small{font-size:10px}
+.home-page .showcase-num{width:29px;height:29px;display:grid;place-items:center;border:1px solid #a7ebd12b;border-radius:8px;background:#a7ebd10d;font-size:9px}
+.home-page .showcase-bottom{margin-top:16px;padding-top:16px;font-size:8px;letter-spacing:.16em}
+.home-page .home-work{padding-top:clamp(72px,9vw,112px)}
+.home-page .home-explore-heading{align-items:end;margin-bottom:30px}
+.home-page .home-explore-heading h2{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.075em}
+.home-page .home-explore-heading p{max-width:340px;line-height:1.8}
+.home-page .home-work-list{gap:clamp(13px,1.7vw,21px)}
+.home-page .home-work-item{
+  min-height:500px;padding:clamp(16px,1.8vw,22px);
+  border-radius:20px;background:
+    linear-gradient(150deg,color-mix(in srgb,var(--surface-raised) 72%,transparent),var(--surface));
+  box-shadow:0 18px 48px #00000014,inset 0 1px #ffffff0d;
+}
+.home-page .home-work-index{gap:8px}
+.home-page .home-project-status{font-size:7px;letter-spacing:.1em}
+.home-page .home-project-visual{min-height:210px;border-radius:14px;overflow:hidden}
+.home-page .home-work-copy{padding-top:20px}
+.home-page .home-work-copy>b{font-size:clamp(25px,2.7vw,34px)}
+.home-page .home-work-copy>small{font-size:12px;line-height:1.85}
+.home-page .home-work-copy .chips{display:flex;flex-wrap:wrap;gap:6px}
+.home-page .home-work-copy .chips i{padding:5px 8px;border-radius:6px;font-size:8px}
+.home-page .home-card-bottom{padding-top:14px;font-size:8px;letter-spacing:.14em}
+.home-page .mindset-section,.home-page .interest-section{padding-top:clamp(76px,9vw,116px)}
+.home-page .mindset-card{border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface-raised) 72%,transparent),var(--surface))}
+.home-page .mindset-symbol{filter:drop-shadow(0 8px 16px #0002)}
+.home-page .interest-item{transition:padding .25s ease,background .25s ease}
+.home-page .interest-item:hover{background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.home-page .interest-arrow{transition:transform .25s ease,color .25s ease}
+.home-page .interest-item:hover .interest-arrow{transform:translate(3px,-3px);color:var(--accent)}
+.home-page .home-link-list>a{padding-inline:16px;transition:transform .25s,border-color .25s,background .25s}
+.home-page .home-link-list>a:hover{transform:translateY(-3px)}
+.home-page .home-contact-strip{position:relative;isolation:isolate}
+.home-page .home-contact-strip:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 78% 50%,color-mix(in srgb,#b6adf4 12%,transparent),transparent 35rem),
+             radial-gradient(ellipse at 10% 50%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 30rem);
+}
+.home-page .home-contact-link{box-shadow:0 12px 32px color-mix(in srgb,var(--accent) 15%,transparent)}
+.home-page .footer{border-top:1px solid var(--line)}
+@media(min-width:901px){
+  .home-page .showcase{grid-template-columns:minmax(0,1fr) minmax(390px,.96fr)}
+  .home-page .showcase-copy{padding-block:10px}
+}
+@media(max-width:900px){
+  .home-page .showcase{grid-template-columns:1fr;gap:30px;padding-top:58px}
+  .home-page .showcase-copy{max-width:720px}
+  .home-page .showcase-art{width:100%;max-width:650px;justify-self:center;min-height:470px}
+  .home-page .home-work-item{min-height:0}
+  .home-page .home-project-visual{min-height:210px}
+}
+@media(max-width:600px){
+  .home-page .showcase{padding-top:40px;gap:23px}
+  .home-page .showcase h1{font-size:clamp(62px,15vw,88px)}
+  .home-page .showcase-description{font-size:15px}
+  .home-page .showcase-focus{gap:7px;padding:9px 10px;font-size:9px}
+  .home-page .showcase-actions{gap:9px}
+  .home-page .showcase-actions a{min-height:46px;padding-inline:14px}
+  .home-page .showcase-art{min-height:395px;padding:15px;border-radius:20px;transform:none}
+  .home-page .showcase-art:after{inset:6px;border-radius:15px}
+  .home-page .showcase-monogram{font-size:clamp(130px,38vw,175px)}
+  .home-page .showcase-projects{width:100%;padding:5px}
+  .home-page .showcase-projects a{min-height:56px;padding:9px}
+  .home-page .showcase-bottom{font-size:7px}
+  .home-page .home-explore-heading{align-items:flex-start;flex-direction:column;gap:9px}
+  .home-page .home-explore-heading h2{font-size:42px}
+  .home-page .home-work-item{padding:15px;border-radius:17px}
+  .home-page .home-project-visual{min-height:185px}
+  .home-page .home-work-copy>small{font-size:12px}
+  .home-page .mindset-card{min-height:0;padding:21px}
+  .home-page .interest-item{min-height:96px;padding-inline:3px}
+  .home-page .home-link-list>a{min-height:105px;padding-inline:9px;grid-template-columns:30px minmax(0,1fr) 25px;gap:9px}
+  .home-page .home-contact-strip .wrap{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .showcase-eyebrow span{animation:none!important}
+  .home-page .showcase-art,.home-page .showcase-art:hover,.home-page .home-work-item,
+  .home-page .home-project-visual,.home-page .mindset-card,.home-page .interest-item,
+  .home-page .interest-arrow,.home-page .home-link-list>a,.home-page .home-contact-link{transition:none!important;transform:none!important}
+  .home-page .showcase-primary:after{display:none}
+}
+html[data-theme="light"] .home-page .showcase-art{
+  background:radial-gradient(ellipse at 48% 28%,rgba(120,196,165,.28),transparent 37%),
+    radial-gradient(ellipse at 86% 78%,rgba(160,151,220,.18),transparent 34%),
+    linear-gradient(145deg,#e1f0e8 0%,#e1edf0 55%,#ebe8f3 100%);
+  border-color:#7cae972f;box-shadow:0 28px 70px #426b531c,0 0 0 1px #426b530c,inset 0 1px #ffffff;
+}
+html[data-theme="light"] .home-page .showcase-art-top{color:#527265}
+html[data-theme="light"] .home-page .showcase-orbit{border-color:#438b6b48}
+html[data-theme="light"] .home-page .showcase-monogram{
+  background:linear-gradient(180deg,#285441 8%,#438567 58%,#637eaa);
+  color:transparent;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 12px 20px #527b6325);
+}
+html[data-theme="light"] .home-page .showcase-projects{background:#f8fcf9ed;border-color:#4b8a6828;box-shadow:0 18px 45px #426b531c,inset 0 1px white}
+html[data-theme="light"] .home-page .showcase-projects a{background:#43856708;color:#20382d}
+html[data-theme="light"] .home-page .showcase-projects a small{color:#62776b}
+html[data-theme="light"] .home-page .showcase-num{color:#397456;background:#4385670c;border-color:#43856726}
