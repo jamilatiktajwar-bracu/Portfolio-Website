@@ -1,0 +1,25 @@
+/* A new editorial chapter: the ideas and disciplines behind the work. */
+.interest-section{position:relative;display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);gap:clamp(35px,7vw,100px);align-items:start;overflow:hidden;padding-top:clamp(72px,9vw,122px);padding-bottom:clamp(82px,10vw,136px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.interest-intro{position:relative;z-index:1}
+.interest-overline{color:var(--accent);font:8px var(--mono);letter-spacing:.16em}
+.interest-intro h2{margin:22px 0 17px;font:600 clamp(38px,5vw,62px)/.99 var(--display);letter-spacing:-.075em}
+.interest-intro h2 em{font-style:normal;background:linear-gradient(105deg,var(--accent),var(--cool));color:transparent;background-clip:text;-webkit-background-clip:text}
+.interest-intro>p{max-width:340px;color:var(--muted);font-size:13px;line-height:1.9}
+.interest-link{display:inline-flex;align-items:center;gap:15px;margin-top:18px;color:var(--accent);font:9px var(--mono);letter-spacing:.04em}
+.interest-link span,.interest-arrow{transition:transform .2s}
+.interest-link:hover span{transform:translate(3px,-3px)}
+.interest-list{position:relative;z-index:1;display:grid;border-top:1px solid var(--line)}
+.interest-item{display:grid;grid-template-columns:30px 44px minmax(0,1fr) 20px;align-items:center;gap:16px;min-height:100px;padding:17px 8px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.interest-item:hover{padding-inline:15px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.interest-number{align-self:start;padding-top:4px;color:var(--subtle);font:8px var(--mono)}
+.interest-icon{display:grid;width:42px;height:42px;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--accent);font-size:18px}
+.interest-copy{display:grid;gap:4px}
+.interest-copy b{font:600 16px var(--display);letter-spacing:-.035em}
+.interest-copy small{color:var(--muted);font-size:11px;line-height:1.7}
+.interest-arrow{color:var(--accent);font-size:15px}
+.interest-item:hover .interest-arrow{transform:translate(3px,-3px)}
+.interest-watermark{position:absolute;right:-16px;bottom:-52px;color:color-mix(in srgb,var(--text) 3.5%,transparent);font:700 clamp(80px,14vw,180px)/.76 var(--display);letter-spacing:-.1em;pointer-events:none;user-select:none}
+.interest-watermark span{color:color-mix(in srgb,var(--accent) 18%,transparent)}
+@media(max-width:820px){.interest-section{grid-template-columns:1fr;gap:34px}.interest-intro>p{max-width:520px}.interest-watermark{right:-5px;bottom:-28px;font-size:clamp(75px,16vw,130px)}}
+@media(max-width:520px){.interest-section{padding-block:65px 76px}.interest-item{grid-template-columns:22px 38px minmax(0,1fr) 14px;gap:10px;min-height:91px;padding:13px 2px}.interest-icon{width:36px;height:36px;border-radius:10px}.interest-copy b{font-size:14px}.interest-copy small{font-size:10px}.interest-item:hover{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){.interest-item,.interest-link span,.interest-arrow{transition:none}}
