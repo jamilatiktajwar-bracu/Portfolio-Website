@@ -21,7 +21,7 @@
 .home-page .showcase-copy>.showcase-actions{animation-delay:.31s}
 .home-page .showcase-copy>.showcase-meta{animation-delay:.37s}
 .home-page .showcase-art{
-  animation:observatory-float-in .95s cubic-bezier(.2,.7,.2,1) both;
+  animation:observatory-art-reveal .95s cubic-bezier(.2,.7,.2,1) both;
   background-size:cover;
 }
 .home-page .showcase-art:before{
@@ -116,7 +116,7 @@
   to{rotate:360deg}
 }
 @media(max-width:900px){
-  .home-page .showcase-art{animation:observatory-mobile-in .85s ease both}
+  .home-page .showcase-art{animation:observatory-art-reveal .85s ease both}
 }
 @keyframes observatory-mobile-in{
   from{opacity:0;transform:translateY(14px)}
