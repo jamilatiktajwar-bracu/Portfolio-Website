@@ -891,3 +891,38 @@
 .home-page .home-work-item { border-radius:22px; }
 @media(max-width:900px){.home-page .home-hero h1{font-size:clamp(58px,9vw,88px)}}
 @media(max-width:600px){.home-page .home-hero h1{font-size:clamp(43px,10.5vw,62px)}.home-page .home-description{font-size:14px}.home-page .home-art{border-radius:22px}}
+
+
+/* Compact project status labels on the homepage cards. */
+.home-work-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px 12px;
+}
+.home-work-index-main {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+.home-project-status {
+  display: inline-flex;
+  min-height: 23px;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--project-accent, var(--accent)) 32%, var(--line));
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--project-accent, var(--accent)) 7%, transparent);
+  color: var(--project-accent, var(--subtle));
+  font: 6px/1.2 var(--mono);
+  letter-spacing: .6px;
+  text-align: right;
+}
+.home-work-item:first-child .home-work-index { grid-area: meta; }
+@media (max-width: 600px) {
+  .home-work-index { gap: 7px; }
+  .home-work-index-main { gap: 7px; font-size: 6px; }
+  .home-project-status { font-size: 5px; letter-spacing: .3px; }
+}
