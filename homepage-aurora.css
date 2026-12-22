@@ -347,3 +347,87 @@
   .home-page .interest-item,.home-page .home-link-list>a,.home-page .home-contact-link{transition:none!important}
   .home-page .home-work-item:hover,.home-page .mindset-card:hover,.home-page .home-link-list>a:hover{transform:none}
 }
+
+
+/* Final composition pass — calmer rhythm, sharper focus and resilient small screens. */
+.home-page .showcase-copy{max-width:620px}
+.home-page .showcase h1{max-width:8.5ch;text-wrap:pretty}
+.home-page .showcase-description{max-width:42ch}
+.home-page .showcase-meta{display:flex;flex-wrap:wrap;gap:10px 22px}
+.home-page .showcase-art{isolation:isolate}
+.home-page .showcase-art-grid{pointer-events:none}
+.home-page .showcase-projects a:focus-visible,
+.home-page .home-work-item:focus-visible,
+.home-page .interest-item:focus-visible,
+.home-page .home-link-list>a:focus-visible{outline-offset:5px}
+.home-page .home-work-item{display:flex;flex-direction:column}
+.home-page .home-work-copy{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.home-page .home-work-copy>b{margin:0}
+.home-page .home-work-copy>small{max-width:48ch}
+.home-page .home-work-copy .chips{display:flex;flex-wrap:wrap;gap:7px}
+.home-page .home-card-bottom{margin-top:auto}
+.home-page .mindset-card{display:flex;flex-direction:column}
+.home-page .mindset-card p{max-width:38ch}
+.home-page .mindset-foot{margin-top:auto;padding-top:22px}
+.home-page .interest-copy small{max-width:48ch}
+.home-page .home-contact-strip .wrap{position:relative;z-index:1}
+.home-page a{ -webkit-tap-highlight-color:transparent }
+@media(min-width:901px){
+  .home-page .showcase{grid-template-columns:minmax(0,1.02fr) minmax(390px,.98fr);column-gap:clamp(38px,6vw,88px)}
+  .home-page .showcase-art{min-height:clamp(520px,43vw,610px)}
+  .home-page .home-work-item{min-height:535px}
+}
+@media(max-width:900px){
+  .home-page .showcase{grid-template-columns:1fr;gap:34px}
+  .home-page .showcase-copy{max-width:720px}
+  .home-page .showcase-art{width:100%;max-width:620px;justify-self:center}
+  .home-page .home-work-item{min-height:0}
+}
+@media(max-width:600px){
+  .home-page .showcase h1{max-width:none;letter-spacing:-.085em}
+  .home-page .showcase-meta{font-size:7px;gap:8px 14px}
+  .home-page .showcase-art{min-height:400px;padding:18px}
+  .home-page .showcase-projects a{min-height:58px}
+  .home-page .home-work-copy{gap:9px}
+  .home-page .home-work-copy>small{min-height:0}
+  .home-page .home-card-bottom{padding-top:14px}
+  .home-page .home-work-more{align-items:flex-start;flex-direction:column;gap:9px}
+  .home-page .mindset-foot{font-size:8px}
+  .home-page .interest-item{gap:10px}
+  .home-page .interest-copy small{font-size:11px}
+  .home-page .home-contact-strip .wrap{gap:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .showcase-copy>*,
+  .home-page .showcase-art,
+  .home-page .showcase-orbit,
+  .home-page .home-work-item,
+  .home-page .home-work-item .home-project-visual,
+  .home-page .mindset-card,
+  .home-page .interest-item,
+  .home-page .home-contact-link{animation:none!important;transition:none!important}
+  .home-page .showcase-projects a:after{display:none}
+}
+html[data-theme="light"] .home-page .showcase-art{
+  background:
+    radial-gradient(ellipse at 50% 28%,rgba(90,173,148,.23),transparent 39%),
+    radial-gradient(ellipse at 88% 76%,rgba(133,127,207,.16),transparent 36%),
+    linear-gradient(145deg,#dcece5 0%,#dce8ed 53%,#e5e3f0 100%);
+  border-color:rgba(51,112,87,.25);
+  box-shadow:0 35px 85px rgba(37,72,55,.13),0 0 0 7px rgba(44,94,68,.045),inset 0 1px rgba(255,255,255,.85);
+}
+html[data-theme="light"] .home-page .showcase-art-top{color:#496c60}
+html[data-theme="light"] .home-page .showcase-orbit{border-color:rgba(57,119,91,.32)}
+html[data-theme="light"] .home-page .showcase-monogram{
+  background:linear-gradient(180deg,#284e40 10%,#397b63 58%,#557d9e);
+  color:transparent;-webkit-background-clip:text;background-clip:text;
+  text-shadow:none;
+}
+html[data-theme="light"] .home-page .showcase-projects{
+  background:rgba(247,251,248,.88);
+  border-color:rgba(54,111,83,.2);
+  box-shadow:0 20px 55px rgba(38,75,54,.13),inset 0 1px white;
+}
+html[data-theme="light"] .home-page .showcase-projects a small{color:#62776b}
+html[data-theme="light"] .home-page .showcase-num{color:#2e7353;background:rgba(67,145,103,.08);border-color:rgba(67,145,103,.18)}
+html[data-theme="light"] .home-page .home-contact-link{color:#10231e}
