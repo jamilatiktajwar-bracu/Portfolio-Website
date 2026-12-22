@@ -1,0 +1,167 @@
+/* Observatory edition — precise details, cinematic light and calmer hierarchy. */
+.home-page{
+  --obs-mint:#a9f0d1;
+  --obs-blue:#9bc9f4;
+  --obs-violet:#c0b4ff;
+  --obs-rule:color-mix(in srgb,var(--line) 70%,transparent);
+}
+.home-page .showcase{
+  min-height:min(820px,calc(100svh - 76px));
+  align-content:center;
+  padding-block:clamp(74px,9vw,120px) 48px;
+}
+.home-page .showcase-copy{position:relative}
+.home-page .showcase-copy:before{
+  content:"";
+  position:absolute;z-index:-1;left:-18%;top:2%;
+  width:95%;height:75%;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(139,231,202,.12),rgba(140,172,245,.045) 45%,transparent 72%);
+  filter:blur(28px);
+}
+.home-page .showcase-eyebrow{
+  padding:9px 13px;border-radius:999px;
+  border:1px solid rgba(169,240,209,.2);
+  background:linear-gradient(120deg,rgba(169,240,209,.08),rgba(155,201,244,.035));
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.08);
+}
+.home-page .showcase-intro{margin-top:35px}
+.home-page .showcase h1{
+  font-size:clamp(76px,9vw,126px);
+  line-height:.9;letter-spacing:-.09em;
+}
+.home-page .showcase h1 span{
+  background:linear-gradient(105deg,var(--obs-mint),var(--obs-blue) 52%,var(--obs-violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.home-page .showcase-description{max-width:455px;line-height:1.85}
+.home-page .showcase-focus{
+  display:inline-flex;gap:12px;padding:10px 13px;
+  border:1px solid var(--obs-rule);border-radius:10px;
+  background:color-mix(in srgb,var(--surface) 68%,transparent);
+  backdrop-filter:blur(12px);
+}
+.home-page .showcase-focus-label{font:9px "DM Mono",monospace;letter-spacing:.14em}
+.home-page .showcase-actions{margin-top:31px}
+.home-page .showcase-primary{
+  border-radius:9px;padding:15px 19px;
+  background:linear-gradient(115deg,#b6f2d8,#9fd5ed);
+  color:#10231e;border:1px solid rgba(234,255,245,.55);
+}
+.home-page .showcase-secondary{border-radius:9px}
+.home-page .showcase-art{
+  min-height:clamp(490px,43vw,590px);
+  border-radius:28px;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(144,224,207,.17),transparent 43%),
+    radial-gradient(ellipse at 85% 75%,rgba(167,151,255,.12),transparent 38%),
+    linear-gradient(145deg,#172c35,#101a27 76%);
+  border-color:rgba(169,240,209,.28);
+  box-shadow:0 42px 100px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.035),inset 0 1px rgba(255,255,255,.14);
+}
+.home-page .showcase-art:after{
+  content:"";position:absolute;inset:12px;border:1px solid rgba(202,245,228,.09);
+  border-radius:19px;pointer-events:none;
+}
+.home-page .showcase-art-top{font-size:9px;letter-spacing:.2em}
+.home-page .showcase-orbit{
+  border-color:rgba(169,240,209,.28);
+  box-shadow:0 0 42px rgba(169,240,209,.09),inset 0 0 25px rgba(169,240,209,.04);
+}
+.home-page .showcase-monogram{
+  font-size:clamp(155px,19vw,245px);
+  color:#e3fff4;
+  text-shadow:0 20px 65px rgba(0,0,0,.4),0 0 55px rgba(169,240,209,.2);
+}
+.home-page .showcase-monogram span{color:#b9b0ff}
+.home-page .showcase-projects{
+  width:min(100%,390px);margin-inline:auto;
+  border-radius:16px;
+  background:rgba(8,18,24,.77);
+  border:1px solid rgba(194,242,224,.19);
+  box-shadow:0 25px 65px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.1);
+}
+.home-page .showcase-projects a{padding:16px 18px}
+.home-page .showcase-projects a:hover{background:rgba(169,240,209,.09)}
+.home-page .showcase-bottom{font-size:8px;letter-spacing:.16em}
+.home-page .home-work{
+  padding-top:clamp(64px,8vw,104px);
+}
+.home-page .home-explore-heading h2{
+  font-size:clamp(42px,5.4vw,70px);
+  line-height:.98;letter-spacing:-.075em;
+}
+.home-page .home-explore-heading p{max-width:340px;line-height:1.8}
+.home-page .home-work-item{
+  border:1px solid var(--obs-rule);
+  background:
+    radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--project-accent,var(--accent)) 8%,transparent),transparent 52%),
+    linear-gradient(145deg,color-mix(in srgb,var(--surface-raised) 96%,transparent),var(--surface));
+  box-shadow:0 18px 50px rgba(0,0,0,.1),inset 0 1px rgba(255,255,255,.07);
+}
+.home-page .home-work-item:hover{
+  border-color:color-mix(in srgb,var(--project-accent,var(--accent)) 42%,var(--line));
+}
+.home-page .home-work-index-main{font-size:9px;letter-spacing:.12em}
+.home-page .home-project-status{border-radius:999px;padding-inline:10px}
+.home-page .home-work-question{color:var(--accent);letter-spacing:.09em}
+.home-page .home-work-copy>b{font-size:clamp(27px,3.1vw,38px);letter-spacing:-.06em}
+.home-page .home-work-copy>small{font-size:13px;line-height:1.85}
+.home-page .home-work-copy .chips i{
+  border-radius:6px;padding:6px 9px;
+  font-size:9px;letter-spacing:.03em;
+}
+.home-page .home-card-bottom{
+  border-top:1px solid var(--obs-rule);
+  font-size:8px;letter-spacing:.16em;
+}
+.home-page .mindset-section,.home-page .interest-section,.home-page .home-explore{
+  padding-top:clamp(60px,7vw,92px);
+}
+.home-page .mindset-heading h2,.home-page .interest-intro h2{
+  font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-.07em;
+}
+.home-page .mindset-card{
+  border-radius:17px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--surface-raised) 94%,transparent),var(--surface));
+  box-shadow:0 18px 50px rgba(0,0,0,.08),inset 0 1px rgba(255,255,255,.08);
+}
+.home-page .mindset-card h3{font-size:21px;letter-spacing:-.045em}
+.home-page .mindset-card p{font-size:13px;line-height:1.85}
+.home-page .interest-item{
+  border-bottom:1px solid var(--obs-rule);
+  transition:background .25s ease,padding .25s ease;
+}
+.home-page .interest-item:hover{
+  background:color-mix(in srgb,var(--surface-raised) 55%,transparent);
+}
+.home-page .interest-icon{
+  border-radius:13px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 13%,var(--surface-raised)),var(--surface));
+}
+.home-page .home-contact-strip{
+  border-block:1px solid var(--obs-rule);
+  background:
+    radial-gradient(ellipse at 86% 50%,rgba(192,180,255,.12),transparent 35rem),
+    radial-gradient(ellipse at 10% 50%,rgba(169,240,209,.1),transparent 32rem),
+    var(--surface);
+}
+.home-page .home-contact-copy h2{font-size:clamp(34px,4.5vw,55px)}
+.home-page .home-contact-link{font-weight:600}
+@media(max-width:900px){
+  .home-page .showcase{min-height:0;padding-top:65px}
+  .home-page .showcase-art{min-height:470px}
+}
+@media(max-width:600px){
+  .home-page .showcase{padding-top:44px}
+  .home-page .showcase-intro{margin-top:25px}
+  .home-page .showcase h1{font-size:clamp(62px,15.5vw,92px)}
+  .home-page .showcase-focus{gap:8px;padding:9px}
+  .home-page .showcase-art{min-height:420px;border-radius:21px}
+  .home-page .showcase-projects{width:100%}
+  .home-page .showcase-projects a{padding:12px}
+  .home-page .home-explore-heading h2{font-size:42px}
+  .home-page .mindset-heading h2,.home-page .interest-intro h2{font-size:39px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .showcase-art,.home-page .home-work-item,.home-page .mindset-card,.home-page .interest-item{transition:none!important}
+}
