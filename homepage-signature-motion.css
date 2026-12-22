@@ -1,0 +1,54 @@
+/* SIGNATURE MOTION — subtle, purposeful movement that gives the homepage a living rhythm. */
+.home-page .showcase-copy>*{
+  animation:signature-rise .72s cubic-bezier(.2,.72,.2,1) both;
+}
+.home-page .showcase-copy>*:nth-child(1){animation-delay:.04s}
+.home-page .showcase-copy>*:nth-child(2){animation-delay:.10s}
+.home-page .showcase-copy>*:nth-child(3){animation-delay:.16s}
+.home-page .showcase-copy>*:nth-child(4){animation-delay:.23s}
+.home-page .showcase-copy>*:nth-child(5){animation-delay:.30s}
+.home-page .showcase-copy>*:nth-child(6){animation-delay:.37s}
+.home-page .showcase-art{
+  animation:signature-art-in 1.05s cubic-bezier(.16,.72,.22,1) .12s both;
+}
+.home-page .showcase-art-top{animation:signature-fade .8s ease .55s both}
+.home-page .showcase-projects a{animation:signature-rise .65s cubic-bezier(.2,.72,.2,1) both}
+.home-page .showcase-projects a:nth-child(1){animation-delay:.42s}
+.home-page .showcase-projects a:nth-child(2){animation-delay:.52s}
+.home-page .showcase-projects a:nth-child(3){animation-delay:.62s}
+.home-page .home-work-item{transition:transform .32s cubic-bezier(.2,.75,.25,1),border-color .32s,box-shadow .32s}
+.home-page .home-work-item:focus-visible,
+.home-page .interest-item:focus-visible,
+.home-page .home-link-list>a:focus-visible{
+  outline:2px solid var(--couture-mint);outline-offset:4px
+}
+.home-page .home-project-visual{position:relative}
+.home-page .home-project-visual:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.055) 48%,transparent 78%);
+  transform:translateX(-130%);transition:transform .85s cubic-bezier(.2,.7,.2,1)
+}
+.home-page .home-work-item:hover .home-project-visual:after{transform:translateX(130%)}
+.home-page .home-contact-link{transition:transform .25s ease,box-shadow .25s ease}
+.home-page .home-contact-link:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(126,218,190,.15)}
+.home-page .footer-top-link{transition:color .2s ease,transform .2s ease}
+.home-page .footer-top-link:hover{color:var(--couture-mint);transform:translateY(-2px)}
+@keyframes signature-rise{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes signature-art-in{
+  from{opacity:0;transform:translateY(18px) scale(.975);filter:blur(7px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes signature-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){
+  .home-page .showcase-copy>*{animation-duration:.55s}
+  .home-page .home-project-visual:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .showcase-copy>*,.home-page .showcase-art,.home-page .showcase-art-top,
+  .home-page .showcase-projects a{animation:none!important;opacity:1!important;filter:none!important}
+  .home-page .home-project-visual:after{display:none}
+  .home-page .home-contact-link,.home-page .footer-top-link{transition:none!important}
+}
