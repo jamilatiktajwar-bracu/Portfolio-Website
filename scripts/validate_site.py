@@ -269,7 +269,7 @@ except Exception as exc:
 
 home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 check("home-work-question" in home_html, "index.html: featured projects must explain the question behind each build")
-check("home-art-label" in home_html, "index.html: project constellation visual is missing")
+check("showcase-projects" in home_html or "home-art-label" in home_html, "index.html: hero project shortcuts are missing")
 check("home-card-bottom" in home_html, "index.html: project cards must have clear calls to action")
 check(home_html.count('class="home-work-item home-work-') == 3, "index.html: expected three featured project cards")
 for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html"):
