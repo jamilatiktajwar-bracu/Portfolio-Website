@@ -1,0 +1,69 @@
+/* 3D signature experience — homepage-only refinement */
+.home-page{
+  --signature-glow:color-mix(in srgb,var(--accent) 24%,transparent);
+  background:
+    radial-gradient(ellipse at 83% 12%,color-mix(in srgb,#8d79ff 12%,transparent),transparent 34rem),
+    radial-gradient(ellipse at 8% 48%,color-mix(in srgb,#58d9bd 8%,transparent),transparent 32rem),
+    var(--bg);
+}
+.home-page .showcase{position:relative;isolation:isolate;padding-top:clamp(54px,8vw,100px)}
+.home-page .showcase:before{
+  content:"";position:absolute;z-index:-1;inset:3% -7% 8%;
+  background:radial-gradient(ellipse at 68% 38%,var(--signature-glow),transparent 43%);
+  filter:blur(32px);pointer-events:none;
+}
+.home-page .showcase-eyebrow{border-color:color-mix(in srgb,var(--accent) 34%,var(--line));background:color-mix(in srgb,var(--surface) 75%,transparent);box-shadow:inset 0 1px #ffffff12,0 10px 30px #0002}
+.home-page .showcase h1{letter-spacing:-.085em;text-shadow:0 10px 48px #0003}
+.home-page .showcase h1 span{
+  background:linear-gradient(105deg,#a8f2d5 2%,#82c9ed 42%,#b6a4ff 82%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 25px #83c9ed20);
+}
+.home-page .showcase-art{
+  position:relative;overflow:hidden;isolation:isolate;
+  border:1px solid color-mix(in srgb,var(--accent) 36%,var(--line));
+  background:
+    radial-gradient(ellipse at 50% 42%,color-mix(in srgb,#8c7bff 14%,transparent),transparent 48%),
+    linear-gradient(145deg,color-mix(in srgb,var(--surface-raised) 96%,#182b38),var(--surface));
+  box-shadow:0 35px 90px #0005,0 0 65px color-mix(in srgb,var(--accent) 10%,transparent),inset 0 1px #ffffff28;
+}
+.home-page .showcase-art:before{
+  content:"";position:absolute;inset:-40%;z-index:0;pointer-events:none;
+  background:conic-gradient(from 30deg,transparent 0 22%,#8de7c50d 28%,transparent 37% 58%,#a99aff12 68%,transparent 76%);
+  animation:signature-aura 24s linear infinite;
+}
+.home-page .showcase-art-grid{opacity:.48;background-image:linear-gradient(#9de9d21b 1px,transparent 1px),linear-gradient(90deg,#9de9d21b 1px,transparent 1px);mask-image:radial-gradient(ellipse,#000 20%,transparent 72%)}
+.home-page .showcase-monogram{
+  color:color-mix(in srgb,var(--text) 88%,#a7f1d7);
+  text-shadow:0 15px 35px #0009,0 0 55px #8de7c54a;
+  -webkit-text-stroke:1px #ffffff16;
+}
+.home-page .showcase-monogram span{color:#a9a0ff}
+.home-page .showcase-orbit{border-color:#9be9d54d;box-shadow:0 0 30px #8de7c51b,inset 0 0 25px #8de7c512}
+.home-page .showcase-projects>a{
+  border-color:color-mix(in srgb,var(--accent) 20%,var(--line));
+  background:linear-gradient(110deg,color-mix(in srgb,var(--surface-raised) 96%,transparent),color-mix(in srgb,var(--surface) 91%,transparent));
+  backdrop-filter:blur(12px);box-shadow:0 16px 35px #0004,inset 0 1px #ffffff1c;
+}
+.home-page .showcase-projects>a:hover{border-color:color-mix(in srgb,var(--accent) 58%,var(--line));box-shadow:0 20px 42px #0005,0 0 25px #8de7c51c}
+.home-page .showcase-projects>a b{letter-spacing:-.025em}
+.home-page .showcase-actions .showcase-primary{background:linear-gradient(120deg,#a1efd0,#8ac8e9);color:#10221e;border:1px solid #c8ffe8;box-shadow:0 12px 32px #7bd7ad25,inset 0 1px #ffffffa8}
+.home-page .showcase-actions .showcase-secondary{border:1px solid var(--line-strong);background:color-mix(in srgb,var(--surface) 72%,transparent)}
+.home-page .home-work-item{border-color:color-mix(in srgb,var(--project-accent) 24%,var(--line));backdrop-filter:blur(12px)}
+.home-page .home-work-item:hover{box-shadow:0 30px 70px #0004,0 0 35px var(--project-glow),inset 0 1px #ffffff26}
+.home-page .home-project-visual{border-color:color-mix(in srgb,var(--project-accent) 42%,var(--line));box-shadow:0 20px 42px #0004,inset 0 1px #ffffff22}
+.home-page .mindset-card,.home-page .home-link-list>a{backdrop-filter:blur(10px);box-shadow:0 18px 40px #0002,inset 0 1px #ffffff10}
+.home-page .interest-item{transition:transform .25s,border-color .25s}
+.home-page .interest-item:hover{transform:translateX(5px)}
+.home-page .home-contact-strip{border-block:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));background:radial-gradient(ellipse at 82% 50%,#9b8cff18,transparent 42%),linear-gradient(100deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface))}
+@keyframes signature-aura{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ .home-page .showcase{padding-top:42px}
+ .home-page .showcase:before{inset:0}
+ .home-page .showcase h1{text-shadow:0 6px 24px #0002}
+ .home-page .interest-item:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page .showcase-art:before{animation:none}
+ .home-page .interest-item{transition:none}
+}
