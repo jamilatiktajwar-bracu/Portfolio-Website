@@ -878,3 +878,16 @@
 @media (prefers-reduced-motion: reduce) {
   .showcase-projects > a, .showcase-primary, .showcase-secondary, .showcase-bottom a { transition: none; }
 }
+
+/* Editorial landing refresh */
+.home-page .home-hero h1 { font-size:clamp(58px,6.7vw,98px); line-height:.98; letter-spacing:-.075em; font-weight:600; }
+.home-page .home-hero .gradient-text { background:linear-gradient(105deg,#64e3cb,#77bdfb 52%,#b4a1ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.home-page .home-description { font-size:16px; line-height:1.75; max-width:490px; }
+.home-page .home-actions .button-primary { border-radius:999px; box-shadow:0 8px 28px color-mix(in srgb,var(--accent) 18%,transparent); }
+.home-page .home-art { background:radial-gradient(ellipse at 50% 48%,rgba(79,119,239,.22),transparent 48%),linear-gradient(150deg,var(--surface-raised),var(--surface)); box-shadow:0 32px 90px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12); border-radius:32px; }
+.home-page .home-art-core { box-shadow:0 0 0 9px color-mix(in srgb,var(--accent) 5%,transparent),0 0 0 20px color-mix(in srgb,var(--accent) 3%,transparent),0 24px 80px rgba(0,0,0,.24); }
+.home-page .home-work-copy > small { font-size:14px; line-height:1.65; }
+.home-page .home-work-question { font-size:10px; }
+.home-page .home-work-item { border-radius:22px; }
+@media(max-width:900px){.home-page .home-hero h1{font-size:clamp(58px,9vw,88px)}}
+@media(max-width:600px){.home-page .home-hero h1{font-size:clamp(43px,10.5vw,62px)}.home-page .home-description{font-size:14px}.home-page .home-art{border-radius:22px}}
