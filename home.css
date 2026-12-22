@@ -439,6 +439,7 @@
   gap: 16px;
 }
 .home-work-item:first-child {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
