@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1216" id="themeColorMeta">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="A live engineering dashboard for Jamil Atik Tajwar: project progress, technology stack, repository health and recent public GitHub activity.">
+  <meta name="description" content="A live engineering dashboard for Jamil Atik Tajwar: project progress, technology stack, verified GitHub Actions results and recent public activity.">
   <meta name="author" content="Jamil Atik Tajwar">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
   <meta property="og:title" content="Engineering Dashboard — Jamil Atik Tajwar">
-  <meta property="og:description" content="Explore project progress, technologies and live public GitHub activity.">
+  <meta property="og:description" content="Explore project milestones, technologies, automated build status and public GitHub activity.">
   <meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/dashboard.html">
   <meta name="twitter:card" content="summary">
   <title>Engineering Dashboard — Jamil Atik Tajwar</title>
@@ -174,9 +174,32 @@
       </div>
     </section>
 
+
+    <section class="dashboard-section wrap" id="workflowHealth" aria-labelledby="workflowHealthTitle">
+      <div class="dashboard-section-heading">
+        <div><p class="eyebrow">05 / AUTOMATED VERIFICATION</p><h2 id="workflowHealthTitle">What the latest checks say.</h2></div>
+        <p>Latest main-branch runs are selected by workflow file, not by whichever unrelated repository action ran most recently.</p>
+      </div>
+      <div class="dashboard-check-groups">
+        <article class="dashboard-check-card">
+          <div class="dashboard-check-heading"><span>01 / NEXA MACHINE</span><a href="https://github.com/jamilatiktajwar-bracu/Nexa_Machine/actions" target="_blank" rel="noopener noreferrer">All workflows ↗</a></div>
+          <ul class="dashboard-check-list" data-check-list="Nexa_Machine"><li class="dashboard-check-placeholder">Loading workflow history…</li></ul>
+        </article>
+        <article class="dashboard-check-card">
+          <div class="dashboard-check-heading"><span>02 / STORYSPACE</span><a href="https://github.com/jamilatiktajwar-bracu/JAVA-OOPS/actions" target="_blank" rel="noopener noreferrer">All workflows ↗</a></div>
+          <ul class="dashboard-check-list" data-check-list="JAVA-OOPS"><li class="dashboard-check-placeholder">Loading workflow history…</li></ul>
+        </article>
+        <article class="dashboard-check-card">
+          <div class="dashboard-check-heading"><span>03 / MAC DESKTOP</span><a href="https://github.com/jamilatiktajwar-bracu/MAC/actions" target="_blank" rel="noopener noreferrer">All workflows ↗</a></div>
+          <ul class="dashboard-check-list" data-check-list="MAC"><li class="dashboard-check-placeholder">Loading workflow history…</li></ul>
+        </article>
+      </div>
+      <p class="dashboard-progress-note">A result describes one workflow run at a particular commit. “Failed” is shown as reported by GitHub; inspect the run for context. A passing browser prototype check does not prove a live ISO boots on physical hardware.</p>
+    </section>
+
     <section class="dashboard-section wrap dashboard-activity-section" id="githubActivity" aria-labelledby="activityTitle">
       <div class="dashboard-section-heading">
-        <div><p class="eyebrow">05 / PUBLIC DEVELOPMENT ACTIVITY</p><h2 id="activityTitle">Recent work on GitHub.</h2></div>
+        <div><p class="eyebrow">06 / PUBLIC DEVELOPMENT ACTIVITY</p><h2 id="activityTitle">Recent work on GitHub.</h2></div>
         <a class="dashboard-inline-link" href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">Open GitHub profile ↗</a>
       </div>
       <div class="dashboard-activity-panel">
