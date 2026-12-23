@@ -11,8 +11,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
+
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "playground.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
@@ -284,12 +286,34 @@ check('href="notebook.html"' in home_html, "index.html: Notebook page must be di
 check("focus.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Focus page is missing from quick navigation")
 check("notebook.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Notebook page is missing from quick navigation")
 check("dashboard.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Dashboard page is missing from quick navigation")
+check('href="playground.html"' in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: CPU Playground is missing from shared navigation")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
     check("style.css?v=20261220-1" in page_text, f"{path}: shared stylesheet cache version is stale")
     check("script.js?v=20261218-1" in page_text, f"{path}: shared script cache version is stale")
 
 
+# Homepage CSS is bundled in the same order as its editable source layers.
+home_html = (ROOT / "index.html").read_text(encoding="utf-8")
+home_css = (ROOT / "homepage.css").read_text(encoding="utf-8")
+check('href="homepage.css?v=20261224-1"' in home_html, "index.html: missing bundled homepage stylesheet")
+legacy_home_links = any(
+    f'href="{source}"' in home_html or f'href="{source}?' in home_html
+    for source in HOMEPAGE_CSS_SOURCES
+)
+check(not legacy_home_links, "index.html: legacy homepage stylesheets should not be loaded separately")
+check(home_css.count("{") == home_css.count("}"), "homepage.css: unbalanced curly braces")
+check(home_css == build_bundle(), "homepage.css: bundle is out of date; run python scripts/build_homepage_css.py")
+
+
+playground_html = (ROOT / "playground.html").read_text(encoding="utf-8")
+playground_script = (ROOT / "playground.js").read_text(encoding="utf-8")
+check('id="programEditor"' in playground_html, "playground.html: missing assembly editor")
+check('id="runProgram"' in playground_html and 'id="stepProgram"' in playground_html, "playground.html: missing execution controls")
+check('id="memoryGrid"' in playground_html and 'id="consoleOutput"' in playground_html, "playground.html: missing memory or output monitor")
+check("compileProgram" in playground_script and "executeOne" in playground_script, "playground.js: missing assembler or single-step CPU execution")
+check("new Uint8Array(256)" in playground_script and "1000" in playground_script, "playground.js: missing 256-byte RAM or instruction safety limit")
+check("eval(" not in playground_script and "new Function(" not in playground_script, "playground.js: dynamic code execution is not allowed")
 
 dashboard_html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
 dashboard_script = (ROOT / "dashboard.js").read_text(encoding="utf-8")
@@ -345,6 +369,7 @@ try:
         check(f'"./{page}"' in worker, f"sw.js: {page} is missing from the offline app shell")
     check("beforeinstallprompt" in pwa_script, "pwa.js: missing browser install prompt support")
     check("navigator.serviceWorker.register" in pwa_script, "pwa.js: missing service worker registration")
+    check("\"./homepage.css\"" in worker, "sw.js: homepage CSS bundle is missing from the offline app shell")
     check("min-height:44px" in pwa_css.replace(" ", ""), "pwa.css: install control must have a 44px touch target")
 except Exception as exc:
     errors.append(f"PWA assets: could not validate progressive web app files: {exc}")

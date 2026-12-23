@@ -1,6 +1,6 @@
 # Jamil Atik Tajwar — Portfolio
 
-A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla JavaScript**. It is published with GitHub Pages and has no package manager or build step.
+A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla JavaScript**. It is published with GitHub Pages, has no package manager or runtime build step, and includes a dependency-free script for refreshing the homepage CSS bundle.
 
 **Live website:** https://jamilatiktajwar-bracu.github.io/Portfolio-Website/
 
@@ -10,6 +10,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `about.html` — Profile, interests and working approach
 - `projects.html` — Overview of three featured projects and their current status
 - `dashboard.html` — Live engineering dashboard with project milestones, technology map and public GitHub activity
+- `playground.html` — Interactive educational CPU lab with assembly editor, step/run controls, registers, memory and output
 - `nexa-machine.html` — C++20 virtual-machine and OS-kernel simulator case study
 - `storyspace.html` — Case study for the adaptive discovery platform prototype
 - `mac-os.html` — Case study for the Debian/GNOME desktop experiment
@@ -22,12 +23,15 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 ## Project files
 
 - `style.css` — Shared design system, responsive layouts, themes and motion
+- `homepage.css` — one-request homepage stylesheet bundle; source layers stay editable and preserve their original cascade order
 - `script.js` — Theme preference, navigation, project filtering, section tracking, command palette and contact interactions
 - `favicon.svg`, `icon-192.png` and `icon-512.png` — portfolio app icons
 - `dashboard.css` and `dashboard.js` — responsive project dashboard and public GitHub API integration
+- `playground.css` and `playground.js` — standalone browser CPU simulator and responsive workbench
 - `manifest.webmanifest`, `sw.js`, `pwa.js` and `pwa.css` — installable app metadata, offline caching and the browser-supported install prompt
 - `sitemap.xml` and `robots.txt` — Search-engine discovery files
-- `scripts/validate_site.py` — Dependency-free static quality checks
+- `scripts/build_homepage_css.py` — regenerates the homepage stylesheet bundle from its ordered source layers
+- `scripts/validate_site.py` — dependency-free static quality checks, including bundle freshness
 - `.github/workflows/site-quality.yml` — Runs quality checks on pushes to `main`
 
 ## Run locally
@@ -45,17 +49,19 @@ Open http://localhost:8000/ in a browser. Google Fonts require an internet conne
 Run before committing:
 
 ```bash
+python scripts/build_homepage_css.py --check
 python scripts/validate_site.py
 node --check script.js
 node --check pwa.js
 node --check dashboard.js
+node --check playground.js
 ```
 
-GitHub Actions runs both checks automatically when code is pushed to `main`. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
+GitHub Actions runs the static site and bundle checks plus JavaScript syntax checks automatically when code is pushed to `main`. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
 
 ## Design and interaction
 
-The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive CPU playground and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
 
 ## Project status and content accuracy
 
