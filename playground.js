@@ -53,6 +53,7 @@
       rawInstructions.push({op,args,line:index+1});
     });
     if(!rawInstructions.length)throw new Error('Add at least one instruction before running the program.');
+    if(rawInstructions.length>256)throw new Error('A program can contain at most 256 instructions.');
 
     const instructions=rawInstructions.map(({op,args,line})=>{
       const requireCount=count=>{if(args.length!==count)throw new Error('Line '+line+': '+op+' expects '+count+' argument(s).');};
@@ -147,8 +148,8 @@
     });
     output.textContent=cpu.output.length?cpu.output.join('\n'):'No output yet.';
     sourceLine.textContent=cpu.currentLine?'Line '+cpu.currentLine+' · '+cpu.lastInstruction:'No instruction executed';
-    runButton.disabled=cpu.halted||!compiled;
-    stepButton.disabled=cpu.halted||!compiled;
+    runButton.disabled=cpu.halted;
+    stepButton.disabled=cpu.halted;
   };
   const ensureCurrentProgram=()=>!compiled||sourceSnapshot!==editor.value?assemble():true;
 
@@ -170,7 +171,7 @@
     if(!ensureCurrentProgram())return;
     resetCpu();setStatus('CPU reset · program is ready at instruction 00.');sourceLine.textContent='No instruction executed';
   });
-  editor.addEventListener('input',()=>{if(sourceSnapshot!==editor.value)setStatus('Source changed · it will be assembled when you Run or Step.');});
+  editor.addEventListener('input',()=>{if(sourceSnapshot!==editor.value){setStatus('Source changed · it will be assembled when you Run or Step.');runButton.disabled=false;stepButton.disabled=false;}});
   document.querySelectorAll('[data-example]').forEach(button=>{
     button.addEventListener('click',()=>{
       const key=button.dataset.example;
