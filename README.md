@@ -22,7 +22,8 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 
 - `style.css` — Shared design system, responsive layouts, themes and motion
 - `script.js` — Theme preference, navigation, project filtering, section tracking, command palette and contact interactions
-- `favicon.svg` — JT monogram favicon
+- `favicon.svg`, `icon-192.png` and `icon-512.png` — portfolio app icons
+- `manifest.webmanifest`, `sw.js`, `pwa.js` and `pwa.css` — installable app metadata, offline caching and the browser-supported install prompt
 - `sitemap.xml` and `robots.txt` — Search-engine discovery files
 - `scripts/validate_site.py` — Dependency-free static quality checks
 - `.github/workflows/site-quality.yml` — Runs quality checks on pushes to `main`
@@ -50,7 +51,7 @@ GitHub Actions runs both checks automatically when code is pushed to `main`. The
 
 ## Design and interaction
 
-The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support and a branded 404 page.
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
 
 ## Project status and content accuracy
 
