@@ -2,6 +2,7 @@
 """Dependency-free static quality checks for the portfolio website."""
 from __future__ import annotations
 
+import json
 import posixpath
 import re
 import sys
@@ -282,6 +283,42 @@ for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
     check("style.css?v=20261220-1" in page_text, f"{path}: shared stylesheet cache version is stale")
     check("script.js?v=20261218-1" in page_text, f"{path}: shared script cache version is stale")
+
+
+# Progressive web app manifest, install support and offline shell.
+try:
+    manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+    check(manifest.get("name") == "Jamil Atik Tajwar — Engineering Portfolio", "manifest.webmanifest: missing app name")
+    check(manifest.get("start_url") == "./index.html", "manifest.webmanifest: unexpected start URL")
+    check(manifest.get("scope") == "./", "manifest.webmanifest: app scope must stay within the GitHub Pages project path")
+    check(manifest.get("display") == "standalone", "manifest.webmanifest: app should open in standalone display mode")
+    icon_paths = {icon.get("src") for icon in manifest.get("icons", [])}
+    for required_icon in ("icon-192.png", "icon-512.png"):
+        check(required_icon in icon_paths, f"manifest.webmanifest: missing {required_icon}")
+        check((ROOT / required_icon).is_file(), f"manifest.webmanifest: missing icon asset '{required_icon}'")
+except Exception as exc:
+    errors.append(f"manifest.webmanifest: could not validate manifest: {exc}")
+
+for path in ALL_PAGES:
+    page_text = (ROOT / path).read_text(encoding="utf-8")
+    check('rel="manifest" href="manifest.webmanifest"' in page_text, f"{path}: missing web app manifest")
+    check('href="pwa.css"' in page_text, f"{path}: missing PWA install styles")
+    check('src="pwa.js"' in page_text, f"{path}: missing PWA registration script")
+    check('name="apple-mobile-web-app-capable"' in page_text, f"{path}: missing iOS home-screen metadata")
+
+try:
+    worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+    pwa_script = (ROOT / "pwa.js").read_text(encoding="utf-8")
+    pwa_css = (ROOT / "pwa.css").read_text(encoding="utf-8")
+    check("addEventListener('install'" in worker and "cache.addAll" in worker, "sw.js: app shell is not precached")
+    check("addEventListener('fetch'" in worker and "request.mode==='navigate'" in worker, "sw.js: missing offline navigation strategy")
+    for page in PUBLIC_PAGES:
+        check(f'"./{page}"' in worker, f"sw.js: {page} is missing from the offline app shell")
+    check("beforeinstallprompt" in pwa_script, "pwa.js: missing browser install prompt support")
+    check("navigator.serviceWorker.register" in pwa_script, "pwa.js: missing service worker registration")
+    check(bool(re.search(r"\.install-app-button\\s*\\{[^}]*min-height:\\s*44px", pwa_css)), "pwa.css: install control must have a 44px touch target")
+except Exception as exc:
+    errors.append(f"PWA assets: could not validate progressive web app files: {exc}")
 
 robots_path = ROOT / "robots.txt"
 check(robots_path.is_file() and "sitemap.xml" in robots_path.read_text(encoding="utf-8"), "robots.txt: missing sitemap declaration")
