@@ -297,7 +297,7 @@ home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 home_css = (ROOT / "homepage.css").read_text(encoding="utf-8")
 check('href="homepage.css?v=20261224-1"' in home_html, "index.html: missing bundled homepage stylesheet")
 legacy_home_links = any(
-    re.search(rf'<link\\b[^>]*href=["\\']{re.escape(source)}(?:\\?[^"\\']*)?["\\']', home_html)
+    f'href="{source}"' in home_html or f'href="{source}?' in home_html
     for source in HOMEPAGE_CSS_SOURCES
 )
 check(not legacy_home_links, "index.html: legacy homepage stylesheets should not be loaded separately")
