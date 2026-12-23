@@ -250,7 +250,7 @@
   {href:'dashboard.html',name:'Dashboard',detail:'Live project, technology and GitHub activity',keywords:'dashboard engineering github repositories progress'},
   {href:'focus.html',name:'Focus',detail:'Tools, current practice and subjects to explore',keywords:'focus technologies learning interests'},
   {href:'notebook.html',name:'Notebook',detail:'Engineering decisions and project trade-offs',keywords:'notebook notes architecture decisions tradeoffs'}
- ];;
+ ];
  if(commandResults){
   additionalPages.forEach((page,index)=>{
    if(Array.from(commandResults.querySelectorAll('a.command-item')).some(item=>item.getAttribute('href')===page.href))return;
