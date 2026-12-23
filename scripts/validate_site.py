@@ -298,6 +298,20 @@ check('data-repo-field="pushed"' in dashboard_html, "dashboard.html: missing per
 check('id="activityList"' in dashboard_html, "dashboard.html: missing public activity list")
 check("/events/public?per_page=8" in dashboard_script, "dashboard.js: missing public GitHub activity integration")
 check("Promise.allSettled" in dashboard_script, "dashboard.js: GitHub API failures are not handled independently")
+check('id="workflowHealth"' in dashboard_html, "dashboard.html: missing live workflow-health section")
+check('data-check-list="Nexa_Machine"' in dashboard_html, "dashboard.html: missing Nexa workflow list")
+check('data-check-list="JAVA-OOPS"' in dashboard_html, "dashboard.html: missing StorySpace workflow list")
+check('data-check-list="MAC"' in dashboard_html, "dashboard.html: missing MAC workflow list")
+check("actions/runs?branch=main&per_page=100" in dashboard_script, "dashboard.js: missing main-branch workflow history lookup")
+check("renderWorkflowChecks" in dashboard_script, "dashboard.js: missing workflow result renderer")
+for workflow_path in (
+    ".github/workflows/ci.yml", ".github/workflows/codeql.yml",
+    ".github/workflows/storyspace.yml", ".github/workflows/storyspace-pages.yml",
+    ".github/workflows/storyspace-android.yml", ".github/workflows/storyspace-ios.yml",
+    ".github/workflows/validate-prototype.yml", ".github/workflows/build-iso.yml",
+):
+    check(workflow_path in dashboard_script, f"dashboard.js: missing verified workflow mapping {workflow_path}")
+
 
 # Progressive web app manifest, install support and offline shell.
 try:

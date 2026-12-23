@@ -9,6 +9,25 @@
   const numberFormat = new Intl.NumberFormat();
   const relativeFormat = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
   const projectNames = ['Nexa_Machine', 'JAVA-OOPS', 'MAC'];
+  const checkSources = {
+    Nexa_Machine: [
+      { path: '.github/workflows/ci.yml', label: 'C++ build & tests' },
+      { path: '.github/workflows/codeql.yml', label: 'CodeQL security analysis' }
+    ],
+    'JAVA-OOPS': [
+      { path: '.github/workflows/storyspace.yml', label: 'StorySpace backend checks' },
+      { path: '.github/workflows/storyspace-pages.yml', label: 'StorySpace Pages preview' },
+      { path: '.github/workflows/storyspace-android.yml', label: 'Android build' },
+      { path: '.github/workflows/storyspace-ios.yml', label: 'iOS simulator build' }
+    ],
+    MAC: [
+      { path: '.github/workflows/validate-prototype.yml', label: 'Browser & native validation' },
+      { path: '.github/workflows/build-iso.yml', label: 'Live ISO build' }
+    ]
+  };
+  const dateFormat = new Intl.DateTimeFormat(undefined, {
+    year: 'numeric', month: 'short', day: 'numeric'
+  });
 
   const relativeDate = value => {
     if (!value) return 'Not available';
@@ -122,6 +141,81 @@
     });
   };
 
+
+  const renderWorkflowChecks = (repository, runs) => {
+    const list = document.querySelector('[data-check-list="' + repository + '"]');
+    if (!list) return;
+    list.replaceChildren();
+    const sourceList = checkSources[repository] || [];
+
+    sourceList.forEach(source => {
+      const run = (Array.isArray(runs) ? runs : [])
+        .filter(item => item.path === source.path && item.head_branch === 'main')
+        .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))[0];
+
+      const item = document.createElement('li');
+      item.className = 'dashboard-check-item';
+      const copy = document.createElement('span');
+      copy.className = 'dashboard-check-copy';
+      const title = document.createElement('b');
+      title.textContent = source.label;
+      const updated = document.createElement('small');
+
+      if (!run) {
+        updated.textContent = 'No main-branch run found in the latest 100 runs';
+        copy.append(title, updated);
+        const state = document.createElement('span');
+        state.className = 'dashboard-check-state is-neutral';
+        state.textContent = 'No run';
+        item.append(copy, state);
+        list.append(item);
+        return;
+      }
+
+      const date = run.updated_at ? new Date(run.updated_at) : null;
+      updated.textContent = date && Number.isFinite(date.getTime())
+        ? 'Updated ' + dateFormat.format(date)
+        : 'Update date unavailable';
+      copy.append(title, updated);
+
+      const rawState = run.status === 'completed'
+        ? (run.conclusion || 'completed')
+        : (run.status || 'queued');
+      const stateLabels = {
+        success: 'Passed',
+        failure: 'Failed',
+        cancelled: 'Cancelled',
+        timed_out: 'Timed out',
+        action_required: 'Action required',
+        neutral: 'Neutral',
+        skipped: 'Skipped',
+        in_progress: 'Running',
+        queued: 'Queued',
+        waiting: 'Waiting',
+        requested: 'Requested',
+        completed: 'Completed'
+      };
+      const state = document.createElement('span');
+      state.className = 'dashboard-check-state is-' + (
+        rawState === 'success' ? 'success' :
+        rawState === 'failure' || rawState === 'timed_out' ? 'failure' :
+        rawState === 'cancelled' || rawState === 'action_required' ? 'warning' :
+        rawState === 'in_progress' || rawState === 'queued' || rawState === 'waiting' || rawState === 'requested' ? 'pending' : 'neutral'
+      );
+      state.textContent = stateLabels[rawState] || rawState.replace(/_/g, ' ');
+
+      const link = document.createElement('a');
+      link.className = 'dashboard-check-link';
+      link.href = run.html_url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Run #' + (run.run_number ?? '—') + ' ↗';
+      link.setAttribute('aria-label', 'Open ' + source.label + ' run details on GitHub');
+      item.append(copy, state, link);
+      list.append(item);
+    });
+  };
+
   const fetchJson = async (path, signal) => {
     const response = await fetch(API + path, {
       signal,
@@ -148,11 +242,14 @@
     const requests = await Promise.allSettled([
       fetchJson('/users/' + OWNER, controller.signal),
       fetchJson('/users/' + OWNER + '/repos?type=owner&per_page=100&sort=updated', controller.signal),
-      fetchJson('/users/' + OWNER + '/events/public?per_page=8', controller.signal)
+      fetchJson('/users/' + OWNER + '/events/public?per_page=8', controller.signal),
+      ...Object.keys(checkSources).map(repository =>
+        fetchJson('/repos/' + OWNER + '/' + repository + '/actions/runs?branch=main&per_page=100', controller.signal)
+      )
     ]);
     window.clearTimeout(timeout);
 
-    const [profileResult, repoResult, eventsResult] = requests;
+    const [profileResult, repoResult, eventsResult, ...workflowResults] = requests;
     const errors = [];
     if (profileResult.status === 'fulfilled') {
       metric('repositories').textContent = numberFormat.format(profileResult.value.public_repos ?? 0);
@@ -183,6 +280,23 @@
       errors.push(eventsResult.reason?.message || 'Activity data unavailable');
       renderActivity([]);
     }
+
+    Object.keys(checkSources).forEach((repository, index) => {
+      const result = workflowResults[index];
+      if (result?.status === 'fulfilled' && Array.isArray(result.value.workflow_runs)) {
+        renderWorkflowChecks(repository, result.value.workflow_runs);
+      } else {
+        errors.push((result?.reason?.message || 'Workflow history unavailable') + ' (' + repository + ')');
+        renderWorkflowChecks(repository, []);
+        const list = document.querySelector('[data-check-list="' + repository + '"]');
+        if (list) {
+          list.querySelectorAll('.dashboard-check-item').forEach(item => {
+            const note = item.querySelector('.dashboard-check-copy small');
+            if (note) note.textContent = 'Could not load workflow history';
+          });
+        }
+      }
+    });
 
     if (errors.length) {
       setStatus('Some GitHub data could not be loaded · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 'is-error');
