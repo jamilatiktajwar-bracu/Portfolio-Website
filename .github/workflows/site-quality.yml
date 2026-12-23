@@ -3,6 +3,8 @@ name: Site quality checks
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -26,4 +28,4 @@ jobs:
       - name: Validate pages, links and accessibility basics
         run: python scripts/validate_site.py
       - name: Check JavaScript syntax
-        run: node --check script.js
+        run: node --check script.js && node --check pwa.js && node --check dashboard.js
