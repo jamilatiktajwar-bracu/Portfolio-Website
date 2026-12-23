@@ -255,7 +255,7 @@
   additionalPages.forEach((page,index)=>{
    if(Array.from(commandResults.querySelectorAll('a.command-item')).some(item=>item.getAttribute('href')===page.href))return;
    const item=document.createElement('a');item.className='command-item';item.href=page.href;item.dataset.command=page.keywords;
-   item.innerHTML='<span class="command-item-icon">'+(index===0?'⌘':'▤')+'</span><span><b>'+page.name+'</b><small>'+page.detail+'</small></span><kbd>'+String(8+index).padStart(2,'0')+'</kbd>';
+   item.innerHTML='<span class="command-item-icon">'+(index===0?'⌘':'▤')+'</span><span><b>'+page.name+'</b><small>'+page.detail+'</small></span><kbd>'+String(index===2?11:8+index).padStart(2,'0')+'</kbd>';
    if(page.href===currentPage)item.setAttribute('aria-current','page');
    const themeItem=$('#commandTheme',commandResults);commandResults.insertBefore(item,themeItem||null);
   });
