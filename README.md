@@ -1,6 +1,6 @@
 # Jamil Atik Tajwar — Portfolio
 
-A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla JavaScript**. It is published with GitHub Pages and has no package manager or build step.
+A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla JavaScript**. It is published with GitHub Pages, has no package manager or runtime build step, and includes a dependency-free script for refreshing the homepage CSS bundle.
 
 **Live website:** https://jamilatiktajwar-bracu.github.io/Portfolio-Website/
 
@@ -54,7 +54,7 @@ node --check pwa.js
 node --check dashboard.js
 ```
 
-GitHub Actions runs both checks automatically when code is pushed to `main`. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
+GitHub Actions runs the static site and bundle checks plus JavaScript syntax checks automatically when code is pushed to `main`. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
 
 ## Design and interaction
 
