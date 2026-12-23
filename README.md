@@ -47,6 +47,8 @@ Run before committing:
 ```bash
 python scripts/validate_site.py
 node --check script.js
+node --check pwa.js
+node --check dashboard.js
 ```
 
 GitHub Actions runs both checks automatically when code is pushed to `main`. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
