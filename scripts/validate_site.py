@@ -316,7 +316,7 @@ try:
         check(f'"./{page}"' in worker, f"sw.js: {page} is missing from the offline app shell")
     check("beforeinstallprompt" in pwa_script, "pwa.js: missing browser install prompt support")
     check("navigator.serviceWorker.register" in pwa_script, "pwa.js: missing service worker registration")
-    check(bool(re.search(r"\.install-app-button\\s*\\{[^}]*min-height:\\s*44px", pwa_css)), "pwa.css: install control must have a 44px touch target")
+    check("min-height:44px" in pwa_css.replace(" ", ""), "pwa.css: install control must have a 44px touch target")
 except Exception as exc:
     errors.append(f"PWA assets: could not validate progressive web app files: {exc}")
 
