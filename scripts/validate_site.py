@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
@@ -160,6 +160,10 @@ project_page = parsers["projects.html"]
 for anchor in project_anchor_ids:
     check(anchor in project_page.ids, f"projects.html: missing shareable project anchor #{anchor}")
 
+focus_page = parsers["focus.html"]
+for anchor in ("systems", "software", "ai", "interfaces"):
+    check(anchor in focus_page.ids, f"focus.html: missing homepage destination anchor #{anchor}")
+
 # The project page has an explicit implementation breakdown and separate future-work section.
 for anchor in ("build-notes", "next-projects"):
     check(anchor in project_page.ids, f"projects.html: missing section anchor #{anchor}")
@@ -279,11 +283,21 @@ check('href="focus.html"' in home_html, "index.html: Focus page must be discover
 check('href="notebook.html"' in home_html, "index.html: Notebook page must be discoverable from the homepage")
 check("focus.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Focus page is missing from quick navigation")
 check("notebook.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Notebook page is missing from quick navigation")
+check("dashboard.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Dashboard page is missing from quick navigation")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
     check("style.css?v=20261220-1" in page_text, f"{path}: shared stylesheet cache version is stale")
     check("script.js?v=20261218-1" in page_text, f"{path}: shared script cache version is stale")
 
+
+
+dashboard_html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
+dashboard_script = (ROOT / "dashboard.js").read_text(encoding="utf-8")
+check('data-metric="repositories"' in dashboard_html, "dashboard.html: missing repository metric")
+check('data-repo-field="pushed"' in dashboard_html, "dashboard.html: missing per-project GitHub push metadata")
+check('id="activityList"' in dashboard_html, "dashboard.html: missing public activity list")
+check("/events/public?per_page=8" in dashboard_script, "dashboard.js: missing public GitHub activity integration")
+check("Promise.allSettled" in dashboard_script, "dashboard.js: GitHub API failures are not handled independently")
 
 # Progressive web app manifest, install support and offline shell.
 try:
@@ -305,6 +319,7 @@ for path in ALL_PAGES:
     check('href="pwa.css"' in page_text, f"{path}: missing PWA install styles")
     check('src="pwa.js"' in page_text, f"{path}: missing PWA registration script")
     check('name="apple-mobile-web-app-capable"' in page_text, f"{path}: missing iOS home-screen metadata")
+    check('href="dashboard.html"' in page_text, f"{path}: missing dashboard navigation link")
 
 try:
     worker = (ROOT / "sw.js").read_text(encoding="utf-8")

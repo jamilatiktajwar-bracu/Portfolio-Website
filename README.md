@@ -9,6 +9,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `index.html` — Home and portfolio overview
 - `about.html` — Profile, interests and working approach
 - `projects.html` — Overview of three featured projects and their current status
+- `dashboard.html` — Live engineering dashboard with project milestones, technology map and public GitHub activity
 - `nexa-machine.html` — C++20 virtual-machine and OS-kernel simulator case study
 - `storyspace.html` — Case study for the adaptive discovery platform prototype
 - `mac-os.html` — Case study for the Debian/GNOME desktop experiment
@@ -23,6 +24,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `style.css` — Shared design system, responsive layouts, themes and motion
 - `script.js` — Theme preference, navigation, project filtering, section tracking, command palette and contact interactions
 - `favicon.svg`, `icon-192.png` and `icon-512.png` — portfolio app icons
+- `dashboard.css` and `dashboard.js` — responsive project dashboard and public GitHub API integration
 - `manifest.webmanifest`, `sw.js`, `pwa.js` and `pwa.css` — installable app metadata, offline caching and the browser-supported install prompt
 - `sitemap.xml` and `robots.txt` — Search-engine discovery files
 - `scripts/validate_site.py` — Dependency-free static quality checks
@@ -45,13 +47,15 @@ Run before committing:
 ```bash
 python scripts/validate_site.py
 node --check script.js
+node --check pwa.js
+node --check dashboard.js
 ```
 
 GitHub Actions runs both checks automatically when code is pushed to `main`. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
 
 ## Design and interaction
 
-The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
 
 ## Project status and content accuracy
 
