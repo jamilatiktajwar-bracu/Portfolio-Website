@@ -133,6 +133,14 @@
     chart.setAttribute('aria-label', 'Fourteen-day view of ' + pushCount + ' push events and ' + otherCount + ' other events among the latest public events returned by GitHub.');
   };
 
+  const fetchHistory = async signal => {
+    try {
+      return await fetchJson(HISTORY_URL, signal);
+    } catch {
+      return fetchJson('./data/lighthouse-history.json', signal);
+    }
+  };
+
   const svgElement = (name, attributes) => {
     const element = document.createElementNS('http://www.w3.org/2000/svg', name);
     Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, String(value)));
@@ -222,7 +230,7 @@
       fetchJson(API + '/users/' + OWNER, controller.signal),
       fetchJson(API + '/users/' + OWNER + '/repos?type=owner&per_page=100&sort=updated', controller.signal),
       fetchJson(API + '/users/' + OWNER + '/events/public?per_page=100', controller.signal),
-      fetchJson(HISTORY_URL, controller.signal)
+      fetchHistory(controller.signal)
     ]);
     window.clearTimeout(timeout);
     const errors = [];
