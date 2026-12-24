@@ -331,7 +331,7 @@ test('Analytics refreshes repository, activity and Lighthouse datasets', async (
 test('Engineering Timeline loads, filters and searches repository history', async ({ page }) => {
   await mockPublicGitHub(page);
   await page.goto('/timeline.html');
-  await expect(page.locator('#timelineStatus')).toContainText('Loaded 4 commits');
+  await expect(page.locator('#timelineStatus')).toContainText('Loaded 4 recent commits');
   await expect(page.locator('#timelineList li')).toHaveCount(4);
 
   await page.locator('#timelineSearch').fill('audit commit');
