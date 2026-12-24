@@ -18,7 +18,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `data-structures.html` — Interactive stack, queue and linked-list lab with push/pop, enqueue/dequeue, pointer views, undo and operation history
 - `timeline.html` — Live, filterable engineering timeline sourced from recent commits across four public GitHub repositories
 - `contrast.html` — Local WCAG contrast studio with AA/AAA checks, accessible colour suggestions and shareable pairs
-- `workbench.html` — Browser-local engineering task queue with inline task editing, text search, project filtering, priority sorting, resumable focus timer and validated JSON backup import/export
+- `workbench.html` — Browser-local engineering task queue with editable/searchable tasks, project and priority filters, deadlines, a seven-day productivity summary, resumable focus timer and validated JSON backup import/export
 - `nexa-machine.html` — C++20 virtual-machine and OS-kernel simulator case study
 - `storyspace.html` — Case study for the adaptive discovery platform prototype
 - `mac-os.html` — Case study for the Debian/GNOME desktop experiment
