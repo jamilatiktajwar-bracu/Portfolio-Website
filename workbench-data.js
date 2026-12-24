@@ -16,6 +16,18 @@
     return value !== null && typeof value === 'object' && !Array.isArray(value);
   }
 
+  function isDateOnly(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const parsed = new Date(value + 'T00:00:00.000Z');
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  }
+
+  function isIsoTimestamp(value) {
+    if (typeof value !== 'string') return false;
+    const parsed = Date.parse(value);
+    return Number.isFinite(parsed) && new Date(parsed).toISOString() === value;
+  }
+
   function validateBoard(value) {
     if (!isRecord(value)) throw new TypeError('The backup must contain a JSON object.');
     if (value.schemaVersion !== undefined && value.schemaVersion !== 1) throw new TypeError('This backup version is not supported.');
@@ -35,7 +47,23 @@
       if (typeof task.done !== 'boolean') throw new TypeError(`Task ${index + 1} has an invalid completion state.`);
       if (ids.has(task.id)) throw new TypeError(`Duplicate task ID: ${task.id}.`);
       ids.add(task.id);
-      return { id: task.id, title: task.title.trim(), project: task.project, priority: task.priority, done: task.done };
+      const dueDate = task.dueDate === undefined ? '' : task.dueDate;
+      if (typeof dueDate !== 'string' || (dueDate !== '' && !isDateOnly(dueDate))) {
+        throw new TypeError(`Task ${index + 1} has an invalid due date.`);
+      }
+      const completedAt = task.completedAt === undefined ? null : task.completedAt;
+      if (completedAt !== null && (!isIsoTimestamp(completedAt) || !task.done)) {
+        throw new TypeError(`Task ${index + 1} has an invalid completion timestamp.`);
+      }
+      return {
+        id: task.id,
+        title: task.title.trim(),
+        project: task.project,
+        priority: task.priority,
+        done: task.done,
+        dueDate,
+        completedAt
+      };
     });
 
     const focusValue = value.focus === undefined ? {} : value.focus;
