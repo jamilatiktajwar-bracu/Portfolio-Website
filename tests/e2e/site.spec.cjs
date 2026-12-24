@@ -387,6 +387,10 @@ test('mobile viewport has no horizontal page overflow', async ({ page }) => {
         .slice(0, 12);
       return {
         viewport,
+        windowWidth: window.innerWidth,
+        visualViewportWidth: window.visualViewport?.width ?? null,
+        htmlWidth: Math.round(document.documentElement.getBoundingClientRect().width),
+        bodyWidth: Math.round(document.body.getBoundingClientRect().width),
         document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
         jsEnabled: document.documentElement.classList.contains('js-enabled'),
         offenders
