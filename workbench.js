@@ -28,6 +28,23 @@
     ? Math.max(0, endsAt - Date.now())
     : Math.max(0, remainingMs);
 
+  const isDateOnly = value => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const parsed = new Date(value + 'T00:00:00.000Z');
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  };
+
+  const localDateKey = (date = new Date()) => [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0')
+  ].join('-');
+
+  const shiftDateKey = (key, amount) => {
+    const [year, month, day] = key.split('-').map(Number);
+    return new Date(Date.UTC(year, month - 1, day + amount)).toISOString().slice(0, 10);
+  };
+
   const save = () => {
     const focus = {
       minutes,
@@ -55,7 +72,11 @@
             title: task.title.trim().slice(0, 100),
             project: PROJECTS.includes(task.project) ? task.project : 'General',
             priority: PRIORITIES.includes(task.priority) ? task.priority : 'normal',
-            done: Boolean(task.done)
+            done: Boolean(task.done),
+            dueDate: isDateOnly(task.dueDate) ? task.dueDate : '',
+            completedAt: task.done && typeof task.completedAt === 'string' && Number.isFinite(Date.parse(task.completedAt))
+              ? new Date(task.completedAt).toISOString()
+              : null
           }))
           .filter(task => task.title.length > 0);
       }
@@ -87,10 +108,26 @@
 
   const updateStats = () => {
     const completed = tasks.filter(task => task.done).length;
+    const now = Date.now();
+    const weekStart = now - 7 * 24 * 60 * 60 * 1000;
+    const today = localDateKey();
+    const weekEnd = shiftDateKey(today, 7);
+    const completedThisWeek = tasks.filter(task =>
+      task.done && task.completedAt && Date.parse(task.completedAt) >= weekStart &&
+      Date.parse(task.completedAt) <= now
+    ).length;
+    const overdue = tasks.filter(task => !task.done && task.dueDate && task.dueDate < today).length;
+    const dueSoon = tasks.filter(task =>
+      !task.done && task.dueDate && task.dueDate >= today && task.dueDate <= weekEnd
+    ).length;
+
     $('#openCount').textContent = tasks.length - completed;
     $('#doneCount').textContent = completed;
     $('#focusCount').textContent = total;
     $('#progressPercent').textContent = (tasks.length ? Math.round(completed / tasks.length * 100) : 0) + '%';
+    $('#weeklyCompleted').textContent = completedThisWeek;
+    $('#dueSoonCount').textContent = dueSoon;
+    $('#overdueCount').textContent = overdue;
   };
 
   const updateTimerDisplay = () => {
@@ -115,6 +152,7 @@
     const title = document.createElement('input');
     const project = document.createElement('select');
     const priority = document.createElement('select');
+    const dueDate = document.createElement('input');
     const saveButton = document.createElement('button');
     const cancelButton = document.createElement('button');
 
@@ -136,6 +174,9 @@
     };
     addOptions(project, PROJECTS, task.project);
     addOptions(priority, PRIORITIES, task.priority);
+    dueDate.type = 'date';
+    dueDate.value = task.dueDate || '';
+    dueDate.setAttribute('aria-label', 'Edit task due date');
     project.setAttribute('aria-label', 'Edit task project');
     priority.setAttribute('aria-label', 'Edit task priority');
 
@@ -158,11 +199,12 @@
       task.title = nextTitle.slice(0, 100);
       task.project = project.value;
       task.priority = priority.value;
+      task.dueDate = dueDate.value;
       save();
       render();
     });
     title.addEventListener('input', () => title.setCustomValidity(''));
-    form.append(title, project, priority, saveButton, cancelButton);
+    form.append(title, project, priority, dueDate, saveButton, cancelButton);
     item.replaceChildren(form);
     title.focus();
     title.select();
@@ -182,6 +224,10 @@
     if (taskSort === 'priority') {
       const rank = { high: 0, normal: 1, low: 2 };
       visible = visible.slice().sort((first, second) => rank[first.priority] - rank[second.priority]);
+    } else if (taskSort === 'due') {
+      visible = visible.slice().sort((first, second) =>
+        (first.dueDate || '9999-12-31').localeCompare(second.dueDate || '9999-12-31')
+      );
     }
 
     if (!visible.length) {
@@ -206,12 +252,16 @@
       checkbox.setAttribute('aria-label', 'Toggle ' + task.title);
       checkbox.addEventListener('change', () => {
         task.done = checkbox.checked;
+        task.completedAt = checkbox.checked ? new Date().toISOString() : null;
         save();
         render();
       });
 
       title.textContent = task.title;
-      meta.textContent = task.project + ' · ' + task.priority + ' priority';
+      const dueLabel = task.dueDate
+        ? ' · Due ' + task.dueDate + (!task.done && task.dueDate < localDateKey() ? ' · OVERDUE' : '')
+        : '';
+      meta.textContent = task.project + ' · ' + task.priority + ' priority' + dueLabel;
       content.append(title, meta);
       if (task.done) item.classList.add('done');
 
@@ -308,7 +358,9 @@
       title: title.slice(0, 100),
       project: $('#taskProject').value,
       priority: $('#taskPriority').value,
-      done: false
+      done: false,
+      dueDate: $('#taskDueDate').value,
+      completedAt: null
     });
     input.value = '';
     save();
