@@ -16,6 +16,8 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `playground.html` — Interactive educational CPU lab with assembly editor, step/run controls, registers, memory and output
 - `algorithms.html` — Interactive sorting and searching lab with step/run/pause controls, live counters and operation explanations
 - `data-structures.html` — Interactive stack, queue and linked-list lab with push/pop, enqueue/dequeue, pointer views, undo and operation history
+- `ml-lab.html` — Local k-nearest-neighbours classifier with editable labelled examples and visible neighbour votes
+- `neural-lab.html` — Feedforward neural-network explorer with configurable layers, activation functions, deterministic weights and per-layer outputs
 - `timeline.html` — Live, filterable engineering timeline sourced from recent commits across four public GitHub repositories
 - `contrast.html` — Local WCAG contrast studio with AA/AAA checks, accessible colour suggestions and shareable pairs
 - `workbench.html` — Browser-local engineering task queue with editable/searchable tasks, project and priority filters, deadlines, a seven-day productivity summary, resumable focus timer and validated JSON backup import/export
@@ -76,6 +78,8 @@ node --check playground.js
 node --check algorithms.js
 node --check data-structures.js
 node --check architecture.js
+node --check ml-lab.js
+node --check neural-lab.js
 node --check timeline.js
 node --check contrast.js
 node --check workbench.js
@@ -90,7 +94,7 @@ GitHub Actions runs the static site, bundle-freshness and JavaScript syntax chec
 
 ## Design and interaction
 
-The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive source-linked architecture explorer, a step-by-step Algorithms Lab, a Data Structures Lab, a GitHub-backed Engineering Timeline, an Accessibility Contrast Studio and branded 404/offline recovery pages. It is also a progressive web app: supported browsers can install it, the service worker pre-caches core routes and local assets, and new versions wait for an explicit visitor action before activation and reload.
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive source-linked architecture explorer, a step-by-step Algorithms Lab, a Data Structures Lab, a k-NN Machine Learning Lab, a feedforward Neural Network Lab and a GitHub-backed Engineering Timeline, an Accessibility Contrast Studio and branded 404/offline recovery pages. It is also a progressive web app: supported browsers can install it, the service worker pre-caches core routes and local assets, and new versions wait for an explicit visitor action before activation and reload.
 
 ## Project status and content accuracy
 

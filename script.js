@@ -58,6 +58,13 @@
   workbenchLink.textContent='Workbench';
   contrastLink.insertAdjacentElement('afterend',workbenchLink);
  }
+ const sharedWorkbenchLink=sharedNavMenu?.querySelector('a[href="workbench.html"]');
+ if(sharedWorkbenchLink&&!sharedNavMenu.querySelector('a[href="neural-lab.html"]')){
+  const neuralLabLink=document.createElement('a');
+  neuralLabLink.href='neural-lab.html';
+  neuralLabLink.textContent='Neural Network Lab';
+  sharedWorkbenchLink.insertAdjacentElement('afterend',neuralLabLink);
+ }
  $('#navMenu a[href]').forEach(link=>{
   if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
   else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
@@ -293,6 +300,7 @@
   {href:'data-structures.html',name:'Data Structures Lab',detail:'Explore stack, queue and linked-list operations',keywords:'data structures stack queue linked list lifo fifo push pop enqueue dequeue pointers nodes'},
   {href:'timeline.html',name:'Timeline',detail:'Recent engineering activity from four public GitHub repositories',keywords:'timeline history commits changelog github portfolio nexa storyspace mac'},
   {href:'contrast.html',name:'Contrast Studio',detail:'Test WCAG text contrast and tune accessible colour pairs',keywords:'contrast accessibility wcag color colour readability foreground background aa aaa'},
+  {href:'neural-lab.html',name:'Neural Network Lab',detail:'Inspect feedforward activations, weights and network layers',keywords:'neural network deep learning feedforward weights biases sigmoid relu tanh activation'},
   {href:'workbench.html',name:'Engineering Workbench',detail:'Plan tasks, restore backups and track focused sessions',keywords:'workbench tasks focus pomodoro timer backup import export local board'}
  ];
  if(commandResults){

@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
@@ -530,8 +530,24 @@ check("eval(" not in ml_script and "new Function(" not in ml_script and "innerHT
 check(ml_css.count("{") == ml_css.count("}"), "ml-lab.css: unbalanced curly braces")
 check("ml-lab.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Machine Learning Lab")
 homepage_ml = (ROOT / "index.html").read_text(encoding="utf-8")
-check("INTERACTIVE EXPERIENCES / 01—07" in homepage_ml and 'class="home-lab-card home-lab-ml"' in homepage_ml, "index.html: missing seventh Machine Learning Lab showcase")
+check("INTERACTIVE EXPERIENCES / 01—08" in homepage_ml and 'class="home-lab-card home-lab-ml"' in homepage_ml, "index.html: missing seventh Machine Learning Lab showcase")
 check('href="ml-lab.html"' in homepage_ml, "index.html: missing Machine Learning Lab navigation")
+
+# Neural Network Lab: inspectable feedforward computation with deterministic weights.
+neural_html = (ROOT / "neural-lab.html").read_text(encoding="utf-8")
+neural_script = (ROOT / "neural-lab.js").read_text(encoding="utf-8")
+neural_css = (ROOT / "neural-lab.css").read_text(encoding="utf-8")
+check('id="networkSvg"' in neural_html and 'id="architectureSelect"' in neural_html, "neural-lab.html: missing network diagram or architecture selector")
+check('id="activationSelect"' in neural_html and 'id="runForward"' in neural_html, "neural-lab.html: missing activation selector or forward-pass control")
+check(all(token in neural_script for token in ("Math.sin", "Math.cos", "Math.tanh", "function calculate", "weightedSum", "replaceChildren")), "neural-lab.js: missing deterministic weights, activations or forward-pass calculation")
+check("eval(" not in neural_script and "new Function(" not in neural_script and "innerHTML" not in neural_script, "neural-lab.js: unsafe dynamic HTML or code execution is not allowed")
+check(neural_css.count("{") == neural_css.count("}"), "neural-lab.css: unbalanced curly braces")
+check("neural-lab.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Neural Network Lab")
+check('"./neural-lab.html"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./neural-lab.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: Neural Network Lab is missing from the offline app shell")
+neural_home = (ROOT / "index.html").read_text(encoding="utf-8")
+check("INTERACTIVE EXPERIENCES / 01—08" in neural_home and 'class="home-lab-card home-lab-neural"' in neural_home, "index.html: missing eighth Neural Network Lab showcase")
+check('href="neural-lab.html"' in neural_home, "index.html: missing Neural Network Lab homepage link")
+check("neural-lab.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Neural Network Lab is missing from shared navigation and command palette")
 
 # GitHub-backed engineering timeline is live, filterable and source-linked.
 timeline_html = (ROOT / "timeline.html").read_text(encoding="utf-8")
@@ -547,10 +563,10 @@ check("noopener noreferrer" in timeline_script and "createElement" in timeline_s
 check(timeline_css.count("{") == timeline_css.count("}"), "timeline.css: unbalanced curly braces")
 check("timeline.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Engineering Timeline")
 homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
-check("INTERACTIVE EXPERIENCES / 01—07" in homepage_html, "index.html: expected seven featured interactive experiences")
-for home_destination in ("architecture.html", "playground.html", "algorithms.html", "data-structures.html", "contrast.html", "timeline.html"):
+check("INTERACTIVE EXPERIENCES / 01—08" in homepage_html, "index.html: expected seven featured interactive experiences")
+for home_destination in ("architecture.html", "playground.html", "algorithms.html", "data-structures.html", "neural-lab.html", "contrast.html", "timeline.html"):
     check(f'href="{home_destination}"' in homepage_html, f"index.html: missing homepage learning-studio link to {home_destination}")
-for home_card in ("home-lab-structures", "home-lab-contrast", "home-lab-timeline"):
+for home_card in ("home-lab-structures", "home-lab-neural", "home-lab-contrast", "home-lab-timeline"):
     check(f'class="home-lab-card {home_card}"' in homepage_html, f"index.html: missing showcase card {home_card}")
 check('href="timeline.html">Timeline</a>' in homepage_html, "index.html: missing Timeline navigation link")
 check('href="contrast.html">Contrast Studio</a>' in homepage_html, "index.html: missing Contrast Studio footer link")
