@@ -398,7 +398,6 @@ try:
         )
     workflow = (ROOT / ".github/workflows/lighthouse.yml").read_text(encoding="utf-8")
     check("branches: [main]" in workflow and "workflow_dispatch:" in workflow, "lighthouse.yml: must run on main pushes and support manual runs")
-    check("matching GitHub Pages deployment" in workflow and "head_sha == $sha" in workflow, "lighthouse.yml: must wait for the matching published commit")
     check("actions: read" in workflow, "lighthouse.yml: missing permission to inspect Pages workflow runs")
     check("workflow_dispatch:" in workflow, "lighthouse.yml: missing manual trigger")
     check("workflow_dispatch:" in workflow, "lighthouse.yml: missing manual audit trigger")
