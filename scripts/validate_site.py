@@ -608,7 +608,7 @@ try:
             "./data/lighthouse-history.json",
         ):
             check(f'"{asset}"' in shell, f"sw.js: app shell is missing {asset}")
-    check("jt-portfolio-shell-v21" in service_worker, "sw.js: app-shell cache version was not advanced")
+    check("jt-portfolio-shell-v22" in service_worker, "sw.js: app-shell cache version was not advanced")
     check("await self.skipWaiting()" not in service_worker, "sw.js: new versions must wait for visitor approval")
     check("event.data?.type==='SKIP_WAITING'" in service_worker and "self.skipWaiting()" in service_worker, "sw.js: missing explicit update activation message")
     check("offline.html" in service_worker and "cache.match(request,{ignoreSearch:true})" in service_worker, "sw.js: missing cached-page and offline fallback handling")
