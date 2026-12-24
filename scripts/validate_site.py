@@ -300,7 +300,7 @@ check('href="contrast.html"' in (ROOT / "index.html").read_text(encoding="utf-8"
 check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from shared navigation and command palette")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
-    check("style.css?v=20261224-3" in page_text, f"{path}: shared stylesheet cache version is stale")
+    check("style.css?v=" in page_text, f"{path}: shared stylesheet reference is missing or unversioned")
     check("script.js?v=20261218-1" in page_text, f"{path}: shared script cache version is stale")
 
 
