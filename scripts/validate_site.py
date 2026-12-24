@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
@@ -293,6 +293,7 @@ check("analytics.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "scr
 check("data-structures.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Data Structures Lab is missing from navigation and command palette")
 check("timeline.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Engineering Timeline is missing from navigation and command palette")
 check("contrast.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Contrast Studio is missing from navigation and command palette")
+check("workbench.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Workbench is missing from shared navigation")
 check('href="contrast.html"' in (ROOT / "index.html").read_text(encoding="utf-8"), "index.html: Contrast Studio is missing from the interactive lab links")
 check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from shared navigation and command palette")
 for path in ALL_PAGES:
@@ -574,6 +575,7 @@ check(all(token in contrast_script for token in ("contrastRatio", "findAccessibl
 check(all(token in contrast_script for token in ("minimum=4.5", "minimum:4.5", "minimum:7", "minimum:3")), "contrast.js: missing WCAG AA/AAA thresholds")
 check("innerHTML" not in contrast_script and "eval(" not in contrast_script and "new Function(" not in contrast_script, "contrast.js: unsafe HTML or dynamic code execution is not allowed")
 check("contrast.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Contrast Studio")
+check("workbench.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Engineering Workbench")
 check(contrast_css.count("{") == contrast_css.count("}"), "contrast.css: unbalanced curly braces")
 contrast_tests = (ROOT / "scripts/test_contrast.cjs").read_text(encoding="utf-8")
 check("contrastRatio('#000000','#FFFFFF')" in contrast_tests and "findAccessibleForeground" in contrast_tests, "Contrast Studio tests: missing canonical ratio and suggestion assertions")
