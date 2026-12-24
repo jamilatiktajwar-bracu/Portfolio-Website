@@ -376,8 +376,10 @@ try:
             f"lighthouserc.json: missing {category} warning threshold",
         )
     workflow = (ROOT / ".github/workflows/lighthouse.yml").read_text(encoding="utf-8")
-    check('workflows: ["pages build and deployment"]' in workflow, "lighthouse.yml: must run after GitHub Pages deployment")
-    check("types: [completed]" in workflow and "branches: [main]" in workflow, "lighthouse.yml: must audit completed main-branch deployments")
+    check("branches: [main]" in workflow and "workflow_dispatch:" in workflow, "lighthouse.yml: must run on main pushes and support manual runs")
+    check("matching GitHub Pages deployment" in workflow and "head_sha == $sha" in workflow, "lighthouse.yml: must wait for the matching published commit")
+    check("actions: read" in workflow, "lighthouse.yml: missing permission to inspect Pages workflow runs")
+    check("workflow_dispatch:" in workflow, "lighthouse.yml: missing manual trigger")
     check("workflow_dispatch:" in workflow, "lighthouse.yml: missing manual audit trigger")
     check("treosh/lighthouse-ci-action@v12" in workflow, "lighthouse.yml: missing Lighthouse CI action")
     check("configPath: ./lighthouserc.json" in workflow, "lighthouse.yml: missing Lighthouse assertion configuration")
