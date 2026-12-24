@@ -593,6 +593,28 @@ check(robots_path.is_file() and "sitemap.xml" in robots_path.read_text(encoding=
 
 
 
+# Engineering Workbench backup format and import safety.
+try:
+    workbench_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
+    workbench_script = (ROOT / "workbench.js").read_text(encoding="utf-8")
+    workbench_data = (ROOT / "workbench-data.js").read_text(encoding="utf-8")
+    check('id="exportTasks"' in workbench_html and 'id="importTasks"' in workbench_html, "workbench.html: missing backup export/import controls")
+    check('id="importFile"' in workbench_html and 'accept=".json,application/json"' in workbench_html, "workbench.html: missing constrained JSON backup input")
+    check('id="backupStatus"' in workbench_html and 'aria-live="polite"' in workbench_html, "workbench.html: missing accessible backup status")
+    check('src="workbench-data.js?v=20261224-1"' in workbench_html, "workbench.html: missing backup validation module")
+    for feature in ("WorkbenchData.createBackup", "WorkbenchData.parseBackup", "file.size > 262144", "file.text()", "window.confirm", "tasks.length >= 300"):
+        check(feature in workbench_script, f"workbench.js: missing safe backup feature {feature}")
+    for feature in ("schemaVersion", "Number.isSafeInteger", "Duplicate task ID", "MAX_TASKS = 300", "PROJECTS", "PRIORITIES", "endsAt"):
+        check(feature in workbench_data, f"workbench-data.js: missing validation rule {feature}")
+    check("innerHTML" not in workbench_script and "eval(" not in workbench_script and "new Function(" not in workbench_script, "workbench.js: unsafe HTML or dynamic code execution is not allowed")
+    workbench_tests = (ROOT / "scripts/test_workbench.cjs").read_text(encoding="utf-8")
+    check("parseBackup" in workbench_tests and "legacy backups without focus metadata" in workbench_tests and "Duplicate task ID" in workbench_tests, "Workbench tests: missing legacy and invalid-data assertions")
+    command_palette = (ROOT / "script.js").read_text(encoding="utf-8")
+    check("name:'Engineering Workbench'" in command_palette and "workbench.html" in command_palette, "script.js: Workbench is missing from command-palette search")
+except Exception as exc:
+    errors.append(f"Workbench validation: could not inspect backup handling: {exc}")
+
+
 # Service-worker updates remain staged until the visitor explicitly accepts them.
 try:
     service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
@@ -605,10 +627,10 @@ try:
         for asset in (
             "./style.css", "./script.js", "./pwa.css", "./pwa.js",
             "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
-            "./data/lighthouse-history.json",
+            "./data/lighthouse-history.json", "./workbench-data.js",
         ):
             check(f'"{asset}"' in shell, f"sw.js: app shell is missing {asset}")
-    check("jt-portfolio-shell-v22" in service_worker, "sw.js: app-shell cache version was not advanced")
+    check("jt-portfolio-shell-v23" in service_worker, "sw.js: app-shell cache version was not advanced")
     check("await self.skipWaiting()" not in service_worker, "sw.js: new versions must wait for visitor approval")
     check("event.data?.type==='SKIP_WAITING'" in service_worker and "self.skipWaiting()" in service_worker, "sw.js: missing explicit update activation message")
     check("offline.html" in service_worker and "cache.match(request,{ignoreSearch:true})" in service_worker, "sw.js: missing cached-page and offline fallback handling")

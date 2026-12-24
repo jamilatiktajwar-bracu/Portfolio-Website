@@ -18,7 +18,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `data-structures.html` — Interactive stack, queue and linked-list lab with push/pop, enqueue/dequeue, pointer views, undo and operation history
 - `timeline.html` — Live, filterable engineering timeline sourced from recent commits across four public GitHub repositories
 - `contrast.html` — Local WCAG contrast studio with AA/AAA checks, accessible colour suggestions and shareable pairs
-- `workbench.html` — Browser-local engineering task queue, project and priority labels, a resumable deadline-based focus timer, live session progress, summary and JSON backup
+- `workbench.html` — Browser-local engineering task queue, resumable focus timer, progress summary and validated JSON backup import/export
 - `nexa-machine.html` — C++20 virtual-machine and OS-kernel simulator case study
 - `storyspace.html` — Case study for the adaptive discovery platform prototype
 - `mac-os.html` — Case study for the Debian/GNOME desktop experiment
@@ -44,6 +44,8 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `timeline.css` and `timeline.js` — responsive GitHub commit timeline with repository, year and text filters
 - `contrast.css` and `contrast.js` — responsive WCAG text contrast workbench with live colour preview and standards-based calculations
 - `manifest.webmanifest`, `sw.js`, `pwa.js` and `pwa.css` — installable app metadata, offline caching and the browser-supported install prompt
+- `workbench-data.js` — versioned backup schema, strict task validation and focus-session restore helpers
+- `scripts/test_workbench.cjs` — dependency-free tests for legacy compatibility, timer metadata and invalid backups
 - `sitemap.xml` and `robots.txt` — Search-engine discovery files
 - `scripts/build_homepage_css.py` — regenerates the homepage stylesheet bundle from its ordered source layers
 - `scripts/validate_site.py` — dependency-free static quality checks, including bundle freshness
@@ -78,6 +80,10 @@ node --check timeline.js
 node --check contrast.js
 node --check workbench.js
 node scripts/test_contrast.cjs
+node --check sw.js
+node --check workbench-data.js
+node --check scripts/test_workbench.cjs
+node scripts/test_workbench.cjs
 ```
 
 GitHub Actions runs the static site, bundle-freshness and JavaScript syntax checks automatically on pushes to `main`. After a successful Pages deployment, a separate Lighthouse workflow audits the homepage, projects, engineering dashboard, architecture explorer, portfolio insights, CPU playground, Algorithms Lab, Data Structures Lab, Contrast Studio and contact page three times each. A representative score set and report links are retained in `data/lighthouse-history.json` for the analytics charts, while full HTML/JSON reports are saved as workflow artifacts. Lighthouse score thresholds initially emit warnings rather than blocking publication. The audit can also be started manually from the Actions tab. The analytics page intentionally does not show visitor totals until a privacy-respecting analytics provider is configured. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
