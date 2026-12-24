@@ -1,1 +1,348 @@
-(()=>{'use strict';const $=s=>document.querySelector(s),key='jt-engineering-workbench-v1';let tasks=[],filter='all',minutes=25,left=1500,tick=null,total=0;try{const d=JSON.parse(localStorage.getItem(key)||'{}');tasks=Array.isArray(d.tasks)?d.tasks:[];total=Number(d.total)||0}catch{}const save=()=>{try{localStorage.setItem(key,JSON.stringify({tasks,total}))}catch{$('#timerStatus').textContent='Storage unavailable; changes may not persist.'}};const stats=()=>{let done=tasks.filter(t=>t.done).length;$('#openCount').textContent=tasks.length-done;$('#doneCount').textContent=done;$('#focusCount').textContent=total;$('#progressPercent').textContent=(tasks.length?Math.round(done/tasks.length*100):0)+'%'};const render=()=>{const ul=$('#taskList');ul.replaceChildren();const arr=tasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done));if(!arr.length){const li=document.createElement('li');li.textContent=tasks.length?'No tasks in this view.':'Your queue is clear. Add one next action above.';ul.append(li)}arr.forEach(t=>{const li=document.createElement('li'),cb=document.createElement('input'),wrap=document.createElement('div'),title=document.createElement('span'),meta=document.createElement('small'),del=document.createElement('button');cb.type='checkbox';cb.checked=!!t.done;cb.setAttribute('aria-label','Toggle '+t.title);cb.addEventListener('change',()=>{t.done=cb.checked;save();render()});title.textContent=t.title;meta.textContent=t.project+' · '+t.priority;wrap.append(title,meta);if(t.done)li.classList.add('done');del.type='button';del.textContent='Remove';del.setAttribute('aria-label','Remove '+t.title);del.addEventListener('click',()=>{tasks=tasks.filter(x=>x.id!==t.id);save();render()});li.append(cb,wrap,del);ul.append(li)});stats()};$('#taskForm').addEventListener('submit',e=>{e.preventDefault();const input=$('#taskTitle'),title=input.value.trim();if(!title)return;tasks.unshift({id:Date.now().toString(36),title,project:$('#taskProject').value,priority:$('#taskPriority').value,done:false});input.value='';save();render();input.focus()});document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));$('#clearDone').addEventListener('click',()=>{tasks=tasks.filter(t=>!t.done);save();render()});const show=()=>$('#timerDisplay').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');const stop=()=>{clearInterval(tick);tick=null;$('#timerStart').textContent='Resume focus'};$('#timerStart').addEventListener('click',()=>{if(tick){stop();return}$('#timerStart').textContent='Pause';tick=setInterval(()=>{left--;show();if(left<=0){stop();total+=minutes;save();stats();$('#timerStatus').textContent='Session complete. Take a short break, then note what moved forward.';$('#timerStart').textContent='Start another session'}},1000)});$('#timerReset').addEventListener('click',()=>{stop();left=minutes*60;show();$('#timerStart').textContent='Start focus'});document.querySelectorAll('[data-minutes]').forEach(b=>b.addEventListener('click',()=>{stop();minutes=+b.dataset.minutes;left=minutes*60;document.querySelectorAll('[data-minutes]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));show();$('#timerStart').textContent='Start focus'}));$('#exportTasks').addEventListener('click',()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({tasks,total},null,2)],{type:'application/json'}));a.href=url;a.download='engineering-workbench-backup.json';a.click();URL.revokeObjectURL(url)});$('#resetBoard').addEventListener('click',()=>{if(confirm('Clear all tasks and focus totals saved in this browser?')){tasks=[];total=0;save();render();$('#timerStatus').textContent='Local board reset.'}});render();show()})();
+(() => {
+  'use strict';
+
+  const $ = selector => document.querySelector(selector);
+  const STORAGE_KEY = 'jt-engineering-workbench-v1';
+  const PRESETS = [15, 25, 50];
+  const PROJECTS = ['General', 'Nexa Machine', 'StorySpace', 'MAC', 'Portfolio', 'Learning'];
+  const PRIORITIES = ['low', 'normal', 'high'];
+
+  let tasks = [];
+  let filter = 'all';
+  let minutes = 25;
+  let remainingMs = minutes * 60 * 1000;
+  let endsAt = null;
+  let tick = null;
+  let total = 0;
+  let focusState = 'idle';
+
+  const stopTick = () => {
+    if (tick !== null) window.clearTimeout(tick);
+    tick = null;
+  };
+
+  const remainingTime = () => focusState === 'running' && Number.isFinite(endsAt)
+    ? Math.max(0, endsAt - Date.now())
+    : Math.max(0, remainingMs);
+
+  const save = () => {
+    const focus = {
+      minutes,
+      status: focusState,
+      remainingMs: Math.ceil(remainingTime()),
+      endsAt: focusState === 'running' ? endsAt : null
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks, total, focus }));
+    } catch {
+      const status = $('#timerStatus');
+      if (status) status.textContent = 'Browser storage is unavailable; changes may not persist.';
+    }
+  };
+
+  const load = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (Array.isArray(saved.tasks)) {
+        tasks = saved.tasks
+          .filter(task => task && typeof task.title === 'string' && String(task.id ?? '').length > 0)
+          .slice(0, 300)
+          .map(task => ({
+            id: String(task.id).slice(0, 100),
+            title: task.title.trim().slice(0, 100),
+            project: PROJECTS.includes(task.project) ? task.project : 'General',
+            priority: PRIORITIES.includes(task.priority) ? task.priority : 'normal',
+            done: Boolean(task.done)
+          }))
+          .filter(task => task.title.length > 0);
+      }
+      total = Number.isFinite(Number(saved.total)) ? Math.max(0, Math.floor(Number(saved.total))) : 0;
+
+      const focus = saved.focus && typeof saved.focus === 'object' ? saved.focus : {};
+      const savedMinutes = Number(focus.minutes);
+      if (PRESETS.includes(savedMinutes)) minutes = savedMinutes;
+      const fullDuration = minutes * 60 * 1000;
+
+      if (focus.status === 'running' && Number.isFinite(focus.endsAt)) {
+        focusState = 'running';
+        endsAt = focus.endsAt;
+        remainingMs = Math.max(0, endsAt - Date.now());
+      } else if (focus.status === 'paused') {
+        focusState = 'paused';
+        remainingMs = Math.min(fullDuration, Math.max(0, Number(focus.remainingMs) || 0));
+      } else {
+        focusState = 'idle';
+        remainingMs = fullDuration;
+      }
+    } catch {
+      tasks = [];
+      total = 0;
+      focusState = 'idle';
+      remainingMs = minutes * 60 * 1000;
+    }
+  };
+
+  const updateStats = () => {
+    const completed = tasks.filter(task => task.done).length;
+    $('#openCount').textContent = tasks.length - completed;
+    $('#doneCount').textContent = completed;
+    $('#focusCount').textContent = total;
+    $('#progressPercent').textContent = (tasks.length ? Math.round(completed / tasks.length * 100) : 0) + '%';
+  };
+
+  const updateTimerDisplay = () => {
+    const left = remainingTime();
+    const seconds = Math.ceil(left / 1000);
+    const elapsed = Math.max(0, minutes * 60 * 1000 - left);
+    const progress = Math.min(100, Math.max(0, elapsed / (minutes * 60 * 1000) * 100));
+    const display = $('#timerDisplay');
+    const progressTrack = $('#timerProgress');
+    const progressFill = $('#timerProgressFill');
+
+    display.textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' +
+      String(seconds % 60).padStart(2, '0');
+    display.setAttribute('aria-label', Math.floor(seconds / 60) + ' minutes ' +
+      (seconds % 60) + ' seconds remaining');
+    progressTrack?.setAttribute('aria-valuenow', String(Math.round(progress)));
+    if (progressFill) progressFill.style.width = progress + '%';
+  };
+
+  const render = () => {
+    const list = $('#taskList');
+    list.replaceChildren();
+    const visible = tasks.filter(task =>
+      filter === 'all' || (filter === 'done' ? task.done : !task.done)
+    );
+
+    if (!visible.length) {
+      const item = document.createElement('li');
+      item.textContent = tasks.length
+        ? 'No tasks in this view.'
+        : 'Your queue is clear. Add one next action above.';
+      list.append(item);
+    }
+
+    visible.forEach(task => {
+      const item = document.createElement('li');
+      const checkbox = document.createElement('input');
+      const content = document.createElement('div');
+      const title = document.createElement('span');
+      const meta = document.createElement('small');
+      const remove = document.createElement('button');
+
+      checkbox.type = 'checkbox';
+      checkbox.checked = task.done;
+      checkbox.setAttribute('aria-label', 'Toggle ' + task.title);
+      checkbox.addEventListener('change', () => {
+        task.done = checkbox.checked;
+        save();
+        render();
+      });
+
+      title.textContent = task.title;
+      meta.textContent = task.project + ' · ' + task.priority + ' priority';
+      content.append(title, meta);
+      if (task.done) item.classList.add('done');
+
+      remove.type = 'button';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', 'Remove ' + task.title);
+      remove.addEventListener('click', () => {
+        tasks = tasks.filter(candidate => candidate.id !== task.id);
+        save();
+        render();
+      });
+
+      item.append(checkbox, content, remove);
+      list.append(item);
+    });
+
+    updateStats();
+  };
+
+  const completeSession = () => {
+    stopTick();
+    focusState = 'idle';
+    endsAt = null;
+    remainingMs = minutes * 60 * 1000;
+    total += minutes;
+    save();
+    updateStats();
+    updateTimerDisplay();
+    $('#timerStart').textContent = 'Start another session';
+    $('#timerStatus').textContent =
+      'Session complete. ' + minutes + ' focus minutes added. Take a short break, then note what moved forward.';
+  };
+
+  const runTick = () => {
+    if (focusState !== 'running') return;
+    remainingMs = remainingTime();
+    updateTimerDisplay();
+    if (remainingMs <= 0) {
+      completeSession();
+      return;
+    }
+    tick = window.setTimeout(runTick, 250);
+  };
+
+  const startTick = () => {
+    stopTick();
+    runTick();
+  };
+
+  const pauseFocus = () => {
+    remainingMs = remainingTime();
+    if (remainingMs <= 0) {
+      completeSession();
+      return;
+    }
+    stopTick();
+    focusState = 'paused';
+    endsAt = null;
+    save();
+    updateTimerDisplay();
+    $('#timerStart').textContent = 'Resume focus';
+    $('#timerStatus').textContent = 'Session paused. Your remaining time is saved in this browser.';
+  };
+
+  const startFocus = () => {
+    if (remainingMs <= 0) remainingMs = minutes * 60 * 1000;
+    focusState = 'running';
+    endsAt = Date.now() + remainingMs;
+    save();
+    $('#timerStart').textContent = 'Pause focus';
+    $('#timerStatus').textContent = 'Focus session running. Time stays accurate when this tab is in the background.';
+    startTick();
+  };
+
+  $('#taskForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const input = $('#taskTitle');
+    const title = input.value.trim();
+    if (!title) return;
+    tasks.unshift({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      title: title.slice(0, 100),
+      project: $('#taskProject').value,
+      priority: $('#taskPriority').value,
+      done: false
+    });
+    input.value = '';
+    save();
+    render();
+    input.focus();
+  });
+
+  document.querySelectorAll('[data-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+      filter = button.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(item =>
+        item.setAttribute('aria-pressed', String(item === button))
+      );
+      render();
+    });
+  });
+
+  $('#clearDone').addEventListener('click', () => {
+    tasks = tasks.filter(task => !task.done);
+    save();
+    render();
+  });
+
+  $('#timerStart').addEventListener('click', () => {
+    if (focusState === 'running') pauseFocus();
+    else startFocus();
+  });
+
+  $('#timerReset').addEventListener('click', () => {
+    stopTick();
+    focusState = 'idle';
+    endsAt = null;
+    remainingMs = minutes * 60 * 1000;
+    save();
+    updateTimerDisplay();
+    $('#timerStart').textContent = 'Start focus';
+    $('#timerStatus').textContent = 'Timer reset. Choose a task and begin when you are ready.';
+  });
+
+  document.querySelectorAll('[data-minutes]').forEach(button => {
+    button.addEventListener('click', () => {
+      const nextMinutes = Number(button.dataset.minutes);
+      if (!PRESETS.includes(nextMinutes)) return;
+      stopTick();
+      minutes = nextMinutes;
+      focusState = 'idle';
+      endsAt = null;
+      remainingMs = minutes * 60 * 1000;
+      document.querySelectorAll('[data-minutes]').forEach(item =>
+        item.setAttribute('aria-pressed', String(item === button))
+      );
+      save();
+      updateTimerDisplay();
+      $('#timerStart').textContent = 'Start focus';
+      $('#timerStatus').textContent = minutes + '-minute session ready.';
+    });
+  });
+
+  $('#exportTasks').addEventListener('click', () => {
+    const backup = {
+      tasks,
+      total,
+      focus: {
+        minutes,
+        status: focusState,
+        remainingMs: Math.ceil(remainingTime()),
+        endsAt: focusState === 'running' ? endsAt : null
+      }
+    };
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {
+      type: 'application/json'
+    }));
+    link.href = url;
+    link.download = 'engineering-workbench-backup.json';
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  $('#resetBoard').addEventListener('click', () => {
+    if (!window.confirm('Clear all tasks and focus totals saved in this browser?')) return;
+    stopTick();
+    tasks = [];
+    total = 0;
+    focusState = 'idle';
+    endsAt = null;
+    remainingMs = minutes * 60 * 1000;
+    save();
+    render();
+    updateTimerDisplay();
+    $('#timerStart').textContent = 'Start focus';
+    $('#timerStatus').textContent = 'Local board reset.';
+  });
+
+  load();
+  render();
+  updateTimerDisplay();
+
+  if (focusState === 'running') {
+    if (remainingMs <= 0) {
+      completeSession();
+    } else {
+      $('#timerStart').textContent = 'Pause focus';
+      $('#timerStatus').textContent = 'Focus session restored. The countdown uses real elapsed time, even after a refresh or background tab suspension.';
+      startTick();
+    }
+  } else if (focusState === 'paused') {
+    $('#timerStart').textContent = 'Resume focus';
+    $('#timerStatus').textContent = 'Paused session restored. Your remaining time is saved in this browser.';
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (focusState === 'running') {
+      remainingMs = remainingTime();
+      updateTimerDisplay();
+      if (tick === null) startTick();
+    }
+  });
+  window.addEventListener('pagehide', save);
+})();
