@@ -247,7 +247,7 @@ test('Data Structures Lab applies operations and supports undo', async ({ page }
   await page.locator('#operationSelect').selectOption('push');
   await page.locator('#valueInput').fill('99');
   await page.locator('#applyOperation').click();
-  await expect(page.locator('#structureStatus')).toContainText(/push/i);
+  await expect(page.locator('#structureStatus')).toContainText('99 is placed at the top of the stack');
   expect(await page.locator('#elementCount').textContent()).not.toBe(initialCount);
 
   await page.locator('#undoOperation').click();
@@ -334,12 +334,12 @@ test('Engineering Timeline loads, filters and searches repository history', asyn
   await mockPublicGitHub(page);
   await page.goto('/timeline.html');
   await expect(page.locator('#timelineStatus')).toContainText('Loaded 4 recent commits');
-  await expect(page.locator('#timelineList li')).toHaveCount(4);
+  await expect(page.locator('#timelineList .timeline-event')).toHaveCount(4);
 
   await page.locator('#timelineSearch').fill('audit commit');
-  await expect(page.locator('#timelineList li')).toHaveCount(4);
+  await expect(page.locator('#timelineList .timeline-event')).toHaveCount(4);
   await page.locator('[data-filter="portfolio"]').click();
-  await expect(page.locator('#timelineList li')).toHaveCount(1);
+  await expect(page.locator('#timelineList .timeline-event')).toHaveCount(1);
 });
 
 test('contact email copy control reports its result', async ({ page, context }) => {
