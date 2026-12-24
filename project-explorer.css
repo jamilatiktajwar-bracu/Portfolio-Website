@@ -35,3 +35,12 @@
 @media(max-width:920px){.project-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-compare-card:last-child{grid-column:1/-1}}
 @media(max-width:620px){.project-compare-grid{grid-template-columns:1fr}.project-compare-card:last-child{grid-column:auto}.project-compare-card{padding:19px}.project-compare-question{min-height:0}}
 @media(prefers-reduced-motion:reduce){.project-compare-card{transition:none}.project-compare-card:hover{transform:none}}
+
+/* Saved-project controls */
+.project-filter-count{display:inline-grid;min-width:19px;height:19px;place-items:center;margin-left:5px;padding:0 5px;border-radius:999px;background:var(--accent-soft,rgba(130,216,192,.12));color:var(--accent,#82d8c0);font:500 .62rem/1 "DM Mono",monospace}
+.project-save-status{margin:-4px 0 0;color:var(--muted,#9aa7ad);font-size:.72rem;line-height:1.6}
+.project-save-button{min-height:34px;padding:7px 11px;border:1px solid var(--line,rgba(255,255,255,.2));border-radius:999px;background:transparent;color:var(--muted,#9aa7ad);font:500 .68rem/1.2 "DM Mono",monospace;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.project-save-button:hover,.project-save-button:focus-visible{border-color:var(--accent,#82d8c0);color:var(--text,inherit)}
+.project-save-button:focus-visible{outline:2px solid var(--accent,#82d8c0);outline-offset:3px}
+.project-save-button.is-saved{border-color:var(--accent,#82d8c0);background:var(--accent-soft,rgba(130,216,192,.12));color:var(--accent,#82d8c0)}
+@media(prefers-reduced-motion:reduce){.project-save-button{transition:none}}
