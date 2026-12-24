@@ -87,6 +87,31 @@
   const el=id=>document.getElementById(id);
   if(!lanes||!tabs.length)return;
   const linkFor=(base,path)=>base+'/blob/main/'+path.split('/').map(encodeURIComponent).join('/');
+  const traceButton=el('traceFlowButton'),traceStatus=el('traceFlowStatus');
+  let traceTimer=null,traceIndex=0;
+  function stopTrace(message='Flow trace stopped'){
+    if(traceTimer!==null)window.clearInterval(traceTimer);
+    traceTimer=null;
+    if(traceButton){traceButton.textContent='▶ Trace data flow';traceButton.setAttribute('aria-pressed','false');}
+    if(traceStatus)traceStatus.textContent=message;
+  }
+  function traceStep(){
+    const nodes=Array.from(lanes.querySelectorAll('.architecture-node'));
+    if(!nodes.length)return;
+    if(traceIndex>=nodes.length){stopTrace('Flow trace complete · select a module to inspect it');return;}
+    const node=nodes[traceIndex++];node.click();
+    traceStatus.textContent='Step '+traceIndex+' of '+nodes.length+' · '+node.querySelector('b').textContent;
+    if(traceIndex===nodes.length){window.setTimeout(()=>{if(traceTimer!==null)stopTrace('Flow trace complete · '+nodes.length+' modules visited');},850);}
+  }
+  function startTrace(){
+    stopTrace('Preparing flow trace');traceIndex=0;
+    const nodes=lanes.querySelectorAll('.architecture-node');
+    if(!nodes.length)return;
+    traceButton.textContent='■ Stop trace';traceButton.setAttribute('aria-pressed','true');
+    traceStatus.textContent='Following '+nodes.length+' modules through the architecture';
+    traceStep();traceTimer=window.setInterval(traceStep,850);
+  }
+  if(traceButton)traceButton.addEventListener('click',()=>traceTimer===null?startTrace():stopTrace());
   function inspect(project,module,selectedButton){
     lanes.querySelectorAll('.architecture-node').forEach(button=>{
       const active=button===selectedButton;
@@ -108,6 +133,8 @@
   }
   function renderProject(key){
     const project=repos[key];if(!project)return;
+    stopTrace('Explore the path across layers');
+    el('architecturePanel').setAttribute('aria-labelledby','tab-'+key);
     tabs.forEach(tab=>{
       const active=tab.dataset.project===key;
       tab.classList.toggle('is-active',active);tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
