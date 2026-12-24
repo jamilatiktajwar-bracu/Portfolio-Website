@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light">
+  <meta name="description" content="Explore source-guided architecture maps for Nexa Machine, StorySpace and MAC, with interactive modules and direct links to real implementation files.">
+  <meta name="author" content="Jamil Atik Tajwar">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
+  <meta property="og:title" content="Project Architecture — Jamil Atik Tajwar"><meta property="og:description" content="Interactive, repository-guided architecture maps for three engineering projects.">
+  <meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/architecture.html"><meta name="twitter:card" content="summary">
+  <title>Project Architecture — Jamil Atik Tajwar</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/architecture.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261220-1">
+  <link rel="stylesheet" href="architecture.css?v=20261224-1"><link rel="stylesheet" href="pwa.css">
+  <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
+  <script src="script.js?v=20261218-1" defer></script><script src="architecture.js?v=20261224-1" defer></script><script src="pwa.js" defer></script>
+  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jamil Portfolio"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a><div class="page-noise" aria-hidden="true"></div><div class="reading-line" id="readingLine" aria-hidden="true"></div>
+  <header class="header" id="top"><nav class="nav wrap" aria-label="Main navigation">
+    <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a>
+    <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+    <div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="architecture.html" aria-current="page">Architecture</a><a href="playground.html">Playground</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div>
+  </nav></header>
+  <main id="main">
+    <section class="page-intro wrap architecture-intro">
+      <p class="eyebrow">SYSTEMS / SOURCE MAPS</p><h1>See how the pieces<br><span class="gradient-text">fit together.</span></h1>
+      <p>Explore the real building blocks behind Nexa Machine, StorySpace and MAC. Select a layer, inspect a module, and follow its source files into the repository.</p>
+      <div class="architecture-facts"><span><b>03</b> PROJECTS</span><span><b>04</b> ARCHITECTURE LAYERS</span><span><b>SOURCE-LINKED</b> MODULES</span></div>
+    </section>
+    <section class="architecture-explorer wrap" aria-labelledby="architectureTitle">
+      <div class="architecture-section-heading"><div><p class="eyebrow">01 / INTERACTIVE ARCHITECTURE</p><h2 id="architectureTitle">Choose a system to explore.</h2></div><p>These are curated maps of repository structure and documented responsibilities, not claims about production infrastructure.</p></div>
+      <div class="architecture-tabs" role="tablist" aria-label="Choose a project architecture">
+        <button class="architecture-tab is-active" id="tab-nexa" type="button" role="tab" aria-selected="true" aria-controls="architecturePanel" tabindex="0" data-project="nexa"><span>01</span><b>Nexa Machine</b><small>C++20 / VM &amp; kernel</small></button>
+        <button class="architecture-tab" id="tab-storyspace" type="button" role="tab" aria-selected="false" aria-controls="architecturePanel" tabindex="-1" data-project="storyspace"><span>02</span><b>StorySpace</b><small>Web / Java API</small></button>
+        <button class="architecture-tab" id="tab-mac" type="button" role="tab" aria-selected="false" aria-controls="architecturePanel" tabindex="-1" data-project="mac"><span>03</span><b>MAC</b><small>Debian / GNOME</small></button>
+      </div>
+      <div class="architecture-panel" id="architecturePanel" role="tabpanel" aria-labelledby="tab-nexa">
+        <div class="architecture-panel-heading"><div><span class="architecture-project-kicker" id="projectCategory">SYSTEMS / NATIVE CORE</span><h2 id="projectTitle">Nexa Machine</h2><p id="projectSummary">A portable C++20 virtual-machine and kernel core connected to desktop and mobile host applications.</p></div><a id="projectRepoLink" class="architecture-repo-link" href="https://github.com/jamilatiktajwar-bracu/Nexa_Machine" target="_blank" rel="noopener noreferrer">Open repository <span>↗</span></a></div>
+        <div class="architecture-workbench">
+          <div class="architecture-stage" id="architectureStage" role="group" aria-label="Nexa Machine architecture map">
+            <div class="architecture-stage-head"><span>MODULE FLOW / LEFT TO RIGHT</span><span id="architectureFlow">Host interfaces → native bridge → shared C++ core → verification</span></div>
+            <div class="architecture-lanes" id="architectureLanes">
+              <section class="architecture-layer"><div class="architecture-layer-heading"><span>01 / ENTRY</span><b>Host interfaces</b></div><ul class="architecture-nodes"><li><button class="architecture-node is-active" type="button" aria-pressed="true"><small>DESKTOP UI</small><b>Qt 6 application</b><span>Profiles, editor, debugger and multi-session workspace.</span></button></li><li><button class="architecture-node" type="button" aria-pressed="false"><small>ANDROID</small><b>Jetpack Compose</b><span>Native UI connected through JNI.</span></button></li><li><button class="architecture-node" type="button" aria-pressed="false"><small>IOS</small><b>SwiftUI application</b><span>Native UI connected through the C ABI.</span></button></li></ul></section>
+              <section class="architecture-layer"><div class="architecture-layer-heading"><span>02 / BOUNDARY</span><b>Portable bridge</b></div><ul class="architecture-nodes"><li><button class="architecture-node" type="button" aria-pressed="false"><small>INTEROP</small><b>C API façade</b><span>Session, console, memory, snapshots and disk operations.</span></button></li><li><button class="architecture-node" type="button" aria-pressed="false"><small>WORKSPACE</small><b>Session manager</b><span>Independent VM sessions and lifecycle state.</span></button></li></ul></section>
+              <section class="architecture-layer"><div class="architecture-layer-heading"><span>03 / RUNTIME</span><b>Shared C++ core</b></div><ul class="architecture-nodes"><li><button class="architecture-node" type="button" aria-pressed="false"><small>EXECUTION</small><b>VM &amp; assembler</b><span>Instruction execution and source assembly.</span></button></li><li><button class="architecture-node" type="button" aria-pressed="false"><small>OS MODEL</small><b>Kernel &amp; memory</b><span>Processes, address spaces and virtual memory.</span></button></li><li><button class="architecture-node" type="button" aria-pressed="false"><small>STORAGE</small><b>VFS &amp; virtual disk</b><span>Guest file system and disk-backed state.</span></button></li></ul></section>
+              <section class="architecture-layer"><div class="architecture-layer-heading"><span>04 / EVIDENCE</span><b>Validation</b></div><ul class="architecture-nodes"><li><button class="architecture-node" type="button" aria-pressed="false"><small>REGRESSION</small><b>Native test suite</b><span>VM, kernel, memory, sessions and recovery tests.</span></button></li><li><button class="architecture-node" type="button" aria-pressed="false"><small>AUTOMATION</small><b>CI / release workflows</b><span>Build and platform checks; release signing is separate.</span></button></li></ul></section>
+            </div>
+          </div>
+          <aside class="architecture-inspector" id="architectureInspector" aria-live="polite" aria-atomic="true">
+            <div class="architecture-inspector-top"><span id="inspectorKind">DESKTOP UI</span><span>SELECTED MODULE</span></div><h3 id="inspectorTitle">Qt 6 application</h3>
+            <p id="inspectorSummary">Profiles, source editing, execution controls, debugger panels and the multi-session workspace.</p>
+            <p id="inspectorDetails">The optional Qt frontend talks to the portable core. It presents VM features without duplicating instruction semantics.</p>
+            <div class="architecture-connection"><span>CONNECTION</span><p id="inspectorConnection">Host application → shared VM and session APIs.</p></div>
+            <div class="architecture-source-heading"><span>IMPLEMENTATION FILES</span><span id="sourceCount">2 SOURCES</span></div>
+            <ul class="architecture-source-list" id="inspectorSources"><li><a href="https://github.com/jamilatiktajwar-bracu/Nexa_Machine/blob/main/src/gui.cpp" target="_blank" rel="noopener noreferrer">src/gui.cpp ↗</a></li><li><a href="https://github.com/jamilatiktajwar-bracu/Nexa_Machine/blob/main/src/session_gui.cpp" target="_blank" rel="noopener noreferrer">src/session_gui.cpp ↗</a></li></ul>
+          </aside>
+        </div>
+        <div class="architecture-project-note" id="architectureNote">Scope: an educational VM/kernel simulator, not a hypervisor or a bootable operating system. Platform build, signing and physical-device validation are tracked separately.</div>
+        <div class="architecture-count" id="moduleCount">10 modules mapped · select any module to inspect its source files</div>
+      </div>
+      <noscript><p class="architecture-noscript">The interactive project switcher needs JavaScript. The default Nexa map and its source links remain available above.</p></noscript>
+    </section>
+    <section class="architecture-method wrap">
+      <div><p class="eyebrow">02 / HOW TO READ THESE MAPS</p><h2>Implementation first.<br><span class="gradient-text">Claims kept honest.</span></h2><p>Each selectable module is tied to source files or architecture documentation in its project's public repository. The arrows show a conceptual responsibility flow, not a measured runtime trace.</p></div>
+      <div class="architecture-boundaries"><article><span>01 / SOURCE</span><h3>Follow the code</h3><p>Open a module's file links to see the implementation, tests or architecture notes behind the diagram.</p></article><article><span>02 / STATUS</span><h3>Separate prototype from release</h3><p>A repository containing platform code or a passing CI job does not by itself prove a signed release, store approval or successful physical-device validation.</p></article><article><span>03 / SCOPE</span><h3>Respect what the system is</h3><p>Nexa models a computer in software. StorySpace is a discovery prototype. MAC layers a shell experiment on Debian and GNOME.</p></article></div>
+    </section>
+    <section class="architecture-next wrap"><div><p class="eyebrow">KEEP EXPLORING</p><h2>Want the live project signals?</h2><p>The engineering dashboard tracks public repository activity, workflow health and milestone evidence alongside these architecture maps.</p></div><a href="dashboard.html" class="architecture-next-link">Open engineering dashboard <span>↗</span></a></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a><p>Always learning. Always making something.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
+    <div class="wrap footer-links"><nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="architecture.html" aria-current="page">Architecture</a><a href="playground.html">Playground</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav><div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC</a></div><div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div></div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · PROTOTYPES</span></div>
+  </footer>
+  <button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
+</body>
+</html>
