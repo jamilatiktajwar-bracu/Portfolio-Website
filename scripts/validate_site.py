@@ -288,6 +288,7 @@ check("notebook.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "scri
 check("dashboard.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Dashboard page is missing from quick navigation")
 check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from navigation")
 check("playground.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: CPU Playground is missing from navigation")
+check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from shared navigation and command palette")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
     check("style.css?v=20261220-1" in page_text, f"{path}: shared stylesheet cache version is stale")
@@ -324,6 +325,16 @@ check("renderProject" in architecture_script and "inspect" in architecture_scrip
 check("Nexa_Machine" in architecture_script and "JAVA-OOPS" in architecture_script and "jamilatiktajwar-bracu/MAC" in architecture_script, "architecture.js: missing repository mappings")
 check("noopener noreferrer" in architecture_script and "linkFor" in architecture_script, "architecture.js: source links must be opened safely")
 check("eval(" not in architecture_script and "new Function(" not in architecture_script, "architecture.js: dynamic code execution is not allowed")
+
+architecture_html = (ROOT / "architecture.html").read_text(encoding="utf-8")
+architecture_script = (ROOT / "architecture.js").read_text(encoding="utf-8")
+check('id="architecturePanel"' in architecture_html, "architecture.html: missing accessible architecture project panel")
+check('id="architectureLanes"' in architecture_html and 'id="inspectorSources"' in architecture_html, "architecture.html: missing module map or source inspector")
+check(all(f'data-project="{project}"' in architecture_html for project in ("nexa", "storyspace", "mac")), "architecture.html: missing a project selector")
+check(all(project in architecture_script for project in ("nexa:", "storyspace:", "mac:")), "architecture.js: missing one or more project architecture maps")
+check("function inspect(" in architecture_script and "function renderProject(" in architecture_script, "architecture.js: missing module inspector or project renderer")
+check("linkFor(project.url,path)" in architecture_script and "module[6].forEach" in architecture_script, "architecture.js: source-file links are not rendered from the project map")
+check("innerHTML" not in architecture_script and "eval(" not in architecture_script, "architecture.js: avoid HTML-string injection or dynamic code execution")
 
 dashboard_html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
 dashboard_script = (ROOT / "dashboard.js").read_text(encoding="utf-8")
