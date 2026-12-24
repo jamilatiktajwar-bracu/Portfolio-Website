@@ -174,3 +174,8 @@
 @media(max-width:380px){.tracker-stats{gap:7px}.tracker-stat{min-height:72px;padding:10px}.tracker-stat b{font-size:23px}.milestone-card-top{flex-direction:column;gap:5px}.milestone-type{text-align:left}}
 @media(prefers-reduced-motion:reduce){.tracker-project-filters button,.tracker-reset{transition:none}}
 @media(forced-colors:active){.tracker-project-filters button[aria-pressed=true],.milestone-card[data-status=verified]{border:2px solid Highlight}}
+
+.tracker-import{position:relative;display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:0 13px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font:9px var(--mono);cursor:pointer;transition:border-color .2s,color .2s}
+.tracker-import:hover{border-color:var(--accent);color:var(--text)}
+.tracker-import input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+.tracker-import:focus-within{outline:2px solid var(--accent);outline-offset:3px}
