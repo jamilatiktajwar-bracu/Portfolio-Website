@@ -337,6 +337,34 @@ for workflow_path in (
     check(workflow_path in dashboard_script, f"dashboard.js: missing verified workflow mapping {workflow_path}")
 
 
+# Lighthouse audits are attached to successful Pages deployments.
+try:
+    lighthouse_config = json.loads((ROOT / "lighthouserc.json").read_text(encoding="utf-8"))
+    assertions = lighthouse_config.get("ci", {}).get("assert", {}).get("assertions", {})
+    for category, threshold in (
+        ("performance", 0.7),
+        ("accessibility", 0.9),
+        ("best-practices", 0.9),
+        ("seo", 0.9),
+    ):
+        rule = assertions.get(f"categories:{category}")
+        check(
+            isinstance(rule, list) and len(rule) == 2
+            and rule[0] == "warn" and rule[1].get("minScore") == threshold,
+            f"lighthouserc.json: missing {category} warning threshold",
+        )
+    workflow = (ROOT / ".github/workflows/lighthouse.yml").read_text(encoding="utf-8")
+    check('workflows: ["pages build and deployment"]' in workflow, "lighthouse.yml: must run after GitHub Pages deployment")
+    check("types: [completed]" in workflow and "branches: [main]" in workflow, "lighthouse.yml: must audit completed main-branch deployments")
+    check("workflow_dispatch:" in workflow, "lighthouse.yml: missing manual audit trigger")
+    check("treosh/lighthouse-ci-action@v12" in workflow, "lighthouse.yml: missing Lighthouse CI action")
+    check("configPath: ./lighthouserc.json" in workflow, "lighthouse.yml: missing Lighthouse assertion configuration")
+    check("uploadArtifacts: true" in workflow, "lighthouse.yml: reports must be saved as workflow artifacts")
+    for page in ("projects.html", "dashboard.html", "playground.html", "contact.html"):
+        check(f"/Portfolio-Website/{page}" in workflow, f"lighthouse.yml: missing {page} audit target")
+except Exception as exc:
+    errors.append(f"Lighthouse monitoring: could not validate configuration: {exc}")
+
 # Progressive web app manifest, install support and offline shell.
 try:
     manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
