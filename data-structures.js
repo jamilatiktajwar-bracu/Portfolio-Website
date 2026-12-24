@@ -162,7 +162,7 @@
     if (!state.items.length) ui.canvas.append(emptyNotice());
     ui.canvas.classList.toggle('is-empty', state.items.length === 0);
     ui.canvas.setAttribute('aria-label', 'Stack visualisation with values from bottom to top: ' + (state.items.join(', ') || 'empty'));
-    ui.pointer.innerHTML = '';
+    ui.pointer.replaceChildren();
     addPointer('TOP POINTER', state.items.length ? String(state.items[state.items.length - 1]) : 'NULL');
     addPointer('REMOVAL', 'TOP');
   };
@@ -192,7 +192,7 @@
     if (!visible.length) ui.canvas.append(emptyNotice());
     ui.canvas.classList.toggle('is-empty', visible.length === 0);
     ui.canvas.setAttribute('aria-label', 'Queue visualisation from head to tail: ' + (visible.join(', ') || 'empty'));
-    ui.pointer.innerHTML = '';
+    ui.pointer.replaceChildren();
     addPointer('HEAD POINTER', visible.length ? String(visible[0]) : 'NULL');
     addPointer('TAIL POINTER', visible.length ? String(visible[visible.length - 1]) : 'NULL');
   };
@@ -227,7 +227,7 @@
     if (!nodes.length) ui.canvas.append(emptyNotice());
     ui.canvas.classList.toggle('is-empty', nodes.length === 0);
     ui.canvas.setAttribute('aria-label', 'Singly linked list: ' + (nodes.map(node => node.value).join(' points to ') || 'empty'));
-    ui.pointer.innerHTML = '';
+    ui.pointer.replaceChildren();
     addPointer('HEAD POINTER', nodes.length ? String(nodes[0].value) : 'NULL');
     addPointer('TAIL POINTER', nodes.length ? String(nodes[nodes.length - 1].value) : 'NULL');
   };
@@ -483,7 +483,6 @@
       });
       updateOperationControls();
       updateInputVisibility();
-      ui.visualTitle && (ui.visualTitle.textContent = definitions[kind].title);
       ui.cost.textContent = lastCost;
       ui.ruleTitle.textContent = definitions[kind].rule;
       ui.ruleDescription.textContent = definitions[kind].ruleText;
