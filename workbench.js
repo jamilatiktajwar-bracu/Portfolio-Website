@@ -9,6 +9,9 @@
 
   let tasks = [];
   let filter = 'all';
+  let searchQuery = '';
+  let projectFilter = 'all';
+  let taskSort = 'added';
   let minutes = 25;
   let remainingMs = minutes * 60 * 1000;
   let endsAt = null;
@@ -107,17 +110,84 @@
     if (progressFill) progressFill.style.width = progress + '%';
   };
 
+  const editTask = (task, item) => {
+    const form = document.createElement('form');
+    const title = document.createElement('input');
+    const project = document.createElement('select');
+    const priority = document.createElement('select');
+    const saveButton = document.createElement('button');
+    const cancelButton = document.createElement('button');
+
+    form.className = 'wb-edit-form';
+    title.type = 'text';
+    title.value = task.title;
+    title.maxLength = 100;
+    title.required = true;
+    title.setAttribute('aria-label', 'Edit task title');
+
+    const addOptions = (select, values, selected) => {
+      values.forEach(value => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = value;
+        option.selected = value === selected;
+        select.append(option);
+      });
+    };
+    addOptions(project, PROJECTS, task.project);
+    addOptions(priority, PRIORITIES, task.priority);
+    project.setAttribute('aria-label', 'Edit task project');
+    priority.setAttribute('aria-label', 'Edit task priority');
+
+    saveButton.type = 'submit';
+    saveButton.textContent = 'Save';
+    saveButton.className = 'wb-edit-save';
+    cancelButton.type = 'button';
+    cancelButton.textContent = 'Cancel';
+    cancelButton.className = 'wb-edit-cancel';
+    cancelButton.addEventListener('click', render);
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const nextTitle = title.value.trim();
+      if (!nextTitle) {
+        title.setCustomValidity('Enter a task title.');
+        title.reportValidity();
+        return;
+      }
+      task.title = nextTitle.slice(0, 100);
+      task.project = project.value;
+      task.priority = priority.value;
+      save();
+      render();
+    });
+    title.addEventListener('input', () => title.setCustomValidity(''));
+    form.append(title, project, priority, saveButton, cancelButton);
+    item.replaceChildren(form);
+    title.focus();
+    title.select();
+  };
+
   const render = () => {
     const list = $('#taskList');
     list.replaceChildren();
-    const visible = tasks.filter(task =>
-      filter === 'all' || (filter === 'done' ? task.done : !task.done)
-    );
+    const query = searchQuery.trim().toLocaleLowerCase();
+    let visible = tasks.filter(task => {
+      const statusMatches = filter === 'all' || (filter === 'done' ? task.done : !task.done);
+      const projectMatches = projectFilter === 'all' || task.project === projectFilter;
+      const searchMatches = !query || [task.title, task.project, task.priority]
+        .some(value => value.toLocaleLowerCase().includes(query));
+      return statusMatches && projectMatches && searchMatches;
+    });
+    if (taskSort === 'priority') {
+      const rank = { high: 0, normal: 1, low: 2 };
+      visible = visible.slice().sort((first, second) => rank[first.priority] - rank[second.priority]);
+    }
 
     if (!visible.length) {
       const item = document.createElement('li');
       item.textContent = tasks.length
-        ? 'No tasks in this view.'
+        ? 'No tasks match these filters. Clear the search or change the project and status filters.'
         : 'Your queue is clear. Add one next action above.';
       list.append(item);
     }
@@ -128,6 +198,7 @@
       const content = document.createElement('div');
       const title = document.createElement('span');
       const meta = document.createElement('small');
+      const edit = document.createElement('button');
       const remove = document.createElement('button');
 
       checkbox.type = 'checkbox';
@@ -144,8 +215,15 @@
       content.append(title, meta);
       if (task.done) item.classList.add('done');
 
+      edit.type = 'button';
+      edit.textContent = 'Edit';
+      edit.className = 'wb-task-edit';
+      edit.setAttribute('aria-label', 'Edit ' + task.title);
+      edit.addEventListener('click', () => editTask(task, item));
+
       remove.type = 'button';
       remove.textContent = 'Remove';
+      remove.className = 'wb-task-remove';
       remove.setAttribute('aria-label', 'Remove ' + task.title);
       remove.addEventListener('click', () => {
         tasks = tasks.filter(candidate => candidate.id !== task.id);
@@ -153,7 +231,7 @@
         render();
       });
 
-      item.append(checkbox, content, remove);
+      item.append(checkbox, content, edit, remove);
       list.append(item);
     });
 
@@ -251,6 +329,19 @@
   $('#clearDone').addEventListener('click', () => {
     tasks = tasks.filter(task => !task.done);
     save();
+    render();
+  });
+
+  $('#taskSearch').addEventListener('input', event => {
+    searchQuery = event.target.value;
+    render();
+  });
+  $('#projectFilter').addEventListener('change', event => {
+    projectFilter = event.target.value;
+    render();
+  });
+  $('#taskSort').addEventListener('change', event => {
+    taskSort = event.target.value;
     render();
   });
 
