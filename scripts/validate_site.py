@@ -540,6 +540,11 @@ check('id="projectSearch"' in projects_html and 'id="projectResultCount"' in pro
 check(all(f'data-project-filter="{kind}"' in projects_html for kind in ("all", "systems", "applications", "desktop")), "projects.html: missing project category filters")
 check(all(f'data-project-category="{kind}"' in projects_html for kind in ("systems", "applications", "desktop")), "projects.html: each project must declare its category")
 check("addEventListener('input'" in projects_script and "aria-pressed" in projects_script, "project-explorer.js: search and accessible filter state are required")
+check(all(token in projects_script for token in ("URLSearchParams", "replaceState", "window.addEventListener('popstate'", "projectEmptyState", "projectReset")), "project-explorer.js: shareable URL state, browser navigation and reset/empty states are required")
+check("document.addEventListener('keydown'" in projects_script and "event.key === '/'" in projects_script and "event.key === 'Escape'" in projects_script, "project-explorer.js: slash search shortcut and Escape clear action are required")
+check('maxlength="80"' in projects_html and 'aria-describedby="projectSearchHint"' in projects_html, "projects.html: search length and keyboard-hint accessibility metadata are required")
+check('id="projectReset"' in projects_html and 'id="projectEmptyState"' in projects_html, "projects.html: missing reset control or no-results state")
+check(".project-empty-state[hidden]" in projects_css and ".project-reset-button:disabled" in projects_css, "project-explorer.css: empty state and reset disabled state are required")
 check(projects_css.count("{") == projects_css.count("}"), "project-explorer.css: unbalanced curly braces")
 check('"./project-explorer.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./project-explorer.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: project explorer assets must be cached offline")
 

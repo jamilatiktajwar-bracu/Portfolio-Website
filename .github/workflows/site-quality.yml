@@ -28,4 +28,4 @@ jobs:
       - name: Validate pages, links and accessibility basics
         run: python scripts/validate_site.py
       - name: Check JavaScript syntax
-        run: node --check script.js && node --check pwa.js && node --check dashboard.js && node --check playground.js && node --check algorithms.js && node --check data-structures.js && node --check architecture.js && node --check analytics.js && node --check timeline.js && node --check journey.js && node --check contrast.js && node --check scripts/test_contrast.cjs && node scripts/test_contrast.cjs && node --check scripts/update_lighthouse_history.mjs
+        run: node --check script.js && node --check pwa.js && node --check dashboard.js && node --check playground.js && node --check algorithms.js && node --check data-structures.js && node --check architecture.js && node --check analytics.js && node --check timeline.js && node --check journey.js && node --check project-explorer.js && node --check contrast.js && node --check scripts/test_contrast.cjs && node scripts/test_contrast.cjs && node --check scripts/update_lighthouse_history.mjs
