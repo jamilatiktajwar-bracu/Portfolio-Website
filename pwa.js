@@ -2,6 +2,9 @@
   'use strict';
 
   let noticeTimer = 0;
+  let waitingWorker = null;
+  let updateRequested = false;
+
   const getNotice = () => {
     let notice = document.querySelector('.connection-notice');
     if (notice) return notice;
@@ -60,27 +63,71 @@
     }
   };
 
+  const showUpdateNotice = worker => {
+    if (!worker || updateRequested) return;
+    waitingWorker = worker;
+    showNotice(
+      'A new portfolio version is ready. Update when you are ready to reload.',
+      'Update now',
+      () => {
+        if (!waitingWorker || updateRequested) return;
+        updateRequested = true;
+        showNotice('Applying the portfolio update…', '', null, true);
+        try {
+          waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        } catch {
+          updateRequested = false;
+          showUpdateNotice(waitingWorker);
+        }
+      },
+      true
+    );
+  };
+
   window.addEventListener('offline', () => {
+    if (waitingWorker) {
+      showUpdateNotice(waitingWorker);
+      return;
+    }
     showNotice('You’re offline. Cached pages and local learning labs remain available.', '', null, true);
   });
+
   window.addEventListener('online', () => {
+    if (waitingWorker) {
+      showUpdateNotice(waitingWorker);
+      return;
+    }
     showNotice('Connection restored. Live GitHub-powered sections can reconnect.');
   });
+
   if (!navigator.onLine) {
     showNotice('You’re offline. Cached pages and local learning labs remain available.', '', null, true);
   }
 
   if ('serviceWorker' in navigator &&
       (window.isSecureContext || location.hostname === 'localhost')) {
-    const hadController = Boolean(navigator.serviceWorker.controller);
-    if (hadController) {
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        showNotice('A new portfolio version is ready.', 'Refresh',
-          () => window.location.reload(), true);
-      }, { once: true });
-    }
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!updateRequested) return;
+      updateRequested = false;
+      window.location.reload();
+    });
+
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).then(registration => {
+        if (registration.waiting && navigator.serviceWorker.controller) {
+          showUpdateNotice(registration.waiting);
+        }
+
+        registration.addEventListener('updatefound', () => {
+          const installing = registration.installing;
+          if (!installing) return;
+
+          installing.addEventListener('statechange', () => {
+            if (installing.state !== 'installed' || !navigator.serviceWorker.controller) return;
+            showUpdateNotice(registration.waiting || installing);
+          });
+        });
+      }).catch(() => {
         // Progressive enhancement: the site remains usable without offline support.
       });
     }, { once: true });

@@ -83,7 +83,7 @@ GitHub Actions runs the static site, bundle-freshness and JavaScript syntax chec
 
 ## Design and interaction
 
-The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive source-linked architecture explorer, a step-by-step Algorithms Lab, a Data Structures Lab, a GitHub-backed Engineering Timeline, an Accessibility Contrast Studio and a branded 404 page. It is also a progressive web app: supported browsers can install it, the service worker caches portfolio pages and local assets after the first successful visit, and a dedicated offline fallback plus connection/update notices explain when the network or a new site version is available.
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive source-linked architecture explorer, a step-by-step Algorithms Lab, a Data Structures Lab, a GitHub-backed Engineering Timeline, an Accessibility Contrast Studio and branded 404/offline recovery pages. It is also a progressive web app: supported browsers can install it, the service worker pre-caches core routes and local assets, and new versions wait for an explicit visitor action before activation and reload.
 
 ## Project status and content accuracy
 

@@ -591,6 +591,37 @@ check("contrastRatio('#000000','#FFFFFF')" in contrast_tests and "findAccessible
 robots_path = ROOT / "robots.txt"
 check(robots_path.is_file() and "sitemap.xml" in robots_path.read_text(encoding="utf-8"), "robots.txt: missing sitemap declaration")
 
+
+
+# Service-worker updates remain staged until the visitor explicitly accepts them.
+try:
+    service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+    shell_match = re.search(r"const APP_SHELL\s*=\s*\[(.*?)\];", service_worker, re.S)
+    check(shell_match is not None, "sw.js: missing a readable app-shell asset list")
+    if shell_match:
+        shell = shell_match.group(1)
+        for path in PUBLIC_PAGES + ["404.html", "offline.html"]:
+            check(f'"./{path}"' in shell, f"sw.js: app shell is missing {path}")
+        for asset in (
+            "./style.css", "./script.js", "./pwa.css", "./pwa.js",
+            "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
+            "./data/lighthouse-history.json",
+        ):
+            check(f'"{asset}"' in shell, f"sw.js: app shell is missing {asset}")
+    check("jt-portfolio-shell-v21" in service_worker, "sw.js: app-shell cache version was not advanced")
+    check("await self.skipWaiting()" not in service_worker, "sw.js: new versions must wait for visitor approval")
+    check("event.data?.type==='SKIP_WAITING'" in service_worker and "self.skipWaiting()" in service_worker, "sw.js: missing explicit update activation message")
+    check("offline.html" in service_worker and "cache.match(request,{ignoreSearch:true})" in service_worker, "sw.js: missing cached-page and offline fallback handling")
+
+    pwa_script = (ROOT / "pwa.js").read_text(encoding="utf-8")
+    for feature in ("navigator.onLine", "addEventListener('online'", "addEventListener('offline'", "registration.waiting", "updatefound", "statechange", "postMessage({ type: 'SKIP_WAITING' })", "controllerchange", "updateRequested"):
+        check(feature in pwa_script, f"pwa.js: missing {feature} support")
+    pwa_styles = (ROOT / "pwa.css").read_text(encoding="utf-8")
+    check(pwa_styles.count("{") == pwa_styles.count("}"), "pwa.css: unbalanced curly braces")
+except Exception as exc:
+    errors.append(f"PWA validation: could not inspect offline updates: {exc}")
+
+
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
     for error in errors:
