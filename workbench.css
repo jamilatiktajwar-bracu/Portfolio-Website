@@ -8,3 +8,15 @@
 .wb-backup-status[data-state="success"]{color:var(--accent)}
 @media(max-width:620px){.wb-footer{display:grid;grid-template-columns:1fr 1fr}.wb-footer button:last-of-type{grid-column:1/-1}.wb-backup-status{text-align:left}}
 @media(max-width:380px){.wb-footer{grid-template-columns:1fr}.wb-footer button:last-of-type{grid-column:auto}}
+
+.wb-task-tools{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 12px}
+.wb-task-tools label{display:grid;gap:6px;color:var(--muted);font-size:11px}
+.wb-task-tools input,.wb-task-tools select,.wb-edit-form input,.wb-edit-form select{min-width:0;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+#taskList li{grid-template-columns:auto minmax(0,1fr) auto auto}
+.wb-edit-form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(110px,.9fr) minmax(90px,.7fr) auto auto;gap:8px;align-items:center;grid-column:1/-1}
+.wb-edit-form button{min-height:38px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.wb-edit-form .wb-edit-save{border-color:var(--accent);color:var(--accent)}
+.wb-task-edit,.wb-task-remove{min-height:36px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}
+.wb-task-edit:hover,.wb-task-remove:hover{border-color:var(--accent);color:var(--text)}
+@media(max-width:760px){.wb-task-tools{grid-template-columns:1fr 1fr}.wb-task-tools label:first-child{grid-column:1/-1}.wb-edit-form{grid-template-columns:1fr 1fr}.wb-edit-form input{grid-column:1/-1}}
+@media(max-width:460px){.wb-task-tools{grid-template-columns:1fr}.wb-task-tools label:first-child{grid-column:auto}.wb-edit-form{grid-template-columns:1fr}}
