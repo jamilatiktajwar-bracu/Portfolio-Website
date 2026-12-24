@@ -28,7 +28,7 @@ jobs:
       - name: Check out the commit being audited
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Audit key pages with Lighthouse
         id: lighthouse
@@ -56,4 +56,4 @@ jobs:
           LHCI_MANIFEST: ${{ steps.lighthouse.outputs.manifest }}
           LHCI_LINKS: ${{ steps.lighthouse.outputs.links }}
           GH_RUN_ID: ${{ github.run_id }}
-          GH_SHA: ${{ github.sha }}
+          GH_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
