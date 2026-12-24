@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "playground.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "playground.html", "algorithms.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
@@ -431,6 +431,15 @@ for path in ALL_PAGES:
     check('href="dashboard.html"' in page_text, f"{path}: missing dashboard navigation link")
 
 try:
+    algorithms_page = (ROOT / "algorithms.html").read_text(encoding="utf-8")
+    algorithms_script = (ROOT / "algorithms.js").read_text(encoding="utf-8")
+    check('id="algorithmSelect"' in algorithms_page and 'id="arrayBars"' in algorithms_page, "algorithms.html: missing algorithm controls or array visualization")
+    check("function buildSortingTrace" in algorithms_script and "function buildSearchTrace" in algorithms_script, "algorithms.js: sorting/search trace builders are missing")
+    check("eval(" not in algorithms_script and "new Function(" not in algorithms_script, "algorithms.js: visitor input must never be evaluated as code")
+except Exception as exc:
+    errors.append(f"Algorithms lab: could not validate interactive assets: {exc}")
+
+try:
     worker = (ROOT / "sw.js").read_text(encoding="utf-8")
     pwa_script = (ROOT / "pwa.js").read_text(encoding="utf-8")
     pwa_css = (ROOT / "pwa.css").read_text(encoding="utf-8")
@@ -450,6 +459,8 @@ try:
     check('"./analytics.js"' in worker, "sw.js: analytics script is missing from the offline app shell")
     check('"./playground.css"' in worker, "sw.js: playground stylesheet is missing from the offline app shell")
     check('"./playground.js"' in worker, "sw.js: playground simulator is missing from the offline app shell")
+    check('"./algorithms.css"' in worker, "sw.js: algorithms stylesheet is missing from the offline app shell")
+    check('"./algorithms.js"' in worker, "sw.js: algorithms visualizer is missing from the offline app shell")
     check("min-height:44px" in pwa_css.replace(" ", ""), "pwa.css: install control must have a 44px touch target")
 except Exception as exc:
     errors.append(f"PWA assets: could not validate progressive web app files: {exc}")
