@@ -64,10 +64,10 @@
   document.addEventListener('keydown',event=>{
     const target=event.target;
     const editing=target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-    if(event.key==='/'&&!editing&&!event.metaKey&&!event.ctrlKey&&!event.altKey){
+    if (event.key === '/' && !editing && !event.metaKey && !event.ctrlKey && !event.altKey) {
       event.preventDefault();
       input.focus();
-    }else if(event.key==='Escape'&&document.activeElement===input&&input.value){
+    } else if (event.key === 'Escape' && document.activeElement === input && input.value) {
       input.value='';
       update();
     }
