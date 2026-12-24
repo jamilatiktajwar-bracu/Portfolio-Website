@@ -1,4 +1,5 @@
 /* Jamil Atik Tajwar — unified portfolio design system */
+@import url('./signature-motion.css?v=20261224-1');
 :root{
  color-scheme:dark;
  --bg:#0b1216;--bg-elevated:#101b20;--surface:#142229;--surface-raised:#1a2c32;
