@@ -610,7 +610,7 @@ try:
     check('id="exportTasks"' in workbench_html and 'id="importTasks"' in workbench_html, "workbench.html: missing backup export/import controls")
     check('id="importFile"' in workbench_html and 'accept=".json,application/json"' in workbench_html, "workbench.html: missing constrained JSON backup input")
     check('id="backupStatus"' in workbench_html and 'aria-live="polite"' in workbench_html, "workbench.html: missing accessible backup status")
-    check('src="workbench-data.js?v=20261224-1"' in workbench_html, "workbench.html: missing backup validation module")
+    check('src="workbench-data.js?v=20261224-2"' in workbench_html, "workbench.html: missing backup validation module")
     for feature in ("WorkbenchData.createBackup", "WorkbenchData.parseBackup", "file.size > 262144", "file.text()", "window.confirm", "tasks.length >= 300"):
         check(feature in workbench_script, f"workbench.js: missing safe backup feature {feature}")
     for feature in ("schemaVersion", "Number.isSafeInteger", "Duplicate task ID", "MAX_TASKS = 300", "PROJECTS", "PRIORITIES", "endsAt"):
@@ -618,6 +618,10 @@ try:
     check("MAX_BACKUP_BYTES" in workbench_data and "256 KB file limit" in workbench_data, "workbench-data.js: missing parser-level backup size limit")
     check("localStorage.setItem(STORAGE_KEY" in workbench_script, "workbench.js: backup import must persist before replacing the current board")
     check("innerHTML" not in workbench_script and "eval(" not in workbench_script and "new Function(" not in workbench_script, "workbench.js: unsafe HTML or dynamic code execution is not allowed")
+    check('id="taskDueDate"' in workbench_html and 'id="weeklyCompleted"' in workbench_html, "workbench.html: missing task deadline or weekly summary")
+    check("isDateOnly" in workbench_data and "isIsoTimestamp" in workbench_data and "completedAt" in workbench_data, "workbench-data.js: missing validated due-date and completion metadata")
+    check("task.completedAt = checkbox.checked" in workbench_script and "overdueCount" in workbench_script, "workbench.js: missing completion history or overdue tracking")
+    check("taskSort === 'due'" in workbench_script and "weeklyCompleted" in workbench_script, "workbench.js: missing deadline sorting or weekly summary")
     workbench_tests = (ROOT / "scripts/test_workbench.cjs").read_text(encoding="utf-8")
     check("parseBackup" in workbench_tests and "legacy backups without focus metadata" in workbench_tests and "Duplicate task ID" in workbench_tests, "Workbench tests: missing legacy and invalid-data assertions")
     command_palette = (ROOT / "script.js").read_text(encoding="utf-8")
