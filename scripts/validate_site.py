@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "playground.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "architecture.html", "playground.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
@@ -286,6 +286,7 @@ check('href="notebook.html"' in home_html, "index.html: Notebook page must be di
 check("focus.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Focus page is missing from quick navigation")
 check("notebook.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Notebook page is missing from quick navigation")
 check("dashboard.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Dashboard page is missing from quick navigation")
+check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from navigation")
 check("playground.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: CPU Playground is missing from navigation")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
@@ -314,6 +315,15 @@ check('id="memoryGrid"' in playground_html and 'id="consoleOutput"' in playgroun
 check("compileProgram" in playground_script and "executeOne" in playground_script, "playground.js: missing assembler or single-step CPU execution")
 check("new Uint8Array(256)" in playground_script and "1000" in playground_script, "playground.js: missing 256-byte RAM or instruction safety limit")
 check("eval(" not in playground_script and "new Function(" not in playground_script, "playground.js: dynamic code execution is not allowed")
+
+architecture_html = (ROOT / "architecture.html").read_text(encoding="utf-8")
+architecture_script = (ROOT / "architecture.js").read_text(encoding="utf-8")
+check('id="architectureStage"' in architecture_html and 'id="architectureInspector"' in architecture_html, "architecture.html: missing map or module inspector")
+check('role="tablist"' in architecture_html and 'data-project="nexa"' in architecture_html and 'data-project="storyspace"' in architecture_html and 'data-project="mac"' in architecture_html, "architecture.html: missing accessible project tabs")
+check("renderProject" in architecture_script and "inspect" in architecture_script, "architecture.js: missing project and module interactions")
+check("Nexa_Machine" in architecture_script and "JAVA-OOPS" in architecture_script and "jamilatiktajwar-bracu/MAC" in architecture_script, "architecture.js: missing repository mappings")
+check("noopener noreferrer" in architecture_script and "linkFor" in architecture_script, "architecture.js: source links must be opened safely")
+check("eval(" not in architecture_script and "new Function(" not in architecture_script, "architecture.js: dynamic code execution is not allowed")
 
 dashboard_html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
 dashboard_script = (ROOT / "dashboard.js").read_text(encoding="utf-8")
@@ -360,7 +370,7 @@ try:
     check("treosh/lighthouse-ci-action@v12" in workflow, "lighthouse.yml: missing Lighthouse CI action")
     check("configPath: ./lighthouserc.json" in workflow, "lighthouse.yml: missing Lighthouse assertion configuration")
     check("uploadArtifacts: true" in workflow, "lighthouse.yml: reports must be saved as workflow artifacts")
-    for page in ("projects.html", "dashboard.html", "playground.html", "contact.html"):
+    for page in ("projects.html", "dashboard.html", "architecture.html", "playground.html", "contact.html"):
         check(f"/Portfolio-Website/{page}" in workflow, f"lighthouse.yml: missing {page} audit target")
 except Exception as exc:
     errors.append(f"Lighthouse monitoring: could not validate configuration: {exc}")
@@ -399,6 +409,9 @@ try:
     check("navigator.serviceWorker.register" in pwa_script, "pwa.js: missing service worker registration")
     check("\"./homepage.css\"" in worker, "sw.js: homepage CSS bundle is missing from the offline app shell")
     check('"./homepage-premium.css"' in worker, "sw.js: premium homepage stylesheet is missing from the offline app shell")
+    check('"./architecture.html"' in worker, "sw.js: architecture page is missing from the offline app shell")
+    check('"./architecture.css"' in worker, "sw.js: architecture stylesheet is missing from the offline app shell")
+    check('"./architecture.js"' in worker, "sw.js: architecture explorer is missing from the offline app shell")
     check('"./playground.css"' in worker, "sw.js: playground stylesheet is missing from the offline app shell")
     check('"./playground.js"' in worker, "sw.js: playground simulator is missing from the offline app shell")
     check("min-height:44px" in pwa_css.replace(" ", ""), "pwa.css: install control must have a 44px touch target")
