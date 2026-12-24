@@ -22,7 +22,15 @@
  let pathName=rawPath;
  try{pathName=decodeURIComponent(rawPath)}catch{/* Keep the raw path on malformed URL encoding. */}
  const currentPage=pathName.toLowerCase().endsWith('.html')?pathName.toLowerCase():'index.html';
- $$('#navMenu a[href]').forEach(link=>{
+ const sharedNavMenu=$('#navMenu');
+ const dashboardNavLink=sharedNavMenu?.querySelector('a[href="dashboard.html"]');
+ if(dashboardNavLink&&!sharedNavMenu.querySelector('a[href="playground.html"]')){
+  const playgroundNavLink=document.createElement('a');
+  playgroundNavLink.href='playground.html';
+  playgroundNavLink.textContent='Playground';
+  dashboardNavLink.insertAdjacentElement('afterend',playgroundNavLink);
+ }
+ $('#navMenu a[href]').forEach(link=>{
   if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
   else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
  });
@@ -249,7 +257,8 @@
  const additionalPages=[
   {href:'dashboard.html',name:'Dashboard',detail:'Live project, technology and GitHub activity',keywords:'dashboard engineering github repositories progress'},
   {href:'focus.html',name:'Focus',detail:'Tools, current practice and subjects to explore',keywords:'focus technologies learning interests'},
-  {href:'notebook.html',name:'Notebook',detail:'Engineering decisions and project trade-offs',keywords:'notebook notes architecture decisions tradeoffs'}
+  {href:'notebook.html',name:'Notebook',detail:'Engineering decisions and project trade-offs',keywords:'notebook notes architecture decisions tradeoffs'},
+  {href:'playground.html',name:'CPU Playground',detail:'Write assembly and inspect a tiny virtual CPU',keywords:'cpu assembly simulator playground registers memory'}
  ];
  if(commandResults){
   additionalPages.forEach((page,index)=>{
