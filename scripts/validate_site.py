@@ -516,6 +516,16 @@ check("innerHTML" not in timeline_script and "eval(" not in timeline_script and 
 check("noopener noreferrer" in timeline_script and "createElement" in timeline_script, "timeline.js: commit links must be created safely")
 check(timeline_css.count("{") == timeline_css.count("}"), "timeline.css: unbalanced curly braces")
 check("timeline.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Engineering Timeline")
+projects_html = (ROOT / "projects.html").read_text(encoding="utf-8")
+projects_script = (ROOT / "project-explorer.js").read_text(encoding="utf-8")
+projects_css = (ROOT / "project-explorer.css").read_text(encoding="utf-8")
+check('id="projectSearch"' in projects_html and 'id="projectResultCount"' in projects_html, "projects.html: missing project search or live result count")
+check(all(f'data-project-filter="{kind}"' in projects_html for kind in ("all", "systems", "applications", "desktop")), "projects.html: missing project category filters")
+check(all(f'data-project-category="{kind}"' in projects_html for kind in ("systems", "applications", "desktop")), "projects.html: each project must declare its category")
+check("addEventListener('input'" in projects_script and "aria-pressed" in projects_script, "project-explorer.js: search and accessible filter state are required")
+check(projects_css.count("{") == projects_css.count("}"), "project-explorer.css: unbalanced curly braces")
+check('"./project-explorer.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./project-explorer.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: project explorer assets must be cached offline")
+
 
 robots_path = ROOT / "robots.txt"
 check(robots_path.is_file() and "sitemap.xml" in robots_path.read_text(encoding="utf-8"), "robots.txt: missing sitemap declaration")
