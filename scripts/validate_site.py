@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "playground.html", "algorithms.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "playground.html", "algorithms.html", "timeline.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
@@ -289,6 +289,7 @@ check("dashboard.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "scr
 check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from navigation")
 check("playground.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: CPU Playground is missing from navigation")
 check("analytics.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Portfolio Insights is missing from navigation")
+check("timeline.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Engineering Timeline is missing from navigation and command palette")
 check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from shared navigation and command palette")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
@@ -388,7 +389,7 @@ try:
     check("steps.lighthouse.outputs.manifest" in workflow, "lighthouse.yml: missing Lighthouse result manifest")
     check("scripts/update_lighthouse_history.mjs" in workflow, "lighthouse.yml: missing history persistence step")
     check("contents: write" in workflow, "lighthouse.yml: missing permission to update score history")
-    for page in ("projects.html", "dashboard.html", "architecture.html", "analytics.html", "playground.html", "contact.html"):
+    for page in ("projects.html", "dashboard.html", "architecture.html", "analytics.html", "playground.html", "algorithms.html", "timeline.html", "contact.html"):
         check(f"/Portfolio-Website/{page}" in workflow, f"lighthouse.yml: missing {page} audit target")
 except Exception as exc:
     errors.append(f"Lighthouse monitoring: could not validate configuration: {exc}")
@@ -466,9 +467,26 @@ try:
     check('"./playground.js"' in worker, "sw.js: playground simulator is missing from the offline app shell")
     check('"./algorithms.css"' in worker, "sw.js: algorithms stylesheet is missing from the offline app shell")
     check('"./algorithms.js"' in worker, "sw.js: algorithms visualizer is missing from the offline app shell")
+    check('"./timeline.html"' in worker, "sw.js: Engineering Timeline is missing from the offline app shell")
+    check('"./timeline.css"' in worker, "sw.js: timeline stylesheet is missing from the offline app shell")
+    check('"./timeline.js"' in worker, "sw.js: timeline script is missing from the offline app shell")
     check("min-height:44px" in pwa_css.replace(" ", ""), "pwa.css: install control must have a 44px touch target")
 except Exception as exc:
     errors.append(f"PWA assets: could not validate progressive web app files: {exc}")
+
+# GitHub-backed engineering timeline is live, filterable and source-linked.
+timeline_html = (ROOT / "timeline.html").read_text(encoding="utf-8")
+timeline_script = (ROOT / "timeline.js").read_text(encoding="utf-8")
+timeline_css = (ROOT / "timeline.css").read_text(encoding="utf-8")
+check('id="timelineList"' in timeline_html and 'id="timelineStatus"' in timeline_html, "timeline.html: missing live activity list or status")
+check('id="timelineSearch"' in timeline_html and 'id="timelineYear"' in timeline_html, "timeline.html: missing searchable and year-filtered feed")
+check(all(f'data-filter="{project}"' in timeline_html for project in ("all", "portfolio", "nexa", "storyspace", "mac")), "timeline.html: missing repository filter controls")
+check("commits?per_page=18" in timeline_script and "Promise.allSettled" in timeline_script, "timeline.js: missing recent GitHub commit feed or independent failure handling")
+check(all(repo in timeline_script for repo in ("Portfolio-Website", "Nexa_Machine", "JAVA-OOPS", "MAC")), "timeline.js: missing one or more public repository sources")
+check("innerHTML" not in timeline_script and "eval(" not in timeline_script and "new Function(" not in timeline_script, "timeline.js: unsafe dynamic HTML or code execution is not allowed")
+check("noopener noreferrer" in timeline_script and "createElement" in timeline_script, "timeline.js: commit links must be created safely")
+check(timeline_css.count("{") == timeline_css.count("}"), "timeline.css: unbalanced curly braces")
+check("timeline.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Engineering Timeline")
 
 robots_path = ROOT / "robots.txt"
 check(robots_path.is_file() and "sitemap.xml" in robots_path.read_text(encoding="utf-8"), "robots.txt: missing sitemap declaration")

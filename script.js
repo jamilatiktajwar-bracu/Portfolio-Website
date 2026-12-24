@@ -37,6 +37,13 @@
   playgroundNavLink.textContent='Playground';
   architectureNavLink.insertAdjacentElement('afterend',playgroundNavLink);
  }
+ const playgroundNavLink=sharedNavMenu?.querySelector('a[href="playground.html"]');
+ if(playgroundNavLink&&!sharedNavMenu.querySelector('a[href="timeline.html"]')){
+  const timelineNavLink=document.createElement('a');
+  timelineNavLink.href='timeline.html';
+  timelineNavLink.textContent='Timeline';
+  playgroundNavLink.insertAdjacentElement('afterend',timelineNavLink);
+ }
  $('#navMenu a[href]').forEach(link=>{
   if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
   else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
@@ -268,7 +275,8 @@
   {href:'focus.html',name:'Focus',detail:'Tools, current practice and subjects to explore',keywords:'focus technologies learning interests'},
   {href:'notebook.html',name:'Notebook',detail:'Engineering decisions and project trade-offs',keywords:'notebook notes architecture decisions tradeoffs'},
   {href:'playground.html',name:'CPU Playground',detail:'Write assembly and inspect a tiny virtual CPU',keywords:'cpu assembly simulator playground registers memory'},
-  {href:'algorithms.html',name:'Algorithms Lab',detail:'Step through sorting and searching with live counters',keywords:'algorithms sorting searching visualizer comparisons insertion bubble selection linear binary'}
+  {href:'algorithms.html',name:'Algorithms Lab',detail:'Step through sorting and searching with live counters',keywords:'algorithms sorting searching visualizer comparisons insertion bubble selection linear binary'},
+  {href:'timeline.html',name:'Timeline',detail:'Recent engineering activity from four public GitHub repositories',keywords:'timeline history commits changelog github portfolio nexa storyspace mac'}
  ];
  if(commandResults){
   additionalPages.forEach((page,index)=>{
