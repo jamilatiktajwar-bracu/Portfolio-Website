@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light">
+  <meta name="description" content="Explore sorting and searching algorithms with a step-by-step visualizer, live comparisons, writes and clear explanations.">
+  <meta name="author" content="Jamil Atik Tajwar">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
+  <meta property="og:title" content="Algorithms Lab — Jamil Atik Tajwar"><meta property="og:description" content="Watch sorting and searching algorithms work, one operation at a time.">
+  <meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/algorithms.html"><meta name="twitter:card" content="summary">
+  <title>Algorithms Lab — Jamil Atik Tajwar</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/algorithms.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261220-1"><link rel="stylesheet" href="algorithms.css?v=20261224-1"><link rel="stylesheet" href="pwa.css">
+  <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
+  <script src="script.js?v=20261218-1" defer></script><script src="algorithms.js?v=20261224-1" defer></script><script src="pwa.js" defer></script>
+  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jamil Portfolio"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a><div class="page-noise" aria-hidden="true"></div><div class="reading-line" id="readingLine" aria-hidden="true"></div>
+  <header class="header" id="top">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a>
+      <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="playground.html">CPU Playground</a><a href="algorithms.html" aria-current="page">Algorithms Lab</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-intro wrap algorithms-intro">
+      <p class="eyebrow">COMPUTER SCIENCE / INTERACTIVE LAB</p>
+      <h1>See the logic.<br><span class="gradient-text">Follow every step.</span></h1>
+      <p>Explore how common sorting and searching algorithms make decisions. Change the input, move one operation at a time, and compare the work each algorithm performs.</p>
+      <div class="algorithm-facts" aria-label="Lab capabilities"><span><b>05</b> ALGORITHMS</span><span><b>STEP</b> / RUN / PAUSE</span><span><b>LIVE</b> COUNTERS</span><span><b>LOCAL</b> EXECUTION</span></div>
+    </section>
+
+    <section class="algorithm-lab-section wrap" aria-labelledby="algorithmLabTitle">
+      <div class="algorithm-section-heading">
+        <div><p class="eyebrow">01 / ALGORITHM WORKBENCH</p><h2 id="algorithmLabTitle">Make each operation visible.</h2></div>
+        <p>Every trace is generated from a small, fixed set of algorithms. Your input is treated as numbers only; no code is uploaded or executed.</p>
+      </div>
+      <div class="algorithm-workbench">
+        <section class="algorithm-panel algorithm-controls" aria-labelledby="controlsTitle">
+          <div class="algorithm-panel-heading"><div><span class="algorithm-kicker">CONFIGURATION / 01</span><h3 id="controlsTitle">Choose a problem.</h3></div><span class="algorithm-file-tag">LOCAL INPUT</span></div>
+          <label class="algorithm-label" for="algorithmSelect">ALGORITHM</label>
+          <select class="algorithm-select" id="algorithmSelect">
+            <optgroup label="Sorting"><option value="bubble">Bubble sort</option><option value="selection">Selection sort</option><option value="insertion">Insertion sort</option></optgroup>
+            <optgroup label="Searching"><option value="linear">Linear search</option><option value="binary">Binary search</option></optgroup>
+          </select>
+          <label class="algorithm-label" for="inputValues">ARRAY VALUES</label>
+          <textarea class="algorithm-input" id="inputValues" rows="3" spellcheck="false" aria-describedby="inputHelp">42, 17, 8, 33, 25, 61, 14, 50</textarea>
+          <p class="algorithm-help" id="inputHelp">Enter 2–24 whole numbers from 0 to 999, separated by commas or spaces.</p>
+          <div class="algorithm-presets" aria-label="Example input presets"><span>PRESETS</span><button type="button" data-preset="mixed" aria-pressed="true">Mixed</button><button type="button" data-preset="sorted" aria-pressed="false">Sorted</button><button type="button" data-preset="reverse" aria-pressed="false">Reverse</button><button type="button" data-preset="random" aria-pressed="false">Random</button></div>
+          <div class="algorithm-target" id="searchTargetWrap" hidden><label class="algorithm-label" for="searchTarget">VALUE TO FIND</label><input class="algorithm-number-input" id="searchTarget" type="number" min="0" max="999" step="1" value="33"></div>
+          <button type="button" class="algorithm-build-button" id="buildAlgorithm">Build trace <span>↗</span></button>
+          <p class="algorithm-limit-note">Binary search requires values already sorted in ascending order. The lab will not silently reorder your input.</p>
+        </section>
+
+        <section class="algorithm-panel algorithm-visual-panel" aria-labelledby="visualTitle">
+          <div class="algorithm-panel-heading algorithm-visual-heading">
+            <div><span class="algorithm-kicker">LIVE TRACE / 02</span><h3 id="visualTitle">Array visualization</h3></div>
+            <span class="algorithm-state" id="algorithmState"><i></i> READY</span>
+          </div>
+          <div class="algorithm-visual-meta"><span id="algorithmName">BUBBLE SORT</span><span id="stepCounter">STEP 1 / 1</span></div>
+          <div class="algorithm-bars-wrap">
+            <div class="algorithm-bars" id="arrayBars" role="img" aria-label="Array visualization will appear when the lab is ready">
+              <p class="algorithm-empty">Build a trace to see the array.</p>
+            </div>
+            <div class="algorithm-index-caption"><span>LOWER INDEX</span><span>ARRAY POSITION</span><span>HIGHER INDEX</span></div>
+          </div>
+          <div class="algorithm-legend" aria-label="Visualization legend"><span><i class="legend-active"></i> Comparing</span><span><i class="legend-sorted"></i> In final position</span><span><i class="legend-found"></i> Target found</span><span><i class="legend-muted"></i> Outside search range</span></div>
+          <p class="algorithm-array-readout" id="arrayReadout">Array: 42, 17, 8, 33, 25, 61, 14, 50</p>
+          <div class="algorithm-progress-row"><span id="progressText">0% complete</span><div class="algorithm-progress" role="progressbar" aria-label="Algorithm trace progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="traceProgress"><span id="traceProgressFill"></span></div></div>
+          <div class="algorithm-metrics">
+            <div><span>COMPARISONS</span><strong id="comparisonCount">0</strong></div>
+            <div><span>WRITES</span><strong id="writeCount">0</strong></div>
+            <div><span>TRACE STEPS</span><strong id="traceStepCount">1</strong></div>
+          </div>
+          <div class="algorithm-transport">
+            <button type="button" class="algorithm-transport-button algorithm-step-button" id="stepAlgorithm">Step forward <span>▷|</span></button>
+            <button type="button" class="algorithm-transport-button algorithm-run-button" id="runAlgorithm">Run <span>▶</span></button>
+            <button type="button" class="algorithm-transport-button" id="pauseAlgorithm" disabled>Pause <span>Ⅱ</span></button>
+            <button type="button" class="algorithm-transport-button algorithm-reset-button" id="resetAlgorithm">Reset <span>↺</span></button>
+            <label class="algorithm-speed-label" for="runSpeed">SPEED</label>
+            <select class="algorithm-speed" id="runSpeed" aria-label="Animation speed"><option value="850">Slow</option><option value="420" selected>Normal</option><option value="160">Fast</option></select>
+          </div>
+          <p class="algorithm-status" id="algorithmStatus" role="status" aria-live="polite">Ready. Choose an algorithm and build a trace.</p>
+        </section>
+
+        <aside class="algorithm-panel algorithm-inspector" aria-labelledby="inspectorTitle">
+          <div class="algorithm-panel-heading"><div><span class="algorithm-kicker">STEP INSPECTOR / 03</span><h3 id="inspectorTitle">What is happening?</h3></div></div>
+          <span class="algorithm-step-tag" id="stepTag">INITIAL STATE</span>
+          <h4 id="stepTitle">Ready to explore.</h4>
+          <p id="stepDescription">Build a trace to see the algorithm compare values and make decisions.</p>
+          <div class="algorithm-complexity"><span>TIME COMPLEXITY</span><strong id="timeComplexity">O(n²)</strong><span id="complexityNote">Worst case · space O(1)</span></div>
+          <div class="algorithm-pseudocode"><div><span>PSEUDOCODE</span><small id="pseudocodeLanguage">HIGH LEVEL</small></div><pre id="pseudocodeBlock">for each pass:
+  compare neighbours
+  swap if out of order
+  finish when sorted</pre></div>
+          <p class="algorithm-inspector-note" id="inspectorNote">The counters update after each operation in the trace.</p>
+        </aside>
+      </div>
+      <noscript><p class="algorithm-noscript">JavaScript is required to build and step through an algorithm trace. The rest of the portfolio remains available without it.</p></noscript>
+    </section>
+
+    <section class="algorithm-guide wrap" aria-labelledby="guideTitle">
+      <div class="algorithm-guide-heading"><p class="eyebrow">02 / HOW TO READ THE TRACE</p><h2 id="guideTitle">A little more than moving bars.</h2><p>The visualizer shows the algorithm's work, not just its final answer. Use the counters to compare how different approaches behave on the same input.</p></div>
+      <div class="algorithm-guide-grid">
+        <article><span>01 / COMPARISONS</span><h3>Decisions made</h3><p>How many times the algorithm checks one value against another. Searching algorithms spend most of their work here.</p></article>
+        <article><span>02 / WRITES</span><h3>Values changed</h3><p>How many array assignments happen during sorting. A swap counts as two writes; a search performs none.</p></article>
+        <article><span>03 / COMPLEXITY</span><h3>Growth, not a stopwatch</h3><p>Big-O describes how work tends to grow with input size. The counters show this particular run, not a universal benchmark.</p></article>
+      </div>
+    </section>
+
+    <section class="algorithm-next wrap">
+      <div><p class="eyebrow">KEEP EXPLORING</p><h2>From algorithms to the machine that runs them.</h2><p>Continue with a tiny 8-bit CPU simulator, or inspect how real project modules connect across the Nexa Machine, StorySpace and MAC repositories.</p></div>
+      <div class="algorithm-next-links"><a href="playground.html">CPU Playground <span>↗</span></a><a href="architecture.html">Architecture Explorer <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a><p>Always learning. Always making something.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
+    <div class="wrap footer-links">
+      <nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="playground.html">CPU Playground</a><a href="algorithms.html" aria-current="page">Algorithms Lab</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
+      <div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a></div>
+      <div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · PROTOTYPES</span></div>
+  </footer>
+  <button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
+  <div class="command-overlay" id="commandOverlay" hidden>
+    <section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
+      <div class="command-search"><span>⌕</span><input id="commandInput" type="search" aria-controls="commandResults" aria-label="Search portfolio pages" placeholder="Where would you like to go?"><kbd>ESC</kbd></div>
+      <div class="command-heading"><span id="commandTitle">QUICK NAVIGATION</span><span>Choose a destination · ↑ ↓ to move · ↵ to open</span></div>
+      <div class="command-results" id="commandResults" role="group" aria-label="Navigation results">
+        <a class="command-item" href="index.html" data-command="home portfolio"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Portfolio homepage</small></span><kbd>01</kbd></a>
+        <a class="command-item" href="projects.html" data-command="projects work"><span class="command-item-icon">▦</span><span><b>Projects</b><small>All public projects</small></span><kbd>02</kbd></a>
+        <a class="command-item" href="dashboard.html" data-command="dashboard"><span class="command-item-icon">⌘</span><span><b>Dashboard</b><small>Engineering activity</small></span><kbd>03</kbd></a>
+        <button class="command-item" type="button" id="commandTheme" data-command="theme appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button>
+      </div>
+      <div class="command-footer"><span>⌘ K TO OPEN</span><span>JAMIL ATIK TAJWAR · PORTFOLIO <span id="commandYear">2026</span></span></div>
+    </section>
+  </div>
+</body>
+</html>
