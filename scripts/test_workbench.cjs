@@ -37,3 +37,26 @@ assert.match(workbenchPage, /id="projectFilter"/);
 assert.match(workbenchPage, /id="taskSort"/);
 console.log('Workbench interaction checks passed: task editing, search, project filtering and priority sorting.');
 
+
+const taskWithDeadline = { ...task, dueDate: '2026-12-30', completedAt: null };
+const parsedDeadline = parseBackup(JSON.stringify({ ...board, tasks: [taskWithDeadline] }));
+assert.equal(parsedDeadline.tasks[0].dueDate, '2026-12-30');
+assert.equal(parsedDeadline.tasks[0].completedAt, null);
+const completedAt = '2026-12-24T12:00:00.000Z';
+assert.equal(
+  parseBackup(JSON.stringify({ ...board, tasks: [{ ...taskWithDeadline, done: true, completedAt }] })).tasks[0].completedAt,
+  completedAt
+);
+assert.throws(() => parseBackup(JSON.stringify({ ...board, tasks: [{ ...task, dueDate: '2026-02-30' }] })), /invalid due date/);
+assert.throws(() => parseBackup(JSON.stringify({ ...board, tasks: [{ ...task, completedAt: 'yesterday' }] })), /invalid completion timestamp/);
+assert.throws(() => parseBackup(JSON.stringify({ ...board, tasks: [{ ...task, completedAt, done: false }] })), /invalid completion timestamp/);
+const dueWorkbenchSource = fs.readFileSync(path.join(__dirname, '../workbench.js'), 'utf8');
+const dueWorkbenchPage = fs.readFileSync(path.join(__dirname, '../workbench.html'), 'utf8');
+assert.match(dueWorkbenchSource, /weeklyCompleted/);
+assert.match(dueWorkbenchSource, /dueSoonCount/);
+assert.match(dueWorkbenchSource, /overdueCount/);
+assert.match(dueWorkbenchSource, /task\.completedAt = checkbox\.checked/);
+assert.match(dueWorkbenchPage, /id="taskDueDate"/);
+assert.match(dueWorkbenchPage, /id="weeklyCompleted"/);
+assert.match(dueWorkbenchPage, /value="due"/);
+console.log('Workbench planning tests passed: due dates, completion timestamps and weekly summary.');
