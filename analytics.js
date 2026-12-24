@@ -135,7 +135,9 @@
 
   const fetchHistory = async signal => {
     try {
-      return await fetchJson(HISTORY_URL, signal);
+      const response = await fetch(HISTORY_URL, { signal, cache: 'no-store' });
+      if (!response.ok) throw new Error('Lighthouse history returned HTTP ' + response.status + '.');
+      return response.json();
     } catch {
       return fetchJson('./data/lighthouse-history.json', signal);
     }
