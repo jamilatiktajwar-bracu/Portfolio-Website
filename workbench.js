@@ -336,6 +336,19 @@
       const parsed = window.WorkbenchData.parseBackup(await file.text());
       if (!window.confirm('Replace this browser’s current tasks and focus session with the backup?')) return;
 
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          schemaVersion: 1,
+          tasks: parsed.tasks,
+          total: parsed.total,
+          focus: parsed.focus
+        }));
+      } catch {
+        $('#backupStatus').textContent = 'The backup could not be restored because browser storage is unavailable.';
+        $('#backupStatus').dataset.state = 'error';
+        return;
+      }
+
       stopTick();
       tasks = parsed.tasks;
       total = parsed.total;

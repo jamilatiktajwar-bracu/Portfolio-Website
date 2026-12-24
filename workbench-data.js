@@ -9,6 +9,7 @@
   const PRIORITIES = new Set(['low', 'normal', 'high']);
   const PRESETS = new Set([15, 25, 50]);
   const MAX_TASKS = 300;
+  const MAX_BACKUP_BYTES = 256 * 1024;
   const MAX_FOCUS_MINUTES = 1000000;
 
   function isRecord(value) {
@@ -59,6 +60,9 @@
 
   function parseBackup(source) {
     if (typeof source !== 'string') throw new TypeError('The backup file must be text.');
+    if (new TextEncoder().encode(source).byteLength > MAX_BACKUP_BYTES) {
+      throw new TypeError('The backup exceeds the 256 KB file limit.');
+    }
     let parsed;
     try { parsed = JSON.parse(source); }
     catch { throw new TypeError('The backup file is not valid JSON.'); }
@@ -69,5 +73,5 @@
     return { ...validateBoard(value), exportedAt };
   }
 
-  return Object.freeze({ createBackup, parseBackup, validateBoard, MAX_TASKS });
+  return Object.freeze({ createBackup, parseBackup, validateBoard, MAX_TASKS, MAX_BACKUP_BYTES });
 });

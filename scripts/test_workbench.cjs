@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { createBackup, parseBackup, validateBoard, MAX_TASKS } = require('../workbench-data.js');
+const { createBackup, parseBackup, validateBoard, MAX_TASKS, MAX_BACKUP_BYTES } = require('../workbench-data.js');
 const task = { id: 'abc123', title: '  Add tests  ', project: 'Nexa Machine', priority: 'high', done: false };
 const board = {
   tasks: [task],
@@ -13,6 +13,7 @@ assert.equal(backup.tasks[0].title, 'Add tests');
 assert.equal(parseBackup(JSON.stringify(backup)).focus.remainingMs, 420000);
 assert.equal(validateBoard({ tasks: [task], total: 0 }).focus.minutes, 25, 'legacy backups without focus metadata remain importable');
 assert.throws(() => parseBackup('{oops'), /valid JSON/);
+assert.throws(() => parseBackup(' '.repeat(MAX_BACKUP_BYTES + 1)), /256 KB file limit/);
 assert.throws(() => parseBackup(JSON.stringify({ ...board, schemaVersion: 2 })), /not supported/);
 assert.throws(() => parseBackup(JSON.stringify({ ...board, total: -1 })), /focus-minute total/);
 assert.throws(() => parseBackup(JSON.stringify({ ...board, tasks: [{ ...task, project: 'Unknown' }] })), /unsupported project/);
