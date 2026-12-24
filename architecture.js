@@ -181,5 +181,8 @@
       event.preventDefault();tabs[next].focus();renderProject(tabs[next].dataset.project);
     });
   });
+  const compareFilters=Array.from(document.querySelectorAll('[data-compare-filter]'));
+  const compareRows=Array.from(document.querySelectorAll('[data-compare-category]'));
+  compareFilters.forEach(filter=>filter.addEventListener('click',()=>{const category=filter.dataset.compareFilter;compareFilters.forEach(item=>{const active=item===filter;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});compareRows.forEach(row=>{row.hidden=category!=='all'&&row.dataset.compareCategory!==category;});}));
   renderProject('nexa');
 })();
