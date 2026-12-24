@@ -314,7 +314,7 @@
    const themeItem=$('#commandTheme',commandResults);commandResults.insertBefore(item,themeItem||null);
   });
  }
- const commandItems=$('.command-item',commandOverlay||document),commandTheme=$('#commandTheme');
+ const commandItems=$$('.command-item',commandOverlay||document),commandTheme=$('#commandTheme');
  let commandReturnFocus=null,commandIndex=0;
  const commandAnnouncement=document.createElement('p');
  commandAnnouncement.className='visually-hidden';commandAnnouncement.setAttribute('aria-live','polite');commandAnnouncement.setAttribute('aria-atomic','true');
