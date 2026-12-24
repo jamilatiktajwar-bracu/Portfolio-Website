@@ -20,3 +20,15 @@
 .wb-task-edit:hover,.wb-task-remove:hover{border-color:var(--accent);color:var(--text)}
 @media(max-width:760px){.wb-task-tools{grid-template-columns:1fr 1fr}.wb-task-tools label:first-child{grid-column:1/-1}.wb-edit-form{grid-template-columns:1fr 1fr}.wb-edit-form input{grid-column:1/-1}}
 @media(max-width:460px){.wb-task-tools{grid-template-columns:1fr}.wb-task-tools label:first-child{grid-column:auto}.wb-edit-form{grid-template-columns:1fr}}
+
+.wb-weekly{display:grid;grid-template-columns:minmax(180px,.8fr) 2fr;gap:20px;align-items:center;margin:0 0 20px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,var(--surface),transparent)}
+.wb-weekly-heading h2{margin:6px 0;font:600 1.45rem "Space Grotesk",sans-serif}
+.wb-weekly-heading>p:last-child{margin:6px 0 0;color:var(--muted);font-size:.75rem;line-height:1.6}
+.wb-weekly-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wb-weekly-grid article{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.wb-weekly-grid span{display:block;color:var(--subtle);font:10px/1.5 "DM Mono",monospace;letter-spacing:.05em}
+.wb-weekly-grid strong{display:block;margin-top:7px;font:600 1.8rem "Space Grotesk",sans-serif}
+.wb-selects input[type=date],.wb-edit-form input[type=date]{min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.wb-edit-form{grid-template-columns:minmax(0,1.2fr) minmax(100px,.9fr) minmax(90px,.7fr) minmax(130px,.9fr) auto auto}
+@media(max-width:760px){.wb-weekly{grid-template-columns:1fr}.wb-weekly-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wb-edit-form{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.wb-weekly-grid{grid-template-columns:1fr}.wb-weekly-grid article{display:flex;align-items:center;justify-content:space-between}.wb-edit-form{grid-template-columns:1fr}}
