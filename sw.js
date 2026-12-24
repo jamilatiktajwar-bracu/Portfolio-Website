@@ -1,8 +1,8 @@
 /* Offline app shell for the GitHub Pages portfolio. */
 'use strict';
-const CACHE_NAME='jt-portfolio-shell-v31';
-const APP_SHELL=["./","./index.html","./about.html","./projects.html","./project-explorer.css","./project-explorer.js","./nexa-machine.html","./storyspace.html","./mac-os.html","./journey.html","./journey.css","./journey.js","./focus.html","./notebook.html","./contact.html","./404.html","./offline.html","./style.css","./journey.css","./command-center.css","./signature-motion.css","./homepage.css","./homepage-premium.css","./script.js","./favicon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest","./pwa.js","./pwa.css","./dashboard.html","./dashboard.css","./dashboard.js","./analytics.html","./analytics.css","./analytics.js","./data/lighthouse-history.json","./architecture.html","./architecture.css","./architecture.js","./technologies.html","./technologies.css","./technologies.js","./playground.html","./playground.css","./playground.js","./algorithms.html","./algorithms.css","./algorithms.js","./data-structures.html","./data-structures.css","./data-structures.js","./timeline.html","./timeline.css","./timeline.js","./contrast.html","./contrast.css","./contrast.js","./ml-lab.html","./ml-lab.css","./ml-lab.js","./neural-lab.html","./neural-lab.css","./neural-lab.js","./workbench.html","./workbench.css","./workbench.js","./workbench-data.js"];
-self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(APP_SHELL);
+const CACHE_NAME='jt-portfolio-shell-v32';
+const APP_SHELL=["./","./index.html","./about.html","./projects.html","./project-explorer.css","./project-explorer.js","./nexa-machine.html","./storyspace.html","./mac-os.html","./journey.html","./journey.css","./journey.js","./focus.html","./notebook.html","./contact.html","./404.html","./offline.html","./style.css","./command-center.css","./signature-motion.css","./homepage.css","./homepage-premium.css","./script.js","./favicon.svg","./icon-192.png","./icon-512.png","./manifest.webmanifest","./pwa.js","./pwa.css","./dashboard.html","./dashboard.css","./dashboard.js","./analytics.html","./analytics.css","./analytics.js","./data/lighthouse-history.json","./architecture.html","./architecture.css","./architecture.js","./technologies.html","./technologies.css","./technologies.js","./playground.html","./playground.css","./playground.js","./algorithms.html","./algorithms.css","./algorithms.js","./data-structures.html","./data-structures.css","./data-structures.js","./timeline.html","./timeline.css","./timeline.js","./contrast.html","./contrast.css","./contrast.js","./ml-lab.html","./ml-lab.css","./ml-lab.js","./neural-lab.html","./neural-lab.css","./neural-lab.js","./workbench.html","./workbench.css","./workbench.js","./workbench-data.js"];
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll([...new Set(APP_SHELL)]);
     // New workers wait until a visitor chooses to apply the update.
   })()));
 self.addEventListener('message',event=>{
@@ -16,5 +16,18 @@ self.addEventListener('fetch',event=>{
     event.respondWith((async()=>{const cache=await caches.open(CACHE_NAME);try{const response=await fetch(request);if(response.ok)await cache.put(request,response.clone());return response;}catch{return (await cache.match(request,{ignoreSearch:true}))||(await cache.match(new URL('./offline.html',self.registration.scope)))||Response.error();}})());
     return;
   }
-  event.respondWith((async()=>{const cache=await caches.open(CACHE_NAME);const cached=await cache.match(request,{ignoreSearch:true});if(cached)return cached;try{const response=await fetch(request);if(response.ok)await cache.put(request,response.clone());return response;}catch{return Response.error();}})());
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE_NAME);
+    try{
+      // Prefer the network so versioned HTML never receives stale cached JS or CSS.
+      const response=await fetch(request);
+      if(response.ok)await cache.put(request,response.clone());
+      return response;
+    }catch{
+      // Match the exact version first, then the unversioned precached app-shell asset.
+      return (await cache.match(request))||
+        (await cache.match(request,{ignoreSearch:true}))||
+        Response.error();
+    }
+  })());
 });

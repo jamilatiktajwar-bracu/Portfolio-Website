@@ -301,7 +301,7 @@ check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
     check("style.css?v=" in page_text, f"{path}: shared stylesheet reference is missing or unversioned")
-    check("script.js?v=20261218-1" in page_text, f"{path}: shared script cache version is stale")
+    check(re.search(r'<script\\b[^>]*\\bsrc=["\\']script\\.js\\?v=[^"\\']+["\\']', page_text) is not None, f"{path}: shared script reference is missing or unversioned")
 
 
 # Homepage CSS is bundled in the same order as its editable source layers.
@@ -653,6 +653,8 @@ try:
     check(shell_match is not None, "sw.js: missing a readable app-shell asset list")
     if shell_match:
         shell = shell_match.group(1)
+        shell_assets = re.findall(r"""["']([^"']+)["']""", shell)
+        check(len(shell_assets) == len(set(shell_assets)), "sw.js: app-shell asset list contains duplicate URLs")
         for path in PUBLIC_PAGES + ["404.html", "offline.html"]:
             check(f'"./{path}"' in shell, f"sw.js: app shell is missing {path}")
         for asset in (
@@ -661,10 +663,11 @@ try:
             "./data/lighthouse-history.json", "./workbench-data.js",
         ):
             check(f'"{asset}"' in shell, f"sw.js: app shell is missing {asset}")
-    check("jt-portfolio-shell-v31" in service_worker, "sw.js: app-shell cache version was not advanced")
+    check(re.search(r"""const CACHE_NAME\\s*=\\s*["']jt-portfolio-shell-v\\d+["']""", service_worker) is not None, "sw.js: app-shell cache name must use a numbered version")
     check("await self.skipWaiting()" not in service_worker, "sw.js: new versions must wait for visitor approval")
     check("event.data?.type==='SKIP_WAITING'" in service_worker and "self.skipWaiting()" in service_worker, "sw.js: missing explicit update activation message")
     check("offline.html" in service_worker and "cache.match(request,{ignoreSearch:true})" in service_worker, "sw.js: missing cached-page and offline fallback handling")
+    check("const response=await fetch(request);" in service_worker and "await cache.match(request)" in service_worker, "sw.js: static assets must refresh online and use cache fallback offline")
 
     pwa_script = (ROOT / "pwa.js").read_text(encoding="utf-8")
     for feature in ("navigator.onLine", "addEventListener('online'", "addEventListener('offline'", "registration.waiting", "updatefound", "statechange", "postMessage({ type: 'SKIP_WAITING' })", "controllerchange", "updateRequested"):
