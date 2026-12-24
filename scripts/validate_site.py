@@ -509,6 +509,21 @@ try:
 except Exception as exc:
     errors.append(f"PWA assets: could not validate progressive web app files: {exc}")
 
+# Machine Learning Lab: local, inspectable k-nearest-neighbours classifier.
+ml_html = (ROOT / "ml-lab.html").read_text(encoding="utf-8")
+ml_script = (ROOT / "ml-lab.js").read_text(encoding="utf-8")
+ml_css = (ROOT / "ml-lab.css").read_text(encoding="utf-8")
+check('id="mlPlot"' in ml_html and 'id="kValue"' in ml_html, "ml-lab.html: missing interactive plot or k control")
+check('id="classifyMode"' in ml_html and 'id="addMode"' in ml_html, "ml-lab.html: missing classify/add example modes")
+check(all(token in ml_script for token in ("Math.hypot", "nearest", "query", "selected")), "ml-lab.js: missing distance and nearest-neighbour classification logic")
+check("replaceChildren" in ml_script and "createElementNS" in ml_script, "ml-lab.js: plot must be rendered with safe DOM/SVG nodes")
+check("eval(" not in ml_script and "new Function(" not in ml_script and "innerHTML" not in ml_script, "ml-lab.js: unsafe dynamic HTML or code execution is not allowed")
+check(ml_css.count("{") == ml_css.count("}"), "ml-lab.css: unbalanced curly braces")
+check("ml-lab.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Machine Learning Lab")
+homepage_ml = (ROOT / "index.html").read_text(encoding="utf-8")
+check("INTERACTIVE EXPERIENCES / 01—07" in homepage_ml and 'class="home-lab-card home-lab-ml"' in homepage_ml, "index.html: missing seventh Machine Learning Lab showcase")
+check('href="ml-lab.html"' in homepage_ml, "index.html: missing Machine Learning Lab navigation")
+
 # GitHub-backed engineering timeline is live, filterable and source-linked.
 timeline_html = (ROOT / "timeline.html").read_text(encoding="utf-8")
 timeline_script = (ROOT / "timeline.js").read_text(encoding="utf-8")

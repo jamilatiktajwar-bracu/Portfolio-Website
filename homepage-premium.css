@@ -564,3 +564,10 @@ html[data-theme="light"] .home-page .home-lab-preview{
   .home-page .home-lab-data-column{padding:6px 3px}
   .home-page .home-lab-data-column>span i{width:16px;flex-basis:16px}
 }
+
+/* Machine Learning Lab homepage preview */
+.home-page .home-lab-ml{--lab-accent:#b9a2e8}
+.home-page .home-lab-ml-space{position:relative;flex:1;min-height:100px;margin:5px 9px;border:1px solid var(--line);border-radius:6px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:20px 20px}
+.home-page .home-lab-ml-space i{position:absolute;left:var(--x);top:var(--y);width:7px;height:7px;border:1px solid var(--surface);border-radius:50%;background:#dba65e;box-shadow:0 0 0 2px color-mix(in srgb,#dba65e 22%,transparent)}
+.home-page .home-lab-ml-space i.b{background:#72c5a2;box-shadow:0 0 0 2px color-mix(in srgb,#72c5a2 22%,transparent)}
+.home-page .home-lab-ml-space i.q{width:10px;height:10px;border:2px solid var(--lab-accent);border-radius:2px;background:var(--surface);transform:translate(-1px,-1px) rotate(45deg);box-shadow:0 0 0 3px color-mix(in srgb,var(--lab-accent) 17%,transparent)}
