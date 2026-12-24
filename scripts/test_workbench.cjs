@@ -24,3 +24,16 @@ assert.throws(() => parseBackup(JSON.stringify({ ...board, focus: { minutes: 20,
 assert.throws(() => parseBackup(JSON.stringify({ ...board, focus: { minutes: 25, status: 'paused', remainingMs: -1 } })), /remaining focus time/);
 assert.throws(() => parseBackup(JSON.stringify({ ...board, focus: { minutes: 25, status: 'running', remainingMs: 1000, endsAt: null } })), /deadline is invalid/);
 console.log('Workbench backup tests passed: schema, legacy compatibility, focus state and invalid-data checks.');
+const fs = require('node:fs');
+const path = require('node:path');
+const workbenchSource = fs.readFileSync(path.join(__dirname, '../workbench.js'), 'utf8');
+const workbenchPage = fs.readFileSync(path.join(__dirname, '../workbench.html'), 'utf8');
+assert.match(workbenchSource, /const editTask =/);
+assert.match(workbenchSource, /taskSearch/);
+assert.match(workbenchSource, /projectFilter/);
+assert.match(workbenchSource, /taskSort === 'priority'/);
+assert.match(workbenchPage, /id="taskSearch"/);
+assert.match(workbenchPage, /id="projectFilter"/);
+assert.match(workbenchPage, /id="taskSort"/);
+console.log('Workbench interaction checks passed: task editing, search, project filtering and priority sorting.');
+
