@@ -6,7 +6,7 @@
  // Keep the non-JavaScript layout usable if initialization encounters an error.
  const restoreStaticLayout=()=>{
   root.classList.remove('js-enabled','has-reveal');
-  $('.reveal').forEach(item=>item.classList.add('in-view'));
+  $$('.reveal').forEach(item=>item.classList.add('in-view'));
   $('.page-intro')?.classList.remove('intro-ready');
   document.body?.classList.remove('page-leaving','menu-open','command-open');
  };
@@ -65,7 +65,7 @@
   neuralLabLink.textContent='Neural Network Lab';
   sharedWorkbenchLink.insertAdjacentElement('afterend',neuralLabLink);
  }
- $('#navMenu a[href]').forEach(link=>{
+ $$('#navMenu a[href]').forEach(link=>{
   if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
   else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
  });
