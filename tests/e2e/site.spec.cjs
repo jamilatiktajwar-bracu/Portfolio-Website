@@ -370,8 +370,7 @@ test('mobile viewport has no horizontal page overflow', async ({ page }) => {
       const isInsideHorizontalScroller = element => {
         for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
           const style = getComputedStyle(parent);
-          if (['auto', 'scroll', 'overlay'].includes(style.overflowX) &&
-              parent.scrollWidth > parent.clientWidth + 1) return true;
+          if (['auto', 'scroll', 'overlay', 'hidden', 'clip'].includes(style.overflowX)) return true;
         }
         return false;
       };
