@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "architecture.html", "playground.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "playground.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
@@ -288,6 +288,7 @@ check("notebook.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "scri
 check("dashboard.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Dashboard page is missing from quick navigation")
 check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from navigation")
 check("playground.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: CPU Playground is missing from navigation")
+check("analytics.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Portfolio Insights is missing from navigation")
 check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from shared navigation and command palette")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
@@ -381,10 +382,31 @@ try:
     check("treosh/lighthouse-ci-action@v12" in workflow, "lighthouse.yml: missing Lighthouse CI action")
     check("configPath: ./lighthouserc.json" in workflow, "lighthouse.yml: missing Lighthouse assertion configuration")
     check("uploadArtifacts: true" in workflow, "lighthouse.yml: reports must be saved as workflow artifacts")
-    for page in ("projects.html", "dashboard.html", "architecture.html", "playground.html", "contact.html"):
+    check("temporaryPublicStorage: true" in workflow, "lighthouse.yml: report links must be available to score history")
+    check("steps.lighthouse.outputs.manifest" in workflow, "lighthouse.yml: missing Lighthouse result manifest")
+    check("scripts/update_lighthouse_history.mjs" in workflow, "lighthouse.yml: missing history persistence step")
+    check("contents: write" in workflow, "lighthouse.yml: missing permission to update score history")
+    for page in ("projects.html", "dashboard.html", "architecture.html", "analytics.html", "playground.html", "contact.html"):
         check(f"/Portfolio-Website/{page}" in workflow, f"lighthouse.yml: missing {page} audit target")
 except Exception as exc:
     errors.append(f"Lighthouse monitoring: could not validate configuration: {exc}")
+
+# Portfolio insights use public repository metadata and persisted Lighthouse reports.
+analytics_html = (ROOT / "analytics.html").read_text(encoding="utf-8")
+analytics_script = (ROOT / "analytics.js").read_text(encoding="utf-8")
+analytics_history = json.loads((ROOT / "data/lighthouse-history.json").read_text(encoding="utf-8"))
+check('id="projectSignals"' in analytics_html, "analytics.html: missing project signal table")
+check('id="activityChart"' in analytics_html, "analytics.html: missing public activity chart")
+check('id="lighthouseChart"' in analytics_html, "analytics.html: missing Lighthouse history chart")
+check('id="lighthousePage"' in analytics_html, "analytics.html: missing Lighthouse page filter")
+check("not connected" in analytics_html.lower(), "analytics.html: visitor tracking must be clearly marked as unconfigured")
+check("raw.githubusercontent.com/" in analytics_script and "lighthouse-history.json" in analytics_script, "analytics.js: missing persisted score history source")
+check("/events/public?per_page=100" in analytics_script, "analytics.js: missing public event feed")
+check("subscribers_count" in analytics_script or "watchers_count" in analytics_script, "analytics.js: missing repository watcher metric")
+check(analytics_history.get("schemaVersion") == 1 and isinstance(analytics_history.get("runs"), list), "data/lighthouse-history.json: invalid history schema")
+history_writer = (ROOT / "scripts/update_lighthouse_history.mjs").read_text(encoding="utf-8")
+check("isRepresentativeRun" in history_writer and "reportUrl" in history_writer, "Lighthouse history writer: missing representative scores or report links")
+check("slice(-36)" in history_writer, "Lighthouse history writer: history retention is not bounded")
 
 # Progressive web app manifest, install support and offline shell.
 try:
@@ -423,6 +445,9 @@ try:
     check('"./architecture.html"' in worker, "sw.js: architecture page is missing from the offline app shell")
     check('"./architecture.css"' in worker, "sw.js: architecture stylesheet is missing from the offline app shell")
     check('"./architecture.js"' in worker, "sw.js: architecture explorer is missing from the offline app shell")
+    check('"./analytics.html"' in worker, "sw.js: analytics page is missing from the offline app shell")
+    check('"./analytics.css"' in worker, "sw.js: analytics stylesheet is missing from the offline app shell")
+    check('"./analytics.js"' in worker, "sw.js: analytics script is missing from the offline app shell")
     check('"./playground.css"' in worker, "sw.js: playground stylesheet is missing from the offline app shell")
     check('"./playground.js"' in worker, "sw.js: playground simulator is missing from the offline app shell")
     check("min-height:44px" in pwa_css.replace(" ", ""), "pwa.css: install control must have a 44px touch target")
