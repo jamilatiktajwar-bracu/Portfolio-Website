@@ -1703,3 +1703,35 @@ html .header .nav .nav-menu>a:focus-visible{outline:2px solid var(--accent);outl
   html .header .nav .menu-button,html .header .nav .menu-button span,
   html .header .nav .nav-menu{transition:none!important}
 }
+
+
+/* Final specificity pass for the scripted menu state. */
+html.js-enabled .header .nav .menu-button{
+  width:40px;min-width:40px;height:40px;flex-basis:40px;padding:0;font-size:0;
+}
+html.js-enabled .header .nav .menu-button::after{content:none}
+html.js-enabled .header .nav .menu-button span{position:absolute;width:15px;height:1.5px;margin:0}
+html.js-enabled .header .nav .menu-button span:first-child{transform:translateY(-3px)}
+html.js-enabled .header .nav .menu-button span:last-child{width:10px;transform:translate(2.5px,3px)}
+html.js-enabled .header .nav .menu-button[aria-expanded="true"] span:first-child{transform:rotate(45deg)}
+html.js-enabled .header .nav .menu-button[aria-expanded="true"] span:last-child{width:15px;transform:rotate(-45deg)}
+html.js-enabled .header .nav .nav-menu{
+  top:calc(100% + 8px);right:0;left:auto;width:min(420px,calc(100vw - 32px));
+  max-width:none;max-height:min(70svh,480px);padding:11px;gap:5px;
+  border-radius:15px;transform:translateY(-5px);
+}
+html.js-enabled .header .nav .nav-menu.open{transform:translateY(0)}
+html.js-enabled .header .nav .nav-menu::before{padding:5px 9px 10px;font-size:8px;letter-spacing:1.4px}
+html.js-enabled .header .nav .nav-menu>a:not(.nav-cta){
+  min-height:43px;padding:9px 10px;border-radius:9px;font-size:10px;line-height:1.35;
+}
+html.js-enabled .header .nav .nav-menu>a:not(.nav-cta)::before{flex-basis:18px;font-size:8px}
+html.js-enabled .header .nav .nav-menu>.nav-cta{min-height:42px;margin-top:3px;border-radius:9px}
+@media(max-width:560px){
+  html.js-enabled .header .nav .menu-button{width:38px;min-width:38px;height:38px;flex-basis:38px}
+  html.js-enabled .header .nav .nav-menu{
+    grid-template-columns:1fr;width:calc(100vw - 28px);
+    max-height:calc(100svh - 78px);padding:10px;
+  }
+  html.js-enabled .header .nav .nav-menu>a:not(.nav-cta){min-height:42px}
+}
