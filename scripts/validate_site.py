@@ -179,7 +179,8 @@ for path in PUBLIC_PAGES:
     check("og:url" in page.meta_properties, f"{path}: missing Open Graph URL")
     check("twitter:card" in page.meta_names, f"{path}: missing Twitter card metadata")
 
-check("noindex" in parsers["404.html"].robots.lower(), "404.html: expected noindex metadata")\ncheck("noindex" in parsers["offline.html"].robots.lower(), "offline.html: expected noindex metadata")
+check("noindex" in parsers["404.html"].robots.lower(), "404.html: expected noindex metadata")
+check("noindex" in parsers["offline.html"].robots.lower(), "offline.html: expected noindex metadata")
 check("LEARNING PATH" not in (ROOT / "projects.html").read_text(encoding="utf-8"), "projects.html: placeholder learning paths must not be presented as project cards")
 
 try:
@@ -194,7 +195,8 @@ try:
     ]
     for suffix in expected_suffixes:
         check(any(location.endswith(suffix) for location in locations), f"sitemap.xml: missing {suffix}")
-    check(not any(location.endswith("/404.html") for location in locations), "sitemap.xml: 404 page must not be indexed")\n    check(not any(location.endswith("/offline.html") for location in locations), "sitemap.xml: offline fallback must not be indexed")
+    check(not any(location.endswith("/404.html") for location in locations), "sitemap.xml: 404 page must not be indexed")
+    check(not any(location.endswith("/offline.html") for location in locations), "sitemap.xml: offline fallback must not be indexed")
 except Exception as exc:
     errors.append(f"sitemap.xml: could not parse sitemap: {exc}")
 
