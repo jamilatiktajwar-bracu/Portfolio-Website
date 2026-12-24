@@ -51,6 +51,13 @@
   contrastNavLink.textContent='Contrast Studio';
   timelineNavLink.insertAdjacentElement('afterend',contrastNavLink);
  }
+ const contrastLink=sharedNavMenu?.querySelector('a[href="contrast.html"]');
+ if(contrastLink&&!sharedNavMenu.querySelector('a[href="workbench.html"]')){
+  const workbenchLink=document.createElement('a');
+  workbenchLink.href='workbench.html';
+  workbenchLink.textContent='Workbench';
+  contrastLink.insertAdjacentElement('afterend',workbenchLink);
+ }
  $('#navMenu a[href]').forEach(link=>{
   if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
   else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
