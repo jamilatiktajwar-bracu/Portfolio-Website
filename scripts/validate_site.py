@@ -403,6 +403,8 @@ try:
     check("treosh/lighthouse-ci-action@v12" in workflow, "lighthouse.yml: missing Lighthouse CI action")
     check("configPath: ./lighthouserc.json" in workflow, "lighthouse.yml: missing Lighthouse assertion configuration")
     check("uploadArtifacts: true" in workflow, "lighthouse.yml: reports must be saved as workflow artifacts")
+    check('workflows: ["pages build and deployment"]' in workflow and "workflow_run.conclusion == 'success'" in workflow, "lighthouse.yml: audit must follow successful Pages deployments")
+    check("Wait for the matching GitHub Pages deployment" not in workflow, "lighthouse.yml: should not poll or block on its own Pages deployment")
     check("temporaryPublicStorage: true" in workflow, "lighthouse.yml: report links must be available to score history")
     check("steps.lighthouse.outputs.manifest" in workflow, "lighthouse.yml: missing Lighthouse result manifest")
     check("scripts/update_lighthouse_history.mjs" in workflow, "lighthouse.yml: missing history persistence step")
