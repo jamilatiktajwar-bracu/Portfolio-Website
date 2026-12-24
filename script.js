@@ -263,6 +263,7 @@
  const commandResults=$('.command-results',commandOverlay||document);
  const additionalPages=[
   {href:'dashboard.html',name:'Dashboard',detail:'Live project, technology and GitHub activity',keywords:'dashboard engineering github repositories progress'},
+  {href:'analytics.html',name:'Insights',detail:'Public project signals and Lighthouse performance history',keywords:'analytics insights statistics repository stars forks lighthouse performance accessibility'},
   {href:'architecture.html',name:'Architecture',detail:'Interactive source maps for Nexa, StorySpace and MAC',keywords:'architecture systems diagram modules source files nexa storyspace mac'},
   {href:'focus.html',name:'Focus',detail:'Tools, current practice and subjects to explore',keywords:'focus technologies learning interests'},
   {href:'notebook.html',name:'Notebook',detail:'Engineering decisions and project trade-offs',keywords:'notebook notes architecture decisions tradeoffs'},
