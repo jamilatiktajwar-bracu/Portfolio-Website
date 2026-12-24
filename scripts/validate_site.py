@@ -301,7 +301,7 @@ check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
     check("style.css?v=" in page_text, f"{path}: shared stylesheet reference is missing or unversioned")
-    check(re.search(r'<script\\b[^>]*\\bsrc=["\\']script\\.js\\?v=[^"\\']+["\\']', page_text) is not None, f"{path}: shared script reference is missing or unversioned")
+    check(re.search(r"""<script\b[^>]*\bsrc=["']script\.js\?v=[^"']+["']""", page_text) is not None, f"{path}: shared script reference is missing or unversioned")
 
 
 # Homepage CSS is bundled in the same order as its editable source layers.
@@ -663,7 +663,7 @@ try:
             "./data/lighthouse-history.json", "./workbench-data.js",
         ):
             check(f'"{asset}"' in shell, f"sw.js: app shell is missing {asset}")
-    check(re.search(r"""const CACHE_NAME\\s*=\\s*["']jt-portfolio-shell-v\\d+["']""", service_worker) is not None, "sw.js: app-shell cache name must use a numbered version")
+    check(re.search(r"""const CACHE_NAME\s*=\s*["']jt-portfolio-shell-v\d+["']""", service_worker) is not None, "sw.js: app-shell cache name must use a numbered version")
     check("await self.skipWaiting()" not in service_worker, "sw.js: new versions must wait for visitor approval")
     check("event.data?.type==='SKIP_WAITING'" in service_worker and "self.skipWaiting()" in service_worker, "sw.js: missing explicit update activation message")
     check("offline.html" in service_worker and "cache.match(request,{ignoreSearch:true})" in service_worker, "sw.js: missing cached-page and offline fallback handling")
