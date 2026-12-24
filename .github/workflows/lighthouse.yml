@@ -34,6 +34,7 @@ jobs:
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/projects.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/dashboard.html
+            https://jamilatiktajwar-bracu.github.io/Portfolio-Website/architecture.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/playground.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/contact.html
           configPath: ./lighthouserc.json
