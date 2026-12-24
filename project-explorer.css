@@ -1,0 +1,11 @@
+.project-explorer{display:grid;gap:12px;margin:0 0 24px;padding:20px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:18px;background:var(--surface,rgba(255,255,255,.025))}
+.project-search-label{font:500 .68rem/1.4 "DM Mono",monospace;letter-spacing:.12em;color:var(--muted,#9aa7ad)}
+.project-explorer input{width:100%;min-height:48px;padding:0 15px;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:11px;background:var(--bg,transparent);color:inherit;font:inherit}
+.project-explorer input:focus-visible,.project-filter:focus-visible{outline:2px solid var(--accent,#82d8c0);outline-offset:3px}
+.project-filter-row{display:flex;flex-wrap:wrap;gap:8px}
+.project-filter{min-height:40px;padding:8px 14px;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:999px;background:transparent;color:inherit;font:500 .78rem/1.2 inherit;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.project-filter:hover,.project-filter.is-active{background:var(--accent-soft,rgba(130,216,192,.12));border-color:var(--accent,#82d8c0)}
+.project-result-count{margin:0;color:var(--muted,#9aa7ad);font-size:.78rem}
+.project-record[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.project-filter{transition:none}}
+@media(max-width:560px){.project-explorer{padding:15px}.project-filter{flex:1 1 calc(50% - 8px)}}
