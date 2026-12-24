@@ -606,8 +606,8 @@ try:
         check(feature in workbench_script, f"workbench.js: missing safe backup feature {feature}")
     for feature in ("schemaVersion", "Number.isSafeInteger", "Duplicate task ID", "MAX_TASKS = 300", "PROJECTS", "PRIORITIES", "endsAt"):
         check(feature in workbench_data, f"workbench-data.js: missing validation rule {feature}")
-check("MAX_BACKUP_BYTES" in workbench_data and "256 KB file limit" in workbench_data, "workbench-data.js: missing parser-level backup size limit")
-check("localStorage.setItem(STORAGE_KEY" in workbench_script, "workbench.js: backup import must persist before replacing the current board")
+    check("MAX_BACKUP_BYTES" in workbench_data and "256 KB file limit" in workbench_data, "workbench-data.js: missing parser-level backup size limit")
+    check("localStorage.setItem(STORAGE_KEY" in workbench_script, "workbench.js: backup import must persist before replacing the current board")
     check("innerHTML" not in workbench_script and "eval(" not in workbench_script and "new Function(" not in workbench_script, "workbench.js: unsafe HTML or dynamic code execution is not allowed")
     workbench_tests = (ROOT / "scripts/test_workbench.cjs").read_text(encoding="utf-8")
     check("parseBackup" in workbench_tests and "legacy backups without focus metadata" in workbench_tests and "Duplicate task ID" in workbench_tests, "Workbench tests: missing legacy and invalid-data assertions")
