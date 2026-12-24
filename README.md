@@ -10,6 +10,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `about.html` — Profile, interests and working approach
 - `projects.html` — Overview of three featured projects and their current status
 - `dashboard.html` — Live engineering dashboard with project milestones, technology map and public GitHub activity
+- `analytics.html` — Portfolio insights with public repository signals, GitHub event trends and historical Lighthouse score charts
 - `architecture.html` — Interactive, source-guided maps for Nexa Machine, StorySpace and MAC
 - `playground.html` — Interactive educational CPU lab with assembly editor, step/run controls, registers, memory and output
 - `nexa-machine.html` — C++20 virtual-machine and OS-kernel simulator case study
@@ -28,6 +29,8 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `script.js` — Theme preference, navigation, project filtering, section tracking, command palette and contact interactions
 - `favicon.svg`, `icon-192.png` and `icon-512.png` — portfolio app icons
 - `dashboard.css` and `dashboard.js` — responsive project dashboard and public GitHub API integration
+- `analytics.css` and `analytics.js` — responsive insights dashboard with public GitHub signals and Lighthouse trend charts
+- `data/lighthouse-history.json` and `scripts/update_lighthouse_history.mjs` — stored Lighthouse scores and the workflow script that records each completed audit
 - `playground.css` and `playground.js` — standalone browser CPU simulator and responsive workbench
 - `architecture.css` and `architecture.js` — responsive architecture explorer, module inspector and GitHub source links
 - `manifest.webmanifest`, `sw.js`, `pwa.js` and `pwa.css` — installable app metadata, offline caching and the browser-supported install prompt
@@ -35,7 +38,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `scripts/build_homepage_css.py` — regenerates the homepage stylesheet bundle from its ordered source layers
 - `scripts/validate_site.py` — dependency-free static quality checks, including bundle freshness
 - `.github/workflows/site-quality.yml` — Runs static quality, bundle freshness and JavaScript syntax checks
-- `.github/workflows/lighthouse.yml` and `lighthouserc.json` — Audit five published pages after successful Pages deployments, record performance/accessibility/best-practice/SEO signals, and save reports as downloadable workflow artifacts
+- `.github/workflows/lighthouse.yml` and `lighthouserc.json` — Audit six published pages after successful Pages deployments, persist score history and public report links, and save full reports as downloadable workflow artifacts
 
 ## Run locally
 
@@ -61,7 +64,7 @@ node --check playground.js
 node --check architecture.js
 ```
 
-GitHub Actions runs the static site, bundle-freshness and JavaScript syntax checks automatically on pushes to `main`. After a successful Pages deployment, a separate Lighthouse workflow audits the homepage, projects, engineering dashboard, architecture explorer, CPU playground and contact page three times each. Lighthouse score thresholds initially emit warnings rather than blocking publication; each run saves downloadable HTML/JSON reports as workflow artifacts. The audit can also be started manually from the Actions tab. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
+GitHub Actions runs the static site, bundle-freshness and JavaScript syntax checks automatically on pushes to `main`. After a successful Pages deployment, a separate Lighthouse workflow audits the homepage, projects, engineering dashboard, architecture explorer, portfolio insights, CPU playground and contact page three times each. A representative score set and report links are retained in `data/lighthouse-history.json` for the analytics charts, while full HTML/JSON reports are saved as workflow artifacts. Lighthouse score thresholds initially emit warnings rather than blocking publication. The audit can also be started manually from the Actions tab. The analytics page intentionally does not show visitor totals until a privacy-respecting analytics provider is configured. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
 
 ## Design and interaction
 
