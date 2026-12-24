@@ -276,6 +276,7 @@
   {href:'notebook.html',name:'Notebook',detail:'Engineering decisions and project trade-offs',keywords:'notebook notes architecture decisions tradeoffs'},
   {href:'playground.html',name:'CPU Playground',detail:'Write assembly and inspect a tiny virtual CPU',keywords:'cpu assembly simulator playground registers memory'},
   {href:'algorithms.html',name:'Algorithms Lab',detail:'Step through sorting and searching with live counters',keywords:'algorithms sorting searching visualizer comparisons insertion bubble selection linear binary'},
+  {href:'data-structures.html',name:'Data Structures Lab',detail:'Explore stack, queue and linked-list operations',keywords:'data structures stack queue linked list lifo fifo push pop enqueue dequeue pointers nodes'},
   {href:'timeline.html',name:'Timeline',detail:'Recent engineering activity from four public GitHub repositories',keywords:'timeline history commits changelog github portfolio nexa storyspace mac'}
  ];
  if(commandResults){
