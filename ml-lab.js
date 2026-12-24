@@ -69,10 +69,17 @@
     document.getElementById('voteB').style.width=(selected.length?b/selected.length*100:0)+'%';
     document.getElementById('voteALabel').textContent=a;document.getElementById('voteBLabel').textContent=b;
     const result=document.getElementById('predictionResult');
-    if(!hasQuery){result.innerHTML='<span class="ml-result-mark">?</span><div><small>CLICK THE PLOT</small><strong>Awaiting a query</strong></div>';document.getElementById('neighborList').replaceChildren();return;}
+    if(!hasQuery){
+      result.replaceChildren();
+      const waitingMark=document.createElement('span');waitingMark.className='ml-result-mark';waitingMark.textContent='?';
+      const waitingCopy=document.createElement('div');const waitingSmall=document.createElement('small');waitingSmall.textContent='CLICK THE PLOT';
+      const waitingStrong=document.createElement('strong');waitingStrong.textContent='Awaiting a query';
+      waitingCopy.append(waitingSmall,waitingStrong);result.append(waitingMark,waitingCopy);
+      document.getElementById('neighborList').replaceChildren();return;
+    }
     const label=a===b?'TIE':a>b?'A':'B';
     const colour=label==='A'?'amber':label==='B'?'mint':'neutral';
-    result.innerHTML='';
+    result.replaceChildren();
     const mark=document.createElement('span');mark.className='ml-result-mark '+colour;mark.textContent=label==='TIE'?'=':label;
     const copy=document.createElement('div');const small=document.createElement('small');small.textContent='PREDICTED CLASS';
     const strong=document.createElement('strong');strong.textContent=label==='TIE'?'Tie — adjust k':('Class '+label);
