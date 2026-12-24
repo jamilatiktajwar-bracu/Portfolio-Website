@@ -39,6 +39,7 @@
 
   const showNotice = (message, actionLabel = '', action = null, persistent = false) => {
     const notice = getNotice();
+    notice.style.left = (document.documentElement.clientWidth / 2) + 'px';
     const copy = notice.querySelector('.connection-notice-copy');
     const actions = notice.querySelector('.connection-notice-actions');
     const dismiss = actions.querySelector('.connection-notice-dismiss');

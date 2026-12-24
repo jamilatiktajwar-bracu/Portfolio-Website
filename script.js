@@ -3,6 +3,22 @@
  const $=(selector,scope=document)=>scope.querySelector(selector);
  const $$=(selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
  const root=document.documentElement;
+  // Align fixed UI to the usable viewport when classic scrollbars widen the layout viewport.
+  const syncFixedViewportUI=()=>{
+   const viewportWidth=Math.min(root.clientWidth||window.innerWidth,Math.round(window.visualViewport?.width||window.innerWidth));
+   const viewportGutter=Math.max(0,window.innerWidth-viewportWidth);
+   const pageNoise=$('.page-noise');
+   if(pageNoise){pageNoise.style.width=viewportWidth+'px';pageNoise.style.right='auto'}
+   const backTop=$('#backTop');
+   if(backTop)backTop.style.right=(22+viewportGutter)+'px';
+   const commandOverlay=$('#commandOverlay');
+   if(commandOverlay)commandOverlay.style.right=viewportGutter+'px';
+   const notice=$('.connection-notice');
+   if(notice)notice.style.left=(viewportWidth/2)+'px';
+  };
+  syncFixedViewportUI();
+  window.addEventListener('resize',syncFixedViewportUI,{passive:true});
+  window.visualViewport?.addEventListener('resize',syncFixedViewportUI,{passive:true});
  // Keep the non-JavaScript layout usable if initialization encounters an error.
  const restoreStaticLayout=()=>{
   root.classList.remove('js-enabled','has-reveal');
