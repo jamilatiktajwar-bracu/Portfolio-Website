@@ -140,6 +140,8 @@
   if(event.shiftKey&&(document.activeElement===menuButton||document.activeElement===first)){event.preventDefault();last?.focus()}
   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();menuButton?.focus()}
  });
+ // Activate the compact header as soon as its controls are wired.
+ root.classList.add('js-enabled');
 
  // Home role typewriter; pause while the tab is in the background.
  const typedRole=$('#typedRole'),roles=['C++20 & Virtual Machines','Java & Spring Boot','Linux Desktop Systems','Cross-platform Engineering'];
@@ -437,8 +439,7 @@
   });
  }
 
- // Enable enhanced navigation and reveal styles only after setup succeeds.
- root.classList.add('js-enabled');
+ // Reveal enhancements are applied only after their observers are ready.
  if(enableRevealEnhancement)root.classList.add('has-reveal');
 
  // Intro motion is optional; the markup itself remains readable.
