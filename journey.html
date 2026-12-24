@@ -57,7 +57,7 @@
       </div>
       <div class="tracker-toolbar-actions">
         <label class="tracker-status-label" for="trackerStatusFilter">Status</label>
-        <select id="trackerStatusFilter">
+        <select id="trackerStatusFilter" aria-label="Filter milestones by status">
           <option value="all">All statuses</option>
           <option value="planned">Planned</option>
           <option value="in-progress">In progress</option>
@@ -80,63 +80,63 @@
         <h3>Run on physical devices</h3>
         <p>Move beyond emulator and simulator checks by installing and using the desktop and mobile clients on their intended hardware.</p>
         <p class="milestone-acceptance"><b>Evidence to record</b>Device model, OS version, install result, launch result and runtime issues.</p>
-        <div class="milestone-control"><label for="milestone-nexa-device">Your status</label><select id="milestone-nexa-device" data-milestone-state><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
+        <div class="milestone-control"><label for="milestone-nexa-device">Your status</label><select id="milestone-nexa-device" data-milestone-state aria-label="Status — Nexa Machine: run on physical devices"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
       </article>
       <article class="milestone-card" data-milestone-card data-project="nexa" data-milestone="nexa-release" data-status="planned">
         <div class="milestone-card-top"><span>01 / NEXA MACHINE</span><span class="milestone-type">RELEASE ENGINEERING</span></div>
         <h3>Prepare signed releases</h3>
         <p>Complete the release path with protected signing credentials and reproducible artifacts for the supported platforms.</p>
         <p class="milestone-acceptance"><b>Evidence to record</b>Release workflow result, artifact checksums, signing outcome and versioned release notes.</p>
-        <div class="milestone-control"><label for="milestone-nexa-release">Your status</label><select id="milestone-nexa-release" data-milestone-state><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
+        <div class="milestone-control"><label for="milestone-nexa-release">Your status</label><select id="milestone-nexa-release" data-milestone-state aria-label="Status — Nexa Machine: prepare signed releases"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
       </article>
       <article class="milestone-card" data-milestone-card data-project="nexa" data-milestone="nexa-support" data-status="planned">
         <div class="milestone-card-top"><span>01 / NEXA MACHINE</span><span class="milestone-type">DOCUMENTATION</span></div>
         <h3>Publish a support matrix</h3>
         <p>Make the boundary between tested platforms, experimental targets and unsupported environments easy to understand.</p>
         <p class="milestone-acceptance"><b>Evidence to record</b>Platform matrix, known limitations, installation steps and recovery guidance.</p>
-        <div class="milestone-control"><label for="milestone-nexa-support">Your status</label><select id="milestone-nexa-support" data-milestone-state><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
+        <div class="milestone-control"><label for="milestone-nexa-support">Your status</label><select id="milestone-nexa-support" data-milestone-state aria-label="Status — Nexa Machine: publish a support matrix"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
       </article>
       <article class="milestone-card" data-milestone-card data-project="storyspace" data-milestone="storyspace-security" data-status="planned">
         <div class="milestone-card-top"><span>02 / STORYSPACE</span><span class="milestone-type">SECURITY &amp; PRIVACY</span></div>
         <h3>Review account boundaries</h3>
         <p>Review authentication, session handling, personal data, authorization and the privacy implications of saved preferences.</p>
         <p class="milestone-acceptance"><b>Evidence to record</b>Threat notes, authorization tests, data-retention decisions and resolved findings.</p>
-        <div class="milestone-control"><label for="milestone-storyspace-security">Your status</label><select id="milestone-storyspace-security" data-milestone-state><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
+        <div class="milestone-control"><label for="milestone-storyspace-security">Your status</label><select id="milestone-storyspace-security" data-milestone-state aria-label="Status — StorySpace: review account boundaries"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
       </article>
       <article class="milestone-card" data-milestone-card data-project="storyspace" data-milestone="storyspace-media" data-status="planned">
         <div class="milestone-card-top"><span>02 / STORYSPACE</span><span class="milestone-type">CONTENT OPERATIONS</span></div>
         <h3>Define licensed media delivery</h3>
         <p>Document the provider, rights, ingest, storage and playback boundaries before enabling real content distribution.</p>
         <p class="milestone-acceptance"><b>Evidence to record</b>Provider decision, rights workflow, disabled-by-default configuration and integration tests.</p>
-        <div class="milestone-control"><label for="milestone-storyspace-media">Your status</label><select id="milestone-storyspace-media" data-milestone-state><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
+        <div class="milestone-control"><label for="milestone-storyspace-media">Your status</label><select id="milestone-storyspace-media" data-milestone-state aria-label="Status — StorySpace: define licensed media delivery"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
       </article>
       <article class="milestone-card" data-milestone-card data-project="storyspace" data-milestone="storyspace-mobile" data-status="planned">
         <div class="milestone-card-top"><span>02 / STORYSPACE</span><span class="milestone-type">RUNTIME TESTING</span></div>
         <h3>Validate the mobile experience</h3>
         <p>Test core discovery, account and library journeys on real mobile devices, including failure and offline states.</p>
         <p class="milestone-acceptance"><b>Evidence to record</b>Device test notes, accessibility checks, API error handling and regression results.</p>
-        <div class="milestone-control"><label for="milestone-storyspace-mobile">Your status</label><select id="milestone-storyspace-mobile" data-milestone-state><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
+        <div class="milestone-control"><label for="milestone-storyspace-mobile">Your status</label><select id="milestone-storyspace-mobile" data-milestone-state aria-label="Status — StorySpace: validate the mobile experience"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
       </article>
       <article class="milestone-card" data-milestone-card data-project="mac" data-milestone="mac-live-session" data-status="planned">
         <div class="milestone-card-top"><span>03 / MAC</span><span class="milestone-type">BOOT VALIDATION</span></div>
         <h3>Boot a dependable live session</h3>
         <p>Move from build artifacts to a repeatable GNOME session in a virtual machine, with clear startup and recovery behavior.</p>
         <p class="milestone-acceptance"><b>Evidence to record</b>Boot logs, session screenshots, repeatability notes and recovery steps.</p>
-        <div class="milestone-control"><label for="milestone-mac-live-session">Your status</label><select id="milestone-mac-live-session" data-milestone-state><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
+        <div class="milestone-control"><label for="milestone-mac-live-session">Your status</label><select id="milestone-mac-live-session" data-milestone-state aria-label="Status — MAC: boot a dependable live session"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
       </article>
       <article class="milestone-card" data-milestone-card data-project="mac" data-milestone="mac-hardware" data-status="planned">
         <div class="milestone-card-top"><span>03 / MAC</span><span class="milestone-type">HARDWARE INTEGRATION</span></div>
         <h3>Test core desktop hardware</h3>
         <p>Exercise display modes, audio output, networking, input devices and suspend or resume in the running environment.</p>
         <p class="milestone-acceptance"><b>Evidence to record</b>Hardware matrix, test results, known limitations and reproducible bug reports.</p>
-        <div class="milestone-control"><label for="milestone-mac-hardware">Your status</label><select id="milestone-mac-hardware" data-milestone-state><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
+        <div class="milestone-control"><label for="milestone-mac-hardware">Your status</label><select id="milestone-mac-hardware" data-milestone-state aria-label="Status — MAC: test core desktop hardware"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
       </article>
       <article class="milestone-card" data-milestone-card data-project="mac" data-milestone="mac-accessibility" data-status="planned">
         <div class="milestone-card-top"><span>03 / MAC</span><span class="milestone-type">ACCESSIBILITY &amp; SUPPORT</span></div>
         <h3>Document accessibility and recovery</h3>
         <p>Check keyboard navigation, contrast, scaling and assistive-technology behavior, then document supported hardware and recovery.</p>
         <p class="milestone-acceptance"><b>Evidence to record</b>Accessibility checklist, supported-device notes and a tested recovery procedure.</p>
-        <div class="milestone-control"><label for="milestone-mac-accessibility">Your status</label><select id="milestone-mac-accessibility" data-milestone-state><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
+        <div class="milestone-control"><label for="milestone-mac-accessibility">Your status</label><select id="milestone-mac-accessibility" data-milestone-state aria-label="Status — MAC: document accessibility and recovery"><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="verified">Marked verified</option></select></div>
       </article>
     </div>
     <p class="tracker-empty" id="trackerEmpty" hidden>No milestones match these filters. Try another project or status.</p>
