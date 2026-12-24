@@ -1222,3 +1222,285 @@ body.page-leaving #main{opacity:.85;transition:opacity .13s ease}
 @media(prefers-reduced-motion:reduce){
  .home-project-visual,.home-work-item{transition:none}
 }
+
+
+/* ===== SIGNATURE FINISH / 2026-12-24 =====
+   A restrained, consistent visual layer for every page using the shared design system. */
+:root{
+  --signature-halo: color-mix(in srgb,var(--accent) 14%,transparent);
+  --signature-edge: color-mix(in srgb,var(--accent) 22%,var(--line));
+  --signature-shadow: 0 22px 64px rgba(0,0,0,.13);
+}
+html[data-theme="light"]{
+  --signature-shadow: 0 22px 58px rgba(34,61,47,.075);
+}
+body:not(.home-page){
+  background-image:
+    radial-gradient(ellipse at 88% 8%,color-mix(in srgb,var(--cool) 11%,transparent),transparent 38rem),
+    radial-gradient(ellipse at 4% 42%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 34rem),
+    linear-gradient(180deg,color-mix(in srgb,var(--bg) 96%,var(--surface)) 0%,var(--bg) 55%);
+}
+.header{
+  border-bottom-color:color-mix(in srgb,var(--line) 78%,var(--accent) 22%);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+}
+.wordmark-icon{
+  text-shadow:0 0 28px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+.nav-cta{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 8%,transparent),transparent 75%);
+}
+.nav-cta::after{
+  position:absolute;
+  inset:0;
+  content:"";
+  pointer-events:none;
+  background:linear-gradient(110deg,transparent 20%,color-mix(in srgb,white 10%,transparent) 48%,transparent 75%);
+  transform:translateX(-120%);
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.nav-cta:hover::after{transform:translateX(120%)}
+.page-intro{
+  isolation:isolate;
+}
+.page-intro::before{
+  position:absolute;
+  z-index:-1;
+  top:2%;
+  right:-5%;
+  width:min(48vw,520px);
+  aspect-ratio:1;
+  border-radius:50%;
+  content:"";
+  pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 12%,transparent),color-mix(in srgb,var(--cool) 5%,transparent) 42%,transparent 70%);
+  filter:blur(10px);
+  opacity:.8;
+}
+.page-intro h1{
+  max-width:1000px;
+  text-wrap:balance;
+  text-shadow:0 12px 45px color-mix(in srgb,var(--accent) 7%,transparent);
+}
+.page-intro>p:last-child{
+  max-width:660px;
+  text-wrap:pretty;
+}
+.page-index{
+  gap:8px;
+  padding-block:14px;
+}
+.page-index>span{
+  margin-right:8px;
+}
+.page-index a{
+  padding:7px 11px;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 70%,transparent);
+  transition:color .2s ease,border-color .2s ease,background .2s ease,transform .2s ease;
+}
+.page-index a:hover{
+  transform:translateY(-1px);
+  border-color:var(--signature-edge);
+  background:color-mix(in srgb,var(--accent) 8%,var(--surface));
+}
+.page-index a[aria-current="location"]{
+  border-color:var(--signature-edge);
+  background:color-mix(in srgb,var(--accent) 10%,var(--surface));
+}
+.page-index a[aria-current="location"]::after{display:none}
+.section-head{
+  position:relative;
+}
+.section-head>div:first-child>.eyebrow,
+.section-head>.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:6px 10px;
+  border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));
+  border-radius:999px;
+  background:color-mix(in srgb,var(--accent) 5%,transparent);
+}
+.section-head h2,.contact-copy h2{
+  text-wrap:balance;
+  text-shadow:0 10px 34px color-mix(in srgb,var(--cool) 6%,transparent);
+}
+.text-link{
+  transition:color .2s ease,transform .2s ease;
+}
+.text-link:hover{transform:translateX(3px)}
+.button{
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+.button-primary{
+  box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 16%,transparent);
+}
+.button-primary:hover{
+  box-shadow:0 15px 34px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+.button-outline:hover{
+  background:color-mix(in srgb,var(--accent) 6%,transparent);
+}
+.page-next{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-color:var(--signature-edge);
+  border-radius:18px;
+  box-shadow:var(--signature-shadow);
+}
+.page-next::after{
+  position:absolute;
+  z-index:-1;
+  right:-110px;
+  bottom:-190px;
+  width:320px;
+  aspect-ratio:1;
+  border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);
+  border-radius:50%;
+  content:"";
+  box-shadow:0 0 0 24px color-mix(in srgb,var(--accent) 3%,transparent),0 0 0 52px color-mix(in srgb,var(--cool) 3%,transparent);
+  pointer-events:none;
+}
+.about-project-card,
+.project-record,
+.journey-project,
+.roadmap-card,
+.focus-topic,
+.notebook-entry,
+.project-detail-card,
+.architecture-card,
+.status-column,
+.dashboard-project,
+.dashboard-progress-card,
+.dashboard-technology-card,
+.dashboard-check-card,
+.dashboard-activity-panel,
+.contact-card{
+  border-color:color-mix(in srgb,var(--line) 82%,var(--accent) 18%);
+  box-shadow:0 12px 38px rgba(0,0,0,.075);
+  transition:transform .28s cubic-bezier(.2,.72,.2,1),border-color .28s ease,box-shadow .28s ease,background-color .28s ease;
+}
+.about-project-card:hover,
+.project-record:hover,
+.journey-project:hover,
+.roadmap-card:hover,
+.focus-topic:hover,
+.notebook-entry:hover,
+.project-detail-card:hover,
+.architecture-card:hover,
+.status-column:hover,
+.dashboard-project:hover,
+.dashboard-progress-card:hover,
+.dashboard-technology-card:hover,
+.dashboard-check-card:hover,
+.contact-card:hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
+  box-shadow:var(--signature-shadow),0 0 34px color-mix(in srgb,var(--accent) 5%,transparent);
+}
+.project-record-head,
+.journey-project-top,
+.dashboard-project-top{
+  border-bottom-color:color-mix(in srgb,var(--line) 72%,var(--accent) 28%);
+}
+.chips i{
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease;
+}
+.chips i:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--accent) 40%,var(--line));
+  background:color-mix(in srgb,var(--accent) 8%,var(--surface));
+  color:var(--text);
+}
+.contact-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.contact-card::before{
+  position:absolute;
+  z-index:-1;
+  top:-120px;
+  right:-110px;
+  width:260px;
+  aspect-ratio:1;
+  border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);
+  border-radius:50%;
+  content:"";
+  box-shadow:0 0 0 22px color-mix(in srgb,var(--accent) 3%,transparent),0 0 0 48px color-mix(in srgb,var(--cool) 3%,transparent);
+  pointer-events:none;
+}
+.footer{
+  position:relative;
+  border-top-color:color-mix(in srgb,var(--line) 72%,var(--accent) 28%);
+}
+.footer::before{
+  position:absolute;
+  top:-1px;
+  left:0;
+  width:100%;
+  height:1px;
+  content:"";
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 42%,transparent) 50%,transparent);
+  pointer-events:none;
+}
+.footer-link-group a,
+.footer-top-link,
+.footer-shortcut{
+  transition:color .2s ease,transform .2s ease;
+}
+.footer-link-group a:hover{
+  transform:translateX(2px);
+}
+.footer-top-link:hover{
+  color:var(--accent);
+  transform:translateY(-2px);
+}
+.back-top{
+  box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 1px color-mix(in srgb,var(--accent) 12%,transparent);
+  backdrop-filter:blur(12px);
+  transition:transform .22s ease,opacity .22s ease,background .22s ease,border-color .22s ease;
+}
+.back-top:not(:disabled):hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+}
+:where(.project-record,.journey-project,.roadmap-card,.focus-topic,.notebook-entry,.project-detail-card,.architecture-card,.dashboard-project,.contact-card) :where(a,button):focus-visible{
+  outline-offset:5px;
+}
+@media(max-width:760px){
+  body:not(.home-page){
+    background-image:
+      radial-gradient(ellipse at 90% 4%,color-mix(in srgb,var(--cool) 8%,transparent),transparent 26rem),
+      linear-gradient(180deg,color-mix(in srgb,var(--bg) 97%,var(--surface)) 0%,var(--bg) 55%);
+  }
+  .page-intro::before{
+    right:-18%;
+    width:min(78vw,400px);
+  }
+  .page-index{gap:6px}
+  .page-index a{padding:6px 9px;font-size:8px}
+  .page-next{border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-cta::after{display:none}
+  .about-project-card,.project-record,.journey-project,.roadmap-card,.focus-topic,
+  .notebook-entry,.project-detail-card,.architecture-card,.status-column,.dashboard-project,
+  .dashboard-progress-card,.dashboard-technology-card,.dashboard-check-card,.contact-card,
+  .chips i,.footer-link-group a,.footer-top-link,.back-top{
+    transition:none!important;
+  }
+  .about-project-card:hover,.project-record:hover,.journey-project:hover,.roadmap-card:hover,
+  .focus-topic:hover,.notebook-entry:hover,.project-detail-card:hover,.architecture-card:hover,
+  .status-column:hover,.dashboard-project:hover,.dashboard-progress-card:hover,
+  .dashboard-technology-card:hover,.dashboard-check-card:hover,.contact-card:hover{
+    transform:none;
+  }
+}
