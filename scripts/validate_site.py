@@ -538,7 +538,7 @@ check("noopener noreferrer" in timeline_script and "createElement" in timeline_s
 check(timeline_css.count("{") == timeline_css.count("}"), "timeline.css: unbalanced curly braces")
 check("timeline.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Engineering Timeline")
 homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
-check("INTERACTIVE EXPERIENCES / 01—06" in homepage_html, "index.html: expected six featured interactive experiences")
+check("INTERACTIVE EXPERIENCES / 01—07" in homepage_html, "index.html: expected seven featured interactive experiences")
 for home_destination in ("architecture.html", "playground.html", "algorithms.html", "data-structures.html", "contrast.html", "timeline.html"):
     check(f'href="{home_destination}"' in homepage_html, f"index.html: missing homepage learning-studio link to {home_destination}")
 for home_card in ("home-lab-structures", "home-lab-contrast", "home-lab-timeline"):
