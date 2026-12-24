@@ -28,4 +28,4 @@ jobs:
       - name: Validate pages, links and accessibility basics
         run: python scripts/validate_site.py
       - name: Check JavaScript syntax
-        run: node --check script.js && node --check pwa.js && node --check dashboard.js
+        run: node --check script.js && node --check pwa.js && node --check dashboard.js && node --check playground.js

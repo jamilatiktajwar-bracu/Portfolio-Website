@@ -10,6 +10,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `about.html` — Profile, interests and working approach
 - `projects.html` — Overview of three featured projects and their current status
 - `dashboard.html` — Live engineering dashboard with project milestones, technology map and public GitHub activity
+- `playground.html` — Interactive educational CPU lab with assembly editor, step/run controls, registers, memory and output
 - `nexa-machine.html` — C++20 virtual-machine and OS-kernel simulator case study
 - `storyspace.html` — Case study for the adaptive discovery platform prototype
 - `mac-os.html` — Case study for the Debian/GNOME desktop experiment
@@ -26,6 +27,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `script.js` — Theme preference, navigation, project filtering, section tracking, command palette and contact interactions
 - `favicon.svg`, `icon-192.png` and `icon-512.png` — portfolio app icons
 - `dashboard.css` and `dashboard.js` — responsive project dashboard and public GitHub API integration
+- `playground.css` and `playground.js` — standalone browser CPU simulator and responsive workbench
 - `manifest.webmanifest`, `sw.js`, `pwa.js` and `pwa.css` — installable app metadata, offline caching and the browser-supported install prompt
 - `sitemap.xml` and `robots.txt` — Search-engine discovery files
 - `scripts/build_homepage_css.py` — regenerates the homepage stylesheet bundle from its ordered source layers
@@ -52,6 +54,7 @@ python scripts/validate_site.py
 node --check script.js
 node --check pwa.js
 node --check dashboard.js
+node --check playground.js
 ```
 
 GitHub Actions runs the static site and bundle checks plus JavaScript syntax checks automatically when code is pushed to `main`. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.

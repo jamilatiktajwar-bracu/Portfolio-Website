@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light">
+  <meta name="description" content="Experiment with a tiny educational CPU: write assembly, step through instructions, inspect registers and memory, and see program output.">
+  <meta name="author" content="Jamil Atik Tajwar">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
+  <meta property="og:title" content="CPU Playground — Jamil Atik Tajwar"><meta property="og:description" content="Write a tiny assembly program and watch a virtual CPU execute it, one instruction at a time.">
+  <meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/playground.html"><meta name="twitter:card" content="summary">
+  <title>CPU Playground — Jamil Atik Tajwar</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/playground.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261220-1">
+  <link rel="stylesheet" href="playground.css?v=20261224-1"><link rel="stylesheet" href="pwa.css">
+  <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
+  <script src="script.js?v=20261218-1" defer></script><script src="playground.js?v=20261224-1" defer></script><script src="pwa.js" defer></script>
+  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jamil Portfolio"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a><div class="page-noise" aria-hidden="true"></div><div class="reading-line" id="readingLine" aria-hidden="true"></div>
+  <header class="header" id="top"><nav class="nav wrap" aria-label="Main navigation">
+    <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a>
+    <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+    <div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="playground.html" aria-current="page">Playground</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div>
+  </nav></header>
+  <main id="main">
+    <section class="page-intro wrap playground-intro">
+      <p class="eyebrow">SYSTEMS / INTERACTIVE LAB</p><h1>A tiny computer.<br><span class="gradient-text">Your instructions.</span></h1>
+      <p>Write a few assembly-style instructions, run them, and watch the CPU state change. This small browser simulation is an educational companion to the Nexa Machine case study, not the C++ project itself.</p>
+      <div class="playground-facts" aria-label="Simulator specifications"><span><b>8-BIT</b> VALUES</span><span><b>2</b> REGISTERS</span><span><b>256</b> BYTES OF MEMORY</span><span><b>10</b> INSTRUCTIONS</span></div>
+    </section>
+    <section class="playground-section wrap" aria-labelledby="labTitle">
+      <div class="playground-heading"><div><p class="eyebrow">01 / CPU WORKBENCH</p><h2 id="labTitle">Make the machine do something.</h2></div><p>Choose an example or edit the program. Step through it to inspect each change, or run until it halts.</p></div>
+      <div class="playground-examples" aria-label="Load an example program"><span>START WITH</span><button type="button" class="lab-example is-active" data-example="sum" aria-pressed="true">Sum 1 to 5</button><button type="button" class="lab-example" data-example="memory" aria-pressed="false">Memory round-trip</button><button type="button" class="lab-example" data-example="countdown" aria-pressed="false">Countdown</button></div>
+      <div class="playground-workbench">
+        <section class="lab-panel lab-editor-panel" aria-labelledby="editorTitle">
+          <div class="lab-panel-heading"><div><span class="lab-kicker">SOURCE / 01</span><h3 id="editorTitle">Program editor</h3></div><span class="lab-file-tag">program.asm</span></div>
+          <label class="lab-editor-label" for="programEditor">ASSEMBLY SOURCE</label>
+          <textarea id="programEditor" class="lab-editor" aria-label="Assembly program source" aria-describedby="editorHelp" spellcheck="false" autocapitalize="off" autocomplete="off">; Add the numbers from 1 to 5
+LOAD A, 0
+LOAD B, 5
+LOOP:
+ADD A, B
+SUB B, 1
+JNZ LOOP
+OUT A
+HALT</textarea>
+          <p class="lab-editor-help" id="editorHelp">Use one instruction per line. Labels end with a colon. Values can be decimal or hexadecimal (0x00–0xFF). A semicolon starts a comment.</p>
+          <div class="lab-editor-status"><span id="programStatus" role="status" aria-live="polite">Ready to assemble.</span><span id="sourceLine">No instruction executed</span></div>
+          <div class="lab-controls"><button type="button" class="lab-button lab-button-primary" id="runProgram"><span aria-hidden="true">▶</span> Run</button><button type="button" class="lab-button" id="stepProgram"><span aria-hidden="true">▷|</span> Step</button><button type="button" class="lab-button lab-button-quiet" id="resetProgram"><span aria-hidden="true">↺</span> Reset</button></div>
+          <p class="lab-limit-note">Run safety limit: 1,000 instructions per click. No code leaves your browser.</p>
+        </section>
+        <div class="lab-monitor" aria-label="CPU state monitor">
+          <section class="lab-panel" aria-labelledby="registerTitle">
+            <div class="lab-panel-heading"><div><span class="lab-kicker">CPU / 02</span><h3 id="registerTitle">Registers</h3></div><span class="lab-live"><i></i> LOCAL STATE</span></div>
+            <div class="lab-register-grid">
+              <div class="lab-register"><span>ACCUMULATOR A</span><strong id="registerA">00</strong><small>REG A</small></div><div class="lab-register"><span>ACCUMULATOR B</span><strong id="registerB">00</strong><small>REG B</small></div>
+              <div class="lab-register lab-register-small"><span>PROGRAM COUNTER</span><strong id="programCounter">00</strong><small>PC · HEX</small></div><div class="lab-register lab-register-small"><span>ZERO FLAG</span><strong id="zeroFlag">SET</strong><small id="flagMeaning">LAST RESULT = 0</small></div>
+            </div>
+            <div class="lab-execution-meta"><span>INSTRUCTIONS EXECUTED</span><strong id="stepCount">0</strong><span>STATE</span><strong id="cpuState">READY</strong></div>
+          </section>
+          <section class="lab-panel" aria-labelledby="memoryTitle">
+            <div class="lab-panel-heading"><div><span class="lab-kicker">RAM / 03</span><h3 id="memoryTitle">Memory · first 16 bytes</h3></div><span class="lab-memory-unit">HEX ADDRESSES</span></div>
+            <div class="lab-memory-grid" id="memoryGrid" aria-label="Memory addresses 00 through 0F">
+              <div class="lab-memory-byte" data-address="0"><small>00</small><b>00</b></div><div class="lab-memory-byte" data-address="1"><small>01</small><b>00</b></div><div class="lab-memory-byte" data-address="2"><small>02</small><b>00</b></div><div class="lab-memory-byte" data-address="3"><small>03</small><b>00</b></div>
+              <div class="lab-memory-byte" data-address="4"><small>04</small><b>00</b></div><div class="lab-memory-byte" data-address="5"><small>05</small><b>00</b></div><div class="lab-memory-byte" data-address="6"><small>06</small><b>00</b></div><div class="lab-memory-byte" data-address="7"><small>07</small><b>00</b></div>
+              <div class="lab-memory-byte" data-address="8"><small>08</small><b>00</b></div><div class="lab-memory-byte" data-address="9"><small>09</small><b>00</b></div><div class="lab-memory-byte" data-address="10"><small>0A</small><b>00</b></div><div class="lab-memory-byte" data-address="11"><small>0B</small><b>00</b></div>
+              <div class="lab-memory-byte" data-address="12"><small>0C</small><b>00</b></div><div class="lab-memory-byte" data-address="13"><small>0D</small><b>00</b></div><div class="lab-memory-byte" data-address="14"><small>0E</small><b>00</b></div><div class="lab-memory-byte" data-address="15"><small>0F</small><b>00</b></div>
+            </div><p class="lab-memory-note">Values wrap around at 255. Writes to other addresses are retained, but this view stays on 00–0F.</p>
+          </section>
+          <section class="lab-panel lab-console-panel" aria-labelledby="consoleTitle"><div class="lab-panel-heading"><div><span class="lab-kicker">OUTPUT / 04</span><h3 id="consoleTitle">Program output</h3></div><span class="lab-console-mark">STDOUT</span></div><pre class="lab-console" id="consoleOutput" aria-label="Program output" aria-live="polite">No output yet.</pre></section>
+        </div>
+      </div>
+    </section>
+    <section class="lab-reference wrap" aria-labelledby="instructionTitle">
+      <div class="lab-reference-heading"><p class="eyebrow">02 / INSTRUCTION SET</p><h2 id="instructionTitle">A small set of useful operations.</h2><p>Registers A and B hold unsigned 8-bit values. Arithmetic wraps at 256. The zero flag updates after loads, moves and arithmetic.</p></div>
+      <div class="lab-instruction-list">
+        <div><code>LOAD A, 12</code><span>Put an immediate value into a register.</span></div><div><code>MOV A, B</code><span>Copy one register into another.</span></div>
+        <div><code>ADD A, B</code><span>Add a register or number to a register.</span></div><div><code>SUB A, 1</code><span>Subtract a register or number.</span></div>
+        <div><code>STORE A, 0x04</code><span>Write a register value to memory.</span></div><div><code>READ A, 0x04</code><span>Load a value from memory.</span></div>
+        <div><code>OUT A</code><span>Print a register value to the output panel.</span></div><div><code>JMP LOOP</code><span>Jump to a label unconditionally.</span></div>
+        <div><code>JNZ LOOP</code><span>Jump when the zero flag is not set.</span></div><div><code>HALT</code><span>Stop program execution.</span></div>
+      </div>
+    </section>
+    <section class="lab-next wrap"><div><p class="eyebrow">KEEP EXPLORING</p><h2>From a tiny CPU to a bigger system.</h2><p>Nexa Machine takes the same curiosity further with a C++20 virtual machine, guest processes, memory management and a virtual filesystem.</p></div><a class="lab-next-link" href="nexa-machine.html">Explore Nexa Machine <span>↗</span></a></section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a><p>Always learning. Always making something.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
+    <div class="wrap footer-links">
+      <nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="playground.html" aria-current="page">Playground</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
+      <div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a></div>
+      <div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
+    </div><div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · PROTOTYPES</span></div>
+  </footer>
+  <button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
+</body>
+</html>
