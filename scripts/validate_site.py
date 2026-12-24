@@ -522,6 +522,17 @@ check("innerHTML" not in timeline_script and "eval(" not in timeline_script and 
 check("noopener noreferrer" in timeline_script and "createElement" in timeline_script, "timeline.js: commit links must be created safely")
 check(timeline_css.count("{") == timeline_css.count("}"), "timeline.css: unbalanced curly braces")
 check("timeline.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Engineering Timeline")
+homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
+check("INTERACTIVE EXPERIENCES / 01—06" in homepage_html, "index.html: expected six featured interactive experiences")
+for home_destination in ("architecture.html", "playground.html", "algorithms.html", "data-structures.html", "contrast.html", "timeline.html"):
+    check(f'href="{home_destination}"' in homepage_html, f"index.html: missing homepage learning-studio link to {home_destination}")
+for home_card in ("home-lab-structures", "home-lab-contrast", "home-lab-timeline"):
+    check(f'class="home-lab-card {home_card}"' in homepage_html, f"index.html: missing showcase card {home_card}")
+check('href="timeline.html">Timeline</a>' in homepage_html, "index.html: missing Timeline navigation link")
+check('href="contrast.html">Contrast Studio</a>' in homepage_html, "index.html: missing Contrast Studio footer link")
+homepage_styles = (ROOT / "homepage-premium.css").read_text(encoding="utf-8")
+check(homepage_styles.count("{") == homepage_styles.count("}"), "homepage-premium.css: unbalanced curly braces")
+
 projects_html = (ROOT / "projects.html").read_text(encoding="utf-8")
 projects_script = (ROOT / "project-explorer.js").read_text(encoding="utf-8")
 projects_css = (ROOT / "project-explorer.css").read_text(encoding="utf-8")

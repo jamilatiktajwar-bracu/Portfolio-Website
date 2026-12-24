@@ -502,3 +502,65 @@ html[data-theme="light"] .home-page .home-lab-preview{
   .home-page .home-lab-card,.home-page .home-lab-card-action b{transition:none!important}
   .home-page .home-lab-card:hover{transform:none}
 }
+
+/* Additional lab previews for data structures, contrast and repository activity. */
+.home-page .home-lab-structures{--lab-accent:#91b9f3}
+.home-page .home-lab-contrast{--lab-accent:#e5bd83}
+.home-page .home-lab-timeline{--lab-accent:#91d5b2}
+.home-page .home-lab-data-model{
+  display:grid;flex:1;grid-template-columns:.8fr .95fr 1.35fr;align-items:center;gap:7px;padding:5px 1px;
+}
+.home-page .home-lab-data-column{
+  display:grid;min-width:0;align-content:center;gap:5px;padding:7px 5px;
+  border:1px solid color-mix(in srgb,var(--lab-accent) 25%,var(--line));border-radius:7px;
+  background:color-mix(in srgb,var(--surface) 74%,transparent);
+}
+.home-page .home-lab-data-column>b{
+  overflow:hidden;color:var(--lab-accent);font:6px var(--mono);letter-spacing:.45px;text-align:center;text-overflow:ellipsis;
+}
+.home-page .home-lab-data-column>i{
+  display:grid;min-height:17px;place-items:center;border:1px solid color-mix(in srgb,var(--lab-accent) 29%,var(--line));
+  border-radius:4px;color:var(--text);font:8px var(--mono);font-style:normal;background:color-mix(in srgb,var(--lab-accent) 8%,transparent);
+}
+.home-page .home-lab-data-column>span{display:flex;min-width:0;align-items:center;justify-content:center;gap:2px}
+.home-page .home-lab-data-column>span i{
+  display:grid;width:19px;height:18px;flex:0 1 19px;place-items:center;border:1px solid color-mix(in srgb,var(--lab-accent) 29%,var(--line));
+  border-radius:4px;color:var(--text);font:7px var(--mono);font-style:normal;background:color-mix(in srgb,var(--lab-accent) 8%,transparent);
+}
+.home-page .home-lab-data-column>span em{color:var(--lab-accent);font:8px var(--mono);font-style:normal}
+.home-page .home-lab-data-column>small{color:var(--subtle);font:6px var(--mono);letter-spacing:.4px;text-align:center}
+.home-page .home-lab-contrast-samples{display:grid;flex:1;grid-template-columns:1fr 1fr;gap:9px;align-content:center}
+.home-page .home-lab-contrast-samples>div{
+  display:grid;min-height:82px;align-content:center;justify-items:center;gap:4px;padding:8px;border:1px solid var(--line);border-radius:8px;
+}
+.home-page .home-lab-contrast-samples>div:first-child{background:#0b1216;color:#f3f7f4}
+.home-page .home-lab-contrast-samples>div:last-child{background:#929ba1;color:#78838b}
+.home-page .home-lab-contrast-samples b{font:600 25px/1 var(--display)}
+.home-page .home-lab-contrast-samples span{font:8px var(--body)}
+.home-page .home-lab-contrast-samples small{font:7px var(--mono);opacity:.8}
+.home-page .home-lab-contrast-meter{display:flex;align-items:center;gap:9px;color:var(--subtle);font:7px var(--mono)}
+.home-page .home-lab-contrast-meter span{width:38%;height:4px;border-radius:9px;background:linear-gradient(90deg,#d18a59 0 25%,#b6b96a 25% 55%,#75c7a4 55% 100%)}
+.home-page .home-lab-contrast-meter b{color:var(--lab-accent);font-weight:500}
+.home-page .home-lab-contrast-meter em{margin-left:auto;font-style:normal}
+.home-page .home-lab-commit-list{display:grid;flex:1;align-content:center;gap:7px;padding:5px 1px}
+.home-page .home-lab-commit-list>div{
+  display:grid;min-width:0;grid-template-columns:42px minmax(0,1fr) 12px;align-items:center;gap:9px;
+  padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--surface) 72%,transparent);
+}
+.home-page .home-lab-commit-list>div>span{color:var(--lab-accent);font:6px var(--mono);letter-spacing:.35px}
+.home-page .home-lab-commit-list section{display:grid;min-width:0;gap:3px}
+.home-page .home-lab-commit-list section b{
+  overflow:hidden;color:var(--text);font:500 8px var(--display);text-overflow:ellipsis;white-space:nowrap;
+}
+.home-page .home-lab-commit-list section small{
+  overflow:hidden;color:var(--subtle);font:6px var(--mono);text-overflow:ellipsis;white-space:nowrap;
+}
+.home-page .home-lab-commit-list>div>i{color:var(--lab-accent);font:10px var(--mono);font-style:normal}
+@media(max-width:940px){
+  .home-page .home-lab-card:last-child{grid-column:auto}
+}
+@media(max-width:520px){
+  .home-page .home-lab-data-model{gap:4px}
+  .home-page .home-lab-data-column{padding:6px 3px}
+  .home-page .home-lab-data-column>span i{width:16px;flex-basis:16px}
+}
