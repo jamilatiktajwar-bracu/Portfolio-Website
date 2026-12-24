@@ -32,7 +32,8 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `sitemap.xml` and `robots.txt` — Search-engine discovery files
 - `scripts/build_homepage_css.py` — regenerates the homepage stylesheet bundle from its ordered source layers
 - `scripts/validate_site.py` — dependency-free static quality checks, including bundle freshness
-- `.github/workflows/site-quality.yml` — Runs quality checks on pushes to `main`
+- `.github/workflows/site-quality.yml` — Runs static quality, bundle freshness and JavaScript syntax checks
+- `.github/workflows/lighthouse.yml` and `lighthouserc.json` — Audit five published pages after successful Pages deployments, record performance/accessibility/best-practice/SEO signals, and save reports as downloadable workflow artifacts
 
 ## Run locally
 
@@ -57,7 +58,7 @@ node --check dashboard.js
 node --check playground.js
 ```
 
-GitHub Actions runs the static site and bundle checks plus JavaScript syntax checks automatically when code is pushed to `main`. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
+GitHub Actions runs the static site, bundle-freshness and JavaScript syntax checks automatically on pushes to `main`. After a successful Pages deployment, a separate Lighthouse workflow audits the homepage, projects, engineering dashboard, CPU playground and contact page three times each. Lighthouse score thresholds initially emit warnings rather than blocking publication; each run saves downloadable HTML/JSON reports as workflow artifacts. The audit can also be started manually from the Actions tab. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
 
 ## Design and interaction
 
