@@ -38,6 +38,8 @@ class PageAudit(HTMLParser):
         self.aria_refs: list[tuple[str, str]] = []
         self.buttons_without_type = 0
         self.inputs_without_name = 0
+        self.controls_without_aria_name: list[str] = []
+        self.label_targets: set[str] = set()
         self.images_without_alt = 0
         self.external_blank_without_rel = 0
         self.main_count = 0
@@ -70,9 +72,12 @@ class PageAudit(HTMLParser):
             if data.get("type", "").lower() != "hidden" and not (
                 data.get("aria-label") or data.get("aria-labelledby") or data.get("title")
             ):
-                self.inputs_without_name += 1
+                self.controls_without_aria_name.append(data.get("id", ""))
         elif tag == "img" and "alt" not in data:
             self.images_without_alt += 1
+
+        if tag == "label" and data.get("for"):
+            self.label_targets.add(data["for"])
 
         if tag == "meta":
             name = data.get("name", "").lower()
@@ -113,6 +118,10 @@ def load_page(path: str) -> PageAudit:
     try:
         parser.feed((ROOT / path).read_text(encoding="utf-8"))
         parser.close()
+        parser.inputs_without_name = sum(
+            1 for control_id in parser.controls_without_aria_name
+            if not control_id or control_id not in parser.label_targets
+        )
     except Exception as exc:
         errors.append(f"{path}: HTML parser error: {exc}")
     return parser
@@ -125,6 +134,8 @@ for path, page in parsers.items():
     check(page.h1_count == 1, f"{path}: expected one <h1>, found {page.h1_count}")
     check(page.buttons_without_type == 0, f"{path}: {page.buttons_without_type} button(s) missing an explicit type")
     check(page.inputs_without_name == 0, f"{path}: {page.inputs_without_name} form control(s) missing an accessible name")
+    for label_target in page.label_targets:
+        check(label_target in page.ids, f"{path}: label references missing control ID '{label_target}'")
     check(page.images_without_alt == 0, f"{path}: {page.images_without_alt} image(s) missing alt text")
     check(page.external_blank_without_rel == 0, f"{path}: target=_blank link missing rel=noopener noreferrer")
 
