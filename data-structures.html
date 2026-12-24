@@ -51,11 +51,11 @@
           <select class="structure-select" id="operationSelect" aria-label="Choose an operation"></select>
           <div id="valueField">
             <label class="structure-label" for="valueInput">VALUE</label>
-            <input class="structure-input" id="valueInput" type="number" min="0" max="999" step="1" value="27" inputmode="numeric">
+            <input class="structure-input" id="valueInput" aria-label="Value from 0 to 999" type="number" min="0" max="999" step="1" value="27" inputmode="numeric">
           </div>
           <div id="positionField" hidden>
             <label class="structure-label" for="positionInput">INDEX · ZERO BASED</label>
-            <input class="structure-input" id="positionInput" type="number" min="0" max="11" step="1" value="1" inputmode="numeric">
+            <input class="structure-input" id="positionInput" aria-label="Zero-based list index" type="number" min="0" max="11" step="1" value="1" inputmode="numeric">
           </div>
           <button type="button" class="structure-apply" id="applyOperation">Apply operation <span>↗</span></button>
           <div class="structure-utility-actions"><button type="button" id="undoOperation" disabled>Undo last</button><button type="button" id="resetStructure">Reset example</button></div>
