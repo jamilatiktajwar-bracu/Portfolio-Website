@@ -454,6 +454,7 @@ try:
     check("navigator.serviceWorker.register" in pwa_script, "pwa.js: missing service worker registration")
     check("\"./homepage.css\"" in worker, "sw.js: homepage CSS bundle is missing from the offline app shell")
     check('"./homepage-premium.css"' in worker, "sw.js: premium homepage stylesheet is missing from the offline app shell")
+    check('"./journey.css"' in worker, "sw.js: journey milestone stylesheet is missing from the offline app shell")
     check('"./architecture.html"' in worker, "sw.js: architecture page is missing from the offline app shell")
     check('"./architecture.css"' in worker, "sw.js: architecture stylesheet is missing from the offline app shell")
     check('"./architecture.js"' in worker, "sw.js: architecture explorer is missing from the offline app shell")
