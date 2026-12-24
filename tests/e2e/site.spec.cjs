@@ -97,6 +97,7 @@ test('all local page links resolve and in-page anchors exist', async ({ page, re
   const base = new URL(test.info().project.use.baseURL || 'http://127.0.0.1:4173');
   const brokenLinks = [];
   const brokenAnchors = [];
+  const checkedUrls = new Set();
 
   for (const path of PAGES) {
     await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
@@ -107,7 +108,8 @@ test('all local page links resolve and in-page anchors exist', async ({ page, re
     for (const href of [...new Set(hrefs)]) {
       if (!/\.html(?:[?#]|$)/i.test(href) || /^(?:https?:|\/\/|mailto:|tel:)/i.test(href)) continue;
       const target = new URL(href, page.url());
-      if (target.origin !== base.origin) continue;
+      if (target.origin !== base.origin || checkedUrls.has(target.href)) continue;
+      checkedUrls.add(target.href);
       const response = await request.get(target.href);
       if (response.status() !== 200) brokenLinks.push(path + ' -> ' + href + ' (' + response.status() + ')');
     }
