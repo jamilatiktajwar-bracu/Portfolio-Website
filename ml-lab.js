@@ -117,6 +117,25 @@
     }
     render();
   });
+  plot.addEventListener('keydown',event=>{
+    const moves={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,2],ArrowDown:[0,-2]};
+    if(moves[event.key]){
+      event.preventDefault();query={x:Math.max(0,Math.min(100,query.x+moves[event.key][0])),y:Math.max(0,Math.min(100,query.y+moves[event.key][1]))};
+      if(hasQuery&&mode==='classify')render();
+      status.textContent='Keyboard cursor at ('+query.x.toFixed(0)+', '+query.y.toFixed(0)+'). Press Enter to '+(mode==='add'?'add an example':'classify')+'.';
+      return;
+    }
+    if(event.key==='Enter'||event.key===' '){
+      event.preventDefault();
+      if(mode==='add'){
+        points.push({...query,label:classInput.value,id:nextId++});
+        status.textContent='Added Class '+classInput.value+' example using the keyboard.';
+      }else{
+        hasQuery=true;status.textContent='Keyboard query classified at ('+query.x.toFixed(0)+', '+query.y.toFixed(0)+').';
+      }
+      render();
+    }
+  });
   classifyButton.addEventListener('click',()=>setMode('classify'));
   addButton.addEventListener('click',()=>setMode('add'));
   kInput.addEventListener('input',()=>{kLabel.textContent=kInput.value;if(hasQuery)status.textContent='Neighbourhood updated to k = '+kInput.value+'.';render();});
