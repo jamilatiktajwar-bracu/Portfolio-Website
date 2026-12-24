@@ -370,6 +370,7 @@ try:
     check("beforeinstallprompt" in pwa_script, "pwa.js: missing browser install prompt support")
     check("navigator.serviceWorker.register" in pwa_script, "pwa.js: missing service worker registration")
     check("\"./homepage.css\"" in worker, "sw.js: homepage CSS bundle is missing from the offline app shell")
+    check('"./homepage-premium.css"' in worker, "sw.js: premium homepage stylesheet is missing from the offline app shell")
     check('"./playground.css"' in worker, "sw.js: playground stylesheet is missing from the offline app shell")
     check('"./playground.js"' in worker, "sw.js: playground simulator is missing from the offline app shell")
     check("min-height:44px" in pwa_css.replace(" ", ""), "pwa.css: install control must have a 44px touch target")
