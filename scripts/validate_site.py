@@ -338,6 +338,18 @@ check("function inspect(" in architecture_script and "function renderProject(" i
 check("linkFor(project.url,path)" in architecture_script and "module[6].forEach" in architecture_script, "architecture.js: source-file links are not rendered from the project map")
 check("innerHTML" not in architecture_script and "eval(" not in architecture_script, "architecture.js: avoid HTML-string injection or dynamic code execution")
 
+journey_html = (ROOT / "journey.html").read_text(encoding="utf-8")
+journey_script = (ROOT / "journey.js").read_text(encoding="utf-8")
+journey_css = (ROOT / "journey.css").read_text(encoding="utf-8")
+check('id="milestone-tracker"' in journey_html and 'data-milestone-tracker' in journey_html, "journey.html: missing interactive milestone tracker")
+check(journey_html.count("data-milestone-card") == 9, "journey.html: expected nine concrete engineering milestones")
+check(all(f'data-project="{project}"' in journey_html for project in ("nexa", "storyspace", "mac")), "journey.html: missing a project milestone group")
+check("localStorage" in journey_script and "jt-portfolio-milestones-v1" in journey_script, "journey.js: milestone choices must persist locally")
+check("aria-pressed" in journey_script and "data-tracker-project" in journey_script, "journey.js: project filters must expose their selected state")
+check("innerHTML" not in journey_script and "eval(" not in journey_script and "new Function(" not in journey_script, "journey.js: avoid HTML-string injection or dynamic code execution")
+check(journey_css.count("{") == journey_css.count("}"), "journey.css: unbalanced curly braces")
+check("prefers-reduced-motion" in journey_css and "forced-colors" in journey_css, "journey.css: missing reduced-motion or forced-colors support")
+
 dashboard_html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
 dashboard_script = (ROOT / "dashboard.js").read_text(encoding="utf-8")
 check('data-metric="repositories"' in dashboard_html, "dashboard.html: missing repository metric")
