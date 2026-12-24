@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
