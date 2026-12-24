@@ -267,7 +267,8 @@
   {href:'architecture.html',name:'Architecture',detail:'Interactive source maps for Nexa, StorySpace and MAC',keywords:'architecture systems diagram modules source files nexa storyspace mac'},
   {href:'focus.html',name:'Focus',detail:'Tools, current practice and subjects to explore',keywords:'focus technologies learning interests'},
   {href:'notebook.html',name:'Notebook',detail:'Engineering decisions and project trade-offs',keywords:'notebook notes architecture decisions tradeoffs'},
-  {href:'playground.html',name:'CPU Playground',detail:'Write assembly and inspect a tiny virtual CPU',keywords:'cpu assembly simulator playground registers memory'}
+  {href:'playground.html',name:'CPU Playground',detail:'Write assembly and inspect a tiny virtual CPU',keywords:'cpu assembly simulator playground registers memory'},
+  {href:'algorithms.html',name:'Algorithms Lab',detail:'Step through sorting and searching with live counters',keywords:'algorithms sorting searching visualizer comparisons insertion bubble selection linear binary'}
  ];
  if(commandResults){
   additionalPages.forEach((page,index)=>{
