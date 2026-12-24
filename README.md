@@ -44,7 +44,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `scripts/build_homepage_css.py` — regenerates the homepage stylesheet bundle from its ordered source layers
 - `scripts/validate_site.py` — dependency-free static quality checks, including bundle freshness
 - `.github/workflows/site-quality.yml` — Runs static quality, bundle freshness and JavaScript syntax checks
-- `.github/workflows/lighthouse.yml` and `lighthouserc.json` — Audit nine published pages after successful Pages deployments, persist score history and public report links, and save full reports as downloadable workflow artifacts
+- `.github/workflows/lighthouse.yml` and `lighthouserc.json` — Audit ten published pages after successful Pages deployments, persist score history and public report links, and save full reports as downloadable workflow artifacts
 
 ## Run locally
 
