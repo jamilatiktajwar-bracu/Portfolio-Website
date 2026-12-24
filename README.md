@@ -10,6 +10,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `about.html` — Profile, interests and working approach
 - `projects.html` — Overview of three featured projects and their current status
 - `dashboard.html` — Live engineering dashboard with project milestones, technology map and public GitHub activity
+- `architecture.html` — Interactive, source-guided maps for Nexa Machine, StorySpace and MAC
 - `playground.html` — Interactive educational CPU lab with assembly editor, step/run controls, registers, memory and output
 - `nexa-machine.html` — C++20 virtual-machine and OS-kernel simulator case study
 - `storyspace.html` — Case study for the adaptive discovery platform prototype
@@ -28,6 +29,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `favicon.svg`, `icon-192.png` and `icon-512.png` — portfolio app icons
 - `dashboard.css` and `dashboard.js` — responsive project dashboard and public GitHub API integration
 - `playground.css` and `playground.js` — standalone browser CPU simulator and responsive workbench
+- `architecture.css` and `architecture.js` — responsive architecture explorer, module inspector and GitHub source links
 - `manifest.webmanifest`, `sw.js`, `pwa.js` and `pwa.css` — installable app metadata, offline caching and the browser-supported install prompt
 - `sitemap.xml` and `robots.txt` — Search-engine discovery files
 - `scripts/build_homepage_css.py` — regenerates the homepage stylesheet bundle from its ordered source layers
@@ -56,13 +58,14 @@ node --check script.js
 node --check pwa.js
 node --check dashboard.js
 node --check playground.js
+node --check architecture.js
 ```
 
-GitHub Actions runs the static site, bundle-freshness and JavaScript syntax checks automatically on pushes to `main`. After a successful Pages deployment, a separate Lighthouse workflow audits the homepage, projects, engineering dashboard, CPU playground and contact page three times each. Lighthouse score thresholds initially emit warnings rather than blocking publication; each run saves downloadable HTML/JSON reports as workflow artifacts. The audit can also be started manually from the Actions tab. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
+GitHub Actions runs the static site, bundle-freshness and JavaScript syntax checks automatically on pushes to `main`. After a successful Pages deployment, a separate Lighthouse workflow audits the homepage, projects, engineering dashboard, architecture explorer, CPU playground and contact page three times each. Lighthouse score thresholds initially emit warnings rather than blocking publication; each run saves downloadable HTML/JSON reports as workflow artifacts. The audit can also be started manually from the Actions tab. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
 
 ## Design and interaction
 
-The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive source-linked architecture explorer and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
 
 ## Project status and content accuracy
 
