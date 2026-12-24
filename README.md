@@ -16,6 +16,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `algorithms.html` — Interactive sorting and searching lab with step/run/pause controls, live counters and operation explanations
 - `data-structures.html` — Interactive stack, queue and linked-list lab with push/pop, enqueue/dequeue, pointer views, undo and operation history
 - `timeline.html` — Live, filterable engineering timeline sourced from recent commits across four public GitHub repositories
+- `contrast.html` — Local WCAG contrast studio with AA/AAA checks, accessible colour suggestions and shareable pairs
 - `nexa-machine.html` — C++20 virtual-machine and OS-kernel simulator case study
 - `storyspace.html` — Case study for the adaptive discovery platform prototype
 - `mac-os.html` — Case study for the Debian/GNOME desktop experiment
@@ -39,6 +40,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `algorithms.css` and `algorithms.js` — responsive algorithm visualizer with safe, precomputed sorting and searching traces
 - `data-structures.css` and `data-structures.js` — responsive data-structure workbench with stack, queue and linked-list operation models
 - `timeline.css` and `timeline.js` — responsive GitHub commit timeline with repository, year and text filters
+- `contrast.css` and `contrast.js` — responsive WCAG text contrast workbench with live colour preview and standards-based calculations
 - `manifest.webmanifest`, `sw.js`, `pwa.js` and `pwa.css` — installable app metadata, offline caching and the browser-supported install prompt
 - `sitemap.xml` and `robots.txt` — Search-engine discovery files
 - `scripts/build_homepage_css.py` — regenerates the homepage stylesheet bundle from its ordered source layers
@@ -71,13 +73,15 @@ node --check algorithms.js
 node --check data-structures.js
 node --check architecture.js
 node --check timeline.js
+node --check contrast.js
+node scripts/test_contrast.cjs
 ```
 
-GitHub Actions runs the static site, bundle-freshness and JavaScript syntax checks automatically on pushes to `main`. After a successful Pages deployment, a separate Lighthouse workflow audits the homepage, projects, engineering dashboard, architecture explorer, portfolio insights, CPU playground, Algorithms Lab, Data Structures Lab and contact page three times each. A representative score set and report links are retained in `data/lighthouse-history.json` for the analytics charts, while full HTML/JSON reports are saved as workflow artifacts. Lighthouse score thresholds initially emit warnings rather than blocking publication. The audit can also be started manually from the Actions tab. The analytics page intentionally does not show visitor totals until a privacy-respecting analytics provider is configured. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
+GitHub Actions runs the static site, bundle-freshness and JavaScript syntax checks automatically on pushes to `main`. After a successful Pages deployment, a separate Lighthouse workflow audits the homepage, projects, engineering dashboard, architecture explorer, portfolio insights, CPU playground, Algorithms Lab, Data Structures Lab, Contrast Studio and contact page three times each. A representative score set and report links are retained in `data/lighthouse-history.json` for the analytics charts, while full HTML/JSON reports are saved as workflow artifacts. Lighthouse score thresholds initially emit warnings rather than blocking publication. The audit can also be started manually from the Actions tab. The analytics page intentionally does not show visitor totals until a privacy-respecting analytics provider is configured. The static audit checks page landmarks, duplicate IDs, internal files and fragments, ARIA references, explicit button types, accessible form-control names, image alt text, external-link safety, page metadata, sitemap entries and CSS structure.
 
 ## Design and interaction
 
-The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive source-linked architecture explorer, a step-by-step Algorithms Lab, a Data Structures Lab, a GitHub-backed Engineering Timeline and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive source-linked architecture explorer, a step-by-step Algorithms Lab, a Data Structures Lab, a GitHub-backed Engineering Timeline, an Accessibility Contrast Studio and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
 
 ## Project status and content accuracy
 

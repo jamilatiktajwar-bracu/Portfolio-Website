@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html"]
 errors: list[str] = []
 passed = 0
@@ -292,6 +292,8 @@ check("playground.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "sc
 check("analytics.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Portfolio Insights is missing from navigation")
 check("data-structures.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Data Structures Lab is missing from navigation and command palette")
 check("timeline.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Engineering Timeline is missing from navigation and command palette")
+check("contrast.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Contrast Studio is missing from navigation and command palette")
+check('href="contrast.html"' in (ROOT / "index.html").read_text(encoding="utf-8"), "index.html: Contrast Studio is missing from the interactive lab links")
 check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from shared navigation and command palette")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
@@ -409,7 +411,7 @@ try:
     check("steps.lighthouse.outputs.manifest" in workflow, "lighthouse.yml: missing Lighthouse result manifest")
     check("scripts/update_lighthouse_history.mjs" in workflow, "lighthouse.yml: missing history persistence step")
     check("contents: write" in workflow, "lighthouse.yml: missing permission to update score history")
-    for page in ("projects.html", "dashboard.html", "architecture.html", "analytics.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contact.html"):
+    for page in ("projects.html", "dashboard.html", "architecture.html", "analytics.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "contact.html"):
         check(f"/Portfolio-Website/{page}" in workflow, f"lighthouse.yml: missing {page} audit target")
 except Exception as exc:
     errors.append(f"Lighthouse monitoring: could not validate configuration: {exc}")
@@ -496,6 +498,9 @@ try:
     check('"./playground.js"' in worker, "sw.js: playground simulator is missing from the offline app shell")
     check('"./algorithms.css"' in worker, "sw.js: algorithms stylesheet is missing from the offline app shell")
     check('"./algorithms.js"' in worker, "sw.js: algorithms visualizer is missing from the offline app shell")
+    check('"./contrast.html"' in worker, "sw.js: Contrast Studio is missing from the offline app shell")
+    check('"./contrast.css"' in worker, "sw.js: Contrast Studio stylesheet is missing from the offline app shell")
+    check('"./contrast.js"' in worker, "sw.js: Contrast Studio script is missing from the offline app shell")
     check('"./data-structures.css"' in worker, "sw.js: data structures stylesheet is missing from the offline app shell")
     check('"./data-structures.js"' in worker, "sw.js: data structures visualizer is missing from the offline app shell")
     check('"./timeline.html"' in worker, "sw.js: Engineering Timeline is missing from the offline app shell")
@@ -528,6 +533,20 @@ check("addEventListener('input'" in projects_script and "aria-pressed" in projec
 check(projects_css.count("{") == projects_css.count("}"), "project-explorer.css: unbalanced curly braces")
 check('"./project-explorer.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./project-explorer.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: project explorer assets must be cached offline")
 
+
+# WCAG Contrast Studio: standards math, safe suggestions and local-only interaction.
+contrast_html = (ROOT / "contrast.html").read_text(encoding="utf-8")
+contrast_script = (ROOT / "contrast.js").read_text(encoding="utf-8")
+contrast_css = (ROOT / "contrast.css").read_text(encoding="utf-8")
+check('id="foregroundPicker"' in contrast_html and 'id="backgroundPicker"' in contrast_html, "contrast.html: missing foreground/background colour pickers")
+check('id="foregroundHex"' in contrast_html and 'id="backgroundHex"' in contrast_html, "contrast.html: missing editable HEX controls")
+check(all(token in contrast_script for token in ("contrastRatio", "findAccessibleForeground", "0.2126", "0.7152", "0.0722")), "contrast.js: missing WCAG relative-luminance or AA suggestion logic")
+check(all(token in contrast_script for token in ("minimum=4.5", "minimum:4.5", "minimum:7", "minimum:3")), "contrast.js: missing WCAG AA/AAA thresholds")
+check("innerHTML" not in contrast_script and "eval(" not in contrast_script and "new Function(" not in contrast_script, "contrast.js: unsafe HTML or dynamic code execution is not allowed")
+check("contrast.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Contrast Studio")
+check(contrast_css.count("{") == contrast_css.count("}"), "contrast.css: unbalanced curly braces")
+contrast_tests = (ROOT / "scripts/test_contrast.cjs").read_text(encoding="utf-8")
+check("contrastRatio('#000000','#FFFFFF')" in contrast_tests and "findAccessibleForeground" in contrast_tests, "Contrast Studio tests: missing canonical ratio and suggestion assertions")
 
 robots_path = ROOT / "robots.txt"
 check(robots_path.is_file() and "sitemap.xml" in robots_path.read_text(encoding="utf-8"), "robots.txt: missing sitemap declaration")

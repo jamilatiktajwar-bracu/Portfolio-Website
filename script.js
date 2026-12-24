@@ -44,6 +44,13 @@
   timelineNavLink.textContent='Timeline';
   playgroundNavLink.insertAdjacentElement('afterend',timelineNavLink);
  }
+ const timelineNavLink=sharedNavMenu?.querySelector('a[href="timeline.html"]');
+ if(timelineNavLink&&!sharedNavMenu.querySelector('a[href="contrast.html"]')){
+  const contrastNavLink=document.createElement('a');
+  contrastNavLink.href='contrast.html';
+  contrastNavLink.textContent='Contrast Studio';
+  timelineNavLink.insertAdjacentElement('afterend',contrastNavLink);
+ }
  $('#navMenu a[href]').forEach(link=>{
   if(link.getAttribute('href')===currentPage)link.setAttribute('aria-current','page');
   else if(link.getAttribute('aria-current')==='page')link.removeAttribute('aria-current');
@@ -277,7 +284,8 @@
   {href:'playground.html',name:'CPU Playground',detail:'Write assembly and inspect a tiny virtual CPU',keywords:'cpu assembly simulator playground registers memory'},
   {href:'algorithms.html',name:'Algorithms Lab',detail:'Step through sorting and searching with live counters',keywords:'algorithms sorting searching visualizer comparisons insertion bubble selection linear binary'},
   {href:'data-structures.html',name:'Data Structures Lab',detail:'Explore stack, queue and linked-list operations',keywords:'data structures stack queue linked list lifo fifo push pop enqueue dequeue pointers nodes'},
-  {href:'timeline.html',name:'Timeline',detail:'Recent engineering activity from four public GitHub repositories',keywords:'timeline history commits changelog github portfolio nexa storyspace mac'}
+  {href:'timeline.html',name:'Timeline',detail:'Recent engineering activity from four public GitHub repositories',keywords:'timeline history commits changelog github portfolio nexa storyspace mac'},
+  {href:'contrast.html',name:'Contrast Studio',detail:'Test WCAG text contrast and tune accessible colour pairs',keywords:'contrast accessibility wcag color colour readability foreground background aa aaa'}
  ];
  if(commandResults){
   additionalPages.forEach((page,index)=>{
