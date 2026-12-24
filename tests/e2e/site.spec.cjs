@@ -367,6 +367,14 @@ test('mobile viewport has no horizontal page overflow', async ({ page }) => {
     await page.waitForTimeout(120);
     const dimensions = await page.evaluate(() => {
       const viewport = document.documentElement.clientWidth;
+      const isInsideHorizontalScroller = element => {
+        for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+          const style = getComputedStyle(parent);
+          if (['auto', 'scroll', 'overlay'].includes(style.overflowX) &&
+              parent.scrollWidth > parent.clientWidth + 1) return true;
+        }
+        return false;
+      };
       const offenders = Array.from(document.body.querySelectorAll('*')).map(element => {
         const rect = element.getBoundingClientRect();
         const style = getComputedStyle(element);
@@ -380,11 +388,17 @@ test('mobile viewport has no horizontal page overflow', async ({ page }) => {
           scrollWidth: element.scrollWidth,
           clientWidth: element.clientWidth,
           position: style.position,
-          overflowX: style.overflowX
+          overflowX: style.overflowX,
+          insideHorizontalScroller: isInsideHorizontalScroller(element)
         };
-      }).filter(item => item.right > viewport + 1 && item.left < viewport + 2 && item.width > 0)
+      }).filter(item => item.right > viewport + 1 && item.left < viewport + 2 &&
+          item.width > 0 && !item.insideHorizontalScroller)
         .sort((a, b) => b.right - a.right)
         .slice(0, 12);
+      const currentY = window.scrollY;
+      window.scrollTo(9999, currentY);
+      const horizontalScroll = Math.abs(window.scrollX);
+      window.scrollTo(0, currentY);
       return {
         viewport,
         windowWidth: window.innerWidth,
@@ -395,12 +409,13 @@ test('mobile viewport has no horizontal page overflow', async ({ page }) => {
         htmlWidth: Math.round(document.documentElement.getBoundingClientRect().width),
         bodyWidth: Math.round(document.body.getBoundingClientRect().width),
         document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+        horizontalScroll,
         jsEnabled: document.documentElement.classList.contains('js-enabled'),
         offenders
       };
     });
-    if (dimensions.document > dimensions.viewport + 2) {
-      overflows.push(path + ': ' + dimensions.document + 'px content in ' + dimensions.viewport + 'px viewport; metrics=' + JSON.stringify({windowWidth: dimensions.windowWidth, visualViewportWidth: dimensions.visualViewportWidth, htmlWidth: dimensions.htmlWidth, bodyWidth: dimensions.bodyWidth, jsEnabled: dimensions.jsEnabled}) + '; offenders=' + JSON.stringify(dimensions.offenders));
+    if (dimensions.horizontalScroll > 1 || dimensions.offenders.length > 0) {
+      overflows.push(path + ': horizontal scroll=' + dimensions.horizontalScroll + 'px in ' + dimensions.viewport + 'px viewport; offenders=' + JSON.stringify(dimensions.offenders));
     }
   }
 
