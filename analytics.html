@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1216" id="themeColorMeta">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Live portfolio insights for Jamil Atik Tajwar: public GitHub project signals, development activity and historical Lighthouse performance scores.">
+  <meta name="author" content="Jamil Atik Tajwar">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
+  <meta property="og:title" content="Portfolio Insights — Jamil Atik Tajwar">
+  <meta property="og:description" content="Explore public project signals and measured performance trends across the portfolio.">
+  <meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/analytics.html">
+  <meta name="twitter:card" content="summary">
+  <title>Portfolio Insights — Jamil Atik Tajwar</title>
+  <link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/analytics.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=20261220-1">
+  <link rel="stylesheet" href="pwa.css">
+  <link rel="stylesheet" href="signature-motion.css?v=20261224-1">
+  <link rel="stylesheet" href="analytics.css?v=20261224-1">
+  <script src="script.js?v=20261218-1" defer></script>
+  <script src="pwa.js" defer></script>
+  <script src="analytics.js?v=20261224-1" defer></script>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jamil Portfolio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <div class="reading-line" id="readingLine" aria-hidden="true"></div>
+  <header class="header" id="top">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a>
+      <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="analytics.html" aria-current="page">Insights</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-intro wrap analytics-intro">
+      <p class="eyebrow">ENGINEERING / PORTFOLIO INSIGHTS</p>
+      <h1>Signals,<br><span class="gradient-text">not guesses.</span></h1>
+      <p>A live view of public project activity and measured site quality. Every number is labelled with its source; unavailable visitor statistics stay unavailable rather than being estimated.</p>
+      <div class="analytics-toolbar">
+        <span class="analytics-status" id="analyticsStatus" role="status" aria-live="polite"><i aria-hidden="true"></i> Connecting to public data…</span>
+        <button class="analytics-refresh" id="refreshAnalytics" type="button"><span aria-hidden="true">↻</span> Refresh data</button>
+      </div>
+    </section>
+
+    <section class="analytics-section wrap" aria-labelledby="overviewTitle">
+      <div class="analytics-section-heading">
+        <div><p class="eyebrow">01 / PUBLIC PROFILE</p><h2 id="overviewTitle">The wider picture.</h2></div>
+        <span class="analytics-source">SOURCE / GITHUB PUBLIC API</span>
+      </div>
+      <div class="analytics-metric-grid">
+        <article class="analytics-metric"><span>PUBLIC REPOSITORIES</span><strong id="repoCount">—</strong><small>Owned repositories visible publicly</small></article>
+        <article class="analytics-metric"><span>PUBLIC STARS</span><strong id="starCount">—</strong><small>Across repositories returned by GitHub</small></article>
+        <article class="analytics-metric"><span>PUBLIC FORKS</span><strong id="forkCount">—</strong><small>Across repositories returned by GitHub</small></article>
+        <article class="analytics-metric"><span>FOLLOWERS</span><strong id="followerCount">—</strong><small>Public GitHub profile followers</small></article>
+      </div>
+    </section>
+
+    <section class="analytics-section wrap" aria-labelledby="projectSignalsTitle">
+      <div class="analytics-section-heading">
+        <div><p class="eyebrow">02 / PROJECT SIGNALS</p><h2 id="projectSignalsTitle">What the repositories show.</h2></div>
+        <p>Stars, forks, watchers and update times are public repository metadata—not a measure of product users.</p>
+      </div>
+      <div class="analytics-table-wrap">
+        <table class="analytics-table">
+          <thead><tr><th scope="col">PROJECT</th><th scope="col">STARS</th><th scope="col">FORKS</th><th scope="col">WATCHERS</th><th scope="col">LAST PUSH</th></tr></thead>
+          <tbody id="projectSignals"><tr><td colspan="5" class="analytics-table-empty">Loading repository signals…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="analytics-footnote">Watchers are GitHub repository subscribers. A push date indicates repository activity, not a release or completed milestone.</p>
+    </section>
+
+    <section class="analytics-section wrap" aria-labelledby="activityTitle">
+      <div class="analytics-section-heading">
+        <div><p class="eyebrow">03 / DEVELOPMENT RHYTHM</p><h2 id="activityTitle">Recent public activity.</h2></div>
+        <span class="analytics-source">LATEST EVENTS RETURNED BY GITHUB</span>
+      </div>
+      <div class="analytics-panel">
+        <div class="analytics-panel-heading"><div><b>PUBLIC EVENT FEED</b><small id="eventSummary">Waiting for GitHub data</small></div><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">Open profile ↗</a></div>
+        <div class="activity-chart" id="activityChart" role="img" aria-label="Public GitHub events grouped by day for the latest two weeks"><span class="analytics-loading">Loading activity history…</span></div>
+        <div class="activity-legend"><span><i class="legend-push"></i> Pushes</span><span><i class="legend-other"></i> Other public events</span></div>
+      </div>
+      <p class="analytics-footnote">GitHub’s public event feed is limited and does not represent every commit or private activity. This chart groups only events returned by the API.</p>
+    </section>
+
+    <section class="analytics-section wrap" id="performanceHistory" aria-labelledby="lighthouseTitle">
+      <div class="analytics-section-heading">
+        <div><p class="eyebrow">04 / SITE QUALITY</p><h2 id="lighthouseTitle">Performance over time.</h2></div>
+        <a class="analytics-inline-link" href="https://github.com/jamilatiktajwar-bracu/Portfolio-Website/actions/workflows/lighthouse.yml" target="_blank" rel="noopener noreferrer">Lighthouse workflow ↗</a>
+      </div>
+      <div class="analytics-panel lighthouse-panel">
+        <div class="lighthouse-toolbar">
+          <label for="lighthousePage">PAGE</label>
+          <select id="lighthousePage">
+            <option value="/">Homepage</option>
+            <option value="/projects.html">Projects</option>
+            <option value="/dashboard.html">Engineering dashboard</option>
+            <option value="/analytics.html">Portfolio insights</option>
+            <option value="/playground.html">CPU playground</option>
+            <option value="/contact.html">Contact</option>
+          </select>
+          <span class="lighthouse-run-count" id="lighthouseRunCount">No reports yet</span>
+        </div>
+        <div class="lighthouse-score-grid">
+          <article><span>PERFORMANCE</span><strong id="scorePerformance">—</strong></article>
+          <article><span>ACCESSIBILITY</span><strong id="scoreAccessibility">—</strong></article>
+          <article><span>BEST PRACTICES</span><strong id="scoreBestPractices">—</strong></article>
+          <article><span>SEO</span><strong id="scoreSeo">—</strong></article>
+        </div>
+        <div class="lighthouse-chart-wrap">
+          <svg id="lighthouseChart" class="lighthouse-chart" viewBox="0 0 720 260" role="img" aria-labelledby="lighthouseChartTitle lighthouseChartDescription">
+            <title id="lighthouseChartTitle">Lighthouse score history</title>
+            <desc id="lighthouseChartDescription">Performance score by audit date, on a scale from zero to one hundred.</desc>
+            <g class="chart-grid">
+              <line x1="54" y1="20" x2="700" y2="20"></line><line x1="54" y1="72" x2="700" y2="72"></line><line x1="54" y1="124" x2="700" y2="124"></line><line x1="54" y1="176" x2="700" y2="176"></line><line x1="54" y1="228" x2="700" y2="228"></line>
+            </g>
+            <g class="chart-y-labels"><text x="42" y="24">100</text><text x="42" y="76">75</text><text x="42" y="128">50</text><text x="42" y="180">25</text><text x="42" y="232">0</text></g>
+            <polyline id="lighthouseTrend" points="" class="lighthouse-trend"></polyline>
+            <g id="lighthousePoints"></g>
+            <g id="lighthouseXLabels" class="chart-x-labels"></g>
+          </svg>
+          <div id="lighthouseEmpty" class="lighthouse-empty">The first history entry will appear after the next successful Pages deployment and Lighthouse audit.</div>
+        </div>
+        <div class="lighthouse-latest" id="lighthouseLatest" aria-live="polite">No Lighthouse report has been recorded yet.</div>
+      </div>
+      <p class="analytics-footnote">Each point uses the representative Lighthouse run from a three-run audit. Scores are stored with their source report links; they are lab measurements, not a guarantee of every visitor’s experience.</p>
+    </section>
+
+    <section class="analytics-section wrap" aria-labelledby="visitorTitle">
+      <div class="analytics-section-heading">
+        <div><p class="eyebrow">05 / VISITOR PRIVACY</p><h2 id="visitorTitle">What is not measured.</h2></div>
+        <span class="analytics-source">NO TRACKING SCRIPT INSTALLED</span>
+      </div>
+      <div class="visitor-note">
+        <span class="visitor-note-mark" aria-hidden="true">◎</span>
+        <div><b>Visitor analytics are not connected.</b><p>This static GitHub Pages site does not expose trustworthy per-page visitor counts to public browser code. The GitHub traffic API requires repository-level authorization and only retains a short rolling window. No visitor totals, locations or engagement rates are fabricated here.</p><a href="https://docs.github.com/en/rest/metrics/traffic" target="_blank" rel="noopener noreferrer">Read GitHub traffic API documentation ↗</a></div>
+        <span class="visitor-state">NOT CONNECTED</span>
+      </div>
+    </section>
+
+    <section class="page-next wrap reveal"><div class="page-next-copy"><p class="eyebrow">NEXT / ENGINEERING DASHBOARD</p><h2>Explore the systems behind the numbers.</h2><p>See project milestones, technical stacks and verified build workflows.</p></div><a class="button button-primary" href="dashboard.html">Open dashboard <span>↗</span></a></section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a><p>Software, applications and systems — built in public.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
+    <div class="wrap footer-links">
+      <nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="analytics.html" aria-current="page">Insights</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
+      <div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a></div>
+      <div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:jamiltajwar2007@gmail.com">Email ↗</a></div>
+      <div class="footer-shortcut" aria-label="Open quick navigation with Control or Command and K"><span>QUICK NAVIGATION</span><kbd>CTRL</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · ENGINEERING</span></div>
+  </footer>
+  <button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
+  <div class="command-overlay" id="commandOverlay" hidden>
+    <section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
+      <div class="command-search"><span>⌕</span><input id="commandInput" type="search" aria-controls="commandResults" aria-label="Search portfolio pages" placeholder="Where would you like to go?"><kbd>ESC</kbd></div>
+      <div class="command-heading"><span id="commandTitle">QUICK NAVIGATION</span><span>Choose a destination · ↑ ↓ to move · ↵ to open</span></div>
+      <div class="command-results" id="commandResults" role="group" aria-label="Navigation results">
+        <a class="command-item" href="index.html" data-command="home portfolio"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Portfolio homepage</small></span><kbd>01</kbd></a>
+        <a class="command-item" href="about.html" data-command="about profile"><span class="command-item-icon">✳</span><span><b>About</b><small>Profile and engineering interests</small></span><kbd>02</kbd></a>
+        <a class="command-item" href="projects.html" data-command="projects work"><span class="command-item-icon">▦</span><span><b>Projects</b><small>All public projects</small></span><kbd>03</kbd></a>
+        <a class="command-item" href="dashboard.html" data-command="dashboard engineering github activity"><span class="command-item-icon">◫</span><span><b>Dashboard</b><small>Projects, progress and GitHub activity</small></span><kbd>04</kbd></a>
+        <a class="command-item" href="analytics.html" aria-current="page" data-command="analytics insights visitors lighthouse scores"><span class="command-item-icon">◷</span><span><b>Insights</b><small>Project signals and performance history</small></span><kbd>05</kbd></a>
+        <a class="command-item" href="journey.html" data-command="journey progress validation"><span class="command-item-icon">↗</span><span><b>Journey</b><small>Project status and next tests</small></span><kbd>06</kbd></a>
+        <a class="command-item" href="contact.html" data-command="contact email"><span class="command-item-icon">@</span><span><b>Contact</b><small>Email and GitHub</small></span><kbd>07</kbd></a>
+        <button class="command-item" type="button" id="commandTheme" data-command="theme appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button>
+      </div>
+      <div class="command-footer"><span>⌘ K TO OPEN</span><span>JAMIL ATIK TAJWAR · PORTFOLIO <span id="commandYear">2026</span></span></div>
+    </section>
+  </div>
+</body>
+</html>
