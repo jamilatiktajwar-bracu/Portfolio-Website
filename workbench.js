@@ -33,7 +33,7 @@
       endsAt: focusState === 'running' ? endsAt : null
     };
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks, total, focus }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ schemaVersion: 1, tasks, total, focus }));
     } catch {
       const status = $('#timerStatus');
       if (status) status.textContent = 'Browser storage is unavailable; changes may not persist.';
@@ -220,6 +220,11 @@
     const input = $('#taskTitle');
     const title = input.value.trim();
     if (!title) return;
+    if (tasks.length >= 300) {
+      $('#backupStatus').textContent = 'The board is full. Export a backup or remove tasks before adding more.';
+      $('#backupStatus').dataset.state = 'error';
+      return;
+    }
     tasks.unshift({
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
       title: title.slice(0, 100),
@@ -285,24 +290,89 @@
   });
 
   $('#exportTasks').addEventListener('click', () => {
-    const backup = {
-      tasks,
-      total,
-      focus: {
-        minutes,
-        status: focusState,
-        remainingMs: Math.ceil(remainingTime()),
-        endsAt: focusState === 'running' ? endsAt : null
+    try {
+      const backup = window.WorkbenchData.createBackup({
+        tasks,
+        total,
+        focus: {
+          minutes,
+          status: focusState,
+          remainingMs: Math.ceil(remainingTime()),
+          endsAt: focusState === 'running' ? endsAt : null
+        }
+      });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {
+        type: 'application/json'
+      }));
+      link.href = url;
+      link.download = 'engineering-workbench-backup.json';
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      $('#backupStatus').textContent = 'Backup exported. Keep the JSON file somewhere safe.';
+      $('#backupStatus').dataset.state = 'success';
+    } catch {
+      $('#backupStatus').textContent = 'The backup could not be created. Check the board data and try again.';
+      $('#backupStatus').dataset.state = 'error';
+    }
+  });
+
+  const importButton = $('#importTasks');
+  const importFile = $('#importFile');
+
+  importButton.addEventListener('click', () => importFile.click());
+  importFile.addEventListener('change', async () => {
+    const file = importFile.files && importFile.files[0];
+    if (!file) return;
+    importFile.value = '';
+
+    if (file.size > 262144) {
+      $('#backupStatus').textContent = 'That backup is too large. Choose a JSON file smaller than 256 KB.';
+      $('#backupStatus').dataset.state = 'error';
+      return;
+    }
+
+    try {
+      const parsed = window.WorkbenchData.parseBackup(await file.text());
+      if (!window.confirm('Replace this browser’s current tasks and focus session with the backup?')) return;
+
+      stopTick();
+      tasks = parsed.tasks;
+      total = parsed.total;
+      minutes = parsed.focus.minutes;
+      focusState = parsed.focus.status;
+      remainingMs = parsed.focus.remainingMs;
+      endsAt = parsed.focus.endsAt;
+
+      document.querySelectorAll('[data-minutes]').forEach(button => {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.minutes) === minutes));
+      });
+      render();
+      updateTimerDisplay();
+
+      if (focusState === 'running') {
+        if (remainingTime() <= 0) {
+          completeSession();
+        } else {
+          $('#timerStart').textContent = 'Pause focus';
+          $('#timerStatus').textContent = 'Restored running focus session from backup.';
+          startTick();
+        }
+      } else if (focusState === 'paused') {
+        $('#timerStart').textContent = 'Resume focus';
+        $('#timerStatus').textContent = 'Restored paused focus session from backup.';
+      } else {
+        $('#timerStart').textContent = 'Start focus';
+        $('#timerStatus').textContent = 'Workbench backup restored.';
       }
-    };
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], {
-      type: 'application/json'
-    }));
-    link.href = url;
-    link.download = 'engineering-workbench-backup.json';
-    link.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      save();
+      $('#backupStatus').textContent = 'Backup restored: ' + tasks.length + ' task(s) and ' + total + ' focus minute(s).';
+      $('#backupStatus').dataset.state = 'success';
+    } catch (error) {
+      $('#backupStatus').textContent = error instanceof Error ? error.message : 'The backup could not be read.';
+      $('#backupStatus').dataset.state = 'error';
+    }
   });
 
   $('#resetBoard').addEventListener('click', () => {
