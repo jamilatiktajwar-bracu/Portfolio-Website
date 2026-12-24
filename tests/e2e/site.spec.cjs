@@ -1,0 +1,398 @@
+const { test, expect } = require('@playwright/test');
+
+const PAGES = [
+  'index.html', 'about.html', 'projects.html', 'dashboard.html', 'analytics.html',
+  'architecture.html', 'technologies.html', 'playground.html', 'algorithms.html',
+  'data-structures.html', 'timeline.html', 'contrast.html', 'neural-lab.html',
+  'workbench.html', 'nexa-machine.html', 'storyspace.html', 'mac-os.html',
+  'journey.html', 'focus.html', 'notebook.html', 'contact.html'
+];
+
+const OWNER = 'jamilatiktajwar-bracu';
+const FIXED_DATE = '2026-12-24T12:00:00.000Z';
+const REPOSITORIES = [
+  { name: 'Nexa_Machine', language: 'C++', stargazers_count: 4, forks_count: 1, pushed_at: FIXED_DATE },
+  { name: 'JAVA-OOPS', language: 'Java', stargazers_count: 3, forks_count: 2, pushed_at: FIXED_DATE },
+  { name: 'MAC', language: 'Python', stargazers_count: 2, forks_count: 1, pushed_at: FIXED_DATE },
+  { name: 'Portfolio-Website', language: 'JavaScript', stargazers_count: 1, forks_count: 0, pushed_at: FIXED_DATE }
+];
+const EVENTS = [{
+  type: 'PushEvent',
+  created_at: FIXED_DATE,
+  actor: { display_login: 'e2e-audit' },
+  repo: { name: OWNER + '/Portfolio-Website' },
+  payload: { commits: [{ message: 'End-to-end audit commit' }], ref: 'refs/heads/main' }
+}];
+const COMMITS = [{
+  sha: 'e2e-audit-commit-0001',
+  author: { login: 'e2e-audit' },
+  commit: {
+    author: { date: FIXED_DATE, name: 'E2E Audit' },
+    committer: { date: FIXED_DATE, name: 'E2E Audit' },
+    message: 'End-to-end audit commit'
+  }
+}];
+
+async function mockPublicGitHub(page) {
+  await page.route('https://api.github.com/**', async route => {
+    const url = new URL(route.request().url());
+    const path = url.pathname;
+    let body = [];
+
+    if (path === '/users/' + OWNER) {
+      body = { login: OWNER, public_repos: 4, followers: 2, following: 1 };
+    } else if (path === '/users/' + OWNER + '/repos') {
+      body = REPOSITORIES;
+    } else if (path === '/users/' + OWNER + '/events/public') {
+      body = EVENTS;
+    } else if (path.endsWith('/actions/runs')) {
+      body = { total_count: 0, workflow_runs: [] };
+    } else if (path.endsWith('/commits')) {
+      body = COMMITS;
+    }
+
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(body)
+    });
+  });
+
+  await page.route('https://raw.githubusercontent.com/**', async route => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ runs: [] })
+    });
+  });
+}
+
+test('all public pages render without JavaScript errors or missing local assets', async ({ page }) => {
+  const pageErrors = [];
+  const missingAssets = [];
+  const origin = new URL(test.info().project.use.baseURL || 'http://127.0.0.1:4173').origin;
+
+  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('response', response => {
+    const url = new URL(response.url());
+    if (url.origin === origin && response.status() >= 400) {
+      missingAssets.push(response.status() + ' ' + url.pathname);
+    }
+  });
+
+  for (const path of PAGES) {
+    const response = await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
+    expect(response, path + ' should return a document').not.toBeNull();
+    expect(response.status(), path + ' should return HTTP 200').toBe(200);
+    await expect(page.locator('main h1').first(), path + ' should expose a page heading').toBeVisible();
+    expect(await page.title(), path + ' should have a document title').not.toBe('');
+    await expect(page.locator('#navMenu'), path + ' should include shared navigation').toBeAttached();
+  }
+
+  expect(missingAssets, 'Local assets must resolve on every public page').toEqual([]);
+  expect(pageErrors, 'Pages must not throw uncaught JavaScript errors').toEqual([]);
+});
+
+test('all local page links resolve and in-page anchors exist', async ({ page, request }) => {
+  const base = new URL(test.info().project.use.baseURL || 'http://127.0.0.1:4173');
+  const brokenLinks = [];
+  const brokenAnchors = [];
+
+  for (const path of PAGES) {
+    await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
+    const hrefs = await page.locator('a[href]').evaluateAll(anchors =>
+      anchors.map(anchor => anchor.getAttribute('href')).filter(Boolean)
+    );
+
+    for (const href of [...new Set(hrefs)]) {
+      if (!/\.html(?:[?#]|$)/i.test(href) || /^(?:https?:|\/\/|mailto:|tel:)/i.test(href)) continue;
+      const target = new URL(href, page.url());
+      if (target.origin !== base.origin) continue;
+      const response = await request.get(target.href);
+      if (response.status() !== 200) brokenLinks.push(path + ' -> ' + href + ' (' + response.status() + ')');
+    }
+
+    const missing = await page.evaluate(() => Array.from(document.querySelectorAll('a[href^="#"]'))
+      .map(anchor => anchor.getAttribute('href').slice(1))
+      .filter(id => id && !document.getElementById(decodeURIComponent(id))));
+    for (const id of missing) brokenAnchors.push(path + ' -> #' + id);
+  }
+
+  expect(brokenLinks, 'Internal HTML links must point to existing pages').toEqual([]);
+  expect(brokenAnchors, 'In-page links must point to existing element IDs').toEqual([]);
+});
+
+test('visible buttons have accessible names on every public page', async ({ page }) => {
+  const unnamed = [];
+
+  for (const path of PAGES) {
+    await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
+    const missing = await page.locator('button').evaluateAll(buttons => buttons
+      .filter(button => {
+        const label = button.getAttribute('aria-label') || button.getAttribute('title') || button.innerText || '';
+        return !label.trim();
+      })
+      .map(button => button.outerHTML.slice(0, 180)));
+    for (const item of missing) unnamed.push(path + ': ' + item);
+  }
+
+  expect(unnamed, 'Every button must expose a visible or programmatic name').toEqual([]);
+});
+
+test('mobile navigation opens, follows a link and closes', async ({ page }) => {
+  test.skip(test.info().project.name !== 'mobile-chromium', 'Mobile-only interaction');
+  await page.goto('/index.html');
+  const menu = page.locator('#menuButton');
+  await expect(menu).toBeVisible();
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#navMenu')).toHaveClass(/open/);
+  await page.locator('#navMenu a[href="about.html"]').click();
+  await expect(page).toHaveURL(/about\.html$/);
+  await expect(page.locator('#menuButton')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#navMenu')).not.toHaveClass(/open/);
+});
+
+test('command palette switches theme and persists the visitor choice', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('#commandOverlay')).toBeVisible();
+
+  const before = await page.locator('html').getAttribute('data-theme');
+  await page.locator('#commandTheme').click();
+  await expect(page.locator('#commandOverlay')).toBeHidden();
+
+  const after = await page.locator('html').getAttribute('data-theme');
+  expect(after).not.toBe(before);
+  expect(['light', 'dark']).toContain(after);
+  expect(await page.evaluate(() => localStorage.getItem('portfolio-theme'))).toBe(after);
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', after);
+});
+
+test('Project Explorer search, category filter, saved list and export work', async ({ page }) => {
+  await page.addInitScript(() => localStorage.removeItem('jt-portfolio-saved-projects-v1'));
+  await page.goto('/projects.html');
+
+  await page.locator('[data-project-filter="systems"]').click();
+  await expect(page.locator('[data-project-filter="systems"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#projectResultCount')).toContainText('projects');
+
+  await page.locator('#projectReset').click();
+  await page.locator('[data-project-save="nexa-machine"]').click();
+  await expect(page.locator('[data-project-save="nexa-machine"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-project-filter="saved"]').click();
+  await expect(page.locator('#projectResultCount')).toContainText('1 of 3');
+
+  const downloadWait = page.waitForEvent('download');
+  await page.locator('#exportSavedProjects').click();
+  const download = await downloadWait;
+  expect(download.suggestedFilename()).toBe('portfolio-saved-projects.json');
+});
+
+test('Architecture Explorer switches projects, inspects modules and traces data flow', async ({ page }) => {
+  await page.goto('/architecture.html');
+  await page.locator('#tab-storyspace').click();
+  await expect(page.locator('#projectTitle')).toContainText('StorySpace');
+
+  await page.locator('.architecture-node').first().click();
+  await expect(page.locator('#inspectorTitle')).not.toBeEmpty();
+
+  await page.locator('#traceFlowButton').click();
+  await expect(page.locator('#traceFlowButton')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#traceFlowButton').click();
+  await expect(page.locator('#traceFlowButton')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('Technology Explorer search and reset work', async ({ page }) => {
+  await page.goto('/technologies.html');
+  await page.locator('#technologySearch').fill('Kotlin');
+  await expect(page.locator('#technologyGrid .technology-card')).toHaveCount(1);
+  await expect(page.locator('#technologyGrid')).toContainText('Kotlin');
+  await page.locator('#technologyReset').click();
+  await expect(page.locator('#technologyGrid .technology-card').first()).toBeVisible();
+});
+
+test('CPU Playground assembles and runs the example program', async ({ page }) => {
+  await page.goto('/playground.html');
+  await page.locator('#runProgram').click();
+  await expect(page.locator('#consoleOutput')).toContainText('15');
+  await expect(page.locator('#cpuState')).toContainText('HALTED');
+
+  await page.locator('#resetProgram').click();
+  await page.locator('#stepProgram').click();
+  await expect(page.locator('#stepCount')).toHaveText(/[1-9]/);
+});
+
+test('Algorithms Lab builds, steps, runs and pauses a trace', async ({ page }) => {
+  await page.goto('/algorithms.html');
+  await page.locator('#buildAlgorithm').click();
+  await page.locator('#stepAlgorithm').click();
+  await expect(page.locator('#algorithmStatus')).toContainText('Step');
+
+  await page.locator('#runAlgorithm').click();
+  await expect(page.locator('#pauseAlgorithm')).toBeEnabled();
+  await page.locator('#pauseAlgorithm').click();
+  await expect(page.locator('#algorithmStatus')).toContainText('Paused');
+  await page.locator('#resetAlgorithm').click();
+});
+
+test('Data Structures Lab applies operations and supports undo', async ({ page }) => {
+  await page.goto('/data-structures.html');
+  const initialCount = await page.locator('#elementCount').textContent();
+
+  await page.locator('#operationSelect').selectOption('push');
+  await page.locator('#valueInput').fill('99');
+  await page.locator('#applyOperation').click();
+  await expect(page.locator('#structureStatus')).toContainText(/push/i);
+  expect(await page.locator('#elementCount').textContent()).not.toBe(initialCount);
+
+  await page.locator('#undoOperation').click();
+  await expect(page.locator('#elementCount')).toHaveText(initialCount);
+  await page.locator('[data-structure="queue"]').click();
+  await expect(page.locator('#structureType')).toContainText('QUEUE');
+});
+
+test('Accessibility Contrast Studio can repair an unreadable colour pair', async ({ page }) => {
+  await page.goto('/contrast.html');
+  await page.locator('[data-fg="#78838B"][data-bg="#929BA1"]').click();
+
+  const before = Number.parseFloat(await page.locator('#contrastRatio').textContent());
+  expect(before).toBeLessThan(4.5);
+
+  await page.locator('#suggestAccessible').click();
+  const after = Number.parseFloat(await page.locator('#contrastRatio').textContent());
+  expect(after).toBeGreaterThanOrEqual(4.5);
+  await expect(page.locator('#contrastCopyStatus')).toContainText(/AA normal text/i);
+});
+
+test('Neural Network Lab runs a forward pass and updates the readout', async ({ page }) => {
+  await page.goto('/neural-lab.html');
+  await page.locator('#runForward').click();
+  await expect(page.locator('#neuralStatus')).toContainText('Forward pass complete');
+  await expect(page.locator('#outputValue')).not.toBeEmpty();
+  await expect(page.locator('#layerReadout')).not.toBeEmpty();
+});
+
+test('Workbench creates a task, runs its timer and exports a backup', async ({ page }) => {
+  await page.addInitScript(() => localStorage.removeItem('jt-engineering-workbench-v1'));
+  await page.goto('/workbench.html');
+
+  await page.locator('#taskTitle').fill('End-to-end audit task');
+  await page.locator('#taskProject').selectOption({ label: 'Portfolio' });
+  await page.locator('#taskForm button[type="submit"]').click();
+  await expect(page.locator('#taskList')).toContainText('End-to-end audit task');
+
+  await page.locator('#timerStart').click();
+  await expect(page.locator('#timerStart')).toContainText('Pause focus');
+  await page.locator('#timerReset').click();
+  await expect(page.locator('#timerStart')).toContainText('Start focus');
+
+  const downloadWait = page.waitForEvent('download');
+  await page.locator('#exportTasks').click();
+  const download = await downloadWait;
+  expect(download.suggestedFilename()).toBe('engineering-workbench-backup.json');
+});
+
+test('Journey Tracker saves milestone changes and restores planned status', async ({ page }) => {
+  await page.addInitScript(() => localStorage.removeItem('jt-portfolio-journey-v1'));
+  await page.goto('/journey.html');
+  const milestone = page.locator('[data-milestone-state]').first();
+
+  await milestone.selectOption('verified');
+  await expect(page.locator('#trackerSaveStatus')).toContainText('saved in this browser');
+  await page.locator('#trackerReset').click();
+  await expect(milestone).toHaveValue('planned');
+});
+
+test('Dashboard refreshes GitHub-backed cards without runtime errors', async ({ page }) => {
+  await mockPublicGitHub(page);
+  await page.goto('/dashboard.html');
+  await expect(page.locator('#dashboardStatus')).toContainText('Live public data synced');
+  await expect(page.locator('#refreshDashboard')).toBeEnabled();
+  await expect(page.locator('#activityList')).toContainText('Pushed');
+
+  await page.locator('#refreshDashboard').click();
+  await expect(page.locator('#dashboardStatus')).toContainText('Live public data synced');
+});
+
+test('Analytics refreshes repository, activity and Lighthouse datasets', async ({ page }) => {
+  await mockPublicGitHub(page);
+  await page.goto('/analytics.html');
+  await expect(page.locator('#analyticsStatus')).toContainText('Live public data synced');
+  await expect(page.locator('#projectSignals')).toContainText('Nexa Machine');
+  await expect(page.locator('#activityChart')).not.toBeEmpty();
+
+  await page.locator('#refreshAnalytics').click();
+  await expect(page.locator('#analyticsStatus')).toContainText('Live public data synced');
+});
+
+test('Engineering Timeline loads, filters and searches repository history', async ({ page }) => {
+  await mockPublicGitHub(page);
+  await page.goto('/timeline.html');
+  await expect(page.locator('#timelineStatus')).toContainText('Loaded 4 commits');
+  await expect(page.locator('#timelineList li')).toHaveCount(4);
+
+  await page.locator('#timelineSearch').fill('audit commit');
+  await expect(page.locator('#timelineList li')).toHaveCount(4);
+  await page.locator('[data-filter="portfolio"]').click();
+  await expect(page.locator('#timelineList li')).toHaveCount(1);
+});
+
+test('contact email copy control reports its result', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/contact.html');
+  await page.locator('#copyEmail').click();
+  await expect(page.locator('#copyFeedback')).not.toBeEmpty();
+  await expect(page.locator('#copyFeedback')).toContainText(/copied/i);
+});
+
+test('back-to-top control scrolls the page to the start', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator('#backTop')).toBeEnabled();
+  await page.locator('#backTop').click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(20);
+});
+
+test('mobile viewport has no horizontal page overflow', async ({ page }) => {
+  test.skip(test.info().project.name !== 'mobile-chromium', 'Mobile viewport audit');
+  const overflows = [];
+
+  for (const path of PAGES) {
+    await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(120);
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+    }));
+    if (dimensions.document > dimensions.viewport + 2) {
+      overflows.push(path + ': ' + dimensions.document + 'px content in ' + dimensions.viewport + 'px viewport');
+    }
+  }
+
+  expect(overflows, 'Mobile layouts should not create horizontal scrolling').toEqual([]);
+});
+
+test('service worker installs the full app shell and supports cached offline pages', async ({ page, context }) => {
+  await page.goto('/index.html');
+  const cacheState = await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.ready;
+    const names = await caches.keys();
+    const shellName = names.find(name => name === 'jt-portfolio-shell-v32');
+    const shell = shellName ? await caches.open(shellName) : null;
+    const entries = shell ? await shell.keys() : [];
+    return { active: Boolean(registration.active), shellName, entries: entries.length };
+  });
+
+  expect(cacheState.active).toBe(true);
+  expect(cacheState.shellName).toBe('jt-portfolio-shell-v32');
+  expect(cacheState.entries).toBeGreaterThanOrEqual(60);
+
+  await context.setOffline(true);
+  await page.goto('/offline.html');
+  await expect(page.locator('main h1').first()).toBeVisible();
+  await expect(page.locator('main')).toContainText(/offline/i);
+  await context.setOffline(false);
+});

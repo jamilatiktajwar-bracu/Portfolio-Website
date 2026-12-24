@@ -354,7 +354,7 @@
   item.addEventListener('mouseenter',()=>{const index=visibleCommandItems().indexOf(item);if(index>=0){commandIndex=index;paintCommandSelection()}});
   if(item.tagName==='A')item.addEventListener('click',closeCommand);
  });
- commandTheme?.addEventListener('click',()=>{themeToggle?.click();closeCommand()});
+ commandTheme?.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';applyTheme(next);saveTheme(next);closeCommand()});
  commandOverlay?.addEventListener('pointerdown',event=>{if(event.target===commandOverlay)closeCommand()});
  document.addEventListener('keydown',event=>{
   const shortcut=(event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k';
