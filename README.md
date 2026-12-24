@@ -26,7 +26,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `focus.html` — Applied technical areas and future engineering interests
 - `notebook.html` — Technical notes from StorySpace, MAC and the portfolio
 - `contact.html` — Email and public profile links
-- `404.html` — Branded recovery page for missing URLs
+- `404.html` — Branded recovery page for missing URLs\n- `offline.html` — Dedicated offline fallback with links to cached portfolio pages and local learning labs
 
 ## Project files
 
@@ -83,7 +83,7 @@ GitHub Actions runs the static site, bundle-freshness and JavaScript syntax chec
 
 ## Design and interaction
 
-The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive source-linked architecture explorer, a step-by-step Algorithms Lab, a Data Structures Lab, a GitHub-backed Engineering Timeline, an Accessibility Contrast Studio and a branded 404 page. It is also a progressive web app: supported browsers can install it, and a service worker caches the portfolio pages and local assets for offline browsing after the first successful visit.
+The site includes responsive desktop/tablet/mobile layouts, saved dark/light themes, a mobile navigation menu, a searchable command palette (`Ctrl/⌘ + K`), section-aware page navigation, email copy, reduced-motion support, a live engineering dashboard, an interactive source-linked architecture explorer, a step-by-step Algorithms Lab, a Data Structures Lab, a GitHub-backed Engineering Timeline, an Accessibility Contrast Studio and a branded 404 page. It is also a progressive web app: supported browsers can install it, the service worker caches portfolio pages and local assets after the first successful visit, and a dedicated offline fallback plus connection/update notices explain when the network or a new site version is available.
 
 ## Project status and content accuracy
 

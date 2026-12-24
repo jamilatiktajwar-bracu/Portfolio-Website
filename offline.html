@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1216" id="themeColorMeta">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Offline fallback for Jamil Atik Tajwar's engineering portfolio.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="author" content="Jamil Atik Tajwar">
+  <title>Offline — Jamil Atik Tajwar</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=20261220-1">
+  <link rel="stylesheet" href="pwa.css">
+  <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
+  <script src="script.js?v=20261218-1" defer></script>
+  <script src="pwa.js" defer></script>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jamil Portfolio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="header" id="top">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home">
+        <span class="wordmark-icon">J<span>.</span></span>
+        <span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span>
+      </a>
+      <div class="nav-menu">
+        <a href="index.html">Home</a><a href="projects.html">Projects</a>
+        <a href="dashboard.html">Dashboard</a><a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main class="offline-page wrap" id="main">
+    <section class="offline-panel" aria-labelledby="offlineTitle">
+      <span class="offline-kicker">CONNECTION INTERRUPTED / OFFLINE MODE</span>
+      <h1 id="offlineTitle">You’re offline.<span>The work is still here.</span></h1>
+      <p>The page you requested could not be reached, and it is not available in this device’s saved copy yet. You can still explore pages and interactive labs that were cached during an earlier visit.</p>
+      <nav class="offline-links" aria-label="Available portfolio pages">
+        <a href="index.html"><span>Portfolio home</span><span>↗</span></a>
+        <a href="projects.html"><span>Projects</span><span>↗</span></a>
+        <a href="dashboard.html"><span>Engineering dashboard</span><span>↗</span></a>
+        <a href="architecture.html"><span>Architecture explorer</span><span>↗</span></a>
+        <a href="algorithms.html"><span>Algorithms lab</span><span>↗</span></a>
+        <a href="data-structures.html"><span>Data structures lab</span><span>↗</span></a>
+        <a href="ml-lab.html"><span>Machine learning lab</span><span>↗</span></a>
+        <a href="timeline.html"><span>Engineering timeline</span><span>↗</span></a>
+        <a href="contact.html"><span>Contact</span><span>↗</span></a>
+      </nav>
+      <p class="offline-retry-note">WHEN YOU’RE BACK ONLINE, RELOAD THE PAGE TO TRY AGAIN.</p>
+    </section>
+  </main>
+  <footer class="footer offline-footer">
+    <div class="wrap footer-main">
+      <a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a>
+      <p>Always learning. Always making something.</p>
+      <a class="footer-top-link" href="#top">BACK TO TOP ↑</a>
+    </div>
+    <div class="wrap footer-bottom"><span>© <span id="year">2026</span> JAMIL ATIK TAJWAR.</span><span>OFFLINE FALLBACK</span></div>
+  </footer>
+</body>
+</html>

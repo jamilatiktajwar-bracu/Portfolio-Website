@@ -15,7 +15,7 @@ from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
-ALL_PAGES = PUBLIC_PAGES + ["404.html"]
+ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
 
@@ -179,7 +179,7 @@ for path in PUBLIC_PAGES:
     check("og:url" in page.meta_properties, f"{path}: missing Open Graph URL")
     check("twitter:card" in page.meta_names, f"{path}: missing Twitter card metadata")
 
-check("noindex" in parsers["404.html"].robots.lower(), "404.html: expected noindex metadata")
+check("noindex" in parsers["404.html"].robots.lower(), "404.html: expected noindex metadata")\ncheck("noindex" in parsers["offline.html"].robots.lower(), "offline.html: expected noindex metadata")
 check("LEARNING PATH" not in (ROOT / "projects.html").read_text(encoding="utf-8"), "projects.html: placeholder learning paths must not be presented as project cards")
 
 try:
@@ -194,7 +194,7 @@ try:
     ]
     for suffix in expected_suffixes:
         check(any(location.endswith(suffix) for location in locations), f"sitemap.xml: missing {suffix}")
-    check(not any(location.endswith("/404.html") for location in locations), "sitemap.xml: 404 page must not be indexed")
+    check(not any(location.endswith("/404.html") for location in locations), "sitemap.xml: 404 page must not be indexed")\n    check(not any(location.endswith("/offline.html") for location in locations), "sitemap.xml: offline fallback must not be indexed")
 except Exception as exc:
     errors.append(f"sitemap.xml: could not parse sitemap: {exc}")
 
@@ -484,6 +484,12 @@ try:
         check(f'"./{page}"' in worker, f"sw.js: {page} is missing from the offline app shell")
     check("beforeinstallprompt" in pwa_script, "pwa.js: missing browser install prompt support")
     check("navigator.serviceWorker.register" in pwa_script, "pwa.js: missing service worker registration")
+    check("addEventListener('offline'" in pwa_script, "pwa.js: missing offline connection notice")
+    check("addEventListener('online'" in pwa_script, "pwa.js: missing online connection notice")
+    check("controllerchange" in pwa_script and "A new portfolio version is ready." in pwa_script, "pwa.js: missing service-worker update notice")
+    check("connection-notice" in pwa_script and "connection-notice-actions" in pwa_css, "PWA assets: missing accessible connection notice UI")
+    check('"./offline.html"' in worker, "sw.js: offline fallback page is missing from the precache")
+    check("new URL('./offline.html',self.registration.scope)" in worker, "sw.js: offline navigation must use the dedicated fallback page")
     check("\"./homepage.css\"" in worker, "sw.js: homepage CSS bundle is missing from the offline app shell")
     check('"./homepage-premium.css"' in worker, "sw.js: premium homepage stylesheet is missing from the offline app shell")
     check('"./journey.css"' in worker, "sw.js: journey milestone stylesheet is missing from the offline app shell")
