@@ -435,7 +435,7 @@ try:
     algorithms_page = (ROOT / "algorithms.html").read_text(encoding="utf-8")
     algorithms_script = (ROOT / "algorithms.js").read_text(encoding="utf-8")
     check('id="algorithmSelect"' in algorithms_page and 'id="arrayBars"' in algorithms_page, "algorithms.html: missing algorithm controls or array visualization")
-    check("function buildSortingTrace" in algorithms_script and "function buildSearchTrace" in algorithms_script, "algorithms.js: sorting/search trace builders are missing")
+    check("const buildSortingTrace =" in algorithms_script and "const buildSearchTrace =" in algorithms_script, "algorithms.js: sorting/search trace builders are missing")
     check("eval(" not in algorithms_script and "new Function(" not in algorithms_script, "algorithms.js: visitor input must never be evaluated as code")
 except Exception as exc:
     errors.append(f"Algorithms lab: could not validate interactive assets: {exc}")
