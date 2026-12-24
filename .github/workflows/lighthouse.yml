@@ -40,6 +40,7 @@ jobs:
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/architecture.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/analytics.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/playground.html
+            https://jamilatiktajwar-bracu.github.io/Portfolio-Website/algorithms.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/contact.html
           configPath: ./lighthouserc.json
           runs: 3
