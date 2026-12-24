@@ -8,7 +8,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 
 - `index.html` — Home and portfolio overview
 - `about.html` — Profile, interests and working approach
-- `projects.html` — Overview of three featured projects and their current status
+- `projects.html` — Searchable, filterable overview of three featured projects and their current status\n- `project-explorer.css` and `project-explorer.js` — accessible project search and category filters
 - `dashboard.html` — Live engineering dashboard with project milestones, technology map and public GitHub activity
 - `analytics.html` — Portfolio insights with public repository signals, GitHub event trends and historical Lighthouse score charts
 - `architecture.html` — Interactive, source-guided maps for Nexa Machine, StorySpace and MAC
