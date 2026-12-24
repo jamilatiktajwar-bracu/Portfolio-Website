@@ -365,12 +365,35 @@ test('mobile viewport has no horizontal page overflow', async ({ page }) => {
   for (const path of PAGES) {
     await page.goto('/' + path, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(120);
-    const dimensions = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
-    }));
+    const dimensions = await page.evaluate(() => {
+      const viewport = document.documentElement.clientWidth;
+      const offenders = Array.from(document.body.querySelectorAll('*')).map(element => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        return {
+          tag: element.tagName.toLowerCase(),
+          id: element.id || '',
+          className: typeof element.className === 'string' ? element.className.slice(0, 100) : '',
+          left: Math.round(rect.left * 10) / 10,
+          right: Math.round(rect.right * 10) / 10,
+          width: Math.round(rect.width * 10) / 10,
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth,
+          position: style.position,
+          overflowX: style.overflowX
+        };
+      }).filter(item => item.right > viewport + 1 && item.left < viewport + 2 && item.width > 0)
+        .sort((a, b) => b.right - a.right)
+        .slice(0, 12);
+      return {
+        viewport,
+        document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+        jsEnabled: document.documentElement.classList.contains('js-enabled'),
+        offenders
+      };
+    });
     if (dimensions.document > dimensions.viewport + 2) {
-      overflows.push(path + ': ' + dimensions.document + 'px content in ' + dimensions.viewport + 'px viewport');
+      overflows.push(path + ': ' + dimensions.document + 'px content in ' + dimensions.viewport + 'px viewport; js=' + dimensions.jsEnabled + '; offenders=' + JSON.stringify(dimensions.offenders));
     }
   }
 
