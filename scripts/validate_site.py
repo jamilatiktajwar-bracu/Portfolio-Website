@@ -300,7 +300,7 @@ check('href="contrast.html"' in (ROOT / "index.html").read_text(encoding="utf-8"
 check("architecture.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Architecture Explorer is missing from shared navigation and command palette")
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
-    check("style.css?v=20261220-1" in page_text, f"{path}: shared stylesheet cache version is stale")
+    check("style.css?v=20261224-3" in page_text, f"{path}: shared stylesheet cache version is stale")
     check("script.js?v=20261218-1" in page_text, f"{path}: shared script cache version is stale")
 
 
@@ -661,7 +661,7 @@ try:
             "./data/lighthouse-history.json", "./workbench-data.js",
         ):
             check(f'"{asset}"' in shell, f"sw.js: app shell is missing {asset}")
-    check("jt-portfolio-shell-v28" in service_worker, "sw.js: app-shell cache version was not advanced")
+    check("jt-portfolio-shell-v30" in service_worker, "sw.js: app-shell cache version was not advanced")
     check("await self.skipWaiting()" not in service_worker, "sw.js: new versions must wait for visitor approval")
     check("event.data?.type==='SKIP_WAITING'" in service_worker and "self.skipWaiting()" in service_worker, "sw.js: missing explicit update activation message")
     check("offline.html" in service_worker and "cache.match(request,{ignoreSearch:true})" in service_worker, "sw.js: missing cached-page and offline fallback handling")
