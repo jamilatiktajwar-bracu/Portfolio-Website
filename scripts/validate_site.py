@@ -568,6 +568,10 @@ check('id="savedProjectCount"' in projects_html and 'id="projectSaveStatus"' in 
 check(all(token in projects_script for token in ("jt-portfolio-saved-projects-v1", "localStorage.setItem", "window.addEventListener('storage'", "saved.has(card.id)")), "project-explorer.js: saved projects must persist locally and synchronize across tabs")
 check("aria-pressed" in projects_script and "is-saved" in projects_script, "project-explorer.js: saved state must be exposed to assistive technology")
 check(".project-save-button:focus-visible" in projects_css and ".project-save-button.is-saved" in projects_css, "project-explorer.css: save controls need visible focus and saved states")
+check('id="exportSavedProjects"' in projects_html and 'id="openSavedProjectsImport"' in projects_html and 'id="importSavedProjectsFile"' in projects_html, "projects.html: saved-project backup controls are missing")
+check(all(token in projects_script for token in ("jamil-portfolio-saved-projects", "exportedAt", "portfolio-saved-projects.json", "createObjectURL", "revokeObjectURL")), "project-explorer.js: saved projects need a downloadable JSON backup")
+check(all(token in projects_script for token in ("selectedFile.text()", "backup.version !== 1", "backup.projects.some", "saved = new Set([...saved, ...backup.projects])", "Nothing was imported")), "project-explorer.js: imports must validate version and IDs, then merge without overwriting saved items")
+check(".project-backup-button:focus-visible" in projects_css, "project-explorer.css: backup actions need a visible keyboard focus state")
 check("addEventListener('input'" in projects_script and "aria-pressed" in projects_script, "project-explorer.js: search and accessible filter state are required")
 check(all(token in projects_script for token in ("URLSearchParams", "replaceState", "window.addEventListener('popstate'", "projectEmptyState", "projectReset")), "project-explorer.js: shareable URL state, browser navigation and reset/empty states are required")
 check("document.addEventListener('keydown'" in projects_script and "event.key === '/'" in projects_script and "event.key === 'Escape'" in projects_script, "project-explorer.js: slash search shortcut and Escape clear action are required")
@@ -637,7 +641,7 @@ try:
             "./data/lighthouse-history.json", "./workbench-data.js",
         ):
             check(f'"{asset}"' in shell, f"sw.js: app shell is missing {asset}")
-    check("jt-portfolio-shell-v27" in service_worker, "sw.js: app-shell cache version was not advanced")
+    check("jt-portfolio-shell-v28" in service_worker, "sw.js: app-shell cache version was not advanced")
     check("await self.skipWaiting()" not in service_worker, "sw.js: new versions must wait for visitor approval")
     check("event.data?.type==='SKIP_WAITING'" in service_worker and "self.skipWaiting()" in service_worker, "sw.js: missing explicit update activation message")
     check("offline.html" in service_worker and "cache.match(request,{ignoreSearch:true})" in service_worker, "sw.js: missing cached-page and offline fallback handling")

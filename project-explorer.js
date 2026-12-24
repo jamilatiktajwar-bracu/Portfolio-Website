@@ -9,9 +9,12 @@
   const saveButtons = Array.from(document.querySelectorAll('[data-project-save]'));
   const savedCount = document.getElementById('savedProjectCount');
   const saveStatus = document.getElementById('projectSaveStatus');
+  const exportButton = document.getElementById('exportSavedProjects');
+  const importButton = document.getElementById('openSavedProjectsImport');
+  const importInput = document.getElementById('importSavedProjectsFile');
   const savedKey = 'jt-portfolio-saved-projects-v1';
 
-  if (!input || !filters.length || !cards.length || !count || !reset || !emptyState || !savedCount || !saveStatus) return;
+  if (!input || !filters.length || !cards.length || !count || !reset || !emptyState || !savedCount || !saveStatus || !exportButton || !importButton || !importInput) return;
 
   const validIds = new Set(cards.map(card => card.id).filter(Boolean));
   const categories = new Set(filters.map(button => button.dataset.projectFilter));
@@ -135,6 +138,63 @@
     saved = readSaved();
     update(false);
   });
+  exportButton.addEventListener('click', () => {
+    try {
+      const backup = {
+        format: 'jamil-portfolio-saved-projects',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        projects: Array.from(saved).sort()
+      };
+      const fileUrl = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+      const download = document.createElement('a');
+      download.href = fileUrl;
+      download.download = 'portfolio-saved-projects.json';
+      document.body.append(download);
+      download.click();
+      download.remove();
+      window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
+      saveStatus.textContent = 'Exported ' + saved.size + ' saved project(s) to a JSON backup.';
+    } catch {
+      saveStatus.textContent = 'The saved-project backup could not be created in this browser.';
+    }
+  });
+
+  importButton.addEventListener('click', () => importInput.click());
+
+  importInput.addEventListener('change', async () => {
+    const selectedFile = importInput.files && importInput.files[0];
+    if (!selectedFile) return;
+    try {
+      if (selectedFile.size > 65536) throw new Error('That backup is too large to import.');
+      const backup = JSON.parse(await selectedFile.text());
+      if (!backup || backup.format !== 'jamil-portfolio-saved-projects' || backup.version !== 1 || !Array.isArray(backup.projects)) {
+        throw new Error('This file is not a supported saved-project backup.');
+      }
+      if (backup.projects.length > validIds.size || backup.projects.some(id => typeof id !== 'string' || !validIds.has(id))) {
+        throw new Error('The backup contains an unknown project ID. Nothing was imported.');
+      }
+
+      const previousCount = saved.size;
+      saved = new Set([...saved, ...backup.projects]);
+      let persisted = true;
+      try {
+        localStorage.setItem(savedKey, JSON.stringify(Array.from(saved)));
+      } catch {
+        persisted = false;
+      }
+      update(false);
+      const added = saved.size - previousCount;
+      saveStatus.textContent = persisted
+        ? (added ? 'Imported ' + added + ' new saved project(s). Existing bookmarks were kept.' : 'Backup checked. All its projects were already saved.')
+        : (added ? 'Imported ' + added + ' project(s) for this session only; browser storage is unavailable.' : 'Backup checked. All its projects were already saved.');
+    } catch (error) {
+      saveStatus.textContent = error instanceof Error ? error.message : 'The saved-project backup could not be read.';
+    } finally {
+      importInput.value = '';
+    }
+  });
+
 
   window.addEventListener('popstate', () => {
     readUrlState();
