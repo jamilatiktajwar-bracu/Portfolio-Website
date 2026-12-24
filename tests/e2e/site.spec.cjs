@@ -397,7 +397,7 @@ test('mobile viewport has no horizontal page overflow', async ({ page }) => {
       };
     });
     if (dimensions.document > dimensions.viewport + 2) {
-      overflows.push(path + ': ' + dimensions.document + 'px content in ' + dimensions.viewport + 'px viewport; js=' + dimensions.jsEnabled + '; offenders=' + JSON.stringify(dimensions.offenders));
+      overflows.push(path + ': ' + dimensions.document + 'px content in ' + dimensions.viewport + 'px viewport; metrics=' + JSON.stringify({windowWidth: dimensions.windowWidth, visualViewportWidth: dimensions.visualViewportWidth, htmlWidth: dimensions.htmlWidth, bodyWidth: dimensions.bodyWidth, jsEnabled: dimensions.jsEnabled}) + '; offenders=' + JSON.stringify(dimensions.offenders));
     }
   }
 
