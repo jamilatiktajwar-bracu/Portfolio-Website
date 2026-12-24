@@ -44,15 +44,15 @@
         <section class="algorithm-panel algorithm-controls" aria-labelledby="controlsTitle">
           <div class="algorithm-panel-heading"><div><span class="algorithm-kicker">CONFIGURATION / 01</span><h3 id="controlsTitle">Choose a problem.</h3></div><span class="algorithm-file-tag">LOCAL INPUT</span></div>
           <label class="algorithm-label" for="algorithmSelect">ALGORITHM</label>
-          <select class="algorithm-select" id="algorithmSelect">
+          <select class="algorithm-select" id="algorithmSelect" aria-label="Algorithm">
             <optgroup label="Sorting"><option value="bubble">Bubble sort</option><option value="selection">Selection sort</option><option value="insertion">Insertion sort</option></optgroup>
             <optgroup label="Searching"><option value="linear">Linear search</option><option value="binary">Binary search</option></optgroup>
           </select>
           <label class="algorithm-label" for="inputValues">ARRAY VALUES</label>
-          <textarea class="algorithm-input" id="inputValues" rows="3" spellcheck="false" aria-describedby="inputHelp">42, 17, 8, 33, 25, 61, 14, 50</textarea>
+          <textarea class="algorithm-input" id="inputValues" aria-label="Array values" rows="3" spellcheck="false" aria-describedby="inputHelp">42, 17, 8, 33, 25, 61, 14, 50</textarea>
           <p class="algorithm-help" id="inputHelp">Enter 2–24 whole numbers from 0 to 999, separated by commas or spaces.</p>
           <div class="algorithm-presets" aria-label="Example input presets"><span>PRESETS</span><button type="button" data-preset="mixed" aria-pressed="true">Mixed</button><button type="button" data-preset="sorted" aria-pressed="false">Sorted</button><button type="button" data-preset="reverse" aria-pressed="false">Reverse</button><button type="button" data-preset="random" aria-pressed="false">Random</button></div>
-          <div class="algorithm-target" id="searchTargetWrap" hidden><label class="algorithm-label" for="searchTarget">VALUE TO FIND</label><input class="algorithm-number-input" id="searchTarget" type="number" min="0" max="999" step="1" value="33"></div>
+          <div class="algorithm-target" id="searchTargetWrap" hidden><label class="algorithm-label" for="searchTarget">VALUE TO FIND</label><input class="algorithm-number-input" id="searchTarget" aria-label="Value to find" type="number" min="0" max="999" step="1" value="33"></div>
           <button type="button" class="algorithm-build-button" id="buildAlgorithm">Build trace <span>↗</span></button>
           <p class="algorithm-limit-note">Binary search requires values already sorted in ascending order. The lab will not silently reorder your input.</p>
         </section>
