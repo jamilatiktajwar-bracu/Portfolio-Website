@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: lighthouse-${{ github.event.workflow_run.head_sha || github.sha }}
@@ -26,8 +26,11 @@ jobs:
     steps:
       - name: Check out the main branch
         uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Audit key pages with Lighthouse
+        id: lighthouse
         uses: treosh/lighthouse-ci-action@v12
         with:
           urls: |
@@ -35,9 +38,18 @@ jobs:
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/projects.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/dashboard.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/architecture.html
-            https://jamilatiktajwar-bracu.github.io/Portfolio-Website/architecture.html
+            https://jamilatiktajwar-bracu.github.io/Portfolio-Website/analytics.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/playground.html
             https://jamilatiktajwar-bracu.github.io/Portfolio-Website/contact.html
           configPath: ./lighthouserc.json
           runs: 3
           uploadArtifacts: true
+          temporaryPublicStorage: true
+
+      - name: Record historical Lighthouse scores
+        run: node scripts/update_lighthouse_history.mjs
+        env:
+          LHCI_MANIFEST: ${{ steps.lighthouse.outputs.manifest }}
+          LHCI_LINKS: ${{ steps.lighthouse.outputs.links }}
+          GH_RUN_ID: ${{ github.event.workflow_run.id || github.run_id }}
+          GH_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
