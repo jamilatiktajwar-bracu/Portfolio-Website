@@ -6,17 +6,17 @@
   <meta name="theme-color" content="#0b1216" id="themeColorMeta">
   <meta name="color-scheme" content="dark light">
   <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
-  <meta name="description" content="Explore Jamil Atik Tajwar's engineering portfolio: a C++20 virtual computer, a Java-backed application prototype, a Debian/GNOME desktop experiment and interactive computer-science labs.">
+  <meta name="description" content="Explore Jamil Atik Tajwar's engineering portfolio: a C++20 virtual computer, a Java/Spring Boot application prototype, a Debian/GNOME desktop experiment and eight interactive engineering labs.">
   <meta name="author" content="Jamil Atik Tajwar">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
   <meta property="og:title" content="Jamil Atik Tajwar — Engineering Portfolio">
-  <meta property="og:description" content="I turn curiosity into things you can explore. Discover projects, engineering notes and a live CPU demonstration.">
+  <meta property="og:description" content="I build systems you can understand, inspect and explore. Discover software projects, engineering evidence, interactive labs and a live CPU demonstration.">
   <meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Jamil Atik Tajwar — Engineering Portfolio">
-  <meta name="twitter:description" content="Explore Nexa Machine, StorySpace, MAC and interactive engineering labs.">
+  <meta name="twitter:description" content="Explore Nexa Machine, StorySpace, the MAC desktop experiment and hands-on engineering labs.">
   <title>Jamil Atik Tajwar — Engineering Portfolio</title>
   <link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,10 +24,10 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css?v=20261225-1">
-  <link rel="stylesheet" href="homepage.css?v=20261225-9">
+  <link rel="stylesheet" href="homepage.css?v=20261225-10">
   <script src="script.js?v=20261225-1" defer></script>
   <script src="cpu-core.js?v=20261225-1" defer></script>
-  <script src="homepage.js?v=20261225-1" defer></script>
+  <script src="homepage.js?v=20261225-2" defer></script>
   <script src="pwa.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jamil Atik Tajwar","url":"https://jamilatiktajwar-bracu.github.io/Portfolio-Website/","email":"mailto:jamiltajwar2007@gmail.com","description":"Aspiring AI, software, computer and electrical engineer.","sameAs":["https://github.com/jamilatiktajwar-bracu"]}</script>
   <meta name="mobile-web-app-capable" content="yes">
@@ -64,13 +64,13 @@
   <main id="main" class="home-page-main">
     <section class="home-hero wrap" id="home" aria-labelledby="homeTitle">
       <div class="home-hero-copy">
-        <p class="home-eyebrow"><span></span> ENGINEERING PORTFOLIO <i>·</i> BANGLADESH</p>
+        <p class="home-eyebrow"><span></span> SOFTWARE &amp; SYSTEMS <i>·</i> BANGLADESH</p>
         <p class="home-greeting">Hello, I’m Jamil Atik Tajwar.</p>
-        <h1 id="homeTitle">I turn curiosity into <span>things you can explore.</span></h1>
-        <p class="home-lede">I learn by building. From a virtual computer and a full-stack application prototype to a Linux desktop experiment, I turn technical questions into working systems you can inspect and try.</p>
+        <h1 id="homeTitle">I build systems you can <span>understand, inspect, and explore.</span></h1>
+        <p class="home-lede">I learn by building. From a C++20 virtual computer and a Java/Spring Boot application prototype to a Debian/GNOME desktop experiment, I turn technical questions into working systems you can inspect, test and learn from.</p>
         <div class="home-actions">
-          <a class="home-button home-button-primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
-          <a class="home-button home-button-quiet" href="#cpu-demo">Try an experiment <span aria-hidden="true">↓</span></a>
+          <a class="home-button home-button-primary" href="#work">Explore selected work <span aria-hidden="true">↗</span></a>
+          <a class="home-button home-button-quiet" href="#cpu-demo">Run a CPU experiment <span aria-hidden="true">↓</span></a>
         </div>
         <div class="home-proof" aria-label="Portfolio scope">
           <span><i></i> LEARN BY BUILDING</span>
@@ -91,9 +91,10 @@
           <span class="cpu-local">LOCAL EXECUTION</span>
         </div>
         <div class="cpu-console-heading">
-          <div><p class="home-eyebrow">A SMALL COMPUTER, RIGHT HERE</p><h2 id="cpuDemoTitle">Give it an instruction.</h2></div>
+          <div><p class="home-eyebrow">A SMALL COMPUTER, RIGHT HERE</p><h2 id="cpuDemoTitle">Run a tiny computer.</h2></div>
           <span class="cpu-chip">8-BIT CPU</span>
         </div>
+        <p class="cpu-console-intro">Edit the assembly, execute it one step at a time, and watch the registers and output respond.</p>
         <div class="cpu-console-grid">
           <div class="cpu-source">
             <div class="cpu-panel-head"><span>PROGRAM.S</span><span>EDITABLE ASSEMBLY</span></div>
@@ -145,9 +146,9 @@ HALT</textarea>
     </section>
 
     <section class="home-evidence wrap" aria-label="What you can explore">
-      <div class="evidence-item"><strong>03</strong><span>FEATURED BUILDS</span><p>Systems, applications and desktop design.</p></div>
-      <div class="evidence-item"><strong>08</strong><span>INTERACTIVE LABS</span><p>Small experiments built to be explored.</p></div>
-      <div class="evidence-item"><strong>01</strong><span>SHARED CPU ENGINE</span><p>One execution model powers both CPU experiences.</p></div>
+      <div class="evidence-item"><strong>03</strong><span>FEATURED BUILDS</span><p>Three different questions, explored through working prototypes.</p></div>
+      <div class="evidence-item"><strong>08</strong><span>INTERACTIVE LABS</span><p>Hands-on ways to test algorithms, systems, AI and accessibility.</p></div>
+      <div class="evidence-item"><strong>01</strong><span>SHARED CPU ENGINE</span><p>The homepage demo and standalone playground use the same engine.</p></div>
     </section>
 
     <section class="home-projects wrap" id="work" aria-labelledby="projectsTitle">
@@ -157,9 +158,9 @@ HALT</textarea>
       </div>
       <div class="project-explorer">
         <div class="project-tabs" role="tablist" aria-label="Featured projects">
-          <button type="button" class="project-tab is-active" id="projectTabNexa" role="tab" aria-controls="projectPanelNexa" aria-selected="true" data-project="nexa"><span>01</span> Nexa Machine <i>↗</i></button>
-          <button type="button" class="project-tab" id="projectTabStorySpace" role="tab" aria-controls="projectPanelStorySpace" aria-selected="false" data-project="storyspace" tabindex="-1"><span>02</span> StorySpace <i>↗</i></button>
-          <button type="button" class="project-tab" id="projectTabMac" role="tab" aria-controls="projectPanelMac" aria-selected="false" data-project="mac" tabindex="-1"><span>03</span> MAC <i>↗</i></button>
+          <button type="button" class="project-tab is-active" id="projectTabNexa" role="tab" aria-controls="projectPanelNexa" aria-selected="true" data-project="nexa"><span>01</span><b>Nexa Machine</b><i aria-hidden="true">↗</i></button>
+          <button type="button" class="project-tab" id="projectTabStorySpace" role="tab" aria-controls="projectPanelStorySpace" aria-selected="false" data-project="storyspace" tabindex="-1"><span>02</span><b>StorySpace</b><i aria-hidden="true">↗</i></button>
+          <button type="button" class="project-tab" id="projectTabMac" role="tab" aria-controls="projectPanelMac" aria-selected="false" data-project="mac" tabindex="-1"><span>03</span><b>MAC</b><i aria-hidden="true">↗</i></button>
         </div>
         <div class="project-stage">
           <section class="home-work-item home-work-nexa project-panel" id="projectPanelNexa" role="tabpanel" aria-labelledby="projectTabNexa" data-project-panel="nexa">
