@@ -318,7 +318,7 @@ for path in ALL_PAGES:
 # Homepage CSS is bundled in the same order as its editable source layers.
 home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 home_css = (ROOT / "homepage.css").read_text(encoding="utf-8")
-check('href="homepage.css?v=20261225-3"' in home_html, "index.html: missing bundled homepage stylesheet")
+check('href="homepage.css?v=20261225-4"' in home_html, "index.html: missing bundled homepage stylesheet")
 legacy_home_links = any(
     f'href="{source}"' in home_html or f'href="{source}?' in home_html
     for source in HOMEPAGE_CSS_SOURCES
