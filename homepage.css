@@ -822,3 +822,35 @@
   .header .nav-menu .nav-control { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
 
+
+/* Homepage shortcuts and project question prompts retained as reusable content cues. */
+.home-page-main .showcase-projects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 15px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.home-page-main .home-art-label { color: var(--subtle); font: 8px var(--mono); letter-spacing: .1em; }
+.home-page-main .showcase-projects a { padding-bottom: 3px; border-bottom: 1px solid var(--line-strong); color: var(--text); }
+.home-page-main .showcase-projects a:hover { border-color: var(--accent); color: var(--accent); }
+.home-page-main .home-work-question {
+  margin: 18px 0 0;
+  padding: 11px 12px;
+  border-left: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+.home-page-main .home-work-question strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font: 8px var(--mono);
+  letter-spacing: .1em;
+}
+@media (max-width: 650px) { .home-page-main .showcase-projects { gap: 8px 11px; font-size: 9px; } }
+

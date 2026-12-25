@@ -77,6 +77,12 @@
           <span>SOFTWARE · SYSTEMS · AI</span>
           <span>OPEN WORK · REAL EVIDENCE</span>
         </div>
+        <div class="showcase-projects" aria-label="Featured build shortcuts">
+          <span class="home-art-label">FEATURED BUILDS</span>
+          <a href="nexa-machine.html">Nexa Machine ↗</a>
+          <a href="storyspace.html">StorySpace ↗</a>
+          <a href="mac-os.html">MAC ↗</a>
+        </div>
       </div>
 
       <section class="home-cpu-console" id="cpu-demo" aria-labelledby="cpuDemoTitle">
@@ -146,14 +152,15 @@ HALT</textarea>
           <button type="button" class="project-tab" id="projectTabMac" role="tab" aria-controls="projectPanelMac" aria-selected="false" data-project="mac" tabindex="-1"><span>03</span> MAC <i>↗</i></button>
         </div>
         <div class="project-stage">
-          <section class="project-panel" id="projectPanelNexa" role="tabpanel" aria-labelledby="projectTabNexa" data-project-panel="nexa">
+          <section class="home-work-item home-work-nexa project-panel" id="projectPanelNexa" role="tabpanel" aria-labelledby="projectTabNexa" data-project-panel="nexa">
             <div class="project-panel-copy">
               <p class="home-eyebrow">COMPUTER SYSTEMS <span>·</span> C++20</p>
               <h3>Nexa Machine</h3>
               <p class="project-lede">A virtual computer and educational OS-kernel simulator for exploring how instructions, memory, processes and operating-system services fit together.</p>
               <div class="project-tags"><span>C++20</span><span>Virtual CPU</span><span>OS concepts</span></div>
               <ul class="project-feature-list"><li>Inspect a software-modeled computer from the instruction level.</li><li>Explore memory and process-management concepts.</li><li>Connect low-level execution to higher-level operating-system behavior.</li></ul>
-              <div class="project-actions"><a class="home-button home-button-primary" href="nexa-machine.html">Explore Nexa Machine <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="architecture.html">View architecture map</a></div>
+              <p class="home-work-question"><strong>THE QUESTION</strong> How do instructions, memory and process models fit together inside a computer?</p>
+<div class="project-actions"><a class="home-button home-button-primary home-card-bottom" href="nexa-machine.html">Explore Nexa Machine <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="architecture.html">View architecture map</a></div>
               <p class="project-boundary">Scope note: this is a software simulator, not a hardware hypervisor or a production operating system.</p>
             </div>
             <div class="project-visual project-visual-nexa" aria-label="Illustrative Nexa Machine instruction and register interface">
@@ -166,14 +173,15 @@ HALT</textarea>
             </div>
           </section>
 
-          <section class="project-panel" id="projectPanelStorySpace" role="tabpanel" aria-labelledby="projectTabStorySpace" data-project-panel="storyspace" hidden>
+          <section class="home-work-item home-work-story project-panel" id="projectPanelStorySpace" role="tabpanel" aria-labelledby="projectTabStorySpace" data-project-panel="storyspace" hidden>
             <div class="project-panel-copy">
               <p class="home-eyebrow">APPLICATION ENGINEERING <span>·</span> JAVA / WEB</p>
               <h3>StorySpace</h3>
               <p class="project-lede">A story-discovery platform prototype with a responsive web client and Java/Spring Boot backend, designed around preferences, discovery and personal libraries.</p>
               <div class="project-tags"><span>Java</span><span>Spring Boot</span><span>Responsive web</span></div>
               <ul class="project-feature-list"><li>Discovery and preference flows connect the interface to application logic.</li><li>Guest preferences and account-backed library data have distinct boundaries.</li><li>The project record separates prototype behavior from production requirements.</li></ul>
-              <div class="project-actions"><a class="home-button home-button-primary" href="storyspace.html">Explore StorySpace <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="architecture.html">View architecture map</a></div>
+              <p class="home-work-question"><strong>THE QUESTION</strong> How can software make discovering a story feel personal without hiding data and account boundaries?</p>
+<div class="project-actions"><a class="home-button home-button-primary home-card-bottom" href="storyspace.html">Explore StorySpace <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="architecture.html">View architecture map</a></div>
               <p class="project-boundary">Status: prototype. Licensed media delivery, production security review and physical-device acceptance remain separate work.</p>
             </div>
             <div class="project-visual project-visual-story" aria-label="Illustrative StorySpace discovery interface">
@@ -187,14 +195,15 @@ HALT</textarea>
             </div>
           </section>
 
-          <section class="project-panel" id="projectPanelMac" role="tabpanel" aria-labelledby="projectTabMac" data-project-panel="mac" hidden>
+          <section class="home-work-item home-work-mac project-panel" id="projectPanelMac" role="tabpanel" aria-labelledby="projectTabMac" data-project-panel="mac" hidden>
             <div class="project-panel-copy">
               <p class="home-eyebrow">DESKTOP DESIGN <span>·</span> DEBIAN / GNOME</p>
               <h3>MAC</h3>
               <p class="project-lede">A macOS-inspired desktop experiment built on Debian 13 and GNOME, exploring a coherent shell experience with browser prototypes and native desktop components.</p>
               <div class="project-tags"><span>Debian 13</span><span>GNOME Shell</span><span>GTK4 / libadwaita</span></div>
               <ul class="project-feature-list"><li>Explore desktop layout and interaction ideas in a browser prototype.</li><li>Build native components above an established Linux desktop foundation.</li><li>Keep the boundary between a desktop experiment and a new operating system explicit.</li></ul>
-              <div class="project-actions"><a class="home-button home-button-primary" href="mac-os.html">Explore the MAC experiment <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="architecture.html">View architecture map</a></div>
+              <p class="home-work-question"><strong>THE QUESTION</strong> What makes a desktop experience feel calm, coherent and useful on an established Linux system?</p>
+<div class="project-actions"><a class="home-button home-button-primary home-card-bottom" href="mac-os.html">Explore the MAC experiment <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="architecture.html">View architecture map</a></div>
               <p class="project-boundary">Status: experiment. Dependable live-session boot, hardware behavior and full runtime accessibility still need validation.</p>
             </div>
             <div class="project-visual project-visual-mac" aria-label="Illustrative GNOME-inspired desktop interface">
