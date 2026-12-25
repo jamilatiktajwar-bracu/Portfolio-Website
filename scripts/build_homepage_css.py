@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build or verify the ordered homepage CSS bundle without external dependencies."""
+"""Build or verify the canonical homepage CSS bundle without external dependencies."""
 from __future__ import annotations
 
 import argparse
@@ -7,36 +7,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [
-    "home.css",
-    "showcase.css",
-    "home-polish.css",
-    "mindset.css",
-    "finish.css",
-    "interest.css",
-    "aura.css",
-    "depth.css",
-    "homepage-luxe.css",
-    "homepage-signature.css",
-    "homepage-3d-signature.css",
-    "homepage-ultimate.css",
-    "homepage-finale.css",
-    "homepage-atelier.css",
-    "homepage-gallery.css",
-    "homepage-observatory.css",
-    "homepage-nocturne.css",
-    "homepage-aurora.css",
-    "homepage-refinement.css",
-    "homepage-masterpiece.css",
-    "homepage-couture.css",
-    "homepage-renaissance.css",
-    "homepage-signature-motion.css",
-]
+SOURCES = ["homepage-redesign.css"]
 TARGET = ROOT / "homepage.css"
 
 
 def build_bundle() -> str:
-    """Return source layers concatenated in their declared cascade order."""
+    """Return the homepage stylesheet generated from its single source of truth."""
     chunks = []
     for name in SOURCES:
         path = ROOT / name
@@ -60,7 +36,7 @@ def main() -> int:
         return 0
 
     TARGET.write_text(expected, encoding="utf-8")
-    print(f"Built homepage.css from {len(SOURCES)} source layers.")
+    print(f"Built homepage.css from {len(SOURCES)} source file.")
     return 0
 
 
