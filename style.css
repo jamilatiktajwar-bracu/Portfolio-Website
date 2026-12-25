@@ -1736,3 +1736,40 @@ html.js-enabled .header .nav .nav-menu>.nav-cta{min-height:42px;margin-top:3px;b
   }
   html.js-enabled .header .nav .nav-menu>a:not(.nav-cta){min-height:42px}
 }
+
+
+/* Refined compact header — lighter visual weight and more breathing room. */
+html .header .nav{
+  height:54px;min-height:54px;gap:10px;
+}
+html .header .wordmark{gap:8px}
+html .header .wordmark-icon{
+  width:29px;height:29px;font-size:25px;letter-spacing:-2.5px;
+}
+html .header .wordmark-copy{
+  font-size:7.5px;line-height:1.25;letter-spacing:.9px;
+}
+html .header .wordmark-copy small{
+  margin-top:1px;font-size:5.5px;letter-spacing:1px;
+}
+html.js-enabled .header .nav .menu-button{
+  width:34px;min-width:34px;height:34px;flex-basis:34px;
+  border-color:color-mix(in srgb,var(--line) 82%,var(--text) 18%);
+  background:transparent;
+}
+html.js-enabled .header .nav .menu-button:hover{
+  background:var(--surface-raised);box-shadow:none;
+}
+html.js-enabled .header .nav .menu-button span{width:13px}
+html.js-enabled .header .nav .menu-button span:last-child{width:9px}
+html.js-enabled .header .nav .menu-button[aria-expanded="true"] span:last-child{width:13px}
+@media(max-width:760px){
+  html .header .nav{height:52px;min-height:52px}
+}
+@media(max-width:560px){
+  html .header .nav{height:50px;min-height:50px;gap:7px}
+  html .header .wordmark-icon{width:27px;height:27px;font-size:23px}
+  html .header .wordmark-copy{font-size:7px;letter-spacing:.75px}
+  html .header .wordmark-copy small{font-size:5px;letter-spacing:.8px}
+  html.js-enabled .header .nav .menu-button{width:32px;min-width:32px;height:32px;flex-basis:32px}
+}
