@@ -737,3 +737,118 @@
   .home-page-main .home-work-question { margin-top: -8px !important; }
 }
 
+
+
+/* 2026 homepage polish — stronger editorial hierarchy and more intentional surfaces */
+.home-page-main {
+  background:
+    radial-gradient(ellipse at 82% 3%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 31%),
+    var(--bg);
+}
+.home-page-main .home-hero {
+  min-height: min(820px, calc(100svh - var(--header-height)));
+  gap: clamp(48px, 6vw, 88px);
+  padding-top: clamp(82px, 10vw, 132px);
+  padding-bottom: clamp(88px, 10vw, 132px);
+}
+.home-page-main .home-hero-copy { position: relative; z-index: 1; }
+.home-page-main .home-eyebrow { font-size: 9px; letter-spacing: .19em; }
+.home-page-main .home-greeting { margin-top: 34px; letter-spacing: -.025em; }
+.home-page-main .home-hero h1 {
+  font-size: clamp(66px, 7.5vw, 108px);
+  line-height: .91;
+  letter-spacing: -.092em;
+}
+.home-page-main .home-hero h1 span {
+  background: linear-gradient(105deg, var(--accent), color-mix(in srgb, var(--accent) 50%, var(--cool)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.home-page-main .home-lede { max-width: 510px; line-height: 1.9; }
+.home-page-main .home-button { min-height: 56px; border-radius: 999px; padding-inline: 23px; }
+.home-page-main .home-button-primary { color: #07130e; }
+.home-page-main .home-button-primary:hover { color: #07130e; }
+.home-page-main .home-button-quiet { border-radius: 999px; }
+.home-page-main .home-hero-art {
+  min-height: 520px;
+  border-radius: 26px;
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+  box-shadow: 0 35px 100px rgba(0,0,0,.19), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.home-page-main .home-art-core {
+  width: 166px;
+  border-radius: 42px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 25%, var(--surface-raised)), var(--surface));
+}
+.home-page-main .home-art-orbit--outer { border-color: color-mix(in srgb, var(--accent) 36%, var(--line)); }
+.home-page-main .home-art-node { border-radius: 999px; }
+.home-page-main .home-projects,
+.home-page-main .home-labs { padding-block: clamp(78px, 9vw, 116px); }
+.home-page-main .home-section-heading { margin-bottom: 42px; }
+.home-page-main .home-section-heading h2 { letter-spacing: -.078em; }
+.home-page-main .home-project-grid { gap: 20px; }
+.home-page-main .home-project-card {
+  padding: 13px;
+  border-radius: 19px;
+  background: linear-gradient(155deg, var(--surface-raised), color-mix(in srgb, var(--surface) 94%, transparent));
+}
+.home-page-main .home-project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 26px 65px rgba(0,0,0,.18);
+}
+.home-page-main .home-project-art { height: 238px; border-radius: 13px; }
+.home-page-main .home-project-card h3 { font-size: 30px; letter-spacing: -.065em; }
+.home-page-main .home-project-card > p:not(.home-work-question) { min-height: 76px; }
+.home-page-main .home-work-question {
+  min-height: 76px;
+  border-radius: 0 9px 9px 0;
+}
+.home-page-main .home-principles {
+  background:
+    radial-gradient(ellipse at 90% 50%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 45%),
+    color-mix(in srgb, var(--surface) 62%, transparent);
+}
+.home-page-main .home-principle-list article { padding-block: 23px; }
+.home-page-main .home-principle-list article > span {
+  display: grid; width: 31px; height: 31px; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 50%; background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.home-page-main .home-lab-grid { gap: 13px; }
+.home-page-main .home-lab-grid > a {
+  min-height: 230px; border-radius: 16px; padding: 21px;
+  background: linear-gradient(150deg, var(--surface-raised), var(--surface));
+}
+.home-page-main .home-lab-grid > a > span { color: var(--accent); }
+.home-page-main .home-lab-grid b { letter-spacing: -.045em; }
+.home-page-main .home-lab-grid i { padding-top: 12px; border-top: 1px solid var(--line); }
+.home-page-main .home-more-labs { border-radius: 999px; padding: 16px 21px; }
+.home-page-main .home-contact {
+  background:
+    radial-gradient(ellipse at 84% 50%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 42%),
+    linear-gradient(105deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface));
+}
+.home-page-main .home-contact-inner { min-height: 360px; }
+@media (max-width: 1050px) {
+  .home-page-main .home-hero-art { min-height: 465px; }
+  .home-page-main .home-project-art { height: 215px; }
+}
+@media (max-width: 820px) {
+  .home-page-main .home-hero { padding-top: 74px; }
+  .home-page-main .home-hero-art { min-height: 450px; }
+  .home-page-main .home-project-card > p:not(.home-work-question) { min-height: 0; }
+}
+@media (max-width: 650px) {
+  .home-page-main .home-hero h1 { font-size: clamp(56px, 13.2vw, 78px); }
+  .home-page-main .home-hero-art { min-height: 390px; border-radius: 19px; }
+  .home-page-main .home-project-art { height: 225px; }
+  .home-page-main .home-project-card { padding: 12px; }
+  .home-page-main .home-more-labs { align-items: flex-start; flex-direction: column; border-radius: 13px; }
+  .home-page-main .home-contact-inner { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page-main .home-project-card:hover,
+  .home-page-main .home-lab-grid > a:hover,
+  .home-page-main .home-button:hover { transform: none; }
+}
