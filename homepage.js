@@ -12,10 +12,24 @@
   const status = $('#homeCpuStatus');
 
   if (core && editor && runButton && stepButton && resetButton) {
-    const defaultProgram = editor.value;
+    const examples = {
+      sum: 'LOAD A, 10\nLOAD B, 5\nADD A, B\nOUT A\nHALT',
+      countdown: 'LOAD A, 3\nLOOP:\nOUT A\nSUB A, 1\nJNZ LOOP\nHALT',
+      memory: 'LOAD A, 42\nSTORE A, 4\nLOAD A, 0\nREAD A, 4\nOUT A\nHALT'
+    };
+    const examplePicker = $('#homeProgramExample');
+    const shareButton = $('#homeShareProgram');
     let compiled = null;
     let sourceSnapshot = '';
     let cpu = core.createState();
+
+    // A shared CPU link carries only the editable assembly source in the URL fragment.
+    try {
+      const sharedSource = new URLSearchParams(window.location.hash.slice(1)).get('cpu');
+      if (sharedSource && sharedSource.length <= 1200) editor.value = sharedSource;
+    } catch {
+      // Ignore malformed or unsupported shared fragments and keep the default program.
+    }
 
     const setStatus = (message, kind = '') => {
       if (!status) return;
@@ -105,7 +119,37 @@
       }
     });
 
-    if (defaultProgram.trim()) assemble();
+    if (examplePicker) {
+      const initialExample = Object.keys(examples).find(key => examples[key] === editor.value);
+      examplePicker.value = initialExample || 'sum';
+      examplePicker.addEventListener('change', () => {
+        const sample = examples[examplePicker.value];
+        if (!sample) return;
+        editor.value = sample;
+        assemble();
+        editor.focus();
+      });
+    }
+
+    if (shareButton) {
+      shareButton.addEventListener('click', async () => {
+        if (editor.value.length > 1200) {
+          setStatus('This program is too long to share as a link. Keep it under 1,200 characters.', 'error');
+          return;
+        }
+        if (!ensureCurrentProgram()) return;
+        const shareUrl = new URL(window.location.href);
+        shareUrl.hash = 'cpu=' + encodeURIComponent(editor.value);
+        try {
+          await navigator.clipboard.writeText(shareUrl.href);
+          setStatus('Share link copied. It opens this exact program in the CPU demo.', 'success');
+        } catch {
+          setStatus('Clipboard access is unavailable here. Copy the page URL after loading your program.', 'error');
+        }
+      });
+    }
+
+    if (editor.value.trim()) assemble();
   }
 
   const projectTabs = $$('.project-tab');
