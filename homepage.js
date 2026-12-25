@@ -152,9 +152,15 @@
     if (editor.value.trim()) assemble();
   }
 
-  const projectTabs = $$('.project-tab');
-  const projectPanels = $$('.project-panel');
-  const activateProject = tab => {
+  const projectTabs = $('.project-tab');
+  const projectPanels = $('.project-panel');
+  const writeExplorerSelection = (key, value) => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get(key) === value) return;
+    url.searchParams.set(key, value);
+    window.history.pushState({ portfolioExplorer: true }, '', url);
+  };
+  const activateProject = (tab, updateAddress = false) => {
     const key = tab.dataset.project;
     projectTabs.forEach(item => {
       const active = item === tab;
@@ -165,9 +171,10 @@
     projectPanels.forEach(panel => {
       panel.hidden = panel.dataset.projectPanel !== key;
     });
+    if (updateAddress) writeExplorerSelection('project', key);
   };
   projectTabs.forEach(tab => {
-    tab.addEventListener('click', () => activateProject(tab));
+    tab.addEventListener('click', () => activateProject(tab, true));
     tab.addEventListener('keydown', event => {
       if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
@@ -175,10 +182,9 @@
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? projectTabs.length - 1
         : (current + (event.key === 'ArrowRight' ? 1 : -1) + projectTabs.length) % projectTabs.length;
       projectTabs[next].focus();
-      activateProject(projectTabs[next]);
+      activateProject(projectTabs[next], true);
     });
   });
-  if (projectTabs.length) activateProject(projectTabs.find(tab => tab.getAttribute('aria-selected') === 'true') || projectTabs[0]);
 
   const disciplineContent = {
     systems: {
@@ -222,13 +228,14 @@
   const disciplineDescription = $('#disciplineDescription');
   const disciplineFocus = $('#disciplineFocus');
   const disciplineLink = $('#disciplineLink');
-  const activateDiscipline = button => {
+  const activateDiscipline = (button, updateAddress = false) => {
     const item = disciplineContent[button.dataset.discipline];
     if (!item) return;
     disciplineButtons.forEach(other => {
       const active = other === button;
       other.classList.toggle('is-active', active);
       other.setAttribute('aria-pressed', String(active));
+      other.tabIndex = active ? 0 : -1;
     });
     if (disciplineTitle) disciplineTitle.textContent = item.title;
     if (disciplineDescription) disciplineDescription.textContent = item.description;
@@ -237,7 +244,30 @@
       disciplineLink.href = item.href;
       disciplineLink.textContent = item.label + ' ↗';
     }
+    if (updateAddress) writeExplorerSelection('discipline', button.dataset.discipline);
   };
-  disciplineButtons.forEach(button => button.addEventListener('click', () => activateDiscipline(button)));
-  if (disciplineButtons.length) activateDiscipline(disciplineButtons[0]);
+  disciplineButtons.forEach(button => {
+    button.tabIndex = button.getAttribute('aria-pressed') === 'true' ? 0 : -1;
+    button.addEventListener('click', () => activateDiscipline(button, true));
+    button.addEventListener('keydown', event => {
+      if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const current = disciplineButtons.indexOf(button);
+      const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? disciplineButtons.length - 1
+        : (current + (forward ? 1 : -1) + disciplineButtons.length) % disciplineButtons.length;
+      disciplineButtons[next].focus();
+      activateDiscipline(disciplineButtons[next], true);
+    });
+  });
+
+  const restoreHomepageExplorers = () => {
+    const params = new URLSearchParams(window.location.search);
+    const project = projectTabs.find(tab => tab.dataset.project === params.get('project'));
+    const discipline = disciplineButtons.find(button => button.dataset.discipline === params.get('discipline'));
+    if (projectTabs.length) activateProject(project || projectTabs[0]);
+    if (disciplineButtons.length) activateDiscipline(discipline || disciplineButtons[0]);
+  };
+  restoreHomepageExplorers();
+  window.addEventListener('popstate', restoreHomepageExplorers);
 })();
