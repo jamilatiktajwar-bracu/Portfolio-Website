@@ -854,3 +854,37 @@
 }
 @media (max-width: 650px) { .home-page-main .showcase-projects { gap: 8px 11px; font-size: 9px; } }
 
+/* Shareable CPU examples */
+.home-page-main .cpu-tools {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.home-page-main .cpu-tools label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: var(--subtle);
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+}
+.home-page-main #homeProgramExample {
+  width: min(100%, 230px);
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: 9px var(--mono);
+}
+.home-page-main .cpu-share-action { white-space: nowrap; }
+@media (max-width: 650px) {
+  .home-page-main .cpu-tools { align-items: stretch; flex-direction: column; }
+  .home-page-main .cpu-tools label,
+  .home-page-main #homeProgramExample { width: 100%; }
+  .home-page-main .cpu-share-action { align-self: flex-start; }
+}
+
