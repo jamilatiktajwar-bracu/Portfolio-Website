@@ -3,50 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light"><script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
-  <meta name="description" content="A hands-on software and systems portfolio by Jamil Atik Tajwar, featuring a virtual machine and kernel simulator, a story-discovery prototype, a Linux desktop experiment and interactive computer-science labs.">
+  <meta name="theme-color" content="#0b1216" id="themeColorMeta">
+  <meta name="color-scheme" content="dark light">
+  <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
+  <meta name="description" content="Explore Jamil Atik Tajwar's engineering portfolio: a C++20 virtual computer, a Java-backed application prototype, a Debian/GNOME desktop experiment and interactive computer-science labs.">
   <meta name="author" content="Jamil Atik Tajwar">
-  <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
-  <meta property="og:title" content="Jamil Atik Tajwar — Portfolio">
-  <meta property="og:description" content="Explore practical experiments across computer systems, software applications and Linux desktop design.">
+  <meta property="og:title" content="Jamil Atik Tajwar — Engineering Portfolio">
+  <meta property="og:description" content="I turn curiosity into things you can explore. Discover projects, engineering notes and a live CPU demonstration.">
   <meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Jamil Atik Tajwar — Engineering Portfolio">
-  <meta name="twitter:description" content="Explore Nexa Machine, StorySpace, MAC and a collection of interactive engineering labs.">
-  <title>Jamil Atik Tajwar — Engineering Portfolio</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/">
+  <meta name="twitter:description" content="Explore Nexa Machine, StorySpace, MAC and interactive engineering labs.">
+  <title>Jamil Atik Tajwar — Engineering Portfolio</title>
+  <link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261225-1"><link rel="stylesheet" href="homepage.css?v=20261225-7"><script src="script.js?v=20261224-5" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jamil Atik Tajwar","url":"https://jamilatiktajwar-bracu.github.io/Portfolio-Website/","email":"mailto:jamiltajwar2007@gmail.com","description":"Aspiring AI, software, computer and electrical engineer.","sameAs":["https://github.com/jamilatiktajwar-bracu"]}</script>  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=20261225-1">
+  <link rel="stylesheet" href="homepage.css?v=20261225-8">
+  <script src="script.js?v=20261225-1" defer></script>
+  <script src="cpu-core.js?v=20261225-1" defer></script>
+  <script src="homepage.js?v=20261225-1" defer></script>
+  <script src="pwa.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jamil Atik Tajwar","url":"https://jamilatiktajwar-bracu.github.io/Portfolio-Website/","email":"mailto:jamiltajwar2007@gmail.com","description":"Aspiring AI, software, computer and electrical engineer.","sameAs":["https://github.com/jamilatiktajwar-bracu"]}</script>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Jamil Portfolio">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="pwa.css">
-  <script src="pwa.js" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page-noise" aria-hidden="true"></div>
   <div class="reading-line" id="readingLine" aria-hidden="true"></div>
+
   <header class="header" id="top">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home">
@@ -54,144 +49,272 @@
         <span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span>
       </a>
       <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
-      <div class="nav-menu" id="navMenu"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="algorithms.html">Algorithms Lab</a><a href="data-structures.html">Data Structures Lab</a><a href="ml-lab.html">ML Lab</a><a href="timeline.html">Timeline</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div>
+      <div class="nav-menu" id="navMenu">
+        <a href="#work">Projects</a>
+        <a href="#cpu-demo">Experiments</a>
+        <a href="#notebook">Notebook</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Contact <span>↗</span></a>
+        <button type="button" class="nav-control nav-command" id="commandOpen" aria-label="Open command palette"><span aria-hidden="true">⌕</span><span>Search</span><kbd>⌘ K</kbd></button>
+        <button type="button" class="nav-control nav-theme" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-glyph" aria-hidden="true">☼</span><span class="theme-word">LIGHT</span></button>
+      </div>
     </nav>
   </header>
 
   <main id="main" class="home-page-main">
-  <section class="home-hero wrap" id="home">
-    <div class="home-hero-copy">
-      <p class="home-eyebrow"><span></span> ENGINEERING PORTFOLIO · BANGLADESH</p>
-      <p class="home-greeting">Hello, I’m Jamil Atik Tajwar.</p>
-      <h1>I build with<br><span>curiosity.</span><br>I think in systems.</h1>
-      <p class="home-lede">I’m an aspiring engineer who learns by building. I explore software, computer systems and intelligent tools, then turn what I learn into projects and experiments you can explore.</p>
-      <div class="home-actions">
-        <a class="home-button home-button-primary" href="projects.html">Explore my projects <span>↗</span></a>
-        <a class="home-button home-button-quiet" href="about.html">Get to know me <span>→</span></a>
+    <section class="home-hero wrap" id="home" aria-labelledby="homeTitle">
+      <div class="home-hero-copy">
+        <p class="home-eyebrow"><span></span> ENGINEERING PORTFOLIO <i>·</i> BANGLADESH</p>
+        <p class="home-greeting">Hello, I’m Jamil Atik Tajwar.</p>
+        <h1 id="homeTitle">I turn curiosity into <span>things you can explore.</span></h1>
+        <p class="home-lede">I learn by building. From a virtual computer and a full-stack application prototype to a Linux desktop experiment, I turn technical questions into working systems you can inspect and try.</p>
+        <div class="home-actions">
+          <a class="home-button home-button-primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="home-button home-button-quiet" href="#cpu-demo">Try an experiment <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="home-proof" aria-label="Portfolio scope">
+          <span><i></i> LEARN BY BUILDING</span>
+          <span>SOFTWARE · SYSTEMS · AI</span>
+          <span>OPEN WORK · REAL EVIDENCE</span>
+        </div>
       </div>
-      <div class="home-proof">
-        <span><i></i> LEARN BY BUILDING</span>
-        <span>SOFTWARE · SYSTEMS · AI</span>
-      </div>
-      <div class="home-skill-chips" aria-label="Areas of exploration"><span>EXPLORING</span><b>C++</b><b>JAVA</b><b>LINUX</b><b>COMPUTER SYSTEMS</b><b>AI</b></div>
-      <div class="showcase-projects" aria-label="Shortcuts to featured projects">
-        <span class="home-art-label">FEATURED BUILDS</span>
-        <a href="nexa-machine.html">Nexa Machine ↗</a>
-        <a href="storyspace.html">StorySpace ↗</a>
-        <a href="mac-os.html">MAC ↗</a>
-      </div>
-    </div>
 
-    <div class="home-hero-art" role="img" aria-label="Abstract systems map connecting software, computer systems and intelligent tools">
-      <div class="home-art-topline"><span>THE WAY I EXPLORE</span><span>01 — 03</span></div>
-      <div class="home-art-canvas" aria-hidden="true">
-        <div class="home-art-orbit home-art-orbit--outer"></div>
-        <div class="home-art-orbit home-art-orbit--inner"></div>
-        <div class="home-art-orbit home-art-orbit--tilt"></div>
-        <div class="home-art-core"><strong>J.</strong><span>THINK · BUILD · REFINE</span></div>
-        <span class="home-art-node home-art-node--systems">COMPUTER SYSTEMS</span>
-        <span class="home-art-node home-art-node--software">SOFTWARE</span>
-        <span class="home-art-node home-art-node--intelligence">INTELLIGENT TOOLS</span>
-      </div>
-      <div class="home-art-foot"><span>IDEAS INTO WORKING SYSTEMS</span><span>ALWAYS LEARNING ↗</span></div>
-      <div class="home-art-float home-art-float--top"><span>DESIGN APPROACH</span><b>Curiosity → Clarity</b></div>
-      <div class="home-art-float home-art-float--bottom"><i></i><span>IN PROGRESS</span><b>Learning by making</b></div>
-    </div>
-  </section>
-
-  <section class="home-projects wrap" id="projects" aria-labelledby="home-projects-title">
-    <div class="home-section-heading">
-      <div><p class="home-eyebrow">SELECTED WORK</p><h2 id="home-projects-title">Ideas, brought <span>to life.</span></h2></div>
-      <a href="projects.html" class="home-text-link">View all projects <b>↗</b></a>
-    </div>
-    <div class="home-project-grid">
-      <a class="home-work-item home-work-nexa home-project-card home-project-nexa" href="nexa-machine.html">
-        <div class="home-project-art">
-          <div class="mini-window">
-            <div class="mini-window-top"><i></i><i></i><i></i><span>nexa://machine</span></div>
-            <div class="mini-terminal"><span><i>01</i> LOAD A, <b>0x2A</b></span><span><i>02</i> ADD A, B</span><span><i>03</i> STORE [0x10], A</span><span><i>04</i> OUT A</span></div>
-            <div class="mini-cpu"><span>VIRTUAL CPU</span><b>CPU</b><small>8-BIT CORE</small></div>
+      <section class="home-cpu-console" id="cpu-demo" aria-labelledby="cpuDemoTitle">
+        <div class="cpu-console-top">
+          <span class="cpu-brand"><i></i> NEXA MACHINE <b>/</b> LIVE DEMO</span>
+          <span class="cpu-local">LOCAL EXECUTION</span>
+        </div>
+        <div class="cpu-console-heading">
+          <div><p class="home-eyebrow">A SMALL COMPUTER, RIGHT HERE</p><h2 id="cpuDemoTitle">Give it an instruction.</h2></div>
+          <span class="cpu-chip">8-BIT CPU</span>
+        </div>
+        <div class="cpu-console-grid">
+          <div class="cpu-source">
+            <div class="cpu-panel-head"><span>PROGRAM.S</span><span>EDITABLE ASSEMBLY</span></div>
+            <label for="homeProgramEditor" class="visually-hidden">Assembly program source</label>
+            <textarea id="homeProgramEditor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="homeEditorHelp">LOAD A, 10
+LOAD B, 5
+ADD A, B
+OUT A
+HALT</textarea>
+            <p class="cpu-editor-help" id="homeEditorHelp">Edit the instructions, then run the program or execute it one step at a time. Ctrl/⌘ + Enter runs it.</p>
+            <div class="cpu-controls">
+              <button type="button" class="cpu-action cpu-action-primary" id="homeRunProgram"><span aria-hidden="true">▶</span> Run</button>
+              <button type="button" class="cpu-action" id="homeStepProgram"><span aria-hidden="true">▷|</span> Step</button>
+              <button type="button" class="cpu-action cpu-action-reset" id="homeResetProgram"><span aria-hidden="true">↺</span> Reset</button>
+            </div>
+          </div>
+          <div class="cpu-monitor" aria-label="Live CPU state">
+            <div class="cpu-panel-head"><span>REGISTERS</span><span>HEX</span></div>
+            <div class="cpu-registers">
+              <div class="cpu-register"><span>REGISTER A</span><strong id="homeRegisterA">00</strong></div>
+              <div class="cpu-register"><span>REGISTER B</span><strong id="homeRegisterB">00</strong></div>
+            </div>
+            <div class="cpu-monitor-meta">
+              <div><span>PROGRAM COUNTER</span><strong id="homeProgramCounter">00</strong></div>
+              <div><span>INSTRUCTIONS</span><strong id="homeStepCount">0</strong></div>
+              <div><span>CPU STATE</span><strong id="homeCpuState">READY</strong></div>
+            </div>
+            <div class="cpu-output-block">
+              <div class="cpu-panel-head"><span>OUTPUT</span><span>STDOUT</span></div>
+              <pre id="homeConsoleOutput" aria-live="polite">No output yet.</pre>
+            </div>
           </div>
         </div>
-        <div class="home-project-meta"><span>01 / COMPUTER SYSTEMS</span><span>C++20</span></div>
-        <h3>Nexa Machine</h3>
-        <p>A virtual computer and kernel simulator. Explore instructions, memory, processes and the ideas that make a computer work.</p>
-        <p class="home-work-question"><strong>THE QUESTION</strong> How does a computer turn simple instructions into working software?</p>
-        <span class="home-card-bottom home-card-link">Explore the project <b>↗</b></span>
-      </a>
+        <div class="cpu-console-foot">
+          <span id="homeSourceLine">No instruction executed</span>
+          <span id="homeCpuStatus" role="status" aria-live="polite">Ready. Run the program or step through each instruction.</span>
+        </div>
+      </section>
+    </section>
 
-      <a class="home-work-item home-work-story home-project-card home-project-story" href="storyspace.html">
-        <div class="home-project-art">
-          <div class="story-art">
-            <div class="story-art-top"><span>STORYSPACE</span><span>DISCOVER ✳</span></div>
-            <div class="story-art-title">Find a story<br><em>worth staying for.</em></div>
-            <div class="story-art-posters"><i>01<br><small>EXPLORE</small></i><i>02<br><small>IMAGINE</small></i><i>03<br><small>DISCOVER</small></i></div>
+    <section class="home-evidence wrap" aria-label="What you can explore">
+      <div class="evidence-item"><strong>03</strong><span>FEATURED BUILDS</span><p>Systems, applications and desktop design.</p></div>
+      <div class="evidence-item"><strong>08</strong><span>INTERACTIVE LABS</span><p>Small experiments built to be explored.</p></div>
+      <div class="evidence-item"><strong>01</strong><span>SHARED CPU ENGINE</span><p>One execution model powers both CPU experiences.</p></div>
+    </section>
+
+    <section class="home-projects wrap" id="work" aria-labelledby="projectsTitle">
+      <div class="home-section-heading">
+        <div><p class="home-eyebrow">SELECTED ENGINEERING WORK / 01—03</p><h2 id="projectsTitle">Three builds.<br><span>Three different questions.</span></h2></div>
+        <a class="home-text-link" href="projects.html">Explore all projects <b aria-hidden="true">↗</b></a>
+      </div>
+      <div class="project-explorer">
+        <div class="project-tabs" role="tablist" aria-label="Featured projects">
+          <button type="button" class="project-tab is-active" id="projectTabNexa" role="tab" aria-controls="projectPanelNexa" aria-selected="true" data-project="nexa"><span>01</span> Nexa Machine <i>↗</i></button>
+          <button type="button" class="project-tab" id="projectTabStorySpace" role="tab" aria-controls="projectPanelStorySpace" aria-selected="false" data-project="storyspace" tabindex="-1"><span>02</span> StorySpace <i>↗</i></button>
+          <button type="button" class="project-tab" id="projectTabMac" role="tab" aria-controls="projectPanelMac" aria-selected="false" data-project="mac" tabindex="-1"><span>03</span> MAC <i>↗</i></button>
+        </div>
+        <div class="project-stage">
+          <section class="project-panel" id="projectPanelNexa" role="tabpanel" aria-labelledby="projectTabNexa" data-project-panel="nexa">
+            <div class="project-panel-copy">
+              <p class="home-eyebrow">COMPUTER SYSTEMS <span>·</span> C++20</p>
+              <h3>Nexa Machine</h3>
+              <p class="project-lede">A virtual computer and educational OS-kernel simulator for exploring how instructions, memory, processes and operating-system services fit together.</p>
+              <div class="project-tags"><span>C++20</span><span>Virtual CPU</span><span>OS concepts</span></div>
+              <ul class="project-feature-list"><li>Inspect a software-modeled computer from the instruction level.</li><li>Explore memory and process-management concepts.</li><li>Connect low-level execution to higher-level operating-system behavior.</li></ul>
+              <div class="project-actions"><a class="home-button home-button-primary" href="nexa-machine.html">Explore Nexa Machine <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="architecture.html">View architecture map</a></div>
+              <p class="project-boundary">Scope note: this is a software simulator, not a hardware hypervisor or a production operating system.</p>
+            </div>
+            <div class="project-visual project-visual-nexa" aria-label="Illustrative Nexa Machine instruction and register interface">
+              <div class="visual-window">
+                <div class="visual-window-bar"><span><i></i><i></i><i></i></span><b>nexa / machine</b><small>CPU VIEW</small></div>
+                <div class="visual-assembly"><span><i>00</i> LOAD A, <b>0A</b></span><span><i>01</i> LOAD B, <b>05</b></span><span><i>02</i> ADD A, B</span><span><i>03</i> OUT A</span><span><i>04</i> HALT</span></div>
+                <div class="visual-registers"><span>REG A<strong>0F</strong></span><span>REG B<strong>05</strong></span><span>PC<strong>05</strong></span></div>
+              </div>
+              <span class="visual-caption">A simplified view of instruction execution</span>
+            </div>
+          </section>
+
+          <section class="project-panel" id="projectPanelStorySpace" role="tabpanel" aria-labelledby="projectTabStorySpace" data-project-panel="storyspace" hidden>
+            <div class="project-panel-copy">
+              <p class="home-eyebrow">APPLICATION ENGINEERING <span>·</span> JAVA / WEB</p>
+              <h3>StorySpace</h3>
+              <p class="project-lede">A story-discovery platform prototype with a responsive web client and Java/Spring Boot backend, designed around preferences, discovery and personal libraries.</p>
+              <div class="project-tags"><span>Java</span><span>Spring Boot</span><span>Responsive web</span></div>
+              <ul class="project-feature-list"><li>Discovery and preference flows connect the interface to application logic.</li><li>Guest preferences and account-backed library data have distinct boundaries.</li><li>The project record separates prototype behavior from production requirements.</li></ul>
+              <div class="project-actions"><a class="home-button home-button-primary" href="storyspace.html">Explore StorySpace <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="architecture.html">View architecture map</a></div>
+              <p class="project-boundary">Status: prototype. Licensed media delivery, production security review and physical-device acceptance remain separate work.</p>
+            </div>
+            <div class="project-visual project-visual-story" aria-label="Illustrative StorySpace discovery interface">
+              <div class="story-visual-window">
+                <div class="story-visual-head"><b>STORYSPACE</b><span>DISCOVER ✳</span></div>
+                <p>Find a story<br><em>worth staying for.</em></p>
+                <div class="story-visual-shelves"><i>01<small>EXPLORE</small></i><i>02<small>IMAGINE</small></i><i>03<small>DISCOVER</small></i></div>
+                <div class="story-visual-foot">PREFERENCES · LIBRARY · DISCOVERY</div>
+              </div>
+              <span class="visual-caption">A concept view of the discovery experience</span>
+            </div>
+          </section>
+
+          <section class="project-panel" id="projectPanelMac" role="tabpanel" aria-labelledby="projectTabMac" data-project-panel="mac" hidden>
+            <div class="project-panel-copy">
+              <p class="home-eyebrow">DESKTOP DESIGN <span>·</span> DEBIAN / GNOME</p>
+              <h3>MAC</h3>
+              <p class="project-lede">A macOS-inspired desktop experiment built on Debian 13 and GNOME, exploring a coherent shell experience with browser prototypes and native desktop components.</p>
+              <div class="project-tags"><span>Debian 13</span><span>GNOME Shell</span><span>GTK4 / libadwaita</span></div>
+              <ul class="project-feature-list"><li>Explore desktop layout and interaction ideas in a browser prototype.</li><li>Build native components above an established Linux desktop foundation.</li><li>Keep the boundary between a desktop experiment and a new operating system explicit.</li></ul>
+              <div class="project-actions"><a class="home-button home-button-primary" href="mac-os.html">Explore the MAC experiment <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="architecture.html">View architecture map</a></div>
+              <p class="project-boundary">Status: experiment. Dependable live-session boot, hardware behavior and full runtime accessibility still need validation.</p>
+            </div>
+            <div class="project-visual project-visual-mac" aria-label="Illustrative GNOME-inspired desktop interface">
+              <div class="mac-visual-desktop">
+                <div class="mac-visual-menu"><b>MAC</b><span>Activities</span><span>Places</span><span>Settings</span><i>◌　◔　◍</i></div>
+                <div class="mac-visual-note"><small>QUICK NOTE</small><b>A calm space<br>to work.</b><i></i><i></i></div>
+                <div class="mac-visual-dock"><i>◈</i><i>▤</i><i>⌕</i><i>◉</i><i>⚙</i></div>
+              </div>
+              <span class="visual-caption">A desktop interaction study</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-disciplines" id="disciplines" aria-labelledby="disciplinesTitle">
+      <div class="wrap">
+        <div class="home-section-heading">
+          <div><p class="home-eyebrow">AREAS OF EXPLORATION</p><h2 id="disciplinesTitle">Follow a question<br><span>across disciplines.</span></h2></div>
+          <p class="home-section-aside">Choose an area to see the projects, labs and ideas connected to it.</p>
+        </div>
+        <div class="discipline-explorer">
+          <div class="discipline-map" role="group" aria-label="Engineering disciplines">
+            <button type="button" class="discipline-node is-active" data-discipline="systems" aria-pressed="true"><span>01</span><b>Computer systems</b><small>CPU · memory · operating systems</small></button>
+            <button type="button" class="discipline-node" data-discipline="software" aria-pressed="false"><span>02</span><b>Software engineering</b><small>Applications · APIs · data</small></button>
+            <button type="button" class="discipline-node" data-discipline="algorithms" aria-pressed="false"><span>03</span><b>Algorithms & data</b><small>Problem solving · structures</small></button>
+            <button type="button" class="discipline-node" data-discipline="intelligence" aria-pressed="false"><span>04</span><b>AI & machine learning</b><small>Models · inference · networks</small></button>
+            <button type="button" class="discipline-node" data-discipline="interface" aria-pressed="false"><span>05</span><b>Interface & accessibility</b><small>Interaction · desktop · usability</small></button>
+          </div>
+          <div class="discipline-detail" aria-live="polite">
+            <p class="home-eyebrow">SELECTED DISCIPLINE / 01</p>
+            <h3 id="disciplineTitle">Computer systems & operating systems</h3>
+            <p id="disciplineDescription">Look beneath the interface: instruction execution, memory, process models and the services that let software run.</p>
+            <div class="discipline-related"><span>CONNECTED WORK</span><b id="disciplineFocus">Nexa Machine · CPU Playground · Architecture Explorer</b></div>
+            <a class="home-text-link" id="disciplineLink" href="nexa-machine.html">Explore Nexa Machine ↗</a>
           </div>
         </div>
-        <div class="home-project-meta"><span>02 / APPLICATION</span><span>JAVA · WEB</span></div>
-        <h3>StorySpace</h3>
-        <p>A story-discovery prototype built around personal taste, tailored recommendations and a more thoughtful browsing experience.</p>
-        <p class="home-work-question"><strong>THE QUESTION</strong> How can technology make discovering a story feel more personal?</p>
-        <span class="home-card-bottom home-card-link">Explore the project <b>↗</b></span>
-      </a>
+      </div>
+    </section>
 
-      <a class="home-work-item home-work-mac home-project-card home-project-mac" href="mac-os.html">
-        <div class="home-project-art">
-          <div class="desktop-art">
-            <div class="desktop-menu"><b>MAC</b><span>File</span><span>Edit</span><span>View</span><i>◌　◔　◍</i></div>
-            <div class="desktop-note"><span>QUICK NOTE</span><b>A place for<br>small ideas.</b><i></i><i></i></div>
-            <div class="desktop-dock"><i>◈</i><i>▤</i><i>⌕</i><i>◉</i><i>⚙</i></div>
-          </div>
+    <section class="home-evidence-section wrap" id="evidence" aria-labelledby="evidenceTitle">
+      <div class="home-section-heading">
+        <div><p class="home-eyebrow">ENGINEERING EVIDENCE / PROJECT STATUS</p><h2 id="evidenceTitle">What works.<br><span>What still needs proving.</span></h2></div>
+        <a href="journey.html" class="home-text-link">Open the progress record <b aria-hidden="true">↗</b></a>
+      </div>
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <div class="evidence-card-top"><span>01 / NEXA MACHINE</span><span class="evidence-state">CI CHECKS PASSED</span></div>
+          <h3>Builds across desktop and mobile targets.</h3>
+          <p>The main CI matrix recorded desktop build and test jobs on Linux, Windows and macOS, plus Android emulator and iOS simulator checks.</p>
+          <p class="evidence-next"><b>Still to validate</b> Physical-device acceptance, signed releases and platform support documentation.</p>
+          <a href="nexa-machine.html">Inspect the evidence <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-card-top"><span>02 / STORYSPACE</span><span class="evidence-state evidence-state-prototype">PROTOTYPE</span></div>
+          <h3>Discovery flows with a clear product boundary.</h3>
+          <p>The main discovery, preference and library flows are implemented around a Java backend and configured mobile build workflows.</p>
+          <p class="evidence-next"><b>Still to validate</b> Account security and privacy review, licensed content delivery and real-device testing.</p>
+          <a href="storyspace.html">Inspect the prototype <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="evidence-card">
+          <div class="evidence-card-top"><span>03 / MAC</span><span class="evidence-state evidence-state-experiment">EXPERIMENT</span></div>
+          <h3>Browser prototype and native GNOME components.</h3>
+          <p>The desktop experiment has browser-based interaction work and native components built above Debian and GNOME.</p>
+          <p class="evidence-next"><b>Still to validate</b> Repeatable live boot, hardware behavior, accessibility and a dependable desktop session.</p>
+          <a href="mac-os.html">Inspect the experiment <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="evidence-note">A passing build is evidence for that build. It is not, by itself, proof of release readiness or physical-device behavior.</p>
+    </section>
+
+    <section class="home-labs wrap" id="labs" aria-labelledby="labsTitle">
+      <div class="home-section-heading">
+        <div><p class="home-eyebrow">INTERACTIVE EXPERIENCES / 01—08</p><h2 id="labsTitle">Explore the ideas<br><span>hands-on.</span></h2></div>
+        <p class="home-section-aside">Eight small labs make algorithms, computer systems, machine learning and accessibility easier to inspect.</p>
+      </div>
+      <div class="home-lab-grid">
+        <a class="home-lab-card home-lab-architecture" href="architecture.html"><span>01 / SYSTEM DESIGN</span><b>Architecture Explorer</b><p>Trace how the featured projects fit together, from modules to data flow.</p><i>Explore architecture <b aria-hidden="true">↗</b></i></a>
+        <a class="home-lab-card home-lab-cpu" href="playground.html"><span>02 / COMPUTER SYSTEMS</span><b>CPU Playground</b><p>Write assembly, step through a program and inspect registers, memory and output.</p><i>Open the lab <b aria-hidden="true">↗</b></i></a>
+        <a class="home-lab-card home-lab-algorithms" href="algorithms.html"><span>03 / ALGORITHMS</span><b>Algorithms Lab</b><p>Visualize sorting and searching, one operation at a time.</p><i>Open the lab <b aria-hidden="true">↗</b></i></a>
+        <a class="home-lab-card home-lab-structures" href="data-structures.html"><span>04 / DATA STRUCTURES</span><b>Data Structures Lab</b><p>Explore stacks, queues and linked lists through interactive operations.</p><i>Open the lab <b aria-hidden="true">↗</b></i></a>
+        <a class="home-lab-card home-lab-ml" href="ml-lab.html"><span>05 / MACHINE LEARNING</span><b>Machine Learning Lab</b><p>Experiment with a k-nearest-neighbours classifier and see how examples shape a prediction.</p><i>Try the classifier <b aria-hidden="true">↗</b></i></a>
+        <a class="home-lab-card home-lab-neural" href="neural-lab.html"><span>06 / NEURAL NETWORKS</span><b>Neural Network Lab</b><p>Explore layers, activations and a live feedforward calculation.</p><i>Explore a network <b aria-hidden="true">↗</b></i></a>
+        <a class="home-lab-card home-lab-contrast" href="contrast.html"><span>07 / ACCESSIBILITY</span><b>Contrast Studio</b><p>Test colour combinations and check text contrast against WCAG guidance.</p><i>Check contrast <b aria-hidden="true">↗</b></i></a>
+        <a class="home-lab-card home-lab-timeline" href="timeline.html"><span>08 / ENGINEERING LOG</span><b>Engineering Timeline</b><p>Browse public development activity across the project repositories.</p><i>See the timeline <b aria-hidden="true">↗</b></i></a>
+      </div>
+      <div class="home-more-labs"><span>Keep exploring</span><span><a href="focus.html">Technical interests ↗</a> · <a href="notebook.html">Engineering notebook ↗</a></span></div>
+    </section>
+
+    <section class="home-notebook" id="notebook" aria-labelledby="notebookTitle">
+      <div class="wrap">
+        <div class="home-section-heading">
+          <div><p class="home-eyebrow">ENGINEERING NOTEBOOK</p><h2 id="notebookTitle">The decisions behind<br><span>the builds.</span></h2></div>
+          <a href="notebook.html" class="home-text-link">Read the notebook <b aria-hidden="true">↗</b></a>
         </div>
-        <div class="home-project-meta"><span>03 / DESKTOP DESIGN</span><span>LINUX</span></div>
-        <h3>MAC</h3>
-        <p>A Debian and GNOME desktop experiment exploring a coherent, calm and useful everyday computing environment.</p>
-        <p class="home-work-question"><strong>THE QUESTION</strong> What makes a desktop environment feel calm, coherent and useful?</p>
-        <span class="home-card-bottom home-card-link">Explore the project <b>↗</b></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="home-principles">
-    <div class="wrap home-principles-inner">
-      <div>
-        <p class="home-eyebrow">HOW I APPROACH ENGINEERING</p>
-        <h2>Understand deeply.<br><span>Build thoughtfully.</span></h2>
-        <p class="home-principles-intro">I enjoy moving between fundamentals and working software — understanding what happens underneath, then making something useful with it.</p>
+        <div class="notebook-grid">
+          <a href="notebook.html" class="notebook-item"><span>NOTE / STORYSPACE</span><h3>Guest state and account state need different rules.</h3><p>Separate browser preferences from signed-in library and progress data.</p><b>Read the note ↗</b></a>
+          <a href="notebook.html" class="notebook-item"><span>NOTE / MAC</span><h3>Build on the system that already exists.</h3><p>Keep the desktop layer grounded in Debian and GNOME instead of claiming a new kernel.</p><b>Read the note ↗</b></a>
+          <a href="notebook.html" class="notebook-item"><span>NOTE / PORTFOLIO</span><h3>Make the evidence easy to inspect.</h3><p>Link the claim to its case study, source and current validation boundary.</p><b>Read the note ↗</b></a>
+        </div>
       </div>
-      <div class="home-principle-list">
-        <article><span>01</span><div><h3>Start with the why.</h3><p>Understand the problem and the fundamentals before choosing a solution.</p></div></article>
-        <article><span>02</span><div><h3>Make ideas real.</h3><p>Build small experiments that turn abstract concepts into something you can explore.</p></div></article>
-        <article><span>03</span><div><h3>Keep improving.</h3><p>Test assumptions, learn from what breaks and make the next version clearer.</p></div></article>
+    </section>
+
+    <section class="home-about wrap" id="about" aria-labelledby="aboutTitle">
+      <div class="about-mark" aria-hidden="true">J<span>.</span></div>
+      <div class="about-copy">
+        <p class="home-eyebrow">A LITTLE ABOUT HOW I WORK</p>
+        <h2 id="aboutTitle">Understand the system.<br><span>Then make it useful.</span></h2>
+        <p>I enjoy moving between fundamentals and working software. I start by asking what a system is meant to do, map the parts that matter, build a complete path, and then test the edges. I want each project to explain not only what I made, but what I learned and what still needs work.</p>
+        <a class="home-text-link" href="about.html">More about my approach <b aria-hidden="true">↗</b></a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="home-labs wrap" id="labs">
-    <div class="home-section-heading">
-      <div><p class="home-eyebrow">INTERACTIVE EXPERIENCES / 01—08</p><h2>Take the ideas<br><span>for a spin.</span></h2></div>
-      <p class="home-section-aside">Small hands-on labs where you can experiment with the ideas behind computer science and engineering.</p>
-    </div>
-    <div class="home-lab-grid">
-      <a class="home-lab-card home-lab-architecture" href="architecture.html"><span>01 / SYSTEM DESIGN</span><b>Architecture Explorer</b><p>Trace how the featured projects fit together, from modules to data flow.</p><i>Explore architecture <b>↗</b></i></a>
-      <a class="home-lab-card home-lab-cpu" href="playground.html"><span>02 / COMPUTER SYSTEMS</span><b>CPU Playground</b><p>Write simple instructions and watch a virtual processor execute them.</p><i>Open the lab <b>↗</b></i></a>
-      <a class="home-lab-card home-lab-algorithms" href="algorithms.html"><span>03 / ALGORITHMS</span><b>Algorithms Lab</b><p>Visualize sorting and searching, one operation at a time.</p><i>Open the lab <b>↗</b></i></a>
-      <a class="home-lab-card home-lab-structures" href="data-structures.html"><span>04 / DATA STRUCTURES</span><b>Data Structures Lab</b><p>Explore stacks, queues and linked lists through interactive operations.</p><i>Open the lab <b>↗</b></i></a>
-      <a class="home-lab-card home-lab-ml" href="ml-lab.html"><span>05 / MACHINE LEARNING</span><b>Machine Learning Lab</b><p>Experiment with a k-nearest-neighbours classifier and see how examples shape a prediction.</p><i>Try the classifier <b>↗</b></i></a>
-      <a class="home-lab-card home-lab-neural" href="neural-lab.html"><span>06 / NEURAL NETWORKS</span><b>Neural Network Lab</b><p>Explore layers, activations and a live feedforward calculation.</p><i>Explore a network <b>↗</b></i></a>
-      <a class="home-lab-card home-lab-contrast" href="contrast.html"><span>07 / ACCESSIBILITY</span><b>Contrast Studio</b><p>Test colour combinations and check text contrast against WCAG guidance.</p><i>Check contrast <b>↗</b></i></a>
-      <a class="home-lab-card home-lab-timeline" href="timeline.html"><span>08 / ENGINEERING LOG</span><b>Engineering Timeline</b><p>Browse recent public commits across the project repositories.</p><i>See the timeline <b>↗</b></i></a>
-    </div>
-    <div class="home-more-labs"><span>Want to go deeper?</span><span><a href="focus.html">Technical interests ↗</a> · <a href="notebook.html">Engineering notebook ↗</a></span></div>
-  </section>
-
-  <section class="home-contact">
-    <div class="wrap home-contact-inner">
-      <div><p class="home-eyebrow">LET’S CONNECT</p><h2>Have something interesting<br><span>to figure out?</span></h2><p>I’d love to hear about projects, ideas or technical questions you’re exploring.</p></div>
-      <a href="contact.html" class="home-button home-button-primary">Get in touch <span>↗</span></a>
-    </div>
-  </section>
-</main>
+    <section class="home-contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap home-contact-inner">
+        <div><p class="home-eyebrow">LET’S BUILD SOMETHING INTERESTING</p><h2 id="contactTitle">Have a good question<br><span>to work through?</span></h2><p>I’d love to hear about engineering projects, thoughtful experiments or ideas worth exploring.</p></div>
+        <div class="contact-actions"><a href="contact.html" class="home-button home-button-primary">Get in touch <span aria-hidden="true">↗</span></a><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer" class="home-secondary-link">GitHub profile ↗</a></div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="wrap footer-main">
@@ -200,19 +323,42 @@
       <a class="footer-top-link" href="#top">BACK TO TOP ↑</a>
     </div>
     <div class="wrap footer-links">
-<nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="architecture.html">Architecture</a><a href="playground.html">CPU Playground</a><a href="algorithms.html">Algorithms Lab</a><a href="data-structures.html">Data Structures Lab</a><a href="ml-lab.html">Machine Learning Lab</a><a href="contrast.html">Contrast Studio</a><a href="timeline.html">Timeline</a><a href="journey.html">Journey</a><a href="focus.html">Focus</a><a href="notebook.html">Notebook</a><a href="contact.html">Contact</a></nav>
-<div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a></div>
-<div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
-<div class="footer-shortcut" aria-label="Open quick navigation with Control or Command and K"><span>QUICK NAVIGATION</span><kbd>CTRL</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></div>
-</div><div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · PROTOTYPES</span></div>
+      <nav class="footer-link-group" aria-label="Footer navigation">
+        <span class="footer-link-label">EXPLORE</span>
+        <a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="architecture.html">Architecture</a><a href="playground.html">CPU Playground</a><a href="algorithms.html">Algorithms Lab</a><a href="data-structures.html">Data Structures Lab</a><a href="ml-lab.html">Machine Learning Lab</a><a href="contrast.html">Contrast Studio</a><a href="timeline.html">Timeline</a><a href="journey.html">Journey</a><a href="focus.html">Focus</a><a href="notebook.html">Notebook</a><a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a></div>
+      <div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
+      <div class="footer-shortcut" aria-label="Open quick navigation with Control or Command and K"><span>QUICK NAVIGATION</span><kbd>CTRL</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · PROTOTYPES</span></div>
   </footer>
 
   <button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
   <div class="command-overlay" id="commandOverlay" hidden>
     <section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
-      <div class="command-search"><span>⌕</span><input id="commandInput" type="search" aria-controls="commandResults" aria-label="Search portfolio pages" placeholder="Where would you like to go?"><kbd>ESC</kbd></div>
+      <div class="command-search"><span aria-hidden="true">⌕</span><input id="commandInput" type="search" aria-controls="commandResults" aria-label="Search portfolio pages" placeholder="Where would you like to go?"><kbd>ESC</kbd></div>
       <div class="command-heading"><span id="commandTitle">QUICK NAVIGATION</span><span>Choose a destination · ↑ ↓ to move · ↵ to open</span></div>
-      <div class="command-results" id="commandResults" role="group" aria-label="Navigation results"><a class="command-item" href="index.html" data-command="home portfolio"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Portfolio homepage</small></span><kbd>01</kbd></a><a class="command-item" href="about.html" data-command="about profile"><span class="command-item-icon">✳</span><span><b>About</b><small>Profile and engineering interests</small></span><kbd>02</kbd></a><a class="command-item" href="projects.html" data-command="projects work"><span class="command-item-icon">▦</span><span><b>Projects</b><small>All public projects</small></span><kbd>03</kbd></a><a class="command-item" href="data-structures.html" data-command="data structures stack queue linked list"><span class="command-item-icon">◇</span><span><b>Data Structures Lab</b><small>Explore stacks, queues and pointers</small></span><kbd>08</kbd></a><a class="command-item" href="ml-lab.html" data-command="machine learning knn classification ai nearest neighbours"><span class="command-item-icon">✳</span><span><b>Machine Learning Lab</b><small>Explore a k-NN classifier</small></span><kbd>11</kbd></a><a class="command-item" href="contrast.html" data-command="contrast accessibility wcag colour color"><span class="command-item-icon">◐</span><span><b>Contrast Studio</b><small>Check accessible colour pairs</small></span><kbd>09</kbd></a><a class="command-item" href="timeline.html" data-command="timeline engineering commits github activity"><span class="command-item-icon">↗</span><span><b>Engineering Timeline</b><small>Recent commits across repositories</small></span><kbd>10</kbd></a><a class="command-item" href="nexa-machine.html" data-command="nexa c++20 virtual machine os kernel simulator"><span class="command-item-icon">⌘</span><span><b>Nexa Machine</b><small>C++ VM and OS-kernel simulator</small></span><kbd>04</kbd></a><a class="command-item" href="storyspace.html" data-command="storyspace java spring boot discovery application"><span class="command-item-icon">▶</span><span><b>StorySpace</b><small>Java-backed discovery platform</small></span><kbd>05</kbd></a><a class="command-item" href="mac-os.html" data-command="mac os debian gnome linux desktop"><span class="command-item-icon">▤</span><span><b>MAC OS</b><small>Linux desktop experiment</small></span><kbd>06</kbd></a><a class="command-item" href="journey.html" data-command="journey progress validation"><span class="command-item-icon">↗</span><span><b>Journey</b><small>Project status and next tests</small></span><kbd>07</kbd></a><a class="command-item" href="contact.html" data-command="contact email"><span class="command-item-icon">@</span><span><b>Contact</b><small>Email and GitHub</small></span><kbd>10</kbd></a><button class="command-item" type="button" id="commandTheme" data-command="theme appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button></div>
+      <div class="command-results" id="commandResults" role="group" aria-label="Navigation results">
+        <a class="command-item" href="index.html" data-command="home portfolio"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Portfolio homepage</small></span><kbd>01</kbd></a>
+        <a class="command-item" href="about.html" data-command="about profile"><span class="command-item-icon">✳</span><span><b>About</b><small>Profile and engineering approach</small></span><kbd>02</kbd></a>
+        <a class="command-item" href="projects.html" data-command="projects work"><span class="command-item-icon">▦</span><span><b>Projects</b><small>All featured project case studies</small></span><kbd>03</kbd></a>
+        <a class="command-item" href="nexa-machine.html" data-command="nexa c++20 virtual machine os kernel simulator"><span class="command-item-icon">⌘</span><span><b>Nexa Machine</b><small>C++20 virtual computer and OS simulator</small></span><kbd>04</kbd></a>
+        <a class="command-item" href="storyspace.html" data-command="storyspace java spring boot discovery application prototype"><span class="command-item-icon">▶</span><span><b>StorySpace</b><small>Java-backed discovery prototype</small></span><kbd>05</kbd></a>
+        <a class="command-item" href="mac-os.html" data-command="mac debian gnome linux desktop experiment"><span class="command-item-icon">▤</span><span><b>MAC</b><small>Debian and GNOME desktop experiment</small></span><kbd>06</kbd></a>
+        <a class="command-item" href="architecture.html" data-command="architecture systems diagram modules source"><span class="command-item-icon">◇</span><span><b>Architecture Explorer</b><small>Project modules and data flow</small></span><kbd>07</kbd></a>
+        <a class="command-item" href="playground.html" data-command="cpu assembly simulator playground registers memory"><span class="command-item-icon">⌁</span><span><b>CPU Playground</b><small>Write assembly and inspect a virtual CPU</small></span><kbd>08</kbd></a>
+        <a class="command-item" href="algorithms.html" data-command="algorithms sorting searching"><span class="command-item-icon">↗</span><span><b>Algorithms Lab</b><small>Step through sorting and searching</small></span><kbd>09</kbd></a>
+        <a class="command-item" href="data-structures.html" data-command="data structures stack queue linked list"><span class="command-item-icon">▧</span><span><b>Data Structures Lab</b><small>Explore stacks, queues and linked lists</small></span><kbd>10</kbd></a>
+        <a class="command-item" href="ml-lab.html" data-command="machine learning knn classification"><span class="command-item-icon">✳</span><span><b>Machine Learning Lab</b><small>Explore a k-NN classifier</small></span><kbd>11</kbd></a>
+        <a class="command-item" href="neural-lab.html" data-command="neural network feedforward activations"><span class="command-item-icon">◎</span><span><b>Neural Network Lab</b><small>Inspect network layers and activations</small></span><kbd>12</kbd></a>
+        <a class="command-item" href="contrast.html" data-command="contrast accessibility wcag"><span class="command-item-icon">◐</span><span><b>Contrast Studio</b><small>Check accessible colour combinations</small></span><kbd>13</kbd></a>
+        <a class="command-item" href="timeline.html" data-command="timeline engineering commits github activity"><span class="command-item-icon">⌗</span><span><b>Engineering Timeline</b><small>Public development history</small></span><kbd>14</kbd></a>
+        <a class="command-item" href="journey.html" data-command="journey progress milestones validation"><span class="command-item-icon">↗</span><span><b>Journey</b><small>Project progress and remaining checks</small></span><kbd>15</kbd></a>
+        <a class="command-item" href="notebook.html" data-command="notebook notes engineering decisions"><span class="command-item-icon">≡</span><span><b>Notebook</b><small>Technical notes and trade-offs</small></span><kbd>16</kbd></a>
+        <a class="command-item" href="contact.html" data-command="contact email"><span class="command-item-icon">@</span><span><b>Contact</b><small>Email and GitHub</small></span><kbd>17</kbd></a>
+        <button class="command-item" type="button" id="commandTheme" data-command="theme appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button>
+      </div>
       <div class="command-footer"><span>⌘ K TO OPEN</span><span>JAMIL ATIK TAJWAR · PORTFOLIO <span id="commandYear">2026</span></span></div>
     </section>
   </div>

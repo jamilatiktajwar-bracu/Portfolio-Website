@@ -318,7 +318,7 @@ for path in ALL_PAGES:
 # Homepage CSS is bundled in the same order as its editable source layers.
 home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 home_css = (ROOT / "homepage.css").read_text(encoding="utf-8")
-check('href="homepage.css?v=20261225-6"' in home_html, "index.html: missing bundled homepage stylesheet")
+check('href="homepage.css?v=20261225-8"' in home_html, "index.html: missing bundled homepage stylesheet")
 legacy_home_links = any(
     f'href="{source}"' in home_html or f'href="{source}?' in home_html
     for source in HOMEPAGE_CSS_SOURCES
@@ -330,12 +330,15 @@ check(home_css == build_bundle(), "homepage.css: bundle is out of date; run pyth
 
 playground_html = (ROOT / "playground.html").read_text(encoding="utf-8")
 playground_script = (ROOT / "playground.js").read_text(encoding="utf-8")
+cpu_core = (ROOT / "cpu-core.js").read_text(encoding="utf-8")
 check('id="programEditor"' in playground_html, "playground.html: missing assembly editor")
 check('id="runProgram"' in playground_html and 'id="stepProgram"' in playground_html, "playground.html: missing execution controls")
 check('id="memoryGrid"' in playground_html and 'id="consoleOutput"' in playground_html, "playground.html: missing memory or output monitor")
-check("compileProgram" in playground_script and "executeOne" in playground_script, "playground.js: missing assembler or single-step CPU execution")
-check("new Uint8Array(256)" in playground_script and "1000" in playground_script, "playground.js: missing 256-byte RAM or instruction safety limit")
-check("eval(" not in playground_script and "new Function(" not in playground_script, "playground.js: dynamic code execution is not allowed")
+check('src="cpu-core.js?v=' in playground_html, "playground.html: missing the shared CPU engine")
+check("compileProgram" in cpu_core and "executeOne" in cpu_core, "cpu-core.js: missing assembler or single-step CPU execution")
+check("new Uint8Array(256)" in cpu_core and "1000" in playground_script, "shared CPU engine: missing 256-byte RAM or instruction safety limit")
+check("NexaCpuCore" in playground_script and "NexaCpuCore" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "CPU pages must use the same execution engine")
+check("eval(" not in cpu_core + playground_script and "new Function(" not in cpu_core + playground_script, "CPU engine: dynamic code execution is not allowed")
 
 architecture_html = (ROOT / "architecture.html").read_text(encoding="utf-8")
 architecture_script = (ROOT / "architecture.js").read_text(encoding="utf-8")
@@ -574,6 +577,10 @@ check("noopener noreferrer" in timeline_script and "createElement" in timeline_s
 check(timeline_css.count("{") == timeline_css.count("}"), "timeline.css: unbalanced curly braces")
 check("timeline.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Engineering Timeline")
 homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
+check('id="homeProgramEditor"' in homepage_html and 'id="homeRunProgram"' in homepage_html and 'id="homeStepProgram"' in homepage_html, "index.html: missing live CPU editor or controls")
+check('id="projectPanelNexa"' in homepage_html and 'data-project="storyspace"' in homepage_html and 'data-project="mac"' in homepage_html, "index.html: missing selectable flagship project spotlights")
+check('data-discipline="systems"' in homepage_html and 'data-discipline="interface"' in homepage_html, "index.html: missing interactive engineering disciplines")
+check('id="homeCpuStatus"' in homepage_html and 'id="disciplineDescription"' in homepage_html, "index.html: missing live status or discipline inspector")
 check("INTERACTIVE EXPERIENCES / 01—08" in homepage_html, "index.html: expected seven featured interactive experiences")
 for home_destination in ("architecture.html", "playground.html", "algorithms.html", "data-structures.html", "neural-lab.html", "contrast.html", "timeline.html"):
     check(f'href="{home_destination}"' in homepage_html, f"index.html: missing homepage learning-studio link to {home_destination}")

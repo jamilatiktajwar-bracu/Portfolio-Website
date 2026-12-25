@@ -1,0 +1,199 @@
+/* Homepage-only interactions; CPU execution is delegated to the shared engine. */
+(() => {
+  'use strict';
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const core = window.NexaCpuCore;
+
+  const editor = $('#homeProgramEditor');
+  const runButton = $('#homeRunProgram');
+  const stepButton = $('#homeStepProgram');
+  const resetButton = $('#homeResetProgram');
+  const status = $('#homeCpuStatus');
+
+  if (core && editor && runButton && stepButton && resetButton) {
+    const defaultProgram = editor.value;
+    let compiled = null;
+    let sourceSnapshot = '';
+    let cpu = core.createState();
+
+    const setStatus = (message, kind = '') => {
+      if (!status) return;
+      status.textContent = message;
+      status.dataset.state = kind;
+    };
+
+    const render = () => {
+      const a = $('#homeRegisterA');
+      const b = $('#homeRegisterB');
+      const pc = $('#homeProgramCounter');
+      const steps = $('#homeStepCount');
+      const state = $('#homeCpuState');
+      const output = $('#homeConsoleOutput');
+      const current = $('#homeSourceLine');
+      if (a) a.textContent = core.byteHex(cpu.a);
+      if (b) b.textContent = core.byteHex(cpu.b);
+      if (pc) pc.textContent = core.byteHex(cpu.pc);
+      if (steps) steps.textContent = String(cpu.steps);
+      if (state) state.textContent = cpu.halted ? 'HALTED' : cpu.steps ? 'RUNNING' : 'READY';
+      if (output) output.textContent = cpu.output.length ? cpu.output.join('\n') : 'No output yet.';
+      if (current) current.textContent = cpu.currentLine
+        ? 'Line ' + cpu.currentLine + ' · ' + cpu.lastInstruction
+        : 'No instruction executed';
+      runButton.disabled = cpu.halted;
+      stepButton.disabled = cpu.halted;
+    };
+
+    const assemble = () => {
+      try {
+        compiled = core.compileProgram(editor.value);
+        sourceSnapshot = editor.value;
+        cpu = core.createState();
+        editor.removeAttribute('aria-invalid');
+        setStatus('Assembled ' + compiled.instructions.length + ' instructions. Ready to execute.', 'success');
+        render();
+        return true;
+      } catch (error) {
+        compiled = null;
+        sourceSnapshot = editor.value;
+        cpu = core.createState();
+        editor.setAttribute('aria-invalid', 'true');
+        setStatus(error.message || 'Could not assemble this program.', 'error');
+        render();
+        return false;
+      }
+    };
+
+    const ensureCurrentProgram = () => {
+      if (!compiled || sourceSnapshot !== editor.value) return assemble();
+      return true;
+    };
+
+    runButton.addEventListener('click', () => {
+      if (!ensureCurrentProgram()) return;
+      const result = core.run(compiled, cpu, 1000);
+      render();
+      if (result.halted) setStatus('Program halted after ' + cpu.steps + ' instruction(s).', 'success');
+      else setStatus('Paused at the 1,000-instruction safety limit. Step or reset the program.', 'error');
+    });
+
+    stepButton.addEventListener('click', () => {
+      if (!ensureCurrentProgram()) return;
+      const executed = core.executeOne(compiled, cpu);
+      render();
+      if (!executed || cpu.halted) setStatus('Program halted after ' + cpu.steps + ' instruction(s).', 'success');
+      else setStatus('Executed one instruction · ' + cpu.steps + ' total.', 'success');
+    });
+
+    resetButton.addEventListener('click', () => {
+      if (!ensureCurrentProgram()) return;
+      cpu = core.createState();
+      render();
+      setStatus('CPU reset. The program is ready at instruction 00.');
+    });
+
+    editor.addEventListener('input', () => {
+      if (sourceSnapshot === editor.value) return;
+      setStatus('Source changed. It will be assembled when you Run or Step.');
+      runButton.disabled = false;
+      stepButton.disabled = false;
+    });
+    editor.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+        event.preventDefault();
+        runButton.click();
+      }
+    });
+
+    if (defaultProgram.trim()) assemble();
+  }
+
+  const projectTabs = $$('.project-tab');
+  const projectPanels = $$('.project-panel');
+  const activateProject = tab => {
+    const key = tab.dataset.project;
+    projectTabs.forEach(item => {
+      const active = item === tab;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    projectPanels.forEach(panel => {
+      panel.hidden = panel.dataset.projectPanel !== key;
+    });
+  };
+  projectTabs.forEach(tab => {
+    tab.addEventListener('click', () => activateProject(tab));
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const current = projectTabs.indexOf(tab);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? projectTabs.length - 1
+        : (current + (event.key === 'ArrowRight' ? 1 : -1) + projectTabs.length) % projectTabs.length;
+      projectTabs[next].focus();
+      activateProject(projectTabs[next]);
+    });
+  });
+  if (projectTabs.length) activateProject(projectTabs.find(tab => tab.getAttribute('aria-selected') === 'true') || projectTabs[0]);
+
+  const disciplineContent = {
+    systems: {
+      title: 'Computer systems & operating systems',
+      description: 'Look beneath the interface: instruction execution, memory, process models and the services that let software run.',
+      focus: 'Nexa Machine · CPU Playground · Architecture Explorer',
+      href: 'nexa-machine.html',
+      label: 'Explore Nexa Machine'
+    },
+    software: {
+      title: 'Software & application engineering',
+      description: 'Connect user journeys to APIs and data boundaries, from discovery flows to persistence and account-aware experiences.',
+      focus: 'StorySpace · Java · Spring Boot · responsive web',
+      href: 'storyspace.html',
+      label: 'Explore StorySpace'
+    },
+    algorithms: {
+      title: 'Algorithms & data structures',
+      description: 'Make problem-solving visible by tracing operations, comparing approaches and inspecting how data moves.',
+      focus: 'Algorithms Lab · Data Structures Lab',
+      href: 'algorithms.html',
+      label: 'Open the algorithms lab'
+    },
+    intelligence: {
+      title: 'Artificial intelligence & machine learning',
+      description: 'Explore how examples, distances, layers and activation functions contribute to a model’s output.',
+      focus: 'Machine Learning Lab · Neural Network Lab',
+      href: 'ml-lab.html',
+      label: 'Explore the ML lab'
+    },
+    interface: {
+      title: 'Interface design & accessibility',
+      description: 'Shape useful interactions across browsers and Linux desktops, then check whether the experience remains perceivable and usable.',
+      focus: 'MAC · GNOME · Contrast Studio',
+      href: 'mac-os.html',
+      label: 'Explore the MAC experiment'
+    }
+  };
+  const disciplineButtons = $$('[data-discipline]');
+  const disciplineTitle = $('#disciplineTitle');
+  const disciplineDescription = $('#disciplineDescription');
+  const disciplineFocus = $('#disciplineFocus');
+  const disciplineLink = $('#disciplineLink');
+  const activateDiscipline = button => {
+    const item = disciplineContent[button.dataset.discipline];
+    if (!item) return;
+    disciplineButtons.forEach(other => {
+      const active = other === button;
+      other.classList.toggle('is-active', active);
+      other.setAttribute('aria-pressed', String(active));
+    });
+    if (disciplineTitle) disciplineTitle.textContent = item.title;
+    if (disciplineDescription) disciplineDescription.textContent = item.description;
+    if (disciplineFocus) disciplineFocus.textContent = item.focus;
+    if (disciplineLink) {
+      disciplineLink.href = item.href;
+      disciplineLink.textContent = item.label + ' ↗';
+    }
+  };
+  disciplineButtons.forEach(button => button.addEventListener('click', () => activateDiscipline(button)));
+  if (disciplineButtons.length) activateDiscipline(disciplineButtons[0]);
+})();

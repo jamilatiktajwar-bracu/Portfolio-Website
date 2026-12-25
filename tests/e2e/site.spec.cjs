@@ -216,6 +216,42 @@ test('Technology Explorer search and reset work', async ({ page }) => {
   await expect(page.locator('#technologyGrid .technology-card').first()).toBeVisible();
 });
 
+test('Homepage CPU demo executes the shared engine and exposes live state', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('#homeCpuState')).toHaveText('READY');
+  await page.locator('#homeStepProgram').click();
+  await expect(page.locator('#homeRegisterA')).toHaveText('0A');
+  await expect(page.locator('#homeStepCount')).toHaveText('1');
+  await page.locator('#homeRunProgram').click();
+  await expect(page.locator('#homeRegisterA')).toHaveText('0F');
+  await expect(page.locator('#homeRegisterB')).toHaveText('05');
+  await expect(page.locator('#homeConsoleOutput')).toContainText('15');
+  await expect(page.locator('#homeCpuState')).toHaveText('HALTED');
+  await page.locator('#homeResetProgram').click();
+  await expect(page.locator('#homeCpuState')).toHaveText('READY');
+});
+
+test('Homepage project and discipline explorers switch their active panels', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.locator('[data-project="storyspace"]').click();
+  await expect(page.locator('#projectPanelStorySpace')).toBeVisible();
+  await expect(page.locator('#projectPanelNexa')).toBeHidden();
+  await page.locator('[data-project="mac"]').click();
+  await expect(page.locator('#projectPanelMac')).toBeVisible();
+  await page.locator('[data-discipline="intelligence"]').click();
+  await expect(page.locator('#disciplineTitle')).toContainText('artificial intelligence');
+  await expect(page.locator('#disciplineLink')).toHaveAttribute('href', 'ml-lab.html');
+});
+
+test('Homepage command palette has a visible navigation control', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.locator('#commandOpen').click();
+  await expect(page.locator('#commandOverlay')).toBeVisible();
+  await expect(page.locator('#commandInput')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#commandOverlay')).toBeHidden();
+});
+
 test('CPU Playground assembles and runs the example program', async ({ page }) => {
   await page.goto('/playground.html');
   await page.locator('#runProgram').click();
@@ -426,7 +462,7 @@ test('service worker installs the full app shell and supports cached offline pag
   const cacheState = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
     const names = await caches.keys();
-    const shellName = names.find(name => name === 'jt-portfolio-shell-v32');
+    const shellName = names.find(name => name === 'jt-portfolio-shell-v36');
     const shell = shellName ? await caches.open(shellName) : null;
     const entries = shell ? await shell.keys() : [];
     return { active: Boolean(registration.active), shellName, entries: entries.length };

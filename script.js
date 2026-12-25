@@ -360,6 +360,7 @@
   commandItems.forEach(item=>{item.hidden=false});commandIndex=0;paintCommandSelection();
   commandInput?.focus({preventScroll:true});
  };
+ $('#commandOpen')?.addEventListener('click',openCommand);
  commandInput?.addEventListener('input',()=>{
   const query=commandInput.value.trim().toLowerCase();
   commandItems.forEach(item=>{item.hidden=!(item.textContent+' '+(item.dataset.command||'')).toLowerCase().includes(query)});

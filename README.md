@@ -6,7 +6,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 
 ## Pages
 
-- `index.html` — Home and portfolio overview
+- `index.html` — Homepage 2.0 engineering showcase, including a live CPU workbench, selectable project spotlights, five engineering disciplines, project evidence and curated interactive labs
 - `about.html` — Profile, interests and working approach
 - `projects.html` — Searchable, filterable overview of three featured projects and their current status\n- `project-explorer.css` and `project-explorer.js` — accessible project search and category filters
 - The Project Explorer supports shareable URL search/filter state, browser history restoration, a one-click reset, keyboard shortcuts and locally saved projects with a dedicated filter. Saved lists can also be exported or imported as validated JSON backups; imports merge with existing bookmarks.
@@ -39,7 +39,9 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 - `dashboard.css` and `dashboard.js` — responsive project dashboard and public GitHub API integration
 - `analytics.css` and `analytics.js` — responsive insights dashboard with public GitHub signals and Lighthouse trend charts
 - `data/lighthouse-history.json` and `scripts/update_lighthouse_history.mjs` — stored Lighthouse scores and the workflow script that records each completed audit
-- `playground.css` and `playground.js` — standalone browser CPU simulator and responsive workbench
+- `cpu-core.js` — shared 8-bit assembler and CPU execution engine used by the homepage and standalone playground
+- `homepage.js` — homepage CPU controls, selectable project spotlights and interactive discipline explorer
+- `playground.css` and `playground.js` — standalone CPU Playground interface backed by the shared execution engine
 - `architecture.css` and `architecture.js` — responsive architecture explorer, module inspector and GitHub source links
 - `algorithms.css` and `algorithms.js` — responsive algorithm visualizer with safe, precomputed sorting and searching traces
 - `data-structures.css` and `data-structures.js` — responsive data-structure workbench with stack, queue and linked-list operation models
