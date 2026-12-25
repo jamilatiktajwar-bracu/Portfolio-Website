@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css?v=20261225-1">
-  <link rel="stylesheet" href="homepage.css?v=20261225-8">
+  <link rel="stylesheet" href="homepage.css?v=20261225-9">
   <script src="script.js?v=20261225-1" defer></script>
   <script src="cpu-core.js?v=20261225-1" defer></script>
   <script src="homepage.js?v=20261225-1" defer></script>
@@ -104,6 +104,16 @@ ADD A, B
 OUT A
 HALT</textarea>
             <p class="cpu-editor-help" id="homeEditorHelp">Edit the instructions, then run the program or execute it one step at a time. Ctrl/⌘ + Enter runs it.</p>
+            <div class="cpu-tools">
+              <label for="homeProgramExample">START WITH AN EXAMPLE
+                <select id="homeProgramExample">
+                  <option value="sum">Add two numbers</option>
+                  <option value="countdown">Countdown loop</option>
+                  <option value="memory">Write and read memory</option>
+                </select>
+              </label>
+              <button type="button" class="cpu-action cpu-share-action" id="homeShareProgram">Copy share link ↗</button>
+            </div>
             <div class="cpu-controls">
               <button type="button" class="cpu-action cpu-action-primary" id="homeRunProgram"><span aria-hidden="true">▶</span> Run</button>
               <button type="button" class="cpu-action" id="homeStepProgram"><span aria-hidden="true">▷|</span> Step</button>
