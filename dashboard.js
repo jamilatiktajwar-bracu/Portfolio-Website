@@ -8,7 +8,7 @@
   const activityList = document.getElementById('activityList');
   const numberFormat = new Intl.NumberFormat();
   const relativeFormat = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
-  const projectNames = ['Nexa_Machine', 'JAVA-OOPS', 'MAC'];
+  const projectNames = ['Nexa_Machine', 'JAVA-OOPS', 'MAC', 'Subway_surf'];
   const checkSources = {
     Nexa_Machine: [
       { path: '.github/workflows/ci.yml', label: 'C++ build & tests' },

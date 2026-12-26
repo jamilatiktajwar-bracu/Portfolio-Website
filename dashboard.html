@@ -19,11 +19,11 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css?v=20261226-3">
   <link rel="stylesheet" href="pwa.css">
-  <link rel="stylesheet" href="dashboard.css?v=20261223-1">
+  <link rel="stylesheet" href="dashboard.css?v=20261226-1">
   <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
   <script src="script.js?v=20261226-2" defer></script>
   <script src="pwa.js" defer></script>
-  <script src="dashboard.js?v=20261223-1" defer></script>
+  <script src="dashboard.js?v=20261226-1" defer></script>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Jamil Portfolio">
@@ -49,9 +49,19 @@
   </header>
   <main id="main">
     <section class="page-intro wrap dashboard-intro">
-      <p class="eyebrow">EVIDENCE / LIVE DASHBOARD</p>
-      <h1>The work,<br><span class="gradient-text">in motion.</span></h1>
+      <p class="eyebrow">EVIDENCE / FLIGHT RECORDER · DHAKA 23.81°N 90.41°E</p>
+      <h1 class="db-title">THE WORK,<br><span class="db-outline">IN</span> <span class="db-motion">MOTION.</span></h1>
       <p>What this is: the systems I am building, the stack behind them, and live public activity from GitHub. Try this: refresh and read the latest workflow verdicts yourself. What it teaches: how an AI/ML and systems designer proves work — milestones, checks and commits, not adjectives.</p>
+      <figure class="db-scope" aria-label="Oscilloscope traces for the four builds: Nexa Machine, StorySpace, MAC and Metro Dash 3D">
+        <div class="db-scope-head"><span><i class="db-rec" aria-hidden="true"></i>REC · LIVE TELEMETRY</span><span>TIMEBASE 1 DAY/DIV</span><span class="db-scope-chan">4 CHANNELS</span></div>
+        <svg class="db-traces" viewBox="0 0 960 240" role="img" aria-hidden="true" focusable="false">
+          <path class="db-trace db-trace-nexa" d="M0 52 H120 l14-26 16 44 14-18 H330 l12-30 16 48 12-18 H560 l14-24 15 40 13-16 H790 l12-28 16 46 12-18 H960"/>
+          <path class="db-trace db-trace-story" d="M0 104 C110 78 170 126 280 100 S470 76 580 104 S800 128 960 96"/>
+          <path class="db-trace db-trace-mac" d="M0 152 H180 v-18 h120 v18 h170 v-18 h130 v18 h180 v-18 h180"/>
+          <path class="db-trace db-trace-metro" d="M0 204 l60-22 60 22 60-22 60 22 60-22 60 22 60-22 60 22 60-22 60 22 60-22 60 22 60-22 60 22 60-22 60 22"/>
+        </svg>
+        <figcaption class="db-scope-legend"><span class="db-ch-nexa">CH1 NEXA · SYSTEMS</span><span class="db-ch-story">CH2 STORYSPACE · APPLICATION</span><span class="db-ch-mac">CH3 MAC · DESKTOP</span><span class="db-ch-metro">CH4 METRO DASH · GAME</span></figcaption>
+      </figure>
       <div class="dashboard-toolbar">
         <span class="dashboard-sync" id="dashboardStatus" role="status" aria-live="polite"><i aria-hidden="true"></i> Connecting to public GitHub data…</span>
         <button class="dashboard-refresh" id="refreshDashboard" type="button"><span aria-hidden="true">↻</span> Refresh data</button>
@@ -66,8 +76,8 @@
       <div class="dashboard-metrics">
         <article class="dashboard-metric">
           <span class="dashboard-metric-label">SELECTED PROJECTS</span>
-          <strong>03</strong>
-          <small>Systems · application · desktop</small>
+          <strong>04</strong>
+          <small>Systems · application · desktop · game</small>
         </article>
         <article class="dashboard-metric">
           <span class="dashboard-metric-label">PUBLIC REPOSITORIES</span>
@@ -89,7 +99,7 @@
 
     <section class="dashboard-section wrap" id="dashboardProjects" aria-labelledby="projectPulseTitle">
       <div class="dashboard-section-heading">
-        <div><p class="eyebrow">02 / PROJECT PULSE</p><h2 id="projectPulseTitle">Three flagships. Three questions.</h2></div>
+        <div><p class="eyebrow">02 / PROJECT PULSE</p><h2 id="projectPulseTitle">Four channels. Four questions.</h2></div>
         <a class="dashboard-inline-link" href="projects.html">Full project index ↗</a>
       </div>
       <div class="dashboard-project-grid">
@@ -128,6 +138,18 @@
             <span>Last push <b data-repo-field="pushed" data-repo="MAC">—</b></span>
           </div>
           <div class="dashboard-project-links"><a href="mac-os.html">Case study ↗</a><a href="https://github.com/jamilatiktajwar-bracu/MAC" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+        </article>
+        <article class="dashboard-project dashboard-project-metro">
+          <div class="dashboard-project-top"><span class="dashboard-project-index">04 / GAME</span><span class="dashboard-status-tag dashboard-status-game">PLAYABLE</span></div>
+          <h3>Metro Dash 3D</h3>
+          <p>A Three.js endless runner through a procedural Dhaka: trains, coins, four power-ups, day–night cycle, Node leaderboard. 45 commits.</p>
+          <div class="dashboard-tech-chips"><span>Three.js</span><span>JavaScript</span><span>Node</span><span>Procedural city</span></div>
+          <div class="dashboard-repo-data">
+            <span>GitHub language <b data-repo-field="language" data-repo="Subway_surf">Loading…</b></span>
+            <span>Stars <b data-repo-field="stars" data-repo="Subway_surf">—</b></span>
+            <span>Last push <b data-repo-field="pushed" data-repo="Subway_surf">—</b></span>
+          </div>
+          <div class="dashboard-project-links"><a href="metro-dash.html">Case study ↗</a><a href="https://github.com/jamilatiktajwar-bracu/Subway_surf" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
         </article>
       </div>
     </section>
@@ -216,7 +238,7 @@
     <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
     <div class="wrap footer-links">
       <nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html" aria-current="page">Dashboard</a><a href="analytics.html">Insights</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
-      <div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a></div>
+      <div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a><a href="metro-dash.html">Metro Dash 3D</a></div>
       <div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:jamiltajwar2007@gmail.com">Email ↗</a></div>
       <div class="footer-shortcut" aria-label="Open quick navigation with Control or Command and K"><span>QUICK NAVIGATION</span><kbd>CTRL</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></div>
     </div>

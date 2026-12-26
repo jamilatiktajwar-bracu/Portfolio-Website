@@ -98,3 +98,56 @@
 .dashboard-check-placeholder{padding:18px 0;color:var(--subtle);font-size:10px}
 @media(max-width:900px){.dashboard-check-groups{grid-template-columns:1fr 1fr}.dashboard-check-card:last-child{grid-column:1/-1}}
 @media(max-width:640px){.dashboard-check-groups{grid-template-columns:1fr}.dashboard-check-card:last-child{grid-column:auto}}
+
+/* Flight recorder / oscilloscope treatment (2026-12-26) */
+.dashboard-intro{padding-bottom:30px}
+.db-title{font-size:clamp(52px,8.6vw,104px)!important;line-height:.94!important;text-transform:uppercase}
+.db-outline{color:transparent;-webkit-text-stroke:2px var(--text)}
+.db-motion{color:var(--accent)}
+.db-scope{position:relative;margin:34px 0 6px;padding:0;border:1px solid #22362c;border-radius:6px;background:linear-gradient(180deg,#0a1510,#07100c);box-shadow:inset 0 0 0 1px rgba(166,227,192,.08),0 30px 70px rgba(0,0,0,.28);overflow:hidden}
+.db-scope::before,.db-scope::after{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9db8a9,#33473c 70%);content:""}
+.db-scope::before{top:10px;left:10px}
+.db-scope::after{right:10px;bottom:10px}
+.db-scope-head{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;border-bottom:1px solid rgba(166,227,192,.18);color:#9fd8b8;font:8px var(--mono);letter-spacing:1.6px}
+.db-rec{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ff7a59;box-shadow:0 0 10px #ff7a59;animation:db-blink 1.6s steps(2,start) infinite}
+@keyframes db-blink{50%{opacity:.25}}
+.db-traces{display:block;width:100%;height:auto;background-image:linear-gradient(rgba(166,227,192,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(166,227,192,.09) 1px,transparent 1px),linear-gradient(rgba(166,227,192,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(166,227,192,.2) 1px,transparent 1px);background-size:24px 24px,24px 24px,120px 120px,120px 120px}
+.db-trace{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:14 7;animation:db-sweep 7s linear infinite}
+.db-trace-nexa{stroke:#7fe6ae;filter:drop-shadow(0 0 6px rgba(127,230,174,.55))}
+.db-trace-story{stroke:#c4a7ff;animation-duration:9s}
+.db-trace-mac{stroke:#7fd4e6;animation-duration:11s}
+.db-trace-metro{stroke:#ffc46b;animation-duration:5s}
+@keyframes db-sweep{to{stroke-dashoffset:-420}}
+.db-scope-legend{display:flex;flex-wrap:wrap;gap:8px 26px;padding:12px 18px;border-top:1px solid rgba(166,227,192,.18);font:8px var(--mono);letter-spacing:1.2px}
+.db-ch-nexa{color:#7fe6ae}.db-ch-story{color:#c4a7ff}.db-ch-mac{color:#7fd4e6}.db-ch-metro{color:#ffc46b}
+.dashboard-toolbar{border-top:0}
+.dashboard-refresh{border-radius:4px}
+.dashboard-section-heading h2{font-size:clamp(28px,4vw,44px);text-transform:uppercase;letter-spacing:-.02em}
+.dashboard-metric{position:relative;border-radius:4px;background:var(--surface);box-shadow:inset 0 3px 0 var(--accent)}
+.dashboard-metric::after{position:absolute;right:14px;bottom:12px;width:44px;height:7px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 6px);content:""}
+.dashboard-metric strong{font-family:var(--mono);font-size:clamp(36px,4vw,50px)}
+.dashboard-metric:nth-child(2){box-shadow:inset 0 3px 0 #a78bfa}
+.dashboard-metric:nth-child(3){box-shadow:inset 0 3px 0 #67c7dc}
+.dashboard-metric:nth-child(4){box-shadow:inset 0 3px 0 #e8a33d}
+.dashboard-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dashboard-project{border-radius:4px;border-left:5px solid var(--accent);box-shadow:6px 6px 0 color-mix(in srgb,var(--accent) 14%,transparent)}
+.dashboard-project-story{border-left-color:#a78bfa;box-shadow:6px 6px 0 color-mix(in srgb,#a78bfa 14%,transparent)}
+.dashboard-project-mac{border-left-color:#67c7dc;box-shadow:6px 6px 0 color-mix(in srgb,#67c7dc 14%,transparent)}
+.dashboard-project-metro{border-left-color:#e8a33d;box-shadow:6px 6px 0 color-mix(in srgb,#e8a33d 14%,transparent)}
+.dashboard-project h3{font-size:30px;text-transform:uppercase}
+.dashboard-status-tag{border-radius:3px}
+.dashboard-status-game{color:#b97a1e;border-color:color-mix(in srgb,#e8a33d 55%,var(--line))}
+html[data-theme="dark"] .dashboard-status-game{color:#ffc46b}
+.dashboard-tech-chips span,.dashboard-tech-chips i{border-radius:3px}
+.dashboard-progress-card,.dashboard-technology-card,.dashboard-check-card,.dashboard-activity-panel{border-radius:4px}
+.dashboard-technology-card{position:relative;padding-left:26px}
+.dashboard-technology-card::before{position:absolute;top:14px;left:10px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--muted),var(--subtle) 75%);content:""}
+.dashboard-phase i{border-radius:3px}
+.dashboard-check-state{border-radius:3px}
+.dashboard-activity-icon{border-radius:3px}
+.page-next{border-radius:4px;border-left:6px solid #ff7a59}
+@media(max-width:900px){.dashboard-project-grid{grid-template-columns:1fr}.dashboard-project:last-child{grid-column:auto}}
+@media(max-width:640px){.db-scope-head span:nth-child(2){display:none}.db-title{font-size:clamp(44px,13vw,64px)!important}.db-outline{-webkit-text-stroke-width:1.4px}}
+@media(prefers-reduced-motion:reduce){.db-trace,.db-rec{animation:none}.db-trace{stroke-dasharray:none}}
+@media(forced-colors:active){.db-scope,.dashboard-metric,.dashboard-project,.page-next{border:1px solid CanvasText;box-shadow:none}.db-outline{color:CanvasText;-webkit-text-stroke:0}.db-trace{stroke:CanvasText;filter:none}.db-scope-head,.db-scope-legend span{color:CanvasText}}
+@media print{.db-scope{display:none}.dashboard-metric,.dashboard-project{box-shadow:none}}
