@@ -691,6 +691,8 @@ try:
         ):
             check(f'"{asset}"' in shell, f"sw.js: app shell is missing {asset}")
     check(re.search(r"""const CACHE_NAME\s*=\s*["']jt-portfolio-shell-v\d+["']""", service_worker) is not None, "sw.js: app-shell cache name must use a numbered version")
+    e2e_spec = (ROOT / "tests" / "e2e" / "site.spec.cjs").read_text(encoding="utf-8")
+    check(re.search(r"jt-portfolio-shell-v\d", e2e_spec) is None, "tests/e2e/site.spec.cjs: must not hard-code the app-shell cache version (it breaks CI on every cache bump)")
     check("await self.skipWaiting()" not in service_worker, "sw.js: new versions must wait for visitor approval")
     check("event.data?.type==='SKIP_WAITING'" in service_worker and "self.skipWaiting()" in service_worker, "sw.js: missing explicit update activation message")
     check("offline.html" in service_worker and "cache.match(request,{ignoreSearch:true})" in service_worker, "sw.js: missing cached-page and offline fallback handling")

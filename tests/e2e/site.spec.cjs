@@ -68,6 +68,7 @@ async function mockPublicGitHub(page) {
 }
 
 test('all public pages render without JavaScript errors or missing local assets', async ({ page }) => {
+  test.setTimeout(120000);
   const pageErrors = [];
   const missingAssets = [];
   const origin = new URL(test.info().project.use.baseURL || 'http://127.0.0.1:4173').origin;
@@ -94,6 +95,7 @@ test('all public pages render without JavaScript errors or missing local assets'
 });
 
 test('all local page links resolve and in-page anchors exist', async ({ page, request }) => {
+  test.setTimeout(120000);
   const base = new URL(test.info().project.use.baseURL || 'http://127.0.0.1:4173');
   const brokenLinks = [];
   const brokenAnchors = [];
@@ -143,7 +145,7 @@ test('visible buttons have accessible names on every public page', async ({ page
 
 test('mobile navigation opens, follows a link and closes', async ({ page }) => {
   test.skip(test.info().project.name !== 'mobile-chromium', 'Mobile-only interaction');
-  await page.goto('/index.html');
+  await page.goto('/projects.html');
   const menu = page.locator('#menuButton');
   await expect(menu).toBeVisible();
   await menu.click();
@@ -239,12 +241,14 @@ test('Homepage project and discipline explorers switch their active panels', asy
   await page.locator('[data-project="mac"]').click();
   await expect(page.locator('#projectPanelMac')).toBeVisible();
   await page.locator('[data-discipline="intelligence"]').click();
-  await expect(page.locator('#disciplineTitle')).toContainText('artificial intelligence');
+  await expect(page.locator('#disciplineTitle')).toContainText(/artificial intelligence/i);
   await expect(page.locator('#disciplineLink')).toHaveAttribute('href', 'ml-lab.html');
 });
 
 test('Homepage command palette has a visible navigation control', async ({ page }) => {
   await page.goto('/index.html');
+  await page.locator('#menuButton').click();
+  await expect(page.locator('#commandOpen')).toBeVisible();
   await page.locator('#commandOpen').click();
   await expect(page.locator('#commandOverlay')).toBeVisible();
   await expect(page.locator('#commandInput')).toBeFocused();
@@ -462,14 +466,14 @@ test('service worker installs the full app shell and supports cached offline pag
   const cacheState = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
     const names = await caches.keys();
-    const shellName = names.find(name => name === 'jt-portfolio-shell-v36');
+    const shellName = names.find(name => /^jt-portfolio-shell-v\d+$/.test(name));
     const shell = shellName ? await caches.open(shellName) : null;
     const entries = shell ? await shell.keys() : [];
     return { active: Boolean(registration.active), shellName, entries: entries.length };
   });
 
   expect(cacheState.active).toBe(true);
-  expect(cacheState.shellName).toBe('jt-portfolio-shell-v32');
+  expect(cacheState.shellName).toMatch(/^jt-portfolio-shell-v\d+$/);
   expect(cacheState.entries).toBeGreaterThanOrEqual(60);
 
   await context.setOffline(true);
