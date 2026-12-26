@@ -211,38 +211,38 @@
   const disciplineContent = {
     systems: {
       title: 'Computer systems & operating systems',
-      description: 'Look beneath the interface: instruction execution, memory, process models and the services that let software run.',
+      description: 'Page faults, schedulers, IPC quotas. I build the machinery other software stands on — then test it in CI on five platforms.',
       focus: 'Nexa Machine · CPU Playground · Architecture Explorer',
       href: 'nexa-machine.html',
-      label: 'Explore Nexa Machine'
+      label: 'Read the Nexa case study'
     },
     software: {
       title: 'Software & application engineering',
-      description: 'Connect user journeys to APIs and data boundaries, from discovery flows to persistence and account-aware experiences.',
+      description: 'Spring Boot backends, auth done properly, data boundaries that hold. StorySpace is the proof of shape.',
       focus: 'StorySpace · Java · Spring Boot · responsive web',
       href: 'storyspace.html',
-      label: 'Explore StorySpace'
+      label: 'Read the StorySpace case study'
     },
     algorithms: {
       title: 'Algorithms & data structures',
-      description: 'Make problem-solving visible by tracing operations, comparing approaches and inspecting how data moves.',
+      description: 'The fundamentals, weaponised: trace every operation, compare every approach, know the cost before you ship.',
       focus: 'Algorithms Lab · Data Structures Lab',
       href: 'algorithms.html',
       label: 'Open the algorithms lab'
     },
     intelligence: {
       title: 'Artificial intelligence & machine learning',
-      description: 'Explore how examples, distances, layers and activation functions contribute to a model’s output.',
+      description: 'My direction of travel: recommendation systems today, serious ML next. The labs show the foundations being laid in public.',
       focus: 'Machine Learning Lab · Neural Network Lab',
       href: 'ml-lab.html',
-      label: 'Explore the ML lab'
+      label: 'Run the ML lab'
     },
     interface: {
       title: 'Interface design & accessibility',
-      description: 'Shape useful interactions across browsers and Linux desktops, then check whether the experience remains perceivable and usable.',
+      description: 'Interfaces people can actually use — including screen-reader users. Accessibility is a requirement, not a theme.',
       focus: 'MAC · GNOME · Contrast Studio',
       href: 'mac-os.html',
-      label: 'Explore the MAC experiment'
+      label: 'Read the MAC case study'
     }
   };
   const disciplineButtons = $$('[data-discipline]');
