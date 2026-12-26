@@ -18,7 +18,7 @@
 
 /* At-a-glance project comparison */
 .project-comparison{scroll-margin-top:96px}
-.project-compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.project-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
 .project-compare-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:22px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:20px;background:linear-gradient(155deg,var(--surface,rgba(255,255,255,.045)),rgba(255,255,255,.012));transition:transform .22s ease,border-color .22s ease,background .22s ease}
 .project-compare-card:hover{transform:translateY(-4px);border-color:var(--accent,#82d8c0)}
 .project-compare-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted,#9aa7ad);font:500 .64rem/1.4 "DM Mono",monospace;letter-spacing:.1em}
@@ -32,7 +32,7 @@
 .project-compare-links a{color:var(--accent,#82d8c0);font-size:.78rem;font-weight:600;text-decoration:none}
 .project-compare-links a:hover{text-decoration:underline;text-underline-offset:4px}
 .project-compare-links a:focus-visible{outline:2px solid var(--accent,#82d8c0);outline-offset:4px;border-radius:3px}
-@media(max-width:920px){.project-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-compare-card:last-child{grid-column:1/-1}}
+@media(max-width:920px){.project-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.project-compare-grid{grid-template-columns:1fr}.project-compare-card:last-child{grid-column:auto}.project-compare-card{padding:19px}.project-compare-question{min-height:0}}
 @media(prefers-reduced-motion:reduce){.project-compare-card{transition:none}.project-compare-card:hover{transform:none}}
 
@@ -79,6 +79,7 @@ html[data-theme="light"]{--aurora-mint:#1d7a4f;--aurora-cyan:#247b8c;--aurora-vi
 .project-compare-card::before{position:absolute;inset:0 0 auto;height:2px;content:"";background:linear-gradient(90deg,var(--aurora-mint),transparent 80%)}
 .project-compare-storyspace::before{background:linear-gradient(90deg,var(--aurora-violet),transparent 80%)}
 .project-compare-mac::before{background:linear-gradient(90deg,var(--aurora-cyan),transparent 80%)}
+.project-compare-metro::before{background:linear-gradient(90deg,var(--aurora-amber,#e8b34b),transparent 80%)}
 .project-compare-question{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.02rem}
 @media(max-width:620px){.project-record::after{font-size:96px;bottom:-22px}.page-intro::before{inset-inline:-6vw}}
 @media(prefers-reduced-motion:reduce){.page-intro h1 .gradient-text,.section-head h2 .gradient-text{animation:none}.project-record,.project-record::before,.project-record .chips span{transition:none}}

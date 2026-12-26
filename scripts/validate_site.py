@@ -168,7 +168,7 @@ for path, page in parsers.items():
             check(fragment in target_page.ids, f"{path}: broken fragment '{href}'")
 
 # The completed-project record has a stable, directly addressable anchor.
-project_anchor_ids = {"nexa-machine", "storyspace", "mac-os"}
+project_anchor_ids = {"nexa-machine", "storyspace", "mac-os", "metro-dash"}
 project_page = parsers["projects.html"]
 for anchor in project_anchor_ids:
     check(anchor in project_page.ids, f"projects.html: missing shareable project anchor #{anchor}")
@@ -604,9 +604,9 @@ projects_html = (ROOT / "projects.html").read_text(encoding="utf-8")
 projects_script = (ROOT / "project-explorer.js").read_text(encoding="utf-8")
 projects_css = (ROOT / "project-explorer.css").read_text(encoding="utf-8")
 check('id="projectSearch"' in projects_html and 'id="projectResultCount"' in projects_html, "projects.html: missing project search or live result count")
-check(all(f'data-project-filter="{kind}"' in projects_html for kind in ("all", "systems", "applications", "desktop", "saved")), "projects.html: missing project category filters")
-check(all(f'data-project-category="{kind}"' in projects_html for kind in ("systems", "applications", "desktop")), "projects.html: each project must declare its category")
-check(all(f'data-project-save="{project}"' in projects_html for project in ("nexa-machine", "storyspace", "mac-os")), "projects.html: each project must expose an accessible save action")
+check(all(f'data-project-filter="{kind}"' in projects_html for kind in ("all", "systems", "applications", "desktop", "games", "saved")), "projects.html: missing project category filters")
+check(all(f'data-project-category="{kind}"' in projects_html for kind in ("systems", "applications", "desktop", "games")), "projects.html: each project must declare its category")
+check(all(f'data-project-save="{project}"' in projects_html for project in ("nexa-machine", "storyspace", "mac-os", "metro-dash")), "projects.html: each project must expose an accessible save action")
 check('id="savedProjectCount"' in projects_html and 'id="projectSaveStatus"' in projects_html, "projects.html: missing saved-project count or status")
 check(all(token in projects_script for token in ("jt-portfolio-saved-projects-v1", "localStorage.setItem", "window.addEventListener('storage'", "saved.has(card.id)")), "project-explorer.js: saved projects must persist locally and synchronize across tabs")
 check("aria-pressed" in projects_script and "is-saved" in projects_script, "project-explorer.js: saved state must be exposed to assistive technology")
