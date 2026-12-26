@@ -558,3 +558,18 @@ test('Labs observatory filters by wing and search', async ({ page }) => {
   await expect(page.locator('.obs-card:visible')).toHaveCount(1);
   await expect(page.locator('#lab-data-structures')).toBeVisible();
 });
+
+test('Halo Field follows the pointer and buttons lean in magnetically', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.mouse.move(300, 300);
+  await expect(page.locator('body')).toHaveClass(/halo-on/);
+  await expect(page.locator('.halo-ring')).toBeVisible();
+  const cta = page.locator('.home-button-primary').first();
+  const box = await cta.boundingBox();
+  await page.mouse.move(box.x + box.width - 4, box.y + box.height / 2);
+  await expect(page.locator('.halo-label')).toHaveText('GO');
+  const transform = await cta.evaluate(el => el.style.transform);
+  expect(transform).toContain('translate');
+  await page.mouse.move(10, 10);
+  await expect.poll(() => cta.evaluate(el => el.style.transform)).toBe('');
+});

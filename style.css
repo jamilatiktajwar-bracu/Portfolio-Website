@@ -2086,3 +2086,28 @@ html[data-theme="light"] .command-dialog.switchboard{background:linear-gradient(
 .switchboard .command-search input:focus-visible{outline:none}
 .switchboard .command-search:focus-within{border-color:rgba(126,226,184,.65);box-shadow:0 0 0 3px rgba(126,226,184,.14)}
 .preview-foot{margin-top:26px;color:#5f7a6d;font:8px var(--mono);letter-spacing:1.6px;text-transform:uppercase}
+
+/* The Halo Field — physics cursor companion + magnetic controls.
+   Fine pointers only; native cursor untouched; decoration, never a gate. */
+.halo-dot,.halo-ring,.halo-pulse{display:none}
+body.halo-on .halo-dot,body.halo-on .halo-ring{display:block}
+.halo-dot{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:#7ee2b8;box-shadow:0 0 10px rgba(126,226,184,.9);pointer-events:none;z-index:9998}
+.halo-ring{position:fixed;left:0;top:0;width:38px;height:38px;border-radius:50%;pointer-events:none;z-index:9997;transition:opacity .25s}
+.halo-ring::before{content:"";position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(from 210deg,rgba(126,226,184,.95),rgba(255,180,84,.85),rgba(255,107,107,.8),rgba(167,139,250,.85),rgba(126,226,184,.95));
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+ filter:drop-shadow(0 0 7px rgba(126,226,184,.45))}
+.halo-ring.is-hot::before{filter:drop-shadow(0 0 12px rgba(255,180,84,.65))}
+.halo-label{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%) scale(.55);padding:2px 7px;border-radius:99px;
+ background:rgba(10,18,15,.88);color:#ffd9a0;font:700 8px var(--mono,monospace);letter-spacing:2px;white-space:nowrap;opacity:0;transition:opacity .18s}
+.halo-ring.is-hot .halo-label{opacity:1}
+.halo-pulse{display:block;position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;pointer-events:none;z-index:9996;
+ border:2px solid rgba(126,226,184,.85);animation:halo-pulse .6s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes halo-pulse{to{transform:scale(4.6);opacity:0;border-color:rgba(255,107,107,0)}}
+.is-magnetic{transition:none!important;will-change:transform}
+.magnetic-home{transition:transform .5s cubic-bezier(.34,1.8,.4,1)!important}
+@media(hover:none),(pointer:coarse){.halo-dot,.halo-ring,.halo-pulse{display:none!important}}
+@media(prefers-reduced-motion:reduce){.halo-dot,.halo-ring,.halo-pulse{display:none!important}.magnetic-home{transition:none!important}}
+@media(forced-colors:active){.halo-dot,.halo-ring,.halo-pulse{display:none!important}}
+@media print{.halo-dot,.halo-ring,.halo-pulse{display:none!important}}

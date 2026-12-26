@@ -41,7 +41,17 @@
   }
   return out;
  };
- if(typeof module!=='undefined'&&module.exports)module.exports={paletteFuzzy,paletteRank,paletteSanitizeRecents};
+ // Halo Field core (pure; unit-tested in Node): magnetic pull + cursor verb.
+ const haloMagnetic=(dx,dy,strength=.28,max=10)=>{
+  let x=dx*strength,y=dy*strength;const d=Math.hypot(x,y);
+  if(d>max&&d>0){x=x/d*max;y=y/d*max}
+  return{x:Math.round(x*100)/100,y:Math.round(y*100)/100};
+ };
+ const haloVerb=(kind,custom)=>{
+  if(custom)return String(custom).slice(0,10).toUpperCase();
+  return {a:'GO',button:'PRESS',input:'TYPE',textarea:'TYPE',select:'PICK'}[kind]||'';
+ };
+ if(typeof module!=='undefined'&&module.exports)module.exports={paletteFuzzy,paletteRank,paletteSanitizeRecents,haloMagnetic,haloVerb};
  if(typeof document==='undefined')return;
  const $=(selector,scope=document)=>scope.querySelector(selector);
  const $$=(selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
@@ -572,7 +582,7 @@
   '<li><span>Top of page</span><span class="shortcut-keys"><kbd>g</kbd><kbd>g</kbd></span></li>'+
   '<li><span>Bottom of page</span><span class="shortcut-keys"><kbd>G</kbd></span></li>'+
   '</ul></section></div>'+
-  '<p class="shortcut-note">Shortcuts pause while you type in a field. Nothing here needs a mouse.</p></div>';
+  '<p class="shortcut-note">Shortcuts pause while you type in a field. Nothing here needs a mouse — on a fine pointer the halo follows and buttons lean in, decoration only.</p></div>';
  document.body.append(shortcutOverlay);
  const shortcutClose=$('#shortcutClose',shortcutOverlay);
  const pendingKey=document.createElement('p');
@@ -731,6 +741,64 @@
    if(!/\.html?$/.test(destination.pathname)&&destination.pathname!=='/'&&!destination.pathname.endsWith('/'))return;
    event.preventDefault();document.body.classList.add('page-leaving');
    window.setTimeout(()=>{window.location.href=destination.href},130);
+  });
+ }
+
+
+ // The Halo Field: a physics companion ring for fine pointers. Decoration
+ // only — the native cursor stays, touch/reduced-motion/forced-colours get
+ // nothing, and every control works exactly as before.
+ if(finePointer&&!reduceMotion&&!mediaMatches('(forced-colors: active)')){
+  const dot=document.createElement('div');dot.className='halo-dot';dot.setAttribute('aria-hidden','true');
+  const ring=document.createElement('div');ring.className='halo-ring';ring.setAttribute('aria-hidden','true');
+  ring.innerHTML='<span class="halo-label"></span>';
+  document.body.append(dot,ring);
+  const label=$('.halo-label',ring);
+  let tx=innerWidth/2,ty=innerHeight/2,dxp=tx,dyp=ty,rx=tx,ry=ty,seen=false,hot=false,down=false,raf=0;
+  const frame=()=>{
+   dxp+=(tx-dxp)*.4;dyp+=(ty-dyp)*.4;
+   const px=rx,py=ry;rx+=(tx-rx)*.16;ry+=(ty-ry)*.16;
+   const speed=Math.min(1,Math.hypot(rx-px,ry-py)/26);
+   const scale=(hot?1.9:1)*(down?.78:1)*(1+speed*.18);
+   dot.style.transform='translate('+dxp+'px,'+dyp+'px) translate(-50%,-50%)';
+   ring.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%) scale('+scale.toFixed(3)+') rotate('+(speed*24).toFixed(1)+'deg)';
+   if(Math.abs(tx-rx)>.1||Math.abs(ty-ry)>.1||Math.abs(tx-dxp)>.1)raf=requestAnimationFrame(frame);else raf=0;
+  };
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+  addEventListener('pointermove',event=>{
+   if(event.pointerType&&event.pointerType!=='mouse'&&event.pointerType!=='pen')return;
+   tx=event.clientX;ty=event.clientY;
+   if(!seen){seen=true;dxp=rx=tx;dyp=ry=ty;document.body.classList.add('halo-on')}
+   kick();
+  },{passive:true});
+  document.addEventListener('pointerover',event=>{
+   const el=event.target instanceof Element?event.target.closest('a,button,input,select,textarea,[data-halo]'):null;
+   hot=Boolean(el);
+   ring.classList.toggle('is-hot',hot);
+   if(el)label.textContent=haloVerb(el.tagName.toLowerCase(),el.getAttribute('data-halo'));
+   kick();
+  },{passive:true});
+  addEventListener('pointerdown',event=>{
+   down=true;kick();
+   const pulse=document.createElement('div');pulse.className='halo-pulse';pulse.setAttribute('aria-hidden','true');
+   pulse.style.left=event.clientX+'px';pulse.style.top=event.clientY+'px';
+   document.body.append(pulse);setTimeout(()=>pulse.remove(),650);
+  },{passive:true});
+  addEventListener('pointerup',()=>{down=false;kick()},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{document.body.classList.remove('halo-on');seen=false});
+  // Magnetic pull: primary controls lean toward the pointer, spring home.
+  $$('.home-button,.nav-cta,.services-cta,.nav-control,[data-magnetic]').forEach(el=>{
+   el.addEventListener('pointermove',event=>{
+    const r=el.getBoundingClientRect();
+    const pull=haloMagnetic(event.clientX-(r.left+r.width/2),event.clientY-(r.top+r.height/2));
+    el.classList.add('is-magnetic');
+    el.style.transform='translate('+pull.x+'px,'+pull.y+'px)';
+   },{passive:true});
+   el.addEventListener('pointerleave',()=>{
+    el.classList.remove('is-magnetic');el.classList.add('magnetic-home');
+    el.style.transform='';
+    setTimeout(()=>el.classList.remove('magnetic-home'),500);
+   });
   });
  }
 
