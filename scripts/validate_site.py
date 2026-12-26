@@ -645,6 +645,11 @@ check('"./neural-lab.html"' in (ROOT / "sw.js").read_text(encoding="utf-8") and 
 neural_home = (ROOT / "index.html").read_text(encoding="utf-8")
 check("INTERACTIVE EXPERIENCES / 01—08" in neural_home and 'class="home-lab-card home-lab-neural"' in neural_home, "index.html: missing eighth Neural Network Lab showcase")
 check('href="neural-lab.html"' in neural_home, "index.html: missing Neural Network Lab homepage link")
+xor_train = (ROOT / "xor-train.js").read_text(encoding="utf-8")
+check('id="xorCanvas"' in neural_html and 'id="xorTrain"' in neural_html and 'data-xor-problem="xor"' in neural_html, "neural-lab.html: missing XOR backpropagation trainer")
+check(all(token in xor_train for token in ("trainEpoch", "backpropagation", "Math.tanh", "createNet", "evaluate")), "xor-train.js: missing backpropagation training math")
+check("eval(" not in xor_train and "innerHTML" not in xor_train, "xor-train.js: unsafe dynamic HTML or code execution is not allowed")
+check('"./xor-train.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: XOR trainer missing from offline app shell")
 check("neural-lab.html" in (ROOT / "script.js").read_text(encoding="utf-8"), "script.js: Neural Network Lab is missing from shared navigation and command palette")
 
 # GitHub-backed engineering timeline is live, filterable and source-linked.

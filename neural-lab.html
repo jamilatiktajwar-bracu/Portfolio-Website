@@ -10,9 +10,9 @@
 <title>Neural Network Lab — Jamil Atik Tajwar</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/neural-lab.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261224-6"><link rel="stylesheet" href="neural-lab.css?v=20261224-1"><link rel="stylesheet" href="pwa.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261224-6"><link rel="stylesheet" href="neural-lab.css?v=20261226-1"><link rel="stylesheet" href="pwa.css">
 <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
-<script src="script.js?v=20261224-5" defer></script><script src="neural-lab.js?v=20261224-1" defer></script><script src="pwa.js" defer></script>
+<script src="script.js?v=20261224-5" defer></script><script src="neural-lab.js?v=20261224-1" defer></script><script src="xor-train.js?v=20261226-1" defer></script><script src="pwa.js" defer></script>
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jamil Portfolio"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -24,9 +24,9 @@
 </nav></header>
 <main id="main">
 <section class="page-intro wrap neural-intro"><p class="eyebrow">AI/ML / NEURAL LAB</p><h1>Inside a neural<br><span class="gradient-text">network.</span></h1><p>What this is: a small feedforward network with its wiring exposed. Try this: push input x₁ to +2, run the forward pass, then switch sigmoid to ReLU and run it again. What it teaches: a neural network is arithmetic with opinions — weighted sums, activations, repeat.</p><div class="neural-intro-tags"><span>FORWARD PROPAGATION</span><span>WEIGHTED SUMS</span><span>ACTIVATION FUNCTIONS</span><span>LOCAL COMPUTATION</span></div></section>
-<nav class="page-index wrap" aria-label="On this page"><span>ON THIS PAGE</span><a href="#network">Network explorer</a><a href="#concepts">Core ideas</a></nav>
+<nav class="page-index wrap" aria-label="On this page"><span>ON THIS PAGE</span><a href="#network">Network explorer</a><a href="#xor">Train XOR</a><a href="#concepts">Core ideas</a></nav>
 <section class="section wrap" id="network" aria-labelledby="networkTitle">
-<div class="section-head reveal"><div><p class="eyebrow">01 / NETWORK WORKBENCH</p><h2 id="networkTitle">One signal. Every layer. No hiding.</h2></div><p class="section-aside">This page computes a real forward pass from the displayed values — nothing is faked or pre-rendered. Honest limit: weights are fixed until you regenerate them; no training or backpropagation is claimed.</p></div>
+<div class="section-head reveal"><div><p class="eyebrow">01 / NETWORK WORKBENCH</p><h2 id="networkTitle">One signal. Every layer. No hiding.</h2></div><p class="section-aside">This page computes a real forward pass from the displayed values — nothing is faked or pre-rendered. Honest limit: these explorer weights are fixed until you regenerate them. Real training lives below, in the XOR trainer.</p></div>
 <div class="neural-workbench">
 <section class="neural-visual-panel" aria-labelledby="networkVisualTitle"><div class="neural-panel-head"><div><span>FEEDFORWARD GRAPH / LEFT TO RIGHT</span><h3 id="networkVisualTitle">Network anatomy</h3></div><span class="neural-live"><i></i> LIVE MODEL</span></div>
 <p class="neural-instruction" id="networkInstructions">Run a forward pass and watch the weighted connections light up, layer by layer, to the final output.</p>
@@ -47,9 +47,35 @@
 </aside></div>
 <section class="neural-readout-section" aria-labelledby="readoutTitle"><div class="neural-subhead"><div><span class="eyebrow">05 / ACTIVATION TRACE</span><h3 id="readoutTitle">Values at each layer.</h3></div><span id="layerSummary">4 layers · forward pass</span></div><div class="neural-layer-readout" id="layerReadout" aria-live="polite"></div></section>
 </section>
+<section class="section wrap" id="xor" aria-labelledby="xorTitle">
+<div class="section-head reveal"><div><p class="eyebrow">03 / BACKPROPAGATION, LIVE</p><h2 id="xorTitle">The perceptron failed XOR. Train the fix.</h2></div><p class="section-aside">In the ML Lab, one straight line stalls at 50% on XOR. Here a 2 → H → 1 network with a tanh hidden layer learns it by real gradient descent — cross-entropy loss, backpropagation, every weight on screen. Watch the boundary bend.</p></div>
+<div class="xor-workbench">
+<section class="neural-visual-panel" aria-labelledby="xorVisualTitle"><div class="neural-panel-head"><div><span>DECISION BOUNDARY / INPUT PLANE</span><h3 id="xorVisualTitle">Four points. One bent boundary.</h3></div><span class="neural-live"><i></i> TRAINING</span></div>
+<canvas class="xor-canvas" id="xorCanvas" width="520" height="520" role="img" aria-label="Decision boundary plot: mint shading is class 1, amber is class 0, with the four labelled training points"></canvas>
+<div class="neural-legend"><span><i class="xor-legend-one"></i> Class 1 region</span><span><i class="xor-legend-zero"></i> Class 0 region</span><span>Red ring = currently wrong</span></div>
+<p class="xor-readout" id="xorReadout" aria-live="polite">Epoch 0 · loss — · accuracy —</p>
+<canvas class="xor-loss" id="xorLoss" width="520" height="90" role="img" aria-label="Training loss curve over epochs"></canvas>
+<p class="neural-status" id="xorStatus" role="status">Fresh untrained network. Press Train and watch the boundary bend around XOR.</p></section>
+<aside class="neural-controls" aria-label="XOR trainer controls">
+<section class="neural-control-card"><span class="neural-kicker">PROBLEM</span><h3>Pick the truth table.</h3>
+<div class="xor-problems"><button type="button" class="neural-button" data-xor-problem="xor" aria-pressed="true">XOR · the famous failure</button><button type="button" class="neural-button" data-xor-problem="xnor" aria-pressed="false">XNOR · its mirror</button><button type="button" class="neural-button" data-xor-problem="and" aria-pressed="false">AND · linearly easy</button><button type="button" class="neural-button" data-xor-problem="or" aria-pressed="false">OR · linearly easy</button></div>
+<p class="neural-help">XOR and XNOR cannot be split by one straight line. AND and OR can — compare how fast each converges.</p></section>
+<section class="neural-control-card"><span class="neural-kicker">ARCHITECTURE + STEP SIZE</span><h3>Size the hidden layer.</h3>
+<label class="neural-select-label" for="xorHidden">Hidden neurons (tanh)</label><select id="xorHidden" aria-label="Hidden neuron count"><option value="2">2 → 2 → 1 · the minimum that works</option><option value="4" selected>2 → 4 → 1 · comfortable</option><option value="8">2 → 8 → 1 · bends fast</option></select>
+<label class="neural-select-label" for="xorLr">Learning rate</label><select id="xorLr" aria-label="Learning rate"><option value="0.1">0.1 · cautious</option><option value="0.5" selected>0.5 · balanced</option><option value="1.5">1.5 · aggressive</option></select></section>
+<section class="neural-control-card neural-actions-card"><span class="neural-kicker">TRAINING</span><h3>Run gradient descent.</h3>
+<button class="neural-button neural-button-primary" id="xorTrain" type="button" aria-pressed="false">Train with backpropagation</button>
+<button class="neural-button" id="xorStep" type="button">Step 50 epochs</button>
+<button class="neural-button" id="xorReset" type="button">New random weights</button>
+<p class="neural-help">Full-batch gradient descent on all four points, computed locally. Some seeds get stuck — that is real, and labelled when it happens.</p></section>
+<section class="neural-control-card"><span class="neural-kicker">WEIGHTS HEATMAP</span><h3>Every weight, live.</h3>
+<div class="xor-weights" id="xorWeights" aria-label="Hidden layer weights, biases and output weights"></div>
+<p class="neural-help">Mint pushes toward class 1, amber toward class 0. These are the exact numbers backpropagation is updating.</p></section>
+</aside></div>
+</section>
 <section class="section neural-concepts" id="concepts"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">02 / THE BUILDING BLOCKS</p><h2>Three ideas. One calculation.</h2></div><p class="section-aside">Every neuron runs the same small operation, then hands its result onward. Scale that to billions and you have modern AI. The maths does not change.</p></div>
 <div class="neural-concept-grid"><article><span>01 / WEIGHTED SUM</span><h3>Combine the signals.</h3><p>Each incoming value is multiplied by a connection weight. The neuron adds those products and a bias.</p><code>z = Σ(wᵢxᵢ) + b</code></article><article><span>02 / ACTIVATION</span><h3>Transform the result.</h3><p>An activation function adds non-linearity. Sigmoid, ReLU and tanh transform the same weighted sum differently.</p><code>a = f(z)</code></article><article><span>03 / PROPAGATION</span><h3>Pass values onward.</h3><p>The activation becomes an input to each connected neuron in the next layer. Repeat until the output layer is reached.</p><code>a⁽ˡ⁾ = f(W⁽ˡ⁾a⁽ˡ⁻¹⁾ + b⁽ˡ⁾)</code></article></div>
-<div class="neural-caveat"><b>Honest limit</b><p>This is a forward-pass visualizer, not a training system. The weights are synthetic, not learned from data. No loss functions, no gradient descent, no backpropagation, no real-world predictions — that is the next mountain, and it is labelled as such.</p></div></div></section>
+<div class="neural-caveat"><b>Honest limit</b><p>The explorer above is a forward-pass visualizer with synthetic weights. The XOR trainer is the real thing at toy scale: cross-entropy loss, gradient descent, backpropagation through a tanh hidden layer — four data points, no real-world predictions claimed. Scale is the next mountain, and it is labelled as such.</p></div></div></section>
 <section class="page-next wrap reveal"><div class="page-next-copy"><p class="eyebrow">NEXT / MACHINE LEARNING</p><h2>From network to learning rule.</h2><p>Now classify with labelled examples and neighbourhood votes in the Machine Learning Lab — the other half of how machines decide.</p></div><a class="button button-primary" href="ml-lab.html">Open Machine Learning Lab <span>↗</span></a></section>
 </main>
 <footer class="footer"><div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>

@@ -39,3 +39,21 @@
 @media(max-width:660px){.neural-controls,.neural-concept-grid{grid-template-columns:1fr}.neural-actions-card{grid-column:auto}.neural-layer-readout{grid-template-columns:repeat(2,minmax(0,1fr))}.neural-output-card{align-items:flex-start;flex-direction:column}.neural-output-card p{text-align:left}.neural-caveat{grid-template-columns:1fr;gap:8px}.neural-legend{gap:10px;font-size:7px}}
 @media(max-width:390px){.neural-layer-readout{grid-template-columns:1fr}.neural-panel-head{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.neural-button,.neural-edge{transition:none}.neural-network.is-running .neural-node,.neural-network.is-running .neural-edge{animation:none}}
+
+/* XOR trainer: live backpropagation workbench. */
+.xor-workbench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:14px;align-items:start}
+.xor-canvas{display:block;width:100%;max-width:520px;height:auto;margin-inline:auto;border:1px solid var(--line);border-radius:9px;background:var(--bg-elevated)}
+.xor-loss{display:block;width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.xor-readout{margin:13px 0 0;color:var(--accent);font:600 12px var(--mono);font-variant-numeric:tabular-nums}
+.xor-legend-one{background:#72c5a2}.xor-legend-zero{background:#dba65e}
+.xor-problems{display:grid;gap:8px}.xor-problems .neural-button[aria-pressed="true"]{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.xor-weights{display:grid;gap:5px}
+.xor-weight-row{display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));gap:5px;align-items:stretch}
+.xor-weight-row>span{display:flex;align-items:center;justify-content:center;min-height:30px;padding:4px 2px;border-radius:5px;font:9px var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+.xor-weight-head>span{min-height:18px;color:var(--subtle);font-size:7px;letter-spacing:.5px}
+.xor-weight-name{color:var(--muted)!important;border:1px solid var(--line)}
+.xor-weight-cell{border:1px solid var(--line)}
+@media(max-width:940px){.xor-workbench{grid-template-columns:1fr}}
+@media(forced-colors:active){.xor-canvas,.xor-loss{forced-color-adjust:none}.xor-weight-cell{background:Canvas!important;color:CanvasText!important}}
+@media print{.xor-workbench{grid-template-columns:1fr}.xor-canvas{max-width:420px}}
+.xor-workbench .neural-select-label select{width:100%;box-sizing:border-box}
