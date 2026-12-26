@@ -12,6 +12,7 @@
     { name: 'Nexa Machine', repository: 'Nexa_Machine', url: 'https://github.com/' + OWNER + '/Nexa_Machine' },
     { name: 'StorySpace', repository: 'JAVA-OOPS', url: 'https://github.com/' + OWNER + '/JAVA-OOPS' },
     { name: 'MAC', repository: 'MAC', url: 'https://github.com/' + OWNER + '/MAC' },
+    { name: 'Metro Dash 3D', repository: 'Subway_surf', url: 'https://github.com/' + OWNER + '/Subway_surf' },
     { name: 'Portfolio Website', repository: 'Portfolio-Website', url: 'https://github.com/' + OWNER + '/Portfolio-Website' }
   ];
   let historyRuns = [];

@@ -22,10 +22,10 @@
   <link rel="stylesheet" href="style.css?v=20261224-6">
   <link rel="stylesheet" href="pwa.css">
   <link rel="stylesheet" href="signature-motion.css?v=20261224-1">
-  <link rel="stylesheet" href="analytics.css?v=20261224-1">
+  <link rel="stylesheet" href="analytics.css?v=20261226-1">
   <script src="script.js?v=20261224-5" defer></script>
   <script src="pwa.js" defer></script>
-  <script src="analytics.js?v=20261224-1" defer></script>
+  <script src="analytics.js?v=20261226-1" defer></script>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Jamil Portfolio">
@@ -143,9 +143,31 @@
       <p class="analytics-footnote">Each point uses the representative Lighthouse run from a three-run audit. Scores are stored with their source report links; they are lab measurements, not a guarantee of every visitor’s experience.</p>
     </section>
 
+    <section class="analytics-section wrap" aria-labelledby="siteStatsTitle">
+      <div class="analytics-section-heading">
+        <div><p class="eyebrow">05 / THE SITE ITSELF</p><h2 id="siteStatsTitle">This site, measured.</h2></div>
+        <span class="analytics-source">SOURCE / REPOSITORY, MEASURED 26 DEC 2026</span>
+      </div>
+      <div class="analytics-metric-grid">
+        <article class="analytics-metric"><span>PAGES SHIPPED</span><strong>26</strong><small>Hand-written HTML, no framework, no build step</small></article>
+        <article class="analytics-metric"><span>AUTOMATED CHECKS</span><strong>2,600+</strong><small>scripts/validate_site.py gates every push to main</small></article>
+        <article class="analytics-metric"><span>INTERACTIVE LABS</span><strong>11</strong><small>VM, sorting race, hash table, cache sim, ML trainers and more</small></article>
+        <article class="analytics-metric"><span>TRACKING SCRIPTS</span><strong>0</strong><small>No analytics SDK, no cookies, no visitor fingerprinting</small></article>
+      </div>
+      <div class="analytics-panel site-stats-panel">
+        <div class="analytics-panel-heading"><div><b>CODE COMPOSITION</b><small>22,000+ lines of HTML, CSS and vanilla JavaScript in the repository</small></div><span class="analytics-source">WC -L, 26 DEC 2026</span></div>
+        <div class="composition" role="img" aria-label="Code composition by lines: CSS 13,617 lines, JavaScript 6,211 lines, HTML 2,630 lines">
+          <div class="composition-row"><span>CSS</span><div class="composition-track"><i class="composition-bar is-css" style="--w:100%"></i></div><b>13,617</b></div>
+          <div class="composition-row"><span>JAVASCRIPT</span><div class="composition-track"><i class="composition-bar is-js" style="--w:46%"></i></div><b>6,211</b></div>
+          <div class="composition-row"><span>HTML</span><div class="composition-track"><i class="composition-bar is-html" style="--w:19%"></i></div><b>2,630</b></div>
+        </div>
+        <p class="analytics-footnote composition-note">CSS leads because every lab and case study carries its own stylesheet — dark, light, reduced-motion, forced-colours and print included. Honest limit: these are repository totals on the measured date, not a live feed; the validator count above is the floor, and it grows with every increment.</p>
+      </div>
+    </section>
+
     <section class="analytics-section wrap" aria-labelledby="visitorTitle">
       <div class="analytics-section-heading">
-        <div><p class="eyebrow">05 / VISITOR PRIVACY</p><h2 id="visitorTitle">What I refuse to fake.</h2></div>
+        <div><p class="eyebrow">06 / VISITOR PRIVACY</p><h2 id="visitorTitle">What I refuse to fake.</h2></div>
         <span class="analytics-source">NO TRACKING SCRIPT INSTALLED</span>
       </div>
       <div class="visitor-note">

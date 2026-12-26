@@ -75,3 +75,17 @@
 @media(max-width:850px){.analytics-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-section-heading{align-items:flex-start;flex-direction:column;gap:10px}.analytics-source{margin-top:2px}}
 @media(max-width:560px){.analytics-toolbar{align-items:flex-start;flex-direction:column}.analytics-refresh{width:100%;justify-content:center}.analytics-metric-grid{gap:8px}.analytics-metric{min-height:122px;padding:14px}.analytics-panel-heading{align-items:flex-start;flex-direction:column}.activity-chart{gap:4px;padding-inline:10px}.activity-day time{font-size:6px}.activity-legend{padding-inline:12px}.lighthouse-panel{padding:12px}.lighthouse-score-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.lighthouse-score-grid article{padding:11px}.lighthouse-chart{min-height:140px}.lighthouse-latest{align-items:flex-start;flex-direction:column;padding-top:5px}.visitor-note{gap:11px;padding:15px}.visitor-note-mark{width:32px;height:32px}.visitor-state{display:none}}
 @media(prefers-reduced-motion:reduce){.analytics-refresh,.activity-bar,.lighthouse-trend{transition:none}}
+
+.site-stats-panel{margin-top:12px}
+.composition{display:grid;gap:14px;padding:20px}
+.composition-row{display:grid;grid-template-columns:92px minmax(0,1fr) 56px;align-items:center;gap:14px}
+.composition-row>span{color:var(--subtle);font:8px var(--mono);letter-spacing:1px}
+.composition-row>b{color:var(--text);font:600 13px var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.composition-track{height:14px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg-elevated) 70%,transparent);overflow:hidden}
+.composition-bar{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--accent-deep,var(--accent)),var(--accent))}
+.composition-bar.is-js{background:linear-gradient(90deg,var(--cool),color-mix(in srgb,var(--cool) 55%,var(--accent)))}
+.composition-bar.is-html{background:linear-gradient(90deg,#c98262,#e0a458)}
+.composition-note{padding:0 20px 18px;margin-top:0}
+@media(max-width:560px){.composition{padding:14px}.composition-row{grid-template-columns:72px minmax(0,1fr) 48px;gap:9px}.composition-note{padding-inline:14px}}
+@media(forced-colors:active){.composition-bar{forced-color-adjust:none;background:CanvasText}.composition-track{border-color:CanvasText}}
+@media print{.composition-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
