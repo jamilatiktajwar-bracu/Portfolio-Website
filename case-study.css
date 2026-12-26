@@ -56,3 +56,32 @@ html[data-theme="light"] .page-intro::before{opacity:.55}
 @media(prefers-reduced-motion:reduce){.page-intro h1 .gradient-text,.section-head h2 .gradient-text,.page-next h2 .gradient-text{animation:none}.project-detail-card,.architecture-card,.mac-feature,.page-index a,.chips i,.chips span{transition:none}.project-detail-card:hover,.architecture-card:hover,.mac-feature:hover{transform:none}}
 @media(forced-colors:active){.page-intro::before,.case-facts::before,.project-detail-card::before,.architecture-card::before,.mac-feature::before,.native-detail-aside::before,.page-next::before{display:none}.page-intro h1 .gradient-text,.section-head h2 .gradient-text,.page-next h2 .gradient-text{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}.page-intro .eyebrow::before,.status-column h3::before{background:CanvasText;box-shadow:none}.milestone-rules b{color:CanvasText}}
 @media print{.page-intro::before{display:none}.case-facts,.project-detail-card,.architecture-card,.mac-feature,.status-column,.native-detail-aside,.nexa-flow-node,.page-next{box-shadow:none;background:none}.case-facts{position:static}}
+
+/* Engineering depth: architecture diagram, trade-offs table, evidence strip */
+.depth-diagram{margin:0 0 26px;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,color-mix(in srgb,var(--surface-raised) 82%,transparent),color-mix(in srgb,var(--surface) 58%,transparent));box-shadow:0 24px 60px -36px rgba(0,0,0,.55)}
+.depth-diagram svg{display:block;width:100%;height:auto}
+.depth-diagram figcaption{margin-top:16px;color:var(--muted);font-size:14px;line-height:1.6}
+.depth-box{fill:color-mix(in srgb,var(--surface-raised) 88%,transparent);stroke:var(--line)}
+.depth-accent{stroke:color-mix(in srgb,var(--case-accent) 65%,var(--line))}
+.depth-core{fill:color-mix(in srgb,var(--case-accent) 10%,var(--surface-raised));stroke:color-mix(in srgb,var(--case-accent) 55%,var(--line))}
+.depth-next{fill:transparent;stroke:color-mix(in srgb,var(--aurora-amber) 65%,var(--line));stroke-dasharray:6 5}
+.depth-t{fill:var(--text);font-weight:500}
+.depth-s{fill:var(--muted)}
+.depth-arrow{fill:none;stroke:var(--case-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.depth-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,color-mix(in srgb,var(--surface-raised) 82%,transparent),color-mix(in srgb,var(--surface) 58%,transparent));box-shadow:0 24px 60px -36px rgba(0,0,0,.55)}
+.depth-table-wrap:focus-visible{outline:2px solid var(--case-accent);outline-offset:3px}
+.depth-table{width:100%;min-width:760px;border-collapse:collapse;font-size:14.5px;line-height:1.55}
+.depth-table caption{padding:20px 22px 6px;text-align:left;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:21px;color:var(--case-accent)}
+.depth-table th,.depth-table td{padding:14px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.depth-table thead th{border-top:0;color:var(--muted);font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.depth-table tbody th{color:var(--text);white-space:nowrap}
+.depth-table td{color:var(--muted)}
+.depth-table td:first-of-type{color:var(--text)}
+.depth-evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.depth-evidence div{padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,color-mix(in srgb,var(--surface-raised) 82%,transparent),color-mix(in srgb,var(--surface) 58%,transparent))}
+.depth-evidence b{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:30px;color:var(--case-accent)}
+.depth-evidence span{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.55}
+@media(max-width:900px){.depth-evidence{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.depth-diagram{padding:14px;border-radius:18px}.depth-table-wrap{border-radius:18px}.depth-evidence{grid-template-columns:1fr}}
+@media(forced-colors:active){.depth-box,.depth-core,.depth-next{fill:Canvas;stroke:CanvasText}.depth-t,.depth-s{fill:CanvasText}.depth-arrow{stroke:CanvasText}.depth-table caption,.depth-evidence b{color:CanvasText}}
+@media print{.depth-diagram,.depth-table-wrap,.depth-evidence div{box-shadow:none;background:none}.depth-table{min-width:0}}

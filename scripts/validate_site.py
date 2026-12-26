@@ -296,7 +296,12 @@ for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html"):
     check(f'href="{project_page}"' in home_html, f"index.html: missing featured project link to {project_page}")
 case_css = (ROOT / "case-study.css").read_text(encoding="utf-8")
 for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html"):
-    check('href="case-study.css?v=20261226-1"' in (ROOT / project_page).read_text(encoding="utf-8"), f"{project_page}: missing case-study 5.0 stylesheet")
+    project_html = (ROOT / project_page).read_text(encoding="utf-8")
+    check('href="case-study.css?v=20261226-2"' in project_html, f"{project_page}: missing case-study 5.0 stylesheet")
+    check('id="depth"' in project_html and 'href="#depth"' in project_html, f"{project_page}: missing engineering depth section")
+    check('class="depth-diagram reveal"' in project_html and 'role="img"' in project_html, f"{project_page}: depth architecture diagram missing or unlabelled")
+    check('class="depth-table"' in project_html and "Decisions I would defend in a design review" in project_html, f"{project_page}: depth trade-offs table missing")
+    check('class="depth-evidence reveal"' in project_html, f"{project_page}: depth evidence strip missing")
 check(case_css.count("{") == case_css.count("}"), "case-study.css: unbalanced curly braces")
 check('"./case-study.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: case-study stylesheet must be cached offline")
 check('href="focus.html"' in home_html, "index.html: Focus page must be discoverable from the homepage")
