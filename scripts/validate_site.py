@@ -584,6 +584,22 @@ except Exception as exc:
     errors.append(f"Hash table lab: could not validate interactive assets: {exc}")
 
 try:
+    cache_page = (ROOT / "architecture.html").read_text(encoding="utf-8")
+    cache_script = (ROOT / "cache-sim.js").read_text(encoding="utf-8")
+    cache_css = (ROOT / "architecture.css").read_text(encoding="utf-8")
+    check('id="cacheSim"' in cache_page and 'id="cacheForm"' in cache_page and 'id="cacheAmat"' in cache_page, "architecture.html: cache simulator controls/AMAT readout missing")
+    check('data-cache-preset="working-set"' in cache_page and 'data-cache-preset="random"' in cache_page, "architecture.html: cache pattern presets missing")
+    check("LRU" in cache_page and "Honest limit" in cache_page, "architecture.html: cache eviction policy or honest limit missing")
+    check('cache-sim.js?v=20261226-1' in cache_page and 'architecture.css?v=20261226-1' in cache_page, "architecture.html: cache lab asset versions missing")
+    check(all(token in cache_script for token in ("function createCache", "function access", "function amat", "function presetSequence", "LEVELS")), "cache-sim.js: hierarchy/AMAT/preset engine missing")
+    check("prefers-reduced-motion" in cache_script and "aria-live" in cache_page, "cache-sim.js: reduced-motion or live status handling missing")
+    check("eval(" not in cache_script and "innerHTML" not in cache_script, "cache-sim.js: unsafe dynamic HTML or code execution is not allowed")
+    check('".' + '/cache-sim.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache simulator missing from offline app shell")
+    check(cache_css.count("{") == cache_css.count("}"), "architecture.css: unbalanced curly braces")
+except Exception as exc:
+    errors.append(f"Cache lab: could not validate interactive assets: {exc}")
+
+try:
     worker = (ROOT / "sw.js").read_text(encoding="utf-8")
     pwa_script = (ROOT / "pwa.js").read_text(encoding="utf-8")
     pwa_css = (ROOT / "pwa.css").read_text(encoding="utf-8")
