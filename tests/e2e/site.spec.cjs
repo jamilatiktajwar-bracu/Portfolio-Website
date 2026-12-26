@@ -504,3 +504,16 @@ test('service worker installs the full app shell and supports cached offline pag
   await expect(page.locator('main')).toContainText(/offline/i);
   await context.setOffline(false);
 });
+
+test('contact composer builds a prefilled mailto from intent, name and message', async ({ page }) => {
+  await page.goto('/contact.html');
+  await page.locator('label.composer-intent:has(input[value="research"])').click();
+  await page.fill('#composerName', 'Test Sender');
+  await page.fill('#composerMessage', 'A research question with teeth.');
+  await expect(page.locator('#composerSubject')).toHaveText('Research collaboration \u2014 Test Sender');
+  const href = await page.locator('#composerSend').getAttribute('href');
+  expect(href).toContain('mailto:jamiltajwar2007@gmail.com');
+  expect(decodeURIComponent(href)).toContain('subject=Research collaboration \u2014 Test Sender');
+  expect(decodeURIComponent(href)).toContain('A research question with teeth.');
+  await expect(page.locator('#composerSend')).toHaveAttribute('aria-disabled', 'false');
+});

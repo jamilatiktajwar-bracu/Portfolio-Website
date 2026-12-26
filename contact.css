@@ -1,0 +1,50 @@
+/* Contact composer — intent picker + prefilled mailto, 5.0 glass language. */
+.composer-section{padding-top:0}
+.composer-panel{position:relative;padding:clamp(25px,3.8vw,42px);border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(circle at 8% 0%,color-mix(in srgb,var(--cool) 9%,transparent),transparent 55%),var(--surface);box-shadow:var(--shadow)}
+.composer-panel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 45%,transparent),transparent 40%,color-mix(in srgb,var(--cool) 35%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.composer-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:22px}
+.composer-head h2{margin:0;font:500 clamp(26px,3.4vw,38px)/1.12 var(--display);letter-spacing:-.04em}
+.composer-head p{margin:0;color:var(--muted);font-size:13px}
+.composer-intents{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px;padding:0;border:0}
+.composer-intents legend{margin-bottom:10px;color:var(--subtle);font:9px var(--mono);letter-spacing:1.2px}
+.composer-intent{position:relative}
+.composer-intent input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.composer-intent span{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:500 12px var(--display);letter-spacing:.02em;transition:border-color .2s,color .2s,background .2s}
+.composer-intent input:checked+span{border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--text)}
+.composer-intent input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.composer-intent:hover span{border-color:var(--line-strong);color:var(--text)}
+.composer-fields{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:18px}
+.composer-field{display:flex;flex-direction:column;gap:8px}
+.composer-field label{color:var(--subtle);font:9px var(--mono);letter-spacing:1.2px}
+.composer-field input,.composer-field textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--text);font:14px/1.6 var(--body);transition:border-color .2s}
+.composer-field textarea{min-height:132px;resize:vertical}
+.composer-field input:focus,.composer-field textarea:focus{border-color:color-mix(in srgb,var(--accent) 55%,transparent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.composer-hint{margin:0;color:var(--muted);font-size:12.5px}
+.composer-preview{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:20px;padding:13px 16px;border:1px dashed var(--line-strong);border-radius:10px;color:var(--muted);font-size:12.5px}
+.composer-preview b{color:var(--subtle);font:9px var(--mono);letter-spacing:1.2px}
+.composer-preview output{color:var(--text);font:500 13px var(--display);overflow-wrap:anywhere}
+.composer-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.composer-send{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:13px 26px;border-radius:999px;background:var(--accent);color:#09150f;font:600 13px var(--display);letter-spacing:.02em;transition:transform .2s,opacity .2s}
+.composer-send:hover{transform:translateY(-1px)}
+.composer-send.is-waiting{opacity:.55}
+.composer-copy{display:inline-flex;align-items:center;min-height:48px;padding:13px 22px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--text);cursor:pointer;font:500 12px var(--display);transition:border-color .2s}
+.composer-copy:hover{border-color:var(--accent)}
+.composer-count{color:var(--subtle);font:10px var(--mono);letter-spacing:.6px}
+.composer-status{min-height:1.4em;margin:12px 0 0;color:var(--accent);font-size:12.5px}
+@media (max-width:720px){
+  .composer-fields{grid-template-columns:1fr}
+  .composer-send,.composer-copy{flex:1 1 auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .composer-send,.composer-intent span{transition:none}
+  .composer-send:hover{transform:none}
+}
+@media (forced-colors:active){
+  .composer-panel::before{display:none}
+  .composer-intent input:checked+span{border-color:Highlight;color:Highlight}
+  .composer-send{border:1px solid ButtonText}
+}
+@media print{
+  .composer-actions,.composer-count{display:none}
+  .composer-panel{box-shadow:none}
+}

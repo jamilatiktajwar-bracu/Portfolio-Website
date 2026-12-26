@@ -761,6 +761,26 @@ check("@media print" in (ROOT / "resume.css").read_text(encoding="utf-8"), "resu
 check('"./project-explorer.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./project-explorer.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: project explorer assets must be cached offline")
 
 
+# Contact composer: intent picker + prefilled mailto, no server round-trip.
+contact_composer_html = (ROOT / "contact.html").read_text(encoding="utf-8")
+contact_js = (ROOT / "contact.js").read_text(encoding="utf-8")
+contact_css = (ROOT / "contact.css").read_text(encoding="utf-8")
+check('id="composerForm"' in contact_composer_html and 'name="composerIntent"' in contact_composer_html,
+      "contact.html: composer form with intent radios is required")
+check(all(token in contact_composer_html for token in ('value="freelance"', 'value="research"', 'value="question"', 'id="composerSend"', 'id="composerCopy"')),
+      "contact.html: composer needs freelance/research/question intents plus send and copy actions")
+check('href="contact.css?v=20261226-1"' in contact_composer_html and 'src="contact.js?v=20261226-1"' in contact_composer_html,
+      "contact.html: composer assets must be versioned")
+check(all(token in contact_js for token in ("buildMessage", "encodeURIComponent", "Freelance build enquiry", "Research collaboration")),
+      "contact.js: missing mailto builder or intent subjects")
+check("innerHTML" not in contact_js and "eval(" not in contact_js and "fetch(" not in contact_js,
+      "contact.js: composer must stay local-only with no unsafe HTML or network calls")
+check('"./contact.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./contact.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: composer assets must be cached offline")
+check(contact_css.count("{") == contact_css.count("}"), "contact.css: unbalanced curly braces")
+check("forced-colors" in contact_css and "@media print" in contact_css, "contact.css: forced-colours and print rules are required")
+
+
 # WCAG Contrast Studio: standards math, safe suggestions and local-only interaction.
 contrast_html = (ROOT / "contrast.html").read_text(encoding="utf-8")
 contrast_script = (ROOT / "contrast.js").read_text(encoding="utf-8")
