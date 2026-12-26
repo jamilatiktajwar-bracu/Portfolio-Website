@@ -152,8 +152,30 @@
     if (editor.value.trim()) assemble();
   }
 
-  const projectTabs = $('.project-tab');
-  const projectPanels = $('.project-panel');
+  // Pointer-tracking spotlight: cards glow where the cursor travels.
+  // Mouse and pen only (never touch), and never under reduced motion.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reducedMotion.matches) {
+    const spotlightSelector = '.home-lab-card, .evidence-card, .notebook-item, .discipline-node, .evidence-item';
+    let spotlightFrame = 0;
+    let spotlightEvent = null;
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      spotlightEvent = event;
+      if (spotlightFrame) return;
+      spotlightFrame = window.requestAnimationFrame(() => {
+        spotlightFrame = 0;
+        const card = spotlightEvent.target.closest?.(spotlightSelector);
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--spot-x', ((spotlightEvent.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+        card.style.setProperty('--spot-y', ((spotlightEvent.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
+      });
+    }, { passive: true });
+  }
+
+  const projectTabs = $$('.project-tab');
+  const projectPanels = $$('.project-panel');
   const writeExplorerSelection = (key, value) => {
     const url = new URL(window.location.href);
     if (url.searchParams.get(key) === value) return;
