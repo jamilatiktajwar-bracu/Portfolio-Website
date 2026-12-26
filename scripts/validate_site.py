@@ -444,6 +444,10 @@ check("file.size > 65536" in journey_script, "journey.js: imported progress must
 check("innerHTML" not in journey_script and "eval(" not in journey_script and "new Function(" not in journey_script, "journey.js: avoid HTML-string injection or dynamic code execution")
 check(journey_css.count("{") == journey_css.count("}"), "journey.css: unbalanced curly braces")
 check("prefers-reduced-motion" in journey_css and "forced-colors" in journey_css, "journey.css: missing reduced-motion or forced-colors support")
+check("ledger-hero" in journey_html and "THE PROOF LEDGER" in journey_html, "journey.html: missing proof-ledger masthead")
+check(journey_html.count("data-ledger=") == 4 and "04 / METRO DASH 3D" in journey_html, "journey.html: ledger must carry all four builds incl. Metro Dash 3D")
+check("ledger-outline" in journey_css and "ledger-stats" in journey_css, "journey.css: missing ledger hero styles")
+check("journey.css?v=20261226-1" in journey_html, "journey.html: journey stylesheet cache version not bumped")
 
 dashboard_html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
 dashboard_script = (ROOT / "dashboard.js").read_text(encoding="utf-8")

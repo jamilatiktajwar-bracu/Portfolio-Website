@@ -179,3 +179,112 @@
 .tracker-import:hover{border-color:var(--accent);color:var(--text)}
 .tracker-import input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
 .tracker-import:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ——— The Proof Ledger: editorial broadsheet redesign (2026-12-26) ———
+   Square corners, hairline rules, big numerals, per-build ink colours.
+   Deliberately no glass, no aurora: a printed ledger of evidence. */
+.ledger-nexa{--ledger-ink:#87dfb4}
+.ledger-story{--ledger-ink:#b9a7ff}
+.ledger-mac{--ledger-ink:#8fd3e8}
+.ledger-metro{--ledger-ink:#f0bd85}
+html[data-theme="light"] .ledger-nexa{--ledger-ink:#1f7a4d}
+html[data-theme="light"] .ledger-story{--ledger-ink:#6a4fd0}
+html[data-theme="light"] .ledger-mac{--ledger-ink:#1c6f85}
+html[data-theme="light"] .ledger-metro{--ledger-ink:#9a5b12}
+
+.ledger-hero{padding-top:clamp(44px,6vw,72px)}
+.ledger-hero::after{height:5px;margin-top:clamp(30px,4vw,46px);background:none;border-top:2px solid var(--text);border-bottom:1px solid var(--text)}
+.ledger-dateline{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-top:2px solid var(--text);border-bottom:1px solid var(--line-strong);color:var(--muted);font:8px var(--mono);letter-spacing:2.2px}
+.ledger-dateline span:nth-child(2){color:var(--text);letter-spacing:3.4px}
+.ledger-hero .eyebrow{margin-top:clamp(30px,4.5vw,52px)}
+.ledger-hero h1{max-width:none;margin:14px 0 0;font-size:clamp(50px,9.2vw,124px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase}
+.ledger-outline{color:transparent;-webkit-text-stroke:2px var(--text)}
+.ledger-proof{color:var(--accent);font-style:normal}
+.ledger-lede{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);margin-top:clamp(24px,3.5vw,40px);align-items:start}
+.ledger-lede p{max-width:620px;margin:0;color:var(--muted);font-size:15px;line-height:1.85}
+.ledger-lede-note{padding-top:12px;border-top:1px solid var(--line-strong);color:var(--subtle);font:10px/1.9 var(--mono);letter-spacing:.4px}
+.ledger-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(30px,4.5vw,52px) 0 0;border-top:3px solid var(--text)}
+.ledger-stats>div{padding:16px 18px 4px 0;border-left:1px solid var(--line-strong)}
+.ledger-stats>div:first-child{border-left:0}
+.ledger-stats>div:not(:first-child){padding-left:18px}
+.ledger-stats dt{color:var(--subtle);font:8px var(--mono);letter-spacing:1.6px}
+.ledger-stats dd{margin:8px 0 0;font:600 clamp(38px,5.4vw,66px)/1 var(--display);letter-spacing:-.04em}
+.ledger-stats>div:nth-child(2) dd{color:var(--accent)}
+.ledger-stats>div:nth-child(4) dd{color:transparent;-webkit-text-stroke:1.5px var(--muted)}
+
+.journey-track-key{border:0;border-block:1px solid var(--line-strong);border-radius:0;background:none;padding-inline:2px}
+.journey-project-list{gap:0}
+.journey-project{position:relative;overflow:hidden;padding:clamp(26px,3.6vw,42px) clamp(4px,2vw,24px) clamp(30px,4vw,44px);border:0;border-top:2px solid var(--ledger-ink,var(--accent));border-radius:0;background:none;box-shadow:none}
+.journey-project:last-child{border-bottom:1px solid var(--line-strong)}
+.journey-project:hover{transform:none;box-shadow:none}
+.journey-project::before{position:absolute;top:-.18em;right:-.04em;content:attr(data-ledger);color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ledger-ink,var(--accent)) 42%,transparent);font:600 clamp(110px,17vw,220px)/1 var(--display);letter-spacing:-.05em;pointer-events:none}
+.journey-project>*{position:relative;z-index:1}
+.journey-project-top{align-items:center}
+.journey-project-top>span{color:var(--ledger-ink,var(--accent));font-size:9px;letter-spacing:2px}
+.journey-project-top em{padding:6px 10px;border:1.5px solid var(--ledger-ink,var(--accent));color:var(--ledger-ink,var(--accent));font-size:8px;letter-spacing:1.6px;transform:rotate(-2deg)}
+.journey-project h3{max-width:12ch;margin:20px 0 10px;font-size:clamp(30px,4.6vw,52px);font-weight:600;line-height:1.02;letter-spacing:-.04em}
+.journey-project>p{max-width:640px;font-size:13px;line-height:1.9}
+.journey-track{border:1px dashed var(--line-strong);border-radius:0;background:repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--text) 4%,transparent) 27px 28px)}
+.journey-track::before{background:linear-gradient(90deg,var(--ledger-ink,var(--accent)),var(--line) 76%)}
+.journey-track li.is-done .journey-track-step{border-color:var(--ledger-ink,var(--accent));background:var(--ledger-ink,var(--accent));box-shadow:none}
+.journey-track li.is-next .journey-track-step{border-color:var(--ledger-ink,var(--accent))}
+.journey-track li.is-next .journey-track-step::after{border-color:color-mix(in srgb,var(--ledger-ink,var(--accent)) 54%,transparent)}
+.journey-track li.is-done .journey-track-copy small,.journey-track li.is-next .journey-track-copy small{color:var(--ledger-ink,var(--accent))}
+.journey-evidence a{color:var(--ledger-ink,var(--accent))}
+
+.journey-roadmap-section{background:none}
+.roadmap-grid{counter-reset:ledger-road;gap:0;border-top:3px solid var(--text)}
+.roadmap-card{counter-increment:ledger-road;padding:26px 26px 30px 0;border:0;border-radius:0;background:none;box-shadow:none}
+.roadmap-card+.roadmap-card{padding-left:26px;border-left:1px solid var(--line-strong)}
+.roadmap-card:hover{transform:none;box-shadow:none}
+.roadmap-card::before{content:"0" counter(ledger-road);color:transparent;-webkit-text-stroke:1.5px var(--accent);font:600 54px/1 var(--display);letter-spacing:-.04em}
+.roadmap-card>span{margin-top:18px;color:var(--accent);letter-spacing:2px}
+.roadmap-card h3{margin-top:10px;font-size:24px;font-weight:600;letter-spacing:-.03em}
+.roadmap-card>em{letter-spacing:1.6px}
+
+.tracker-frame{border:1px solid var(--line-strong);border-top:3px solid var(--text);border-radius:0;background:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--text) 3.5%,transparent) 31px 32px)}
+.tracker-stat,.milestone-card{border-radius:0;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.milestone-card{border-top:3px solid var(--cool)}
+.milestone-card[data-project="nexa"]{border-top-color:#87dfb4}
+.milestone-card[data-project="storyspace"]{border-top-color:#b9a7ff}
+.milestone-card[data-project="mac"]{border-top-color:#8fd3e8}
+html[data-theme="light"] .milestone-card[data-project="nexa"]{border-top-color:#1f7a4d}
+html[data-theme="light"] .milestone-card[data-project="storyspace"]{border-top-color:#6a4fd0}
+html[data-theme="light"] .milestone-card[data-project="mac"]{border-top-color:#1c6f85}
+.tracker-project-filters button,.tracker-reset,.tracker-import,.tracker-toolbar-actions select,.milestone-control select{border-radius:0}
+
+.milestone-rules{counter-reset:ledger-rule;border-top:3px solid var(--text)}
+.milestone-rules p{counter-increment:ledger-rule;grid-template-columns:64px minmax(180px,.5fr) 1fr;align-items:baseline;padding:22px 0}
+.milestone-rules p::before{content:"0" counter(ledger-rule);color:transparent;-webkit-text-stroke:1.2px var(--accent);font:600 30px/1 var(--display)}
+.milestone-rules b{font-size:clamp(19px,2.6vw,27px);font-weight:600;letter-spacing:-.03em}
+.milestone-rules span{font-size:12px}
+
+@media(max-width:860px){
+  .ledger-lede{grid-template-columns:1fr}
+  .roadmap-grid{grid-template-columns:1fr}
+  .roadmap-card+.roadmap-card{padding-left:0;border-left:0;border-top:1px solid var(--line-strong)}
+  .milestone-rules p{grid-template-columns:48px 1fr}
+  .milestone-rules span{grid-column:2}
+}
+@media(max-width:620px){
+  .ledger-dateline span:nth-child(2){display:none}
+  .ledger-hero h1{font-size:clamp(42px,13vw,64px)}
+  .ledger-outline{-webkit-text-stroke-width:1.4px}
+  .ledger-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ledger-stats>div{padding-bottom:14px}
+  .ledger-stats>div:nth-child(3){border-left:0;padding-left:0}
+  .journey-project::before{font-size:120px;opacity:.7}
+  .journey-project-top{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-project-top em{transform:none}
+}
+@media(forced-colors:active){
+  .ledger-outline,.ledger-stats>div:nth-child(4) dd,.journey-project::before,.roadmap-card::before,.milestone-rules p::before{color:CanvasText;-webkit-text-stroke:0}
+  .journey-project{border-top:2px solid CanvasText}
+  .journey-project-top em{border-color:CanvasText;color:CanvasText}
+}
+@media print{
+  .journey-project::before{display:none}
+  .ledger-outline{color:#000;-webkit-text-stroke:0}
+}
