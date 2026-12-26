@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v73" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the observatory labs index")
+check("jt-portfolio-shell-v74" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the switchboard command palette")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -893,7 +893,7 @@ try:
     workbench_tests = (ROOT / "scripts/test_workbench.cjs").read_text(encoding="utf-8")
     check("parseBackup" in workbench_tests and "legacy backups without focus metadata" in workbench_tests and "Duplicate task ID" in workbench_tests, "Workbench tests: missing legacy and invalid-data assertions")
     command_palette = (ROOT / "script.js").read_text(encoding="utf-8")
-    check("name:'Engineering Workbench'" in command_palette and "workbench.html" in command_palette, "script.js: Workbench is missing from command-palette search")
+    check("'workbench.html','Workbench'" in command_palette, "script.js: Workbench is missing from command-palette search")
     check("shortcutOverlay" in command_palette and "event.key==='?'" in command_palette, "script.js: keyboard shortcuts overlay (?) is missing")
     check("shortcutDestinations" in command_palette and "'projects.html','Projects'" in command_palette, "script.js: vim-style g navigation destinations are missing")
     check("isTypingTarget" in command_palette, "script.js: shortcuts must pause while typing in a field")
@@ -975,6 +975,22 @@ check('href="labs.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
 shared_script = (ROOT / "script.js").read_text(encoding="utf-8")
 check("labs.html" in shared_script and "'l','labs.html'" in shared_script,
       "script.js: labs observatory missing from command palette or g-l shortcut")
+
+# Command palette 2.0 — the Switchboard (script-built on every page).
+palette_script = (ROOT / "script.js").read_text(encoding="utf-8")
+check("paletteFuzzy" in palette_script and "paletteRank" in palette_script and "paletteSanitizeRecents" in palette_script,
+      "script.js: switchboard fuzzy core missing")
+check("jt-palette-recents-v1" in palette_script and "SWITCHBOARD" in palette_script and "switchboard-preview" in palette_script,
+      "script.js: switchboard recents, masthead or preview pane missing")
+check(all(href in palette_script for href in ("labs.html", "metro-dash.html", "resume.html", "action:theme", "action:email")),
+      "script.js: switchboard catalogue is incomplete")
+palette_css = (ROOT / "style.css").read_text(encoding="utf-8")
+check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_css and "forced-colors" in palette_css,
+      "style.css: switchboard styles, lamps or forced-colours rules missing")
+for page in ALL_PAGES:
+    page_html = (ROOT / page).read_text(encoding="utf-8")
+    check('style.css?v=20261226-4' in page_html and 'script.js?v=20261226-4' in page_html,
+          f"{page}: switchboard asset cache versions not bumped")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")

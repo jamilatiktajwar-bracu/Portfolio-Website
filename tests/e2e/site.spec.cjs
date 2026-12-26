@@ -175,6 +175,21 @@ test('command palette switches theme and persists the visitor choice', async ({ 
   await expect(page.locator('html')).toHaveAttribute('data-theme', after);
 });
 
+test('Switchboard palette fuzzy-searches and works on pages without palette markup', async ({ page }) => {
+  await page.goto('/architecture.html');
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('#commandOverlay')).toBeVisible();
+  await expect(page.locator('.switchboard-mast h2')).toContainText('Where to');
+  await page.locator('#commandInput').fill('nxm');
+  await expect(page.locator('.command-item.selected b')).toContainText('Nexa Machine');
+  await expect(page.locator('.switchboard-preview h3')).toHaveText('Nexa Machine');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/nexa-machine\.html$/);
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('.command-group').first()).toContainText('Recent');
+  await page.keyboard.press('Escape');
+});
+
 test('Project Explorer search, category filter, saved list and export work', async ({ page }) => {
   await page.addInitScript(() => localStorage.removeItem('jt-portfolio-saved-projects-v1'));
   await page.goto('/projects.html');

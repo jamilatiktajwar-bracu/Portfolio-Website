@@ -2012,3 +2012,77 @@ html.js-enabled .header .nav .nav-menu{
 @media(forced-colors:active){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+
+/* Command palette 2.0 — the Switchboard: an ink signal deck with coloured
+   line lamps, fuzzy-ranked destinations and a live preview pane. Deliberately
+   unlike the observatory dome and the pegboard wall. */
+.command-overlay{background:rgba(3,8,10,.72)}
+.command-dialog.switchboard{width:min(880px,100%);border:1px solid rgba(166,227,192,.28);border-radius:22px;background:linear-gradient(160deg,#0d1a20,#081216 55%,#0a1512);color:#eff4f0;box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+html[data-theme="light"] .command-dialog.switchboard{background:linear-gradient(160deg,#10202a,#0a171d 55%,#0d1d17)}
+.switchboard-mast{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:22px 26px 6px}
+.switchboard-kicker{margin:0;color:#8fb8a4;font:8px var(--mono);letter-spacing:2.2px}
+.switchboard-mast h2{margin:4px 0 0;font:600 clamp(30px,4.6vw,44px)/1.05 var(--display);letter-spacing:-.02em}
+.switchboard-mast h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;background:linear-gradient(92deg,#7ee2b8,#6fd3e7 55%,#b79cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.switchboard-lamps{display:flex;gap:7px;padding-top:10px}
+.switchboard-lamps i{width:11px;height:11px;border-radius:50%;background:#ffb454;box-shadow:0 0 12px #ffb45488}
+.switchboard-lamps i:nth-child(2){background:#7ee2b8;box-shadow:0 0 12px #7ee2b888}
+.switchboard-lamps i:nth-child(3){background:#b79cff;box-shadow:0 0 12px #b79cff88}
+.switchboard-lamps i:nth-child(4){background:#6fd3e7;box-shadow:0 0 12px #6fd3e788}
+.switchboard-lamps i:nth-child(5){background:#ff8a7a;box-shadow:0 0 12px #ff8a7a88}
+@media(prefers-reduced-motion:no-preference){
+ .switchboard-lamps i{animation:lamp-pulse 2.6s ease-in-out infinite}
+ .switchboard-lamps i:nth-child(2){animation-delay:.4s}.switchboard-lamps i:nth-child(3){animation-delay:.8s}
+ .switchboard-lamps i:nth-child(4){animation-delay:1.2s}.switchboard-lamps i:nth-child(5){animation-delay:1.6s}
+ @keyframes lamp-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+ .command-dialog.switchboard{animation:switchboard-in .32s cubic-bezier(.22,1,.36,1) both}
+ @keyframes switchboard-in{from{opacity:0;transform:translateY(16px) scale(.985)}}
+}
+.switchboard .command-search{margin:14px 26px 0;min-height:58px;border:1px solid rgba(166,227,192,.3);border-radius:14px;background:rgba(255,255,255,.045);padding:0 16px;color:#7ee2b8}
+.switchboard .command-search input{color:#eff4f0;font-size:15px}
+.switchboard .command-search input::placeholder{color:#7d968a}
+.switchboard .command-search kbd{border-color:rgba(255,255,255,.18);color:#9db8ab}
+.switchboard-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(210px,1fr);gap:0;margin-top:10px}
+.switchboard .command-results{max-height:min(430px,52dvh);padding:6px 14px 14px 18px;scrollbar-width:thin}
+.command-group{display:flex;align-items:center;gap:8px;margin:14px 4px 6px;color:var(--hue);font:8px var(--mono);letter-spacing:2.4px;text-transform:uppercase}
+.command-group i{width:7px;height:7px;border-radius:50%;background:var(--hue);box-shadow:0 0 8px var(--hue)}
+.command-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--hue) 45%,transparent),transparent)}
+.switchboard .command-item{border-radius:12px;color:#eff4f0;padding:9px 12px;min-height:54px}
+.switchboard .command-item:hover,.switchboard .command-item.selected{border-color:color-mix(in srgb,var(--hue) 55%,transparent);background:color-mix(in srgb,var(--hue) 12%,transparent)}
+.switchboard .command-item.selected{box-shadow:inset 3px 0 0 var(--hue)}
+.switchboard .command-item-icon{border-color:color-mix(in srgb,var(--hue) 45%,transparent);color:var(--hue);background:color-mix(in srgb,var(--hue) 10%,transparent);border-radius:9px;font-size:14px}
+.switchboard .command-item b{font-size:13px}
+.switchboard .command-item b mark{background:transparent;color:var(--hue);text-decoration:underline;text-underline-offset:3px}
+.switchboard .command-item small{color:#93aca0;font-size:10px}
+.switchboard .command-item[aria-current="page"] b::after{color:#ffb454}
+.command-item-path{margin-left:auto;color:#6d867a;font:8px var(--mono);letter-spacing:.4px}
+.switchboard-preview{border-left:1px dashed rgba(166,227,192,.25);padding:22px 24px;background:radial-gradient(circle at 50% 18%,rgba(126,226,184,.09),transparent 65%)}
+.preview-group{margin:0;color:var(--hue);font:8px var(--mono);letter-spacing:2.4px}
+.preview-icon{margin:16px 0 6px;color:var(--hue);font-size:52px;line-height:1;text-shadow:0 0 26px color-mix(in srgb,var(--hue) 55%,transparent)}
+.switchboard-preview h3{margin:0;font:600 22px/1.15 var(--display)}
+.switchboard-preview>p:not(.preview-group):not(.preview-icon):not(.preview-path){color:#a9beb3;font-size:12px;line-height:1.65}
+.preview-bars{display:flex;align-items:flex-end;gap:4px;height:26px;margin:18px 0 10px}
+.preview-bars i{width:7px;border-radius:2px;background:linear-gradient(180deg,#7ee2b8,#2c6b4f)}
+.preview-bars i:nth-child(1){height:35%}.preview-bars i:nth-child(2){height:55%}.preview-bars i:nth-child(3){height:45%}.preview-bars i:nth-child(4){height:78%}.preview-bars i:nth-child(5){height:100%}
+.preview-path{margin:0;color:#6d867a;font:9px var(--mono)}
+.switchboard .command-footer{border-top:1px dashed rgba(166,227,192,.22);color:#8fa89b;padding:12px 26px;gap:18px;justify-content:flex-start;flex-wrap:wrap}
+.switchboard .command-footer kbd{padding:3px 6px;border:1px solid rgba(255,255,255,.16);border-radius:4px;font:8px var(--mono)}
+.switchboard-count{margin-left:auto;color:#7ee2b8}
+.switchboard .command-empty{color:#a9beb3;font-size:11px;padding:34px 15px}
+@media(max-width:700px){
+ .switchboard-body{grid-template-columns:1fr}
+ .switchboard-preview{display:none}
+ .switchboard-mast{padding:18px 18px 2px}
+ .switchboard .command-search{margin-inline:16px}
+ .switchboard .command-results{padding-inline:10px;max-height:56dvh}
+ .command-item-path{display:none}
+ .switchboard .command-footer{padding-inline:16px}
+}
+@media(forced-colors:active){
+ .command-dialog.switchboard,.switchboard .command-item.selected{border:1px solid CanvasText}
+ .switchboard-lamps i,.command-group i{background:CanvasText;box-shadow:none}
+ .switchboard .command-item b mark{color:Highlight}
+}
+
+.switchboard .command-search input:focus-visible{outline:none}
+.switchboard .command-search:focus-within{border-color:rgba(126,226,184,.65);box-shadow:0 0 0 3px rgba(126,226,184,.14)}
+.preview-foot{margin-top:26px;color:#5f7a6d;font:8px var(--mono);letter-spacing:1.6px;text-transform:uppercase}

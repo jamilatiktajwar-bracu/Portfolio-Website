@@ -1,5 +1,48 @@
 (() => {
  'use strict';
+ // Command palette 2.0 fuzzy core (pure; unit-tested in Node via module.exports).
+ const paletteFuzzy=(query,text)=>{
+  const q=String(query||'').toLowerCase(),t=String(text||'').toLowerCase();
+  if(!q)return{score:0,indices:[]};
+  let qi=0,score=0,prev=-2;const indices=[];
+  for(let i=0;i<t.length&&qi<q.length;i++){
+   if(t[i]!==q[qi])continue;
+   let gain=10;
+   if(i===0||/[^a-z0-9]/.test(t[i-1]))gain+=18; // word-start bonus
+   if(i===prev+1)gain+=14; // consecutive bonus
+   if(prev>=0)gain-=Math.min(8,i-prev-1); // gap penalty
+   score+=gain;indices.push(i);prev=i;qi++;
+  }
+  return qi===q.length?{score,indices}:null;
+ };
+ const paletteRank=(query,entries)=>{
+  const terms=String(query||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(!terms.length)return entries.map(entry=>({entry,score:0,indices:[]}));
+  const ranked=[];
+  for(const entry of entries){
+   let total=0;const indices=new Set();let ok=true;
+   for(const term of terms){
+    const inName=paletteFuzzy(term,entry.name);
+    const inHay=paletteFuzzy(term,entry.name+' '+entry.detail+' '+entry.keywords+' '+entry.group);
+    if(!inHay){ok=false;break}
+    total+=inName?inName.score*3:inHay.score;
+    if(inName)inName.indices.forEach(i=>indices.add(i));
+   }
+   if(ok)ranked.push({entry,score:total,indices:[...indices].sort((a,b)=>a-b)});
+  }
+  return ranked.sort((a,b)=>b.score-a.score||a.entry.name.localeCompare(b.entry.name));
+ };
+ const paletteSanitizeRecents=(value,validHrefs)=>{
+  if(!Array.isArray(value))return[];
+  const seen=new Set(),out=[];
+  for(const href of value){
+   if(typeof href!=='string'||seen.has(href)||!validHrefs.includes(href))continue;
+   seen.add(href);out.push(href);if(out.length>=5)break;
+  }
+  return out;
+ };
+ if(typeof module!=='undefined'&&module.exports)module.exports={paletteFuzzy,paletteRank,paletteSanitizeRecents};
+ if(typeof document==='undefined')return;
  const $=(selector,scope=document)=>scope.querySelector(selector);
  const $$=(selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
  const root=document.documentElement;
@@ -329,91 +372,178 @@
   window.clearTimeout(copyTimer);copyTimer=window.setTimeout(()=>{if(copyFeedback)copyFeedback.textContent=''},3200);
  });
 
- // Searchable command palette.
- const commandOverlay=$('#commandOverlay'),commandInput=$('#commandInput');
- const commandResults=$('.command-results',commandOverlay||document);
- const additionalPages=[
-  {href:'labs.html',name:'Labs — The Observatory',detail:'Eleven interactive instruments: CPU, sorting race, ML, neural, cache and more',keywords:'labs observatory instruments interactive experiments cpu sorting hash perceptron neural cache'},
-  {href:'dashboard.html',name:'Dashboard',detail:'Live project, technology and GitHub activity',keywords:'dashboard engineering github repositories progress'},
-  {href:'analytics.html',name:'Insights',detail:'Public project signals and Lighthouse performance history',keywords:'analytics insights statistics repository stars forks lighthouse performance accessibility'},
-  {href:'architecture.html',name:'Architecture',detail:'Interactive source maps for Nexa, StorySpace and MAC',keywords:'architecture systems diagram modules source files nexa storyspace mac'},
-  {href:'focus.html',name:'Focus',detail:'Tools, current practice and subjects to explore',keywords:'focus technologies learning interests'},
-  {href:'notebook.html',name:'Notebook',detail:'Engineering decisions and project trade-offs',keywords:'notebook notes architecture decisions tradeoffs'},
-  {href:'playground.html',name:'CPU Playground',detail:'Write assembly and inspect a tiny virtual CPU',keywords:'cpu assembly simulator playground registers memory'},
-  {href:'algorithms.html',name:'Algorithms Lab',detail:'Step through sorting and searching with live counters',keywords:'algorithms sorting searching visualizer comparisons insertion bubble selection linear binary'},
-  {href:'data-structures.html',name:'Data Structures Lab',detail:'Explore stack, queue and linked-list operations',keywords:'data structures stack queue linked list lifo fifo push pop enqueue dequeue pointers nodes'},
-  {href:'timeline.html',name:'Timeline',detail:'Recent engineering activity from four public GitHub repositories',keywords:'timeline history commits changelog github portfolio nexa storyspace mac'},
-  {href:'contrast.html',name:'Contrast Studio',detail:'Test WCAG text contrast and tune accessible colour pairs',keywords:'contrast accessibility wcag color colour readability foreground background aa aaa'},
-  {href:'neural-lab.html',name:'Neural Network Lab',detail:'Inspect feedforward activations, weights and network layers',keywords:'neural network deep learning feedforward weights biases sigmoid relu tanh activation'},
-  {href:'workbench.html',name:'Engineering Workbench',detail:'Plan tasks, restore backups and track focused sessions',keywords:'workbench tasks focus pomodoro timer backup import export local board'}
- ];
- if(commandResults){
-  additionalPages.forEach((page,index)=>{
-   if(Array.from(commandResults.querySelectorAll('a.command-item')).some(item=>item.getAttribute('href')===page.href))return;
-   const item=document.createElement('a');item.className='command-item';item.href=page.href;item.dataset.command=page.keywords;
-   item.innerHTML='<span class="command-item-icon">'+(index===0?'⌘':'▤')+'</span><span><b>'+page.name+'</b><small>'+page.detail+'</small></span><kbd>'+String(index===2?11:8+index).padStart(2,'0')+'</kbd>';
-   if(page.href===currentPage)item.setAttribute('aria-current','page');
-   const themeItem=$('#commandTheme',commandResults);commandResults.insertBefore(item,themeItem||null);
-  });
+ // Command palette 2.0 — the Switchboard. Built by script so every page
+ // (including the five that never had palette markup) gets the same deck.
+ let commandOverlay=$('#commandOverlay');
+ if(!commandOverlay){
+  commandOverlay=document.createElement('div');
+  commandOverlay.className='command-overlay';commandOverlay.id='commandOverlay';commandOverlay.hidden=true;
+  document.body.append(commandOverlay);
  }
- const commandItems=$$('.command-item',commandOverlay||document),commandTheme=$('#commandTheme');
- let commandReturnFocus=null,commandIndex=0;
+ const paletteCatalogue=[
+  ['index.html','Home','AI/ML & systems designer — the front door','Pages','home start jamil portfolio','⌂'],
+  ['projects.html','Projects','Four builds, measured in proof','Pages','projects builds work','▦'],
+  ['about.html','About','Systems by day, stage by night','Pages','about singing stage dhaka','◎'],
+  ['journey.html','Journey — Proof Ledger','Milestones as a broadsheet ledger','Pages','journey ledger milestones','≣'],
+  ['timeline.html','Timeline','Five repository lines, commits not claims','Pages','timeline commits github history','⎇'],
+  ['technologies.html','Technologies','No skill bars. Only proof.','Pages','skills stack evidence python cpp java react docker','⬡'],
+  ['notebook.html','Notebook','Trade-offs, with proof in the margin','Pages','notebook notes decisions tradeoffs','✎'],
+  ['focus.html','Focus — Field Map','Surveyed waypoints and next mountains','Pages','focus learning compass','✦'],
+  ['resume.html','Resume','Proof, not promises — print-ready','Pages','resume cv hire print pdf','▤'],
+  ['contact.html','Contact','Freelance + research — compose it here','Pages','contact email hire freelance research','✉'],
+  ['nexa-machine.html','Nexa Machine','C++20 VM + OS-kernel simulator, demand paging, IPC quotas','Projects','nexa vm kernel cpp paging scheduler abi','⬢'],
+  ['storyspace.html','StorySpace','Spring Boot streaming platform, BCrypt auth, recommendations','Projects','storyspace java spring boot auth streaming android','▶'],
+  ['mac-os.html','MAC','Debian 13 / GNOME desktop experiment, 1.8 GB SHA-256 ISO','Projects','mac debian gnome linux iso orca pipewire','◐'],
+  ['metro-dash.html','Metro Dash 3D','Three.js endless runner through Dhaka Metro','Projects','metro dash game threejs runner leaderboard','⚑'],
+  ['labs.html','Labs — The Observatory','Eleven interactive instruments under one dome','Labs','labs observatory instruments experiments','✧'],
+  ['playground.html','Tiny Computer','Run a tiny VM: registers, memory, assembly','Labs','cpu vm assembly registers memory fibonacci','▣'],
+  ['algorithms.html','Algorithms Lab','Sorting race — five algorithms, one array','Labs','algorithms sorting race bubble merge quick binary','↗'],
+  ['data-structures.html','Data Structures Lab','Hash table with live chaining and rehash','Labs','hash table stack queue linked list chaining','⛓'],
+  ['ml-lab.html','ML Lab','Train a perceptron on points you place','Labs','machine learning perceptron logistic xor train','◍'],
+  ['neural-lab.html','Neural Lab','Backpropagation solves XOR, live','Labs','neural network backpropagation xor weights','⬣'],
+  ['architecture.html','Architecture Lab','Cache hierarchy: L1, L2, RAM, AMAT','Labs','cache l1 l2 amat architecture systems','▥'],
+  ['analytics.html','Analytics','This site, measured — 27 pages, 0 trackers','Labs','analytics stats lighthouse performance','◔'],
+  ['dashboard.html','Dashboard','Flight recorder — four live channels','Labs','dashboard github channels recorder','∿'],
+  ['workbench.html','Workbench','Pegboard tasks, timer and rituals','Labs','workbench tasks pomodoro timer backup','⚒'],
+  ['contrast.html','Contrast Studio','WCAG ratios on an optical bench','Labs','contrast wcag accessibility colour aa aaa','◑'],
+  ['action:theme','Toggle theme','Switch dark / light, remembered','Actions','theme dark light mode toggle','☾'],
+  ['action:shortcuts','Keyboard shortcuts','Vim navigation and every key','Actions','keyboard shortcuts vim keys help','⌨'],
+  ['action:email','Copy email address','jamiltajwar2007@gmail.com','Actions','copy email address contact','⧉'],
+  ['action:top','Back to top','Return to the top of this page','Actions','top scroll up beginning','↑'],
+  ['action:print','Print this page','Clean print layout, no chrome','Actions','print pdf save paper','⎙']
+ ].map(([href,name,detail,group,keywords,icon])=>({href,name,detail,group,keywords,icon}));
+ const paletteHrefs=paletteCatalogue.filter(e=>!e.href.startsWith('action:')).map(e=>e.href);
+ const paletteRecents=()=>{
+  try{return paletteSanitizeRecents(JSON.parse(localStorage.getItem('jt-palette-recents-v1')||'[]'),paletteHrefs)}catch{return[]}
+ };
+ const paletteRemember=href=>{
+  if(!paletteHrefs.includes(href))return;
+  try{localStorage.setItem('jt-palette-recents-v1',JSON.stringify([href,...paletteRecents().filter(h=>h!==href)].slice(0,5)))}catch{/* private mode */}
+ };
+ commandOverlay.innerHTML=
+  '<div class="command-dialog switchboard" role="dialog" aria-modal="true" aria-labelledby="commandTitle">'+
+  '<div class="switchboard-mast"><div><p class="switchboard-kicker">SWITCHBOARD · 25 DESTINATIONS · 11 LABS · 5 ACTIONS</p>'+
+  '<h2 id="commandTitle">Where to <em>next?</em></h2></div>'+
+  '<div class="switchboard-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>'+
+  '<label class="command-search"><span aria-hidden="true">⌕</span>'+
+  '<input id="commandInput" type="text" placeholder="Type a place, a project, a lab… try “nxm”" autocomplete="off" spellcheck="false" aria-label="Search pages, projects, labs and actions">'+
+  '<kbd>ESC</kbd></label>'+
+  '<div class="switchboard-body"><div class="command-results" role="listbox" aria-label="Destinations"></div>'+
+  '<aside class="switchboard-preview" aria-hidden="true"></aside></div>'+
+  '<div class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> go</span><span><kbd>?</kbd> shortcuts</span><span class="switchboard-count" role="status"></span></div></div>';
+ const commandInput=$('#commandInput',commandOverlay);
+ const commandResults=$('.command-results',commandOverlay);
+ const commandPreview=$('.switchboard-preview',commandOverlay);
+ const commandCount=$('.switchboard-count',commandOverlay);
  const commandAnnouncement=document.createElement('p');
  commandAnnouncement.className='visually-hidden';commandAnnouncement.setAttribute('aria-live','polite');commandAnnouncement.setAttribute('aria-atomic','true');
- commandOverlay?.append(commandAnnouncement);
- const commandEmpty=document.createElement('p');
- commandEmpty.className='command-empty';commandEmpty.setAttribute('role','status');
- commandEmpty.textContent='No matching destinations. Try another keyword.';commandEmpty.hidden=true;
- commandResults?.append(commandEmpty);
- const visibleCommandItems=()=>commandItems.filter(item=>!item.hidden);
- const paintCommandSelection=()=>{
-  const visible=visibleCommandItems();
-  if(!visible.length){commandIndex=0;commandEmpty.hidden=false;commandItems.forEach(item=>item.classList.remove('selected'));if(commandAnnouncement)commandAnnouncement.textContent='No matching destinations.';return}
-  commandIndex=Math.max(0,Math.min(commandIndex,visible.length-1));commandEmpty.hidden=true;
-  commandItems.forEach(item=>item.classList.toggle('selected',item===visible[commandIndex]));
-  if(commandAnnouncement)commandAnnouncement.textContent=(commandIndex+1)+' of '+visible.length+': '+visible[commandIndex].textContent.replace(/\s+/g,' ').trim();
+ commandOverlay.append(commandAnnouncement);
+ let commandReturnFocus=null,commandIndex=0,commandVisible=[];
+ const escapeHtml=text=>text.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const highlightedName=(name,indices)=>{
+  if(!indices.length)return escapeHtml(name);
+  const set=new Set(indices);let out='';
+  [...name].forEach((ch,i)=>{out+=set.has(i)?'<mark>'+escapeHtml(ch)+'</mark>':escapeHtml(ch)});
+  return out;
+ };
+ const groupHue={'Recent':'#ffb454','Pages':'#7ee2b8','Projects':'#b79cff','Labs':'#6fd3e7','Actions':'#ff8a7a'};
+ const renderCommand=()=>{
+  const query=commandInput.value.trim();
+  let rows;
+  if(!query){
+   const recents=paletteRecents().map(href=>paletteCatalogue.find(e=>e.href===href)).filter(Boolean)
+    .map(entry=>({entry:{...entry,group:'Recent'},score:0,indices:[]}));
+   rows=[...recents,...paletteCatalogue.map(entry=>({entry,score:0,indices:[]}))];
+  }else rows=paletteRank(query,paletteCatalogue);
+  commandVisible=rows;
+  commandIndex=Math.max(0,Math.min(commandIndex,Math.max(0,rows.length-1)));
+  if(!rows.length){
+   commandResults.innerHTML='<p class="command-empty" role="status">No signal on that line. Try “nexa”, “lab” or “hire”.</p>';
+   commandPreview.innerHTML='';commandCount.textContent='0 destinations';
+   commandAnnouncement.textContent='No matching destinations.';return;
+  }
+  let html='',lastGroup='';
+  rows.forEach(({entry,indices},i)=>{
+   if(entry.group!==lastGroup){lastGroup=entry.group;html+='<p class="command-group" style="--hue:'+groupHue[entry.group]+'"><i></i>'+entry.group+'</p>'}
+   const tag=entry.href.startsWith('action:')?'button':'a';
+   const attrs=tag==='a'?' href="'+entry.href+'"':' type="button"';
+   const id=entry.href==='action:theme'?' id="commandTheme"':'';
+   const current=entry.href===currentPage?' aria-current="page"':'';
+   html+='<'+tag+' class="command-item'+(i===commandIndex?' selected':'')+'"'+attrs+id+current+' role="option" aria-selected="'+(i===commandIndex)+'" data-index="'+i+'" style="--hue:'+groupHue[entry.group]+'">'+
+    '<span class="command-item-icon">'+entry.icon+'</span><span class="command-item-text"><b>'+highlightedName(entry.name,indices)+'</b><small>'+escapeHtml(entry.detail)+'</small></span>'+
+    '<span class="command-item-path">'+escapeHtml(entry.href.replace('action:',''))+'</span></'+tag+'>';
+  });
+  commandResults.innerHTML=html;
+  const active=rows[commandIndex].entry;
+  commandPreview.innerHTML='<p class="preview-group" style="--hue:'+groupHue[active.group]+'">'+active.group.toUpperCase()+' LINE</p>'+
+   '<p class="preview-icon" style="--hue:'+groupHue[active.group]+'">'+active.icon+'</p>'+
+   '<h3>'+escapeHtml(active.name)+'</h3><p>'+escapeHtml(active.detail)+'</p>'+
+   '<div class="preview-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'+
+   '<p class="preview-path">'+escapeHtml(active.href)+'</p><p class="preview-foot">↵ to travel · esc to hang up</p>';
+  commandCount.textContent=rows.length+' destination'+(rows.length===1?'':'s');
+  commandAnnouncement.textContent=(commandIndex+1)+' of '+rows.length+': '+active.name;
+  commandResults.querySelector('.command-item.selected')?.scrollIntoView({block:'nearest'});
+ };
+ const runCommandAction=href=>{
+  if(href==='action:theme'){const next=root.dataset.theme==='light'?'dark':'light';applyTheme(next);saveTheme(next);closeCommand()}
+  else if(href==='action:shortcuts'){closeCommand();setTimeout(()=>document.querySelector('#shortcutOpen')?.click(),30)}
+  else if(href==='action:email'){
+   const done=()=>{commandCount.textContent='Email copied ✓'};
+   if(navigator.clipboard?.writeText)navigator.clipboard.writeText('jamiltajwar2007@gmail.com').then(done).catch(done);else done();
+  }
+  else if(href==='action:top'){closeCommand();window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'})}
+  else if(href==='action:print'){closeCommand();setTimeout(()=>window.print(),60)}
+ };
+ const activateCommand=i=>{
+  const row=commandVisible[i];if(!row)return;
+  if(row.entry.href.startsWith('action:'))runCommandAction(row.entry.href);
+  else{paletteRemember(row.entry.href);closeCommand();window.location.href=row.entry.href}
  };
  const closeCommand=()=>{
-  if(!commandOverlay||commandOverlay.hidden)return;
+  if(commandOverlay.hidden)return;
   commandOverlay.hidden=true;document.body.classList.remove('command-open');
   commandReturnFocus?.focus?.({preventScroll:true});
  };
  const openCommand=()=>{
-  if(!commandOverlay)return;
   const menuWasOpen=menuIsOpen();commandReturnFocus=menuWasOpen?menuButton:document.activeElement;if(menuWasOpen)closeMenu(true);
   commandOverlay.hidden=false;document.body.classList.add('command-open');
-  if(commandInput)commandInput.value='';
-  commandItems.forEach(item=>{item.hidden=false});commandIndex=0;paintCommandSelection();
-  commandInput?.focus({preventScroll:true});
+  commandInput.value='';commandIndex=0;renderCommand();
+  commandInput.focus({preventScroll:true});
  };
  $('#commandOpen')?.addEventListener('click',openCommand);
- commandInput?.addEventListener('input',()=>{
-  const query=commandInput.value.trim().toLowerCase();
-  commandItems.forEach(item=>{item.hidden=!(item.textContent+' '+(item.dataset.command||'')).toLowerCase().includes(query)});
-  if(commandItems.includes(document.activeElement)&&document.activeElement.hidden)commandInput.focus({preventScroll:true});
-  commandIndex=0;paintCommandSelection();
+ if(window.location.hash==='#command')setTimeout(openCommand,60);
+ commandInput.addEventListener('input',()=>{commandIndex=0;renderCommand()});
+ commandResults.addEventListener('pointermove',event=>{
+  const item=event.target.closest('.command-item');if(!item)return;
+  const i=Number(item.dataset.index);
+  if(i===commandIndex||!commandVisible[i])return;
+  commandIndex=i;
+  commandResults.querySelectorAll('.command-item').forEach(el=>{
+   const on=Number(el.dataset.index)===i;
+   el.classList.toggle('selected',on);el.setAttribute('aria-selected',String(on));
+  });
+  const active=commandVisible[i].entry;
+  commandPreview.innerHTML='<p class="preview-group" style="--hue:'+groupHue[active.group]+'">'+active.group.toUpperCase()+' LINE</p>'+
+   '<p class="preview-icon" style="--hue:'+groupHue[active.group]+'">'+active.icon+'</p>'+
+   '<h3>'+escapeHtml(active.name)+'</h3><p>'+escapeHtml(active.detail)+'</p>'+
+   '<div class="preview-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'+
+   '<p class="preview-path">'+escapeHtml(active.href)+'</p><p class="preview-foot">↵ to travel · esc to hang up</p>';
  });
- commandItems.forEach(item=>{
-  item.addEventListener('mouseenter',()=>{const index=visibleCommandItems().indexOf(item);if(index>=0){commandIndex=index;paintCommandSelection()}});
-  if(item.tagName==='A')item.addEventListener('click',closeCommand);
+ commandResults.addEventListener('click',event=>{
+  const item=event.target.closest('.command-item');if(!item)return;
+  event.preventDefault();activateCommand(Number(item.dataset.index));
  });
- commandTheme?.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';applyTheme(next);saveTheme(next);closeCommand()});
- commandOverlay?.addEventListener('pointerdown',event=>{if(event.target===commandOverlay)closeCommand()});
+ commandOverlay.addEventListener('pointerdown',event=>{if(event.target===commandOverlay)closeCommand()});
  document.addEventListener('keydown',event=>{
   const shortcut=(event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k';
-  if(shortcut){event.preventDefault();if(commandOverlay?.hidden)openCommand();else closeCommand();return}
-  if(event.key==='Escape'&&commandOverlay&&!commandOverlay.hidden){event.preventDefault();closeCommand();return}
-  if(!commandOverlay||commandOverlay.hidden)return;
+  if(shortcut){event.preventDefault();if(commandOverlay.hidden)openCommand();else closeCommand();return}
+  if(event.key==='Escape'&&!commandOverlay.hidden){event.preventDefault();closeCommand();return}
+  if(commandOverlay.hidden)return;
   if(event.key==='ArrowDown'||event.key==='ArrowUp'){
-   event.preventDefault();const count=visibleCommandItems().length;if(!count)return;
-   commandIndex=(commandIndex+(event.key==='ArrowDown'?1:-1)+count)%count;paintCommandSelection();
-  }else if(event.key==='Enter'){
-   const selected=visibleCommandItems()[commandIndex];if(selected){event.preventDefault();selected.click()}
-  }else if(event.key==='Tab'){
-   const focusables=[commandInput,...visibleCommandItems()].filter(Boolean),first=focusables[0],last=focusables[focusables.length-1];
-   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
-   else if(!event.shiftKey&&(document.activeElement===last||!focusables.includes(document.activeElement))){event.preventDefault();first?.focus()}
-  }
+   event.preventDefault();const count=commandVisible.length;if(!count)return;
+   commandIndex=(commandIndex+(event.key==='ArrowDown'?1:-1)+count)%count;renderCommand();
+  }else if(event.key==='Enter'){event.preventDefault();activateCommand(commandIndex)}
+  else if(event.key==='Tab'){event.preventDefault();commandInput.focus({preventScroll:true})}
  });
 
  // Keyboard shortcuts overlay (?) and vim-style navigation (g then a letter).
