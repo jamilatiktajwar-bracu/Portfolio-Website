@@ -548,6 +548,14 @@ try:
     check('id="algorithmSelect"' in algorithms_page and 'id="arrayBars"' in algorithms_page, "algorithms.html: missing algorithm controls or array visualization")
     check("const buildSortingTrace =" in algorithms_script and "const buildSearchTrace =" in algorithms_script, "algorithms.js: sorting/search trace builders are missing")
     check("eval(" not in algorithms_script and "new Function(" not in algorithms_script, "algorithms.js: visitor input must never be evaluated as code")
+    race_script = (ROOT / "sorting-race.js").read_text(encoding="utf-8")
+    check('id="raceSelectA"' in algorithms_page and 'id="raceSelectB"' in algorithms_page and 'id="raceResult"' in algorithms_page, "algorithms.html: sorting race controls/result missing")
+    check('sorting-race.js?v=20261226-1' in algorithms_page and 'algorithms.css?v=20261226-1' in algorithms_page, "algorithms.html: sorting race asset versions missing")
+    check("const ALGORITHMS" in race_script and "function buildTrace" in race_script and "function raceResult" in race_script, "sorting-race.js: race trace builders missing")
+    for race_kind in ("bubble", "insertion", "selection", "merge", "quick"):
+        check(race_kind + ":" in race_script, f"sorting-race.js: {race_kind} racer missing")
+    check("eval(" not in race_script and "new Function(" not in race_script, "sorting-race.js: visitor input must never be evaluated as code")
+    check("prefers-reduced-motion" in race_script, "sorting-race.js: reduced-motion handling missing")
 except Exception as exc:
     errors.append(f"Algorithms lab: could not validate interactive assets: {exc}")
 
@@ -590,6 +598,7 @@ try:
     check('"./playground.js"' in worker, "sw.js: playground simulator is missing from the offline app shell")
     check('"./algorithms.css"' in worker, "sw.js: algorithms stylesheet is missing from the offline app shell")
     check('"./algorithms.js"' in worker, "sw.js: algorithms visualizer is missing from the offline app shell")
+    check('"./sorting-race.js"' in worker, "sw.js: sorting race is missing from the offline app shell")
     check('"./contrast.html"' in worker, "sw.js: Contrast Studio is missing from the offline app shell")
     check('"./contrast.css"' in worker, "sw.js: Contrast Studio stylesheet is missing from the offline app shell")
     check('"./contrast.js"' in worker, "sw.js: Contrast Studio script is missing from the offline app shell")

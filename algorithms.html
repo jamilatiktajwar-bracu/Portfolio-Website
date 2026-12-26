@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light">
-  <meta name="description" content="Watch five sorting and searching algorithms think: step through every comparison and write, with live counters. No black boxes.">
+  <meta name="description" content="Watch sorting and searching algorithms think, then race five sorts head-to-head: step through every comparison and write, with live counters. No black boxes.">
   <meta name="author" content="Jamil Atik Tajwar">
   <meta property="og:type" content="website"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
   <meta property="og:title" content="Algorithms Lab — Jamil Atik Tajwar"><meta property="og:description" content="Watch sorting and searching algorithms work, one operation at a time.">
@@ -11,9 +11,9 @@
   <title>Algorithms Lab — Jamil Atik Tajwar</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/algorithms.html">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261224-6"><link rel="stylesheet" href="algorithms.css?v=20261224-1"><link rel="stylesheet" href="pwa.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261224-6"><link rel="stylesheet" href="algorithms.css?v=20261226-1"><link rel="stylesheet" href="pwa.css">
   <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
-  <script src="script.js?v=20261224-5" defer></script><script src="algorithms.js?v=20261224-1" defer></script><script src="pwa.js" defer></script>
+  <script src="script.js?v=20261224-5" defer></script><script src="algorithms.js?v=20261224-1" defer></script><script src="sorting-race.js?v=20261226-1" defer></script><script src="pwa.js" defer></script>
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Jamil Portfolio"><meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
@@ -31,8 +31,8 @@
     <section class="page-intro wrap algorithms-intro">
       <p class="eyebrow">FUNDAMENTALS / ALGORITHMS LAB</p>
       <h1>Watch algorithms think.<br><span class="gradient-text">Every step, counted.</span></h1>
-      <p>What this is: five classic algorithms — bubble, selection, insertion, linear search, binary search — running in the open. Try this: feed the same array to bubble sort and insertion sort and compare the counters. What it teaches: why the algorithm you choose matters more than the machine you run it on.</p>
-      <div class="algorithm-facts" aria-label="Lab capabilities"><span><b>05</b> ALGORITHMS</span><span><b>STEP</b> / RUN / PAUSE</span><span><b>LIVE</b> COUNTERS</span><span><b>LOCAL</b> EXECUTION</span></div>
+      <p>What this is: classic algorithms running in the open — then a race mode where two sorts fight over the same array. Try this: put bubble sort against merge sort on a reversed array and watch the counters split. What it teaches: why the algorithm you choose matters more than the machine you run it on.</p>
+      <div class="algorithm-facts" aria-label="Lab capabilities"><span><b>07</b> ALGORITHMS</span><span><b>RACE</b> MODE</span><span><b>STEP</b> / RUN / PAUSE</span><span><b>LIVE</b> COUNTERS</span><span><b>LOCAL</b> EXECUTION</span></div>
     </section>
 
     <section class="algorithm-lab-section wrap" aria-labelledby="algorithmLabTitle">
@@ -104,8 +104,57 @@
       <noscript><p class="algorithm-noscript">JavaScript is required to build and step through an algorithm trace. The rest of the portfolio remains available without it.</p></noscript>
     </section>
 
+
+    <section class="race-section wrap" aria-labelledby="raceTitle">
+      <div class="algorithm-section-heading">
+        <div><p class="eyebrow">02 / SORTING RACE</p><h2 id="raceTitle">Same array. Two algorithms. One bill.</h2></div>
+        <p>Both lanes start from the identical array and advance one counted step per tick. The winner is decided by total operations — comparisons plus writes — not by animation speed. Honest limit: step counts are this lab's counting model, not a wall-clock benchmark.</p>
+      </div>
+      <div class="race-controls algorithm-panel">
+        <div class="race-size-control"><label class="algorithm-label" for="raceSize">ARRAY SIZE · <output id="raceSizeOut" for="raceSize">14</output></label>
+        <input type="range" id="raceSize" min="6" max="24" step="1" value="14" aria-label="Race array size"></div>
+        <button type="button" class="algorithm-transport-button" id="raceShuffle">New array <span>⚄</span></button>
+        <label class="algorithm-speed-label" for="raceSpeed">SPEED</label>
+        <select class="algorithm-speed" id="raceSpeed" aria-label="Race animation speed"><option value="320">Slow</option><option value="140" selected>Normal</option><option value="50">Fast</option></select>
+        <div class="race-transport">
+          <button type="button" class="algorithm-transport-button algorithm-step-button" id="raceStep">Step both <span>▷|</span></button>
+          <button type="button" class="algorithm-transport-button algorithm-run-button" id="raceRun">Race <span>▶</span></button>
+          <button type="button" class="algorithm-transport-button" id="racePause" disabled>Pause <span>Ⅱ</span></button>
+          <button type="button" class="algorithm-transport-button" id="raceReset">Reset <span>↺</span></button>
+        </div>
+      </div>
+      <p class="algorithm-array-readout" id="raceArray">Shared array loading…</p>
+      <div class="race-lanes">
+          <section class="race-lane race-lane-a" aria-labelledby="raceNameA">
+            <div class="race-lane-head"><h3 id="raceNameA">LANE A</h3><span class="race-state" id="raceStateA">READY</span></div>
+            <label class="algorithm-label" for="raceSelectA">LANE A ALGORITHM</label>
+            <select class="algorithm-select" id="raceSelectA" aria-label="LANE A ALGORITHM"><option value="bubble" selected>Bubble sort</option><option value="insertion">Insertion sort</option><option value="selection">Selection sort</option><option value="merge">Merge sort</option><option value="quick">Quick sort</option></select>
+            <div class="race-bars" id="raceBarsA" role="img" aria-label="Race lane A array"></div>
+            <div class="race-progress" role="progressbar" aria-label="Lane A progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="raceProgressA"><span id="raceProgressFillA"></span></div>
+            <div class="race-metrics"><div><span>COMPARISONS</span><strong id="raceComparisonsA">0</strong></div><div><span>SWAPS / WRITES</span><strong id="raceWritesA">0</strong></div></div>
+          </section>
+          <section class="race-lane race-lane-b" aria-labelledby="raceNameB">
+            <div class="race-lane-head"><h3 id="raceNameB">LANE B</h3><span class="race-state" id="raceStateB">READY</span></div>
+            <label class="algorithm-label" for="raceSelectB">LANE B ALGORITHM</label>
+            <select class="algorithm-select" id="raceSelectB" aria-label="LANE B ALGORITHM"><option value="bubble">Bubble sort</option><option value="insertion">Insertion sort</option><option value="selection">Selection sort</option><option value="merge" selected>Merge sort</option><option value="quick">Quick sort</option></select>
+            <div class="race-bars" id="raceBarsB" role="img" aria-label="Race lane B array"></div>
+            <div class="race-progress" role="progressbar" aria-label="Lane B progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="raceProgressB"><span id="raceProgressFillB"></span></div>
+            <div class="race-metrics"><div><span>COMPARISONS</span><strong id="raceComparisonsB">0</strong></div><div><span>SWAPS / WRITES</span><strong id="raceWritesB">0</strong></div></div>
+          </section>
+      </div>
+      <p class="algorithm-status race-result" id="raceResult" role="status" aria-live="polite">Same array, both lanes. Step or run — every tick advances both algorithms once.</p>
+      <div class="race-table-wrap">
+        <table class="race-table">
+          <caption>Sorting complexity reference — growth rates, not stopwatch times. Quick sort here uses last-element pivot, so sorted input is its worst case.</caption>
+          <thead><tr><th scope="col">Algorithm</th><th scope="col">Best</th><th scope="col">Average</th><th scope="col">Worst</th><th scope="col">Space</th><th scope="col">Stable</th></tr></thead>
+          <tbody><tr><th scope="row">Bubble sort</th><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr><tr><th scope="row">Insertion sort</th><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr><tr><th scope="row">Selection sort</th><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>No</td></tr><tr><th scope="row">Merge sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td></tr><tr><th scope="row">Quick sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>No</td></tr></tbody>
+        </table>
+      </div>
+      <noscript><p class="algorithm-noscript">JavaScript is required to run the sorting race. The complexity table above still tells the story.</p></noscript>
+    </section>
+
     <section class="algorithm-guide wrap" aria-labelledby="guideTitle">
-      <div class="algorithm-guide-heading"><p class="eyebrow">02 / HOW TO READ THE TRACE</p><h2 id="guideTitle">Bars lie. Counters don't.</h2><p>A finished sort proves nothing. The counters show the work: how many decisions, how many writes, and how that work grows. Same input, different algorithm, different bill.</p></div>
+      <div class="algorithm-guide-heading"><p class="eyebrow">03 / HOW TO READ THE TRACE</p><h2 id="guideTitle">Bars lie. Counters don't.</h2><p>A finished sort proves nothing. The counters show the work: how many decisions, how many writes, and how that work grows. Same input, different algorithm, different bill.</p></div>
       <div class="algorithm-guide-grid">
         <article><span>01 / COMPARISONS</span><h3>Decisions made</h3><p>Every check of one value against another. Searching algorithms spend almost all their work here — binary search just spends it smarter.</p></article>
         <article><span>02 / WRITES</span><h3>Values changed</h3><p>Every array assignment during a sort. A swap costs two writes. A search writes nothing — it only looks.</p></article>
