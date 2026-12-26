@@ -815,6 +815,9 @@ try:
     check(".section-rail" in shared_css and "@media(min-width:1180px)" in shared_css, "style.css: section rail must be wide-screen only")
     check('aria-current' in command_palette and "railLinks.forEach" in command_palette, "script.js: section rail must track the active section")
     check(".section-rail{display:none!important}" in shared_css, "style.css: section rail must stay out of print output")
+    check("@view-transition{navigation:auto}" in shared_css, "style.css: cross-document page transitions are missing")
+    check("view-transition-name:site-header" in shared_css and "::view-transition-new(root)" in shared_css, "style.css: page transition must keep the header persistent over a root crossfade")
+    check(shared_css.count("::view-transition-group(*)") >= 2, "style.css: page transitions must opt out for reduced-motion and forced-colours")
 except Exception as exc:
     errors.append(f"Workbench validation: could not inspect backup handling: {exc}")
 

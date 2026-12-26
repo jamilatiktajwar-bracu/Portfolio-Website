@@ -1991,3 +1991,24 @@ html.js-enabled .header .nav .nav-menu{
 @media(prefers-reduced-motion:reduce){
   .footer-link-group>a,.button,.back-top{transition:none!important}
 }
+
+/* Cross-document page transitions: pages crossfade with a gentle rise while
+   the glass header holds its place. Browsers without support navigate
+   instantly as before; reduced-motion and forced-colours opt out entirely. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  .header{view-transition-name:site-header}
+  ::view-transition-group(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  ::view-transition-old(root){animation:vt-page-out .3s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:vt-page-in .42s cubic-bezier(.22,1,.36,1) both}
+  ::view-transition-group(site-header){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  ::view-transition-old(site-header),::view-transition-new(site-header){animation:none;mix-blend-mode:normal}
+  @keyframes vt-page-out{to{opacity:0;transform:translateY(-10px) scale(.997)}}
+  @keyframes vt-page-in{from{opacity:0;transform:translateY(14px) scale(.998)}}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+@media(forced-colors:active){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

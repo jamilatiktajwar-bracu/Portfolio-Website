@@ -268,6 +268,16 @@ test('Keyboard shortcuts overlay opens with ? and g-then-p navigates to projects
   await expect(page).toHaveURL(/projects\.html$/);
 });
 
+test('Page transitions name the persistent header and respect reduced motion', async ({ page }) => {
+  await page.goto('/index.html');
+  const headerName = await page.evaluate(() => getComputedStyle(document.querySelector('.header')).viewTransitionName);
+  expect(headerName).toBe('site-header');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  const reducedName = await page.evaluate(() => getComputedStyle(document.querySelector('.header')).viewTransitionName);
+  expect(reducedName).toBe('none');
+});
+
 test('CPU Playground assembles and runs the example program', async ({ page }) => {
   await page.goto('/playground.html');
   await page.locator('#runProgram').click();
