@@ -318,7 +318,7 @@ for path in ALL_PAGES:
 # Homepage CSS is bundled in the same order as its editable source layers.
 home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 home_css = (ROOT / "homepage.css").read_text(encoding="utf-8")
-check('href="homepage.css?v=20261225-10"' in home_html, "index.html: missing bundled homepage stylesheet")
+check('href="homepage.css?v=20261226-1"' in home_html, "index.html: missing bundled homepage stylesheet")
 check('id="homeProgramExample"' in home_html and 'id="homeShareProgram"' in home_html, "index.html: CPU demo is missing example picker or share control")
 check("new URLSearchParams(window.location.hash.slice(1))" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "homepage.js: shared CPU programs are not restored from the URL")
 check("navigator.clipboard.writeText(shareUrl.href)" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "homepage.js: CPU demo cannot copy a shareable program link")

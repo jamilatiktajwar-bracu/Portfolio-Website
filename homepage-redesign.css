@@ -1398,3 +1398,435 @@
   .home-page-main .project-visual *,
   .home-page-main .home-lab-card::after { transition: none !important; }
 }
+
+
+/* Homepage 4.0 — an aurora-lit editorial studio: serif accents, glass surfaces
+   and a mint-to-violet light that runs through the whole page. */
+body.home-page { --max-width: 1240px; }
+.home-page-main {
+  --aurora-mint: #8ff0bd;
+  --aurora-cyan: #7dd7e8;
+  --aurora-violet: #b7a6ff;
+  --aurora-amber: #f2c98a;
+  --serif: "Instrument Serif", Georgia, serif;
+  background:
+    radial-gradient(ellipse at 85% -2%, color-mix(in srgb, var(--aurora-cyan) 9%, transparent), transparent 38%),
+    radial-gradient(ellipse at -8% 24%, color-mix(in srgb, var(--aurora-violet) 7%, transparent), transparent 34%),
+    radial-gradient(ellipse at 50% 108%, color-mix(in srgb, var(--aurora-mint) 8%, transparent), transparent 42%),
+    var(--bg);
+}
+html[data-theme="light"] .home-page-main {
+  --aurora-mint: #1d7a4f;
+  --aurora-cyan: #247b8c;
+  --aurora-violet: #6552b8;
+  --aurora-amber: #9a6414;
+}
+/* A slow aurora drifting behind the hero. */
+.home-page-main::before {
+  position: absolute;
+  z-index: -1;
+  top: -320px;
+  right: -220px;
+  width: min(980px, 110vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 38%, color-mix(in srgb, var(--aurora-mint) 26%, transparent), transparent 58%),
+    radial-gradient(circle at 68% 30%, color-mix(in srgb, var(--aurora-cyan) 22%, transparent), transparent 55%),
+    radial-gradient(circle at 55% 72%, color-mix(in srgb, var(--aurora-violet) 20%, transparent), transparent 58%);
+  filter: blur(70px);
+  opacity: .55;
+  pointer-events: none;
+  content: "";
+  animation: homeAuroraDrift 22s ease-in-out infinite alternate;
+}
+@keyframes homeAuroraDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-70px, 46px, 0) scale(1.08); }
+}
+.home-page .header {
+  background: color-mix(in srgb, var(--bg) 76%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+.home-page-main ::selection { background: var(--aurora-mint); color: #07130d; }
+
+/* Serif italic accents carry the editorial voice; Space Grotesk keeps the structure. */
+.home-page-main .home-hero h1 span,
+.home-page-main .home-section-heading h2 span,
+.home-page-main .home-about h2 span,
+.home-page-main .home-contact h2 span {
+  background: linear-gradient(100deg, var(--aurora-mint), var(--aurora-cyan) 55%, var(--aurora-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--serif);
+  font-size: 1.05em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.015em;
+  text-decoration: none;
+}
+.home-page-main .home-greeting {
+  color: color-mix(in srgb, var(--text) 82%, var(--accent));
+  font-family: var(--serif);
+  font-size: clamp(23px, 2.2vw, 29px);
+  font-style: italic;
+  letter-spacing: 0;
+}
+.home-page-main .home-hero h1 { font-size: clamp(60px, 6.4vw, 92px); line-height: 1.01; }
+.home-page-main .home-lede { font-size: clamp(15px, 1.18vw, 16.5px); }
+.home-page-main .home-section-heading h2 { font-size: clamp(42px, 5.2vw, 68px); line-height: 1.04; }
+.home-page-main .home-section-heading .home-eyebrow::after {
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--aurora-mint), transparent);
+  content: "";
+}
+.home-page-main .home-hero-copy > .home-eyebrow {
+  border-color: color-mix(in srgb, var(--aurora-mint) 34%, var(--line));
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  box-shadow: 0 8px 28px rgba(0,0,0,.08), 0 1px 0 rgba(255,255,255,.05) inset;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Entrance choreography for the hero. */
+@keyframes homeRise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.home-page-main .home-hero-copy > * { animation: homeRise .85s cubic-bezier(.22, .8, .3, 1) both; }
+.home-page-main .home-hero-copy > *:nth-child(2) { animation-delay: .07s; }
+.home-page-main .home-hero-copy > *:nth-child(3) { animation-delay: .14s; }
+.home-page-main .home-hero-copy > *:nth-child(4) { animation-delay: .21s; }
+.home-page-main .home-hero-copy > *:nth-child(5) { animation-delay: .28s; }
+.home-page-main .home-hero-copy > *:nth-child(6) { animation-delay: .35s; }
+.home-page-main .home-hero-copy > *:nth-child(7) { animation-delay: .42s; }
+.home-page-main .home-cpu-console { animation: homeRise .95s cubic-bezier(.22, .8, .3, 1) .22s both; }
+
+/* Buttons with a light sweep. */
+.home-page-main .home-button { position: relative; overflow: hidden; font-size: 10px; }
+.home-page-main .home-button::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .55s ease;
+  pointer-events: none;
+  content: "";
+}
+.home-page-main .home-button:hover::after { transform: translateX(120%); }
+.home-page-main .home-button-primary {
+  border-color: transparent;
+  background: linear-gradient(100deg, var(--aurora-mint), var(--aurora-cyan));
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--aurora-mint) 24%, transparent);
+}
+.home-page-main .home-button-primary:hover {
+  background: linear-gradient(100deg, var(--aurora-mint), var(--aurora-cyan) 70%, var(--aurora-violet));
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--aurora-cyan) 28%, transparent);
+}
+.home-page-main .home-button-quiet {
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.home-page-main .showcase-projects a {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* The CPU console becomes a glass instrument with a gradient edge and its own glow. */
+.home-page-main .home-cpu-console {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse at 95% 0%, color-mix(in srgb, var(--aurora-cyan) 14%, transparent), transparent 48%) padding-box,
+    linear-gradient(150deg, color-mix(in srgb, var(--surface-raised) 94%, var(--accent)), var(--surface) 74%) padding-box,
+    linear-gradient(140deg, color-mix(in srgb, var(--aurora-mint) 65%, transparent), color-mix(in srgb, var(--aurora-cyan) 40%, transparent) 45%, color-mix(in srgb, var(--aurora-violet) 55%, transparent)) border-box;
+  box-shadow: 0 38px 110px rgba(0,0,0,.24), 0 1px 0 rgba(255,255,255,.05) inset;
+}
+.home-page-main .home-cpu-console::after {
+  position: absolute;
+  z-index: -1;
+  inset: 12% -4% -9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--aurora-mint) 30%, transparent), color-mix(in srgb, var(--aurora-violet) 16%, transparent) 55%, transparent 72%);
+  filter: blur(48px);
+  opacity: .5;
+  pointer-events: none;
+  content: "";
+}
+.home-page-main #homeProgramEditor {
+  background-color: var(--bg-elevated);
+  background-image: repeating-linear-gradient(transparent 0 20px, color-mix(in srgb, var(--line) 42%, transparent) 20px 21px);
+  caret-color: var(--accent);
+}
+.home-page-main .cpu-register strong {
+  background: linear-gradient(120deg, var(--aurora-mint), var(--aurora-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.home-page-main .cpu-action-primary {
+  border-color: transparent;
+  background: linear-gradient(100deg, var(--aurora-mint), var(--aurora-cyan));
+}
+.home-page-main .cpu-action-primary:hover:not(:disabled) {
+  background: linear-gradient(100deg, var(--aurora-mint), var(--aurora-cyan) 70%, var(--aurora-violet));
+  color: var(--bg);
+}
+
+/* Proof numbers in aurora gradient. */
+.home-page-main .evidence-item {
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.home-page-main .evidence-item:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--aurora-mint) 42%, var(--line));
+  box-shadow: 0 18px 44px rgba(0,0,0,.10);
+}
+.home-page-main .evidence-item strong {
+  background: linear-gradient(130deg, var(--aurora-mint), var(--aurora-cyan) 60%, var(--aurora-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.home-page-main .evidence-item::after { background: linear-gradient(90deg, var(--aurora-mint), var(--aurora-cyan), transparent); }
+
+/* Project stage with a gradient edge; each project keeps its own light. */
+.home-page-main .project-tab.is-active {
+  border-color: transparent;
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface)) padding-box,
+    linear-gradient(120deg, var(--aurora-mint), var(--aurora-cyan), var(--aurora-violet)) border-box;
+}
+.home-page-main .project-stage {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--aurora-violet) 8%, transparent), transparent 44%) padding-box,
+    linear-gradient(150deg, var(--surface-raised), var(--surface)) padding-box,
+    linear-gradient(140deg, color-mix(in srgb, var(--aurora-mint) 45%, transparent), var(--line) 45%, color-mix(in srgb, var(--aurora-violet) 45%, transparent)) border-box;
+  box-shadow: 0 26px 70px rgba(0,0,0,.10);
+}
+.home-page-main .project-visual-nexa {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(143,240,189,.20), transparent 46%),
+    radial-gradient(circle at 88% 88%, rgba(125,215,232,.16), transparent 50%),
+    linear-gradient(145deg, #142923, #0c1618);
+}
+.home-page-main .project-visual-story {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(183,166,255,.28), transparent 46%),
+    radial-gradient(circle at 10% 92%, rgba(125,215,232,.18), transparent 50%),
+    linear-gradient(145deg, #263650, #141e2e);
+}
+.home-page-main .project-visual-mac {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(242,201,138,.20), transparent 52%),
+    radial-gradient(circle at 90% 95%, rgba(143,240,189,.18), transparent 48%),
+    linear-gradient(145deg, #2a4234, #12211b);
+}
+.home-page-main .project-panel-copy h3 {
+  background: linear-gradient(110deg, var(--text) 30%, var(--aurora-mint) 75%, var(--aurora-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cards share a fine aurora rule that lights up on hover. */
+.home-page-main .evidence-card,
+.home-page-main .notebook-item,
+.home-page-main .discipline-node,
+.home-page-main .home-lab-card { position: relative; overflow: hidden; }
+.home-page-main .evidence-card::before,
+.home-page-main .notebook-item::before,
+.home-page-main .discipline-node::before,
+.home-page-main .home-lab-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--aurora-mint), var(--aurora-cyan), var(--aurora-violet));
+  opacity: .35;
+  transform: scaleX(.3);
+  transform-origin: left;
+  transition: transform .35s ease, opacity .35s ease;
+  content: "";
+}
+.home-page-main .evidence-card:hover::before,
+.home-page-main .notebook-item:hover::before,
+.home-page-main .discipline-node:hover::before,
+.home-page-main .discipline-node.is-active::before,
+.home-page-main .home-lab-card:hover::before { opacity: 1; transform: scaleX(1); }
+.home-page-main .notebook-item { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.home-page-main .notebook-item:hover { box-shadow: 0 18px 42px rgba(0,0,0,.10); }
+.home-page-main .discipline-node.is-active {
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--aurora-cyan) 13%, transparent), transparent 58%),
+    linear-gradient(150deg, color-mix(in srgb, var(--accent) 9%, var(--surface-raised)), var(--surface));
+}
+.home-page-main .discipline-detail {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--aurora-violet) 13%, transparent), transparent 58%) padding-box,
+    linear-gradient(150deg, var(--surface-raised), var(--surface)) padding-box,
+    linear-gradient(140deg, color-mix(in srgb, var(--aurora-mint) 50%, transparent), var(--line) 50%, color-mix(in srgb, var(--aurora-violet) 50%, transparent)) border-box;
+}
+
+/* Each lab gets its own accent from the aurora palette. */
+.home-page-main .home-lab-card { --card-accent: var(--aurora-mint); }
+.home-page-main .home-lab-card:nth-child(4n+2) { --card-accent: var(--aurora-cyan); }
+.home-page-main .home-lab-card:nth-child(4n+3) { --card-accent: var(--aurora-violet); }
+.home-page-main .home-lab-card:nth-child(4n+4) { --card-accent: var(--aurora-amber); }
+.home-page-main .home-lab-card {
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--card-accent) 11%, transparent), transparent 56%),
+    var(--surface);
+}
+.home-page-main .home-lab-card::before { background: linear-gradient(90deg, var(--card-accent), transparent); }
+.home-page-main .home-lab-card::after { border-color: color-mix(in srgb, var(--card-accent) 42%, var(--line)); background: radial-gradient(circle, var(--card-accent) 0 2px, transparent 3px); }
+.home-page-main .home-lab-card:hover {
+  border-color: color-mix(in srgb, var(--card-accent) 55%, var(--line));
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--card-accent) 13%, transparent);
+}
+.home-page-main .home-lab-card > i { color: var(--card-accent); }
+
+/* The about mark and the closing invitation. */
+.home-page-main .about-mark {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(circle at 75% 18%, color-mix(in srgb, var(--aurora-cyan) 20%, transparent), transparent 58%) padding-box,
+    linear-gradient(150deg, var(--surface-raised), var(--surface)) padding-box,
+    linear-gradient(140deg, var(--aurora-mint), var(--aurora-cyan), var(--aurora-violet)) border-box;
+  font-family: var(--serif);
+  font-style: italic;
+  letter-spacing: -.04em;
+}
+.home-page-main .home-contact {
+  border: 0;
+  background: transparent;
+  padding-bottom: clamp(70px, 9vw, 110px);
+}
+.home-page-main .home-contact-inner {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 8% 85%, color-mix(in srgb, var(--aurora-mint) 18%, transparent), transparent 48%) padding-box,
+    radial-gradient(ellipse at 96% 0%, color-mix(in srgb, var(--aurora-violet) 15%, transparent), transparent 46%) padding-box,
+    linear-gradient(115deg, color-mix(in srgb, var(--surface) 92%, var(--accent)), var(--surface)) padding-box,
+    linear-gradient(130deg, color-mix(in srgb, var(--aurora-mint) 60%, transparent), var(--line) 45%, color-mix(in srgb, var(--aurora-violet) 60%, transparent)) border-box;
+  box-shadow: 0 30px 80px rgba(0,0,0,.12);
+  padding-inline: clamp(26px, 5vw, 64px);
+}
+
+/* Gentle scroll reveals where the browser supports them; content is never hidden without it. */
+@supports (animation-timeline: view()) {
+  @keyframes homeReveal {
+    from { opacity: 0; transform: translateY(26px) scale(.988); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .home-page-main .home-evidence,
+  .home-page-main .project-explorer,
+  .home-page-main .discipline-explorer,
+  .home-page-main .evidence-grid,
+  .home-page-main .home-lab-grid,
+  .home-page-main .notebook-grid,
+  .home-page-main .home-about,
+  .home-page-main .home-contact-inner {
+    animation: homeReveal .9s cubic-bezier(.22, .8, .3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 42%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .home-page-main .home-hero h1 { font-size: clamp(62px, 8.8vw, 90px); }
+}
+@media (max-width: 650px) {
+  .home-page-main::before { opacity: .4; }
+  .home-page-main .home-hero h1 { font-size: clamp(48px, 12.6vw, 66px); }
+  .home-page-main .home-greeting { font-size: 23px; }
+  .home-page-main .home-section-heading h2 { font-size: 41px; }
+  .home-page-main .home-contact-inner { border-radius: 19px; padding-inline: 22px; }
+}
+@media (max-width: 390px) {
+  .home-page-main .home-hero h1 { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page-main::before,
+  .home-page-main .home-hero-copy > *,
+  .home-page-main .home-cpu-console,
+  .home-page-main .home-evidence,
+  .home-page-main .project-explorer,
+  .home-page-main .discipline-explorer,
+  .home-page-main .evidence-grid,
+  .home-page-main .home-lab-grid,
+  .home-page-main .notebook-grid,
+  .home-page-main .home-about,
+  .home-page-main .home-contact-inner { animation: none !important; }
+  .home-page-main .home-button::after { display: none; }
+}
+@media (forced-colors: active) {
+  .home-page-main::before,
+  .home-page-main .home-cpu-console::after { display: none; }
+  .home-page-main .home-hero h1 span,
+  .home-page-main .home-section-heading h2 span,
+  .home-page-main .home-about h2 span,
+  .home-page-main .home-contact h2 span,
+  .home-page-main .evidence-item strong,
+  .home-page-main .cpu-register strong,
+  .home-page-main .project-panel-copy h3 {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+@media print {
+  .home-page-main::before,
+  .home-page-main .home-cpu-console::after { display: none; }
+  .home-page-main .home-hero-copy > *,
+  .home-page-main .home-cpu-console { animation: none; }
+  .home-page-main .home-contact-inner { box-shadow: none; }
+}
+
+
+/* Homepage 4.0 refinement — keep the hero actions in view and fix stacked mobile buttons. */
+@media (min-width: 1001px) {
+  .home-page-main .home-hero {
+    grid-template-columns: minmax(0, .95fr) minmax(500px, 1.05fr);
+    gap: clamp(32px, 4vw, 58px);
+    padding-block: clamp(58px, 6.5vw, 84px) clamp(62px, 7vw, 92px);
+  }
+  .home-page-main .home-greeting { margin-top: 30px; }
+  .home-page-main .home-hero h1 { font-size: clamp(54px, 5.45vw, 80px); }
+  .home-page-main .home-lede { margin-top: 20px; }
+  .home-page-main .home-actions { margin-top: 26px; }
+  .home-page-main .home-proof { margin-top: 25px; padding-top: 16px; }
+  .home-page-main .showcase-projects { margin-top: 18px; }
+}
+@media (max-width: 650px) {
+  .home-page-main .home-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .home-page-main .home-actions .home-button {
+    flex: none;
+    width: 100%;
+    min-height: 52px;
+  }
+}
+
+.home-page-main .showcase-projects .home-art-label {
+  position: static;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}

@@ -6,7 +6,7 @@ A responsive, multi-page personal portfolio built with **HTML5, CSS3 and vanilla
 
 ## Pages
 
-- `index.html` — Homepage 2.0 engineering showcase, including a live CPU workbench, selectable project spotlights, five engineering disciplines, project evidence and curated interactive labs
+- `index.html` — Homepage 4.0 aurora-lit editorial showcase with serif accents, including a live CPU workbench, selectable project spotlights, five engineering disciplines, project evidence and curated interactive labs
 - `about.html` — Profile, interests and working approach
 - `projects.html` — Searchable, filterable overview of three featured projects and their current status\n- `project-explorer.css` and `project-explorer.js` — accessible project search and category filters
 - The Project Explorer supports shareable URL search/filter state, browser history restoration, a one-click reset, keyboard shortcuts and locally saved projects with a dedicated filter. Saved lists can also be exported or imported as validated JSON backups; imports merge with existing bookmarks.
