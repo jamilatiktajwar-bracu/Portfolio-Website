@@ -805,6 +805,12 @@ try:
     check("parseBackup" in workbench_tests and "legacy backups without focus metadata" in workbench_tests and "Duplicate task ID" in workbench_tests, "Workbench tests: missing legacy and invalid-data assertions")
     command_palette = (ROOT / "script.js").read_text(encoding="utf-8")
     check("name:'Engineering Workbench'" in command_palette and "workbench.html" in command_palette, "script.js: Workbench is missing from command-palette search")
+    check("shortcutOverlay" in command_palette and "event.key==='?'" in command_palette, "script.js: keyboard shortcuts overlay (?) is missing")
+    check("shortcutDestinations" in command_palette and "'projects.html','Projects'" in command_palette, "script.js: vim-style g navigation destinations are missing")
+    check("isTypingTarget" in command_palette, "script.js: shortcuts must pause while typing in a field")
+    shared_css = (ROOT / "style.css").read_text(encoding="utf-8")
+    check(".shortcut-overlay" in shared_css and ".shortcut-pending" in shared_css, "style.css: keyboard shortcuts overlay styles are missing")
+    check("@media print" in shared_css and ".shortcut-overlay,.shortcut-pending" in shared_css, "style.css: shortcuts overlay must stay out of print output")
 except Exception as exc:
     errors.append(f"Workbench validation: could not inspect backup handling: {exc}")
 

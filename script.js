@@ -24,7 +24,7 @@
   root.classList.remove('js-enabled','has-reveal');
   $$('.reveal').forEach(item=>item.classList.add('in-view'));
   $('.page-intro')?.classList.remove('intro-ready');
-  document.body?.classList.remove('page-leaving','menu-open','command-open');
+  document.body?.classList.remove('page-leaving','menu-open','command-open','shortcut-open');
  };
  window.addEventListener('error',restoreStaticLayout);
  window.addEventListener('unhandledrejection',restoreStaticLayout);
@@ -389,6 +389,104 @@
    else if(!event.shiftKey&&(document.activeElement===last||!focusables.includes(document.activeElement))){event.preventDefault();first?.focus()}
   }
  });
+
+ // Keyboard shortcuts overlay (?) and vim-style navigation (g then a letter).
+ const shortcutDestinations=[
+  ['h','index.html','Home'],['p','projects.html','Projects'],['a','about.html','About'],
+  ['l','playground.html','CPU Playground'],['n','notebook.html','Notebook'],
+  ['r','resume.html','Resume'],['c','contact.html','Contact']
+ ];
+ const shortcutOverlay=document.createElement('div');
+ shortcutOverlay.className='shortcut-overlay';shortcutOverlay.id='shortcutOverlay';shortcutOverlay.hidden=true;
+ shortcutOverlay.innerHTML=
+  '<div class="shortcut-dialog" role="dialog" aria-modal="true" aria-labelledby="shortcutTitle">'+
+  '<div class="shortcut-head"><div><p>KEYBOARD</p><h2 id="shortcutTitle">Shortcuts</h2></div>'+
+  '<button type="button" class="shortcut-close" id="shortcutClose" aria-label="Close keyboard shortcuts">✕</button></div>'+
+  '<div class="shortcut-groups">'+
+  '<section aria-label="Navigation shortcuts"><h3>GO TO — PRESS G, THEN</h3><ul>'+
+  shortcutDestinations.map(([key,href,label])=>'<li><a href="'+href+'"><span>'+label+'</span><span class="shortcut-keys"><kbd>g</kbd><kbd>'+key+'</kbd></span></a></li>').join('')+
+  '</ul></section>'+
+  '<section aria-label="Interface shortcuts"><h3>INTERFACE</h3><ul>'+
+  '<li><span>Command palette</span><span class="shortcut-keys"><kbd>Ctrl</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></span></li>'+
+  '<li><span>This overlay</span><span class="shortcut-keys"><kbd>?</kbd></span></li>'+
+  '<li><span>Toggle theme</span><span class="shortcut-keys"><kbd>t</kbd></span></li>'+
+  '<li><span>Close dialog or menu</span><span class="shortcut-keys"><kbd>Esc</kbd></span></li>'+
+  '</ul><h3>READING</h3><ul>'+
+  '<li><span>Scroll down / up</span><span class="shortcut-keys"><kbd>j</kbd><i>/</i><kbd>k</kbd></span></li>'+
+  '<li><span>Top of page</span><span class="shortcut-keys"><kbd>g</kbd><kbd>g</kbd></span></li>'+
+  '<li><span>Bottom of page</span><span class="shortcut-keys"><kbd>G</kbd></span></li>'+
+  '</ul></section></div>'+
+  '<p class="shortcut-note">Shortcuts pause while you type in a field. Nothing here needs a mouse.</p></div>';
+ document.body.append(shortcutOverlay);
+ const shortcutClose=$('#shortcutClose',shortcutOverlay);
+ const pendingKey=document.createElement('p');
+ pendingKey.className='shortcut-pending';pendingKey.setAttribute('aria-live','polite');pendingKey.hidden=true;
+ document.body.append(pendingKey);
+ let shortcutReturnFocus=null,pendingG=0,pendingTimer=0;
+ const clearPendingG=()=>{pendingG=0;window.clearTimeout(pendingTimer);pendingKey.hidden=true};
+ const closeShortcuts=()=>{
+  if(shortcutOverlay.hidden)return;
+  shortcutOverlay.hidden=true;document.body.classList.remove('shortcut-open');
+  shortcutReturnFocus?.focus?.({preventScroll:true});
+ };
+ const openShortcuts=()=>{
+  clearPendingG();
+  if(menuIsOpen())closeMenu(true);
+  shortcutReturnFocus=document.activeElement;
+  shortcutOverlay.hidden=false;document.body.classList.add('shortcut-open');
+  shortcutClose?.focus({preventScroll:true});
+ };
+ shortcutClose?.addEventListener('click',closeShortcuts);
+ shortcutOverlay.addEventListener('pointerdown',event=>{if(event.target===shortcutOverlay)closeShortcuts()});
+ $$('.shortcut-groups a[href]',shortcutOverlay).forEach(link=>link.addEventListener('click',closeShortcuts));
+ const footerShortcut=$('.footer-shortcut');
+ if(footerShortcut){
+  const keysButton=document.createElement('button');
+  keysButton.type='button';keysButton.className='footer-keys';keysButton.id='shortcutOpen';
+  keysButton.setAttribute('aria-label','Open keyboard shortcuts');
+  keysButton.innerHTML='<span>KEYS</span><kbd>?</kbd>';
+  keysButton.addEventListener('click',openShortcuts);
+  footerShortcut.append(keysButton);
+ }
+ const isTypingTarget=target=>target instanceof Element&&
+  (target.closest('input,textarea,select,[contenteditable="true"]')!==null);
+ document.addEventListener('keydown',event=>{
+  if(!shortcutOverlay.hidden){
+   if(event.key==='Escape'||event.key==='?'){event.preventDefault();closeShortcuts();return}
+   if(event.key==='Tab'){
+    const focusables=$$('a[href],button:not([disabled])',shortcutOverlay);
+    const first=focusables[0],last=focusables[focusables.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+   }
+   return;
+  }
+  if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.altKey)return;
+  if(commandOverlay&&!commandOverlay.hidden)return;
+  if(isTypingTarget(event.target))return;
+  if(event.key==='?'){event.preventDefault();openShortcuts();return}
+  const key=event.key.length===1?event.key.toLowerCase():'';
+  if(pendingG){
+   clearPendingG();
+   if(key==='g'){event.preventDefault();window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});return}
+   const destination=shortcutDestinations.find(([letter])=>letter===key);
+   if(destination){event.preventDefault();window.location.href=destination[1]}
+   return;
+  }
+  if(key==='g'&&!event.shiftKey){
+   pendingG=Date.now();pendingKey.textContent='g — then h · p · a · l · n · r · c, or g for top';
+   pendingKey.hidden=false;
+   pendingTimer=window.setTimeout(clearPendingG,1100);
+   return;
+  }
+  if(event.key==='G'){event.preventDefault();window.scrollTo({top:document.documentElement.scrollHeight,behavior:reduceMotion?'auto':'smooth'});return}
+  if(key==='t'){const next=root.dataset.theme==='light'?'dark':'light';applyTheme(next);saveTheme(next);return}
+  if(key==='j'||key==='k'){
+   event.preventDefault();
+   window.scrollBy({top:(key==='j'?1:-1)*Math.round(window.innerHeight*.55),behavior:reduceMotion?'auto':'smooth'});
+  }
+ });
+ if(window.location.hash==='#shortcuts')openShortcuts();
 
  // Low-intensity ambient dots on the homepage, paused in hidden tabs.
  const canvas=$('#ambientCanvas');

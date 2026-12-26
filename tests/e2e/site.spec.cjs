@@ -256,6 +256,18 @@ test('Homepage command palette has a visible navigation control', async ({ page 
   await expect(page.locator('#commandOverlay')).toBeHidden();
 });
 
+test('Keyboard shortcuts overlay opens with ? and g-then-p navigates to projects', async ({ page }) => {
+  await page.goto('/index.html');
+  await page.keyboard.press('?');
+  await expect(page.locator('#shortcutOverlay')).toBeVisible();
+  await expect(page.locator('#shortcutClose')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#shortcutOverlay')).toBeHidden();
+  await page.keyboard.press('g');
+  await page.keyboard.press('p');
+  await expect(page).toHaveURL(/projects\.html$/);
+});
+
 test('CPU Playground assembles and runs the example program', async ({ page }) => {
   await page.goto('/playground.html');
   await page.locator('#runProgram').click();
