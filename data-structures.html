@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light">
-  <meta name="description" content="Explore stacks, queues and linked lists with an interactive data structures lab. Try operations, inspect pointers, and undo each step.">
+  <meta name="description" content="Stacks, queues and linked lists you can push, pop and undo. Same values, different rules — feel why structure choice is a design decision.">
   <meta name="author" content="Jamil Atik Tajwar">
   <meta property="og:type" content="website"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
   <meta property="og:title" content="Data Structures Lab — Jamil Atik Tajwar"><meta property="og:description" content="Build and inspect stacks, queues and linked lists through interactive operations.">
@@ -22,7 +22,7 @@
   <a class="skip-link" href="#main">Skip to content</a><div class="page-noise" aria-hidden="true"></div><div class="reading-line" id="readingLine" aria-hidden="true"></div>
   <header class="header" id="top">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a>
+      <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a>
       <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
       <div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="playground.html">CPU Playground</a><a href="algorithms.html">Algorithms Lab</a><a href="data-structures.html" aria-current="page">Data Structures Lab</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div>
     </nav>
@@ -30,14 +30,14 @@
 
   <main id="main">
     <section class="page-intro wrap structures-intro">
-      <p class="eyebrow">COMPUTER SCIENCE / INTERACTIVE LAB</p>
-      <h1>Choose the shape.<br><span class="gradient-text">Understand the behaviour.</span></h1>
-      <p>Try the operations that make stacks, queues and linked lists different. Watch values move, follow links, inspect time complexity and undo an operation to see the previous state.</p>
+      <p class="eyebrow">FUNDAMENTALS / DATA STRUCTURES LAB</p>
+      <h1>Pick the shape.<br><span class="gradient-text">Own the behaviour.</span></h1>
+      <p>What this is: three structures, live — stack, queue, linked list. Try this: push 99 onto the stack, pop it, then try the same move on the queue and watch the order flip. What it teaches: the shape you choose decides which operations are cheap and which ones hurt.</p>
       <div class="structures-facts" aria-label="Lab capabilities"><span><b>03</b> DATA STRUCTURES</span><span><b>LIVE</b> OPERATIONS</span><span><b>UNDO</b> / RESET</span><span><b>LOCAL</b> STATE</span></div>
     </section>
 
     <section class="structures-section wrap" aria-labelledby="structuresTitle">
-      <div class="structures-heading"><div><p class="eyebrow">01 / STRUCTURE WORKBENCH</p><h2 id="structuresTitle">Explore how data is organised.</h2></div><p>Choose a structure, pick an operation and apply it. Each successful action updates the visual model and the operation log.</p></div>
+      <div class="structures-heading"><div><p class="eyebrow">01 / STRUCTURE WORKBENCH</p><h2 id="structuresTitle">Change it. Watch it react.</h2></div><p>Pick a structure, fire an operation, read the log. Undo anything. The model never lies about its state.</p></div>
       <div class="structures-tabs" role="group" aria-label="Choose a data structure">
         <button type="button" class="structure-tab is-active" data-structure="stack" aria-pressed="true"><span>01 / LIFO</span><b>Stack</b><small>Last in, first out</small></button>
         <button type="button" class="structure-tab" data-structure="queue" aria-pressed="false"><span>02 / FIFO</span><b>Queue</b><small>First in, first out</small></button>
@@ -46,7 +46,7 @@
 
       <div class="structures-workbench">
         <section class="structure-panel structure-operation-panel" aria-labelledby="operationTitle">
-          <div class="structure-panel-heading"><div><span class="structure-kicker">OPERATION / 01</span><h3 id="operationTitle">Change the structure.</h3></div><span class="structure-file-tag">INTERACTIVE</span></div>
+          <div class="structure-panel-heading"><div><span class="structure-kicker">OPERATION / 01</span><h3 id="operationTitle">Fire an operation.</h3></div><span class="structure-file-tag">INTERACTIVE</span></div>
           <label class="structure-label" for="operationSelect">OPERATION</label>
           <select class="structure-select" id="operationSelect" aria-label="Choose an operation"></select>
           <div id="valueField">
@@ -60,7 +60,7 @@
           <button type="button" class="structure-apply" id="applyOperation">Apply operation <span>↗</span></button>
           <div class="structure-utility-actions"><button type="button" id="undoOperation" disabled>Undo last</button><button type="button" id="resetStructure">Reset example</button></div>
           <p class="structure-input-help" id="operationHelp">Push places a new value at the top of the stack.</p>
-          <p class="structure-status" id="structureStatus" role="status" aria-live="polite">Ready. Try pushing a value onto the stack.</p>
+          <p class="structure-status" id="structureStatus" role="status" aria-live="polite">Ready. Push a value onto the stack.</p>
         </section>
 
         <section class="structure-panel structure-visual-panel" aria-labelledby="visualTitle">
@@ -83,35 +83,35 @@
         <aside class="structure-panel structure-log-panel" aria-labelledby="logTitle">
           <div class="structure-panel-heading"><div><span class="structure-kicker">ACTIVITY / 03</span><h3 id="logTitle">Operation history</h3></div><span class="structure-file-tag" id="historyCount">0 EVENTS</span></div>
           <ol class="structure-history" id="structureHistory"><li class="structure-history-empty">Your operations will appear here.</li></ol>
-          <div class="structure-rule-card"><span>WHY IT MATTERS</span><b id="ruleTitle">Stack discipline</b><p id="ruleDescription">A stack is useful when the newest task should be handled first, such as undo history or function calls.</p></div>
+          <div class="structure-rule-card"><span>WHY IT MATTERS</span><b id="ruleTitle">Stack discipline</b><p id="ruleDescription">A stack wins when the newest thing must be handled first — undo history, function calls, the call stack inside Nexa Machine's guest processes.</p></div>
         </aside>
       </div>
     </section>
 
     <section class="structures-guide wrap" aria-labelledby="guideTitle">
-      <div class="structures-guide-heading"><p class="eyebrow">02 / COMPARE THE MODELS</p><h2 id="guideTitle">Same values.<br><span class="gradient-text">Different rules.</span></h2><p>The choice of data structure affects which operations are natural and how their cost grows as the collection gets larger.</p></div>
+      <div class="structures-guide-heading"><p class="eyebrow">02 / COMPARE THE MODELS</p><h2 id="guideTitle">Same values.<br><span class="gradient-text">Different rules. Different costs.</span></h2><p>Structure choice is system design in miniature: it decides which operations are natural, which are expensive, and how the bill grows with size.</p></div>
       <div class="structures-comparison">
-        <article><span>01 / STACK</span><h3>One open end</h3><p>Push and pop happen at the top. The newest value is always the next one available.</p><div><b>Push</b><code>O(1)</code></div><div><b>Pop</b><code>O(1)</code></div></article>
-        <article><span>02 / QUEUE</span><h3>Two open ends</h3><p>Enqueue adds at the back. Dequeue removes from the front, preserving arrival order.</p><div><b>Enqueue</b><code>O(1)*</code></div><div><b>Dequeue</b><code>O(1)*</code></div></article>
-        <article><span>03 / LINKED LIST</span><h3>Connected nodes</h3><p>Each node stores a value and a link to the next node. Reaching an index requires traversal.</p><div><b>Prepend</b><code>O(1)</code></div><div><b>Find</b><code>O(n)</code></div></article>
+        <article><span>01 / STACK</span><h3>One open end</h3><p>Push and pop at the top. The newest value is always next. One open end, zero searching.</p><div><b>Push</b><code>O(1)</code></div><div><b>Pop</b><code>O(1)</code></div></article>
+        <article><span>02 / QUEUE</span><h3>Two open ends</h3><p>Enqueue at the back, dequeue from the front. Arrival order preserved — fairness as a data structure.</p><div><b>Enqueue</b><code>O(1)*</code></div><div><b>Dequeue</b><code>O(1)*</code></div></article>
+        <article><span>03 / LINKED LIST</span><h3>Connected nodes</h3><p>Each node holds a value and a link. Flexible, but reaching an index means walking — pointers are power with a price.</p><div><b>Prepend</b><code>O(1)</code></div><div><b>Find</b><code>O(n)</code></div></article>
         <p class="structures-footnote">* Queue operations are shown using a moving head index, so enqueue and dequeue are amortized O(1). Linked-list insertion at a known node is O(1); finding that position is O(n).</p>
       </div>
     </section>
 
     <section class="structures-next wrap">
-      <div><p class="eyebrow">KEEP EXPLORING</p><h2>From data structures to algorithms.</h2><p>See how sorting and searching algorithms work on arrays, then try a tiny assembly-style CPU and inspect the registers and memory it uses.</p></div>
+      <div><p class="eyebrow">NEXT LAB</p><h2>Structure set. Now the algorithms.</h2><p>Watch sorting and searching work on arrays with live counters, then program the tiny CPU and see registers and memory do the same job at hardware level.</p></div>
       <div class="structures-next-links"><a href="algorithms.html">Algorithms Lab <span>↗</span></a><a href="playground.html">CPU Playground <span>↗</span></a></div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a><p>Always learning. Always making something.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
+    <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
     <div class="wrap footer-links">
       <nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="playground.html">CPU Playground</a><a href="algorithms.html">Algorithms Lab</a><a href="data-structures.html" aria-current="page">Data Structures Lab</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
       <div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a></div>
       <div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
     </div>
-    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · PROTOTYPES</span></div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>AI/ML · SYSTEMS · DHAKA</span></div>
   </footer>
   <button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
   <div class="command-overlay" id="commandOverlay" hidden>

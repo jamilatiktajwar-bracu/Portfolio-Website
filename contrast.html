@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light">
 <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
-<meta name="description" content="Test foreground and background color combinations against WCAG contrast requirements with a live preview and accessible color suggestions.">
+<meta name="description" content="Test any text/background colour pair against WCAG contrast rules, live — and get an AA-passing colour when yours fails.">
 <meta name="author" content="Jamil Atik Tajwar">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
 <meta property="og:title" content="Accessibility Contrast Studio — Jamil Atik Tajwar">
@@ -24,20 +24,20 @@
 <body class="contrast-page">
 <a class="skip-link" href="#main">Skip to content</a><div class="page-noise" aria-hidden="true"></div><div class="reading-line" id="readingLine" aria-hidden="true"></div>
 <header class="header" id="top"><nav class="nav wrap" aria-label="Main navigation">
-<a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a>
+<a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a>
 <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
 <div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div>
 </nav></header>
 <main id="main">
 <section class="page-intro wrap">
-<p class="eyebrow">ACCESSIBILITY / INTERACTIVE STUDIO</p>
+<p class="eyebrow">ACCESSIBILITY / CONTRAST STUDIO</p>
 <h1>Make every colour<br><span class="gradient-text">easier to read.</span></h1>
-<p>Test a foreground and background pair, inspect the real contrast ratio, and find a nearby text colour that meets WCAG AA. Everything runs locally in your browser.</p>
+<p>What this is: a WCAG contrast checker with a live preview and an AA fixer. Try this: load the Low contrast preset, watch it fail, then let the studio find a passing colour. What it teaches: readability is a number, not a vibe — and accessible design is engineering, not decoration.</p>
 <div class="contrast-intro-tags"><span>WCAG 2.x RATIO</span><span>LIVE PREVIEW</span><span>NO DATA UPLOAD</span></div>
 </section>
 <nav class="page-index wrap" aria-label="On this page"><span>ON THIS PAGE</span><a href="#studio">Contrast studio</a><a href="#standards">WCAG thresholds</a></nav>
 <section class="section wrap" id="studio" aria-labelledby="studioTitle">
-<div class="section-head reveal"><div><p class="eyebrow">01 / COLOUR WORKBENCH</p><h2 id="studioTitle">Tune the pair. See the result.</h2></div><p class="section-aside">Foreground is your text colour. Background is the colour directly behind it. Try a preset or enter any six-digit HEX pair.</p></div>
+<div class="section-head reveal"><div><p class="eyebrow">01 / COLOUR WORKBENCH</p><h2 id="studioTitle">Tune the pair. Read the verdict.</h2></div><p class="section-aside">Foreground is your text. Background is what sits behind it. Start from a preset or enter any six-digit HEX pair — the ratio updates live.</p></div>
 <div class="contrast-workbench">
 <section class="contrast-controls panel-surface" aria-labelledby="colourControlsTitle">
 <div class="contrast-panel-heading"><div><span>01 / INPUT</span><h3 id="colourControlsTitle">Choose your colours</h3></div><span class="contrast-live-dot"><i></i> LIVE</span></div>
@@ -84,7 +84,7 @@ background-color: #0B1216;</code></pre>
 </div>
 </section>
 <section class="section contrast-standards-section" id="standards">
-<div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">02 / THE STANDARD</p><h2>What the numbers mean.</h2></div><p class="section-aside">This tool measures text contrast only. It does not replace keyboard, screen-reader, focus, or full-page accessibility testing.</p></div>
+<div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">02 / THE STANDARD</p><h2>The standard, in numbers.</h2></div><p class="section-aside">Honest limit: this measures text contrast only. It does not replace keyboard, screen-reader, focus or full-page accessibility testing — those are separate checks, and this site runs them separately.</p></div>
 <div class="contrast-standards-grid">
 <article><span>AA / NORMAL</span><strong>4.5:1</strong><p>Minimum contrast for normal-sized text under WCAG AA.</p></article>
 <article><span>AA / LARGE</span><strong>3:1</strong><p>Minimum contrast for large text, including bold text at least 18.66 CSS pixels or regular text at least 24 CSS pixels.</p></article>
@@ -92,11 +92,11 @@ background-color: #0B1216;</code></pre>
 <article><span>AAA / LARGE</span><strong>4.5:1</strong><p>Enhanced contrast for large text under WCAG AAA.</p></article>
 </div></div>
 </section>
-<section class="page-next wrap reveal"><div class="page-next-copy"><p class="eyebrow">NEXT / INTERACTIVE LABS</p><h2>Explore the engineering behind the interface.</h2><p>Try the algorithms, data structures and computer systems workbenches.</p></div><a class="button button-primary" href="data-structures.html">Explore the labs <span>↗</span></a></section>
+<section class="page-next wrap reveal"><div class="page-next-copy"><p class="eyebrow">NEXT / INTERACTIVE LABS</p><h2>More labs. Same standard.</h2><p>Run the algorithms, bend the data structures, program the tiny CPU — every lab held to the same bar.</p></div><a class="button button-primary" href="data-structures.html">Run the labs <span>↗</span></a></section>
 </main>
-<footer class="footer"><div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a><p>Software, applications and systems — built in public.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
+<footer class="footer"><div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
 <div class="wrap footer-links"><nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="contrast.html" aria-current="page">Contrast Studio</a><a href="contact.html">Contact</a></nav><div class="footer-link-group"><span class="footer-link-label">INTERACTIVE LABS</span><a href="architecture.html">Architecture</a><a href="playground.html">CPU Playground</a><a href="algorithms.html">Algorithms Lab</a><a href="data-structures.html">Data Structures Lab</a></div><div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:jamiltajwar2007@gmail.com">Email ↗</a></div></div>
-<div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · PROTOTYPES</span></div></footer>
+<div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>AI/ML · SYSTEMS · DHAKA</span></div></footer>
 <button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
 <div class="command-overlay" id="commandOverlay" hidden><section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="commandTitle"><div class="command-search"><span>⌕</span><input id="commandInput" type="search" aria-controls="commandResults" aria-label="Search portfolio pages" placeholder="Where would you like to go?"><kbd>ESC</kbd></div><div class="command-heading"><span id="commandTitle">QUICK NAVIGATION</span><span>Choose a destination · ↑ ↓ to move · ↵ to open</span></div><div class="command-results" id="commandResults" role="group" aria-label="Navigation results"><a class="command-item" href="index.html" data-command="home portfolio"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Portfolio homepage</small></span><kbd>01</kbd></a><a class="command-item" href="projects.html" data-command="projects work"><span class="command-item-icon">▦</span><span><b>Projects</b><small>All public projects</small></span><kbd>02</kbd></a><a class="command-item" href="dashboard.html" data-command="dashboard engineering github"><span class="command-item-icon">⌘</span><span><b>Dashboard</b><small>Project signals and activity</small></span><kbd>03</kbd></a><a class="command-item" href="contrast.html" data-command="contrast accessibility wcag colour color readability"><span class="command-item-icon">◒</span><span><b>Contrast Studio</b><small>Check WCAG text contrast</small></span><kbd>04</kbd></a><button class="command-item" type="button" id="commandTheme" data-command="theme appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button></div><div class="command-footer"><span><kbd>⌘</kbd> <kbd>K</kbd> TO OPEN</span><span>JAMIL ATIK TAJWAR · PORTFOLIO <span id="commandYear">2026</span></span></div></section></div>
 </body></html>

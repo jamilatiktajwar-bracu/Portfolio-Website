@@ -349,6 +349,11 @@ check("new Uint8Array(256)" in cpu_core and "1000" in playground_script, "shared
 check("NexaCpuCore" in playground_script and "NexaCpuCore" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "CPU pages must use the same execution engine")
 check("eval(" not in cpu_core + playground_script and "new Function(" not in cpu_core + playground_script, "CPU engine: dynamic code execution is not allowed")
 
+for lab_page in ("playground.html", "algorithms.html", "data-structures.html", "ml-lab.html", "neural-lab.html", "architecture.html", "analytics.html", "dashboard.html", "workbench.html", "contrast.html", "focus.html"):
+    lab_html = (ROOT / lab_page).read_text(encoding="utf-8")
+    check("AI/ML" in lab_html, f"{lab_page}: missing AI/ML identity chrome (content overhaul 4)")
+    check("KEEP EXPLORING" not in lab_html and "SOFTWARE / SYSTEMS" not in lab_html, f"{lab_page}: old-voice filler remains (content overhaul 4)")
+
 architecture_html = (ROOT / "architecture.html").read_text(encoding="utf-8")
 architecture_script = (ROOT / "architecture.js").read_text(encoding="utf-8")
 check('id="architectureStage"' in architecture_html and 'id="architectureInspector"' in architecture_html, "architecture.html: missing map or module inspector")

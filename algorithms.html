@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1216" id="themeColorMeta"><meta name="color-scheme" content="dark light">
-  <meta name="description" content="Explore sorting and searching algorithms with a step-by-step visualizer, live comparisons, writes and clear explanations.">
+  <meta name="description" content="Watch five sorting and searching algorithms think: step through every comparison and write, with live counters. No black boxes.">
   <meta name="author" content="Jamil Atik Tajwar">
   <meta property="og:type" content="website"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
   <meta property="og:title" content="Algorithms Lab — Jamil Atik Tajwar"><meta property="og:description" content="Watch sorting and searching algorithms work, one operation at a time.">
@@ -22,27 +22,27 @@
   <a class="skip-link" href="#main">Skip to content</a><div class="page-noise" aria-hidden="true"></div><div class="reading-line" id="readingLine" aria-hidden="true"></div>
   <header class="header" id="top">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a>
+      <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a>
       <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
       <div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="playground.html">CPU Playground</a><a href="algorithms.html" aria-current="page">Algorithms Lab</a><a href="data-structures.html">Data Structures Lab</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div>
     </nav>
   </header>
   <main id="main">
     <section class="page-intro wrap algorithms-intro">
-      <p class="eyebrow">COMPUTER SCIENCE / INTERACTIVE LAB</p>
-      <h1>See the logic.<br><span class="gradient-text">Follow every step.</span></h1>
-      <p>Explore how common sorting and searching algorithms make decisions. Change the input, move one operation at a time, and compare the work each algorithm performs.</p>
+      <p class="eyebrow">FUNDAMENTALS / ALGORITHMS LAB</p>
+      <h1>Watch algorithms think.<br><span class="gradient-text">Every step, counted.</span></h1>
+      <p>What this is: five classic algorithms — bubble, selection, insertion, linear search, binary search — running in the open. Try this: feed the same array to bubble sort and insertion sort and compare the counters. What it teaches: why the algorithm you choose matters more than the machine you run it on.</p>
       <div class="algorithm-facts" aria-label="Lab capabilities"><span><b>05</b> ALGORITHMS</span><span><b>STEP</b> / RUN / PAUSE</span><span><b>LIVE</b> COUNTERS</span><span><b>LOCAL</b> EXECUTION</span></div>
     </section>
 
     <section class="algorithm-lab-section wrap" aria-labelledby="algorithmLabTitle">
       <div class="algorithm-section-heading">
-        <div><p class="eyebrow">01 / ALGORITHM WORKBENCH</p><h2 id="algorithmLabTitle">Make each operation visible.</h2></div>
-        <p>Every trace is generated from a small, fixed set of algorithms. Your input is treated as numbers only; no code is uploaded or executed.</p>
+        <div><p class="eyebrow">01 / ALGORITHM WORKBENCH</p><h2 id="algorithmLabTitle">No black boxes. Every comparison counted.</h2></div>
+        <p>Every trace is generated live from your input. Numbers only — no code is uploaded, nothing leaves your browser.</p>
       </div>
       <div class="algorithm-workbench">
         <section class="algorithm-panel algorithm-controls" aria-labelledby="controlsTitle">
-          <div class="algorithm-panel-heading"><div><span class="algorithm-kicker">CONFIGURATION / 01</span><h3 id="controlsTitle">Choose a problem.</h3></div><span class="algorithm-file-tag">LOCAL INPUT</span></div>
+          <div class="algorithm-panel-heading"><div><span class="algorithm-kicker">CONFIGURATION / 01</span><h3 id="controlsTitle">Set the problem.</h3></div><span class="algorithm-file-tag">LOCAL INPUT</span></div>
           <label class="algorithm-label" for="algorithmSelect">ALGORITHM</label>
           <select class="algorithm-select" id="algorithmSelect" aria-label="Algorithm">
             <optgroup label="Sorting"><option value="bubble">Bubble sort</option><option value="selection">Selection sort</option><option value="insertion">Insertion sort</option></optgroup>
@@ -89,10 +89,10 @@
         </section>
 
         <aside class="algorithm-panel algorithm-inspector" aria-labelledby="inspectorTitle">
-          <div class="algorithm-panel-heading"><div><span class="algorithm-kicker">STEP INSPECTOR / 03</span><h3 id="inspectorTitle">What is happening?</h3></div></div>
+          <div class="algorithm-panel-heading"><div><span class="algorithm-kicker">STEP INSPECTOR / 03</span><h3 id="inspectorTitle">Read the trace.</h3></div></div>
           <span class="algorithm-step-tag" id="stepTag">INITIAL STATE</span>
-          <h4 id="stepTitle">Ready to explore.</h4>
-          <p id="stepDescription">Build a trace to see the algorithm compare values and make decisions.</p>
+          <h4 id="stepTitle">Ready when you are.</h4>
+          <p id="stepDescription">Build a trace and watch the algorithm compare, decide and write — one operation at a time.</p>
           <div class="algorithm-complexity"><span>TIME COMPLEXITY</span><strong id="timeComplexity">O(n²)</strong><span id="complexityNote">Worst case · space O(1)</span></div>
           <div class="algorithm-pseudocode"><div><span>PSEUDOCODE</span><small id="pseudocodeLanguage">HIGH LEVEL</small></div><pre id="pseudocodeBlock">for each pass:
   compare neighbours
@@ -105,28 +105,28 @@
     </section>
 
     <section class="algorithm-guide wrap" aria-labelledby="guideTitle">
-      <div class="algorithm-guide-heading"><p class="eyebrow">02 / HOW TO READ THE TRACE</p><h2 id="guideTitle">A little more than moving bars.</h2><p>The visualizer shows the algorithm's work, not just its final answer. Use the counters to compare how different approaches behave on the same input.</p></div>
+      <div class="algorithm-guide-heading"><p class="eyebrow">02 / HOW TO READ THE TRACE</p><h2 id="guideTitle">Bars lie. Counters don't.</h2><p>A finished sort proves nothing. The counters show the work: how many decisions, how many writes, and how that work grows. Same input, different algorithm, different bill.</p></div>
       <div class="algorithm-guide-grid">
-        <article><span>01 / COMPARISONS</span><h3>Decisions made</h3><p>How many times the algorithm checks one value against another. Searching algorithms spend most of their work here.</p></article>
-        <article><span>02 / WRITES</span><h3>Values changed</h3><p>How many array assignments happen during sorting. A swap counts as two writes; a search performs none.</p></article>
-        <article><span>03 / COMPLEXITY</span><h3>Growth, not a stopwatch</h3><p>Big-O describes how work tends to grow with input size. The counters show this particular run, not a universal benchmark.</p></article>
+        <article><span>01 / COMPARISONS</span><h3>Decisions made</h3><p>Every check of one value against another. Searching algorithms spend almost all their work here — binary search just spends it smarter.</p></article>
+        <article><span>02 / WRITES</span><h3>Values changed</h3><p>Every array assignment during a sort. A swap costs two writes. A search writes nothing — it only looks.</p></article>
+        <article><span>03 / COMPLEXITY</span><h3>Growth, not a stopwatch</h3><p>Big-O describes how work grows with input size. The counters show this one run honestly — not a universal benchmark, and never dressed up as one.</p></article>
       </div>
     </section>
 
     <section class="algorithm-next wrap">
-      <div><p class="eyebrow">KEEP EXPLORING</p><h2>From algorithms to the machine that runs them.</h2><p>Continue with a tiny 8-bit CPU simulator, or inspect how real project modules connect across the Nexa Machine, StorySpace and MAC repositories.</p></div>
+      <div><p class="eyebrow">NEXT LAB</p><h2>Now run the machine underneath.</h2><p>Algorithms need a machine. Program the tiny 8-bit CPU next, or see how real modules connect inside Nexa Machine, StorySpace and MAC.</p></div>
       <div class="algorithm-next-links"><a href="playground.html">CPU Playground <span>↗</span></a><a href="architecture.html">Architecture Explorer <span>↗</span></a></div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a><p>Always learning. Always making something.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
+    <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
     <div class="wrap footer-links">
       <nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="playground.html">CPU Playground</a><a href="algorithms.html" aria-current="page">Algorithms Lab</a><a href="data-structures.html">Data Structures Lab</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
       <div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a></div>
       <div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
     </div>
-    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · PROTOTYPES</span></div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>AI/ML · SYSTEMS · DHAKA</span></div>
   </footer>
   <button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
   <div class="command-overlay" id="commandOverlay" hidden>

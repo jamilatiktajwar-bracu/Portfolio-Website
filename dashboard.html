@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1216" id="themeColorMeta">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="A live engineering dashboard for Jamil Atik Tajwar: project progress, technology stack, verified GitHub Actions results and recent public activity.">
+  <meta name="description" content="Live engineering dashboard: flagship progress, the stack by layer, verified GitHub Actions results and recent activity. Proof, not promises.">
   <meta name="author" content="Jamil Atik Tajwar">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
@@ -39,7 +39,7 @@
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home">
         <span class="wordmark-icon">J<span>.</span></span>
-        <span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span>
+        <span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span>
       </a>
       <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
       <div class="nav-menu" id="navMenu">
@@ -49,9 +49,9 @@
   </header>
   <main id="main">
     <section class="page-intro wrap dashboard-intro">
-      <p class="eyebrow">ENGINEERING / LIVE DASHBOARD</p>
+      <p class="eyebrow">EVIDENCE / LIVE DASHBOARD</p>
       <h1>The work,<br><span class="gradient-text">in motion.</span></h1>
-      <p>A practical snapshot of the systems I’m building, the technologies behind them, and the public development activity on GitHub.</p>
+      <p>What this is: the systems I am building, the stack behind them, and live public activity from GitHub. Try this: refresh and read the latest workflow verdicts yourself. What it teaches: how an AI/ML and systems designer proves work — milestones, checks and commits, not adjectives.</p>
       <div class="dashboard-toolbar">
         <span class="dashboard-sync" id="dashboardStatus" role="status" aria-live="polite"><i aria-hidden="true"></i> Connecting to public GitHub data…</span>
         <button class="dashboard-refresh" id="refreshDashboard" type="button"><span aria-hidden="true">↻</span> Refresh data</button>
@@ -60,8 +60,8 @@
 
     <section class="dashboard-section wrap" aria-labelledby="signalsTitle">
       <div class="dashboard-section-heading">
-        <div><p class="eyebrow">01 / CURRENT SIGNALS</p><h2 id="signalsTitle">A quick read on the work.</h2></div>
-        <p>Project descriptions are maintained here; repository activity and counts come from GitHub’s public API.</p>
+        <div><p class="eyebrow">01 / CURRENT SIGNALS</p><h2 id="signalsTitle">The work at a glance.</h2></div>
+        <p>Descriptions are maintained here; activity and counts come straight from GitHub's public API. Two sources, labelled as two sources.</p>
       </div>
       <div class="dashboard-metrics">
         <article class="dashboard-metric">
@@ -89,14 +89,14 @@
 
     <section class="dashboard-section wrap" id="dashboardProjects" aria-labelledby="projectPulseTitle">
       <div class="dashboard-section-heading">
-        <div><p class="eyebrow">02 / PROJECT PULSE</p><h2 id="projectPulseTitle">Three different questions.</h2></div>
+        <div><p class="eyebrow">02 / PROJECT PULSE</p><h2 id="projectPulseTitle">Three flagships. Three questions.</h2></div>
         <a class="dashboard-inline-link" href="projects.html">Full project index ↗</a>
       </div>
       <div class="dashboard-project-grid">
         <article class="dashboard-project dashboard-project-nexa">
           <div class="dashboard-project-top"><span class="dashboard-project-index">01 / SYSTEMS</span><span class="dashboard-status-tag">CI VERIFIED</span></div>
           <h3>Nexa Machine</h3>
-          <p>A C++20 virtual machine and kernel simulator exploring instruction execution, virtual memory, scheduling, IPC and storage.</p>
+          <p>A C++20 virtual machine and OS-kernel simulator: demand paging, IPC quotas, scheduler, C ABI, CI on five platforms. 100+ commits.</p>
           <div class="dashboard-tech-chips"><span>C++20</span><span>CMake</span><span>Qt6</span><span>Android / iOS</span></div>
           <div class="dashboard-repo-data">
             <span>GitHub language <b data-repo-field="language" data-repo="Nexa_Machine">Loading…</b></span>
@@ -108,7 +108,7 @@
         <article class="dashboard-project dashboard-project-story">
           <div class="dashboard-project-top"><span class="dashboard-project-index">02 / APPLICATION</span><span class="dashboard-status-tag dashboard-status-prototype">PROTOTYPE</span></div>
           <h3>StorySpace</h3>
-          <p>A story-discovery prototype with preference-aware feeds, saved titles, library progress and a Java/Spring Boot backend.</p>
+          <p>An adaptive story-discovery platform heading toward streaming: Spring Boot backend, BCrypt auth, PostgreSQL, recommendations, Android APK. 100+ commits.</p>
           <div class="dashboard-tech-chips"><span>JavaScript</span><span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span></div>
           <div class="dashboard-repo-data">
             <span>GitHub language <b data-repo-field="language" data-repo="JAVA-OOPS">Loading…</b></span>
@@ -120,7 +120,7 @@
         <article class="dashboard-project dashboard-project-mac">
           <div class="dashboard-project-top"><span class="dashboard-project-index">03 / DESKTOP</span><span class="dashboard-status-tag dashboard-status-experiment">EXPERIMENTAL</span></div>
           <h3>MAC</h3>
-          <p>A Debian and GNOME desktop experiment spanning shell customisation, native GTK utilities and a live-image workflow.</p>
+          <p>A Debian 13 / GNOME desktop experiment: CI-verified 1.8 GB live ISO with SHA-256 checks, PipeWire audio, Orca accessibility stack.</p>
           <div class="dashboard-tech-chips"><span>Debian 13</span><span>GNOME</span><span>GTK4</span><span>libadwaita</span></div>
           <div class="dashboard-repo-data">
             <span>GitHub language <b data-repo-field="language" data-repo="MAC">Loading…</b></span>
@@ -134,8 +134,8 @@
 
     <section class="dashboard-section wrap" id="developmentProgress" aria-labelledby="progressTitle">
       <div class="dashboard-section-heading">
-        <div><p class="eyebrow">03 / DEVELOPMENT PROGRESS</p><h2 id="progressTitle">What works. What comes next.</h2></div>
-        <p>Progress is described as concrete milestones, not an invented percentage score.</p>
+        <div><p class="eyebrow">03 / DEVELOPMENT PROGRESS</p><h2 id="progressTitle">What works. What is next. No percentages.</h2></div>
+        <p>Progress means concrete milestones with evidence attached — never an invented percentage score.</p>
       </div>
       <div class="dashboard-progress-grid">
         <article class="dashboard-progress-card">
@@ -165,7 +165,7 @@
 
     <section class="dashboard-section wrap" id="technologyStack" aria-labelledby="technologyTitle">
       <div class="dashboard-section-heading">
-        <div><p class="eyebrow">04 / TECHNOLOGY MAP</p><h2 id="technologyTitle">Tools across the stack.</h2></div>
+        <div><p class="eyebrow">04 / TECHNOLOGY MAP</p><h2 id="technologyTitle">The stack, by layer.</h2></div>
         <a class="dashboard-inline-link" href="focus.html">Explore technologies ↗</a>
       </div>
       <div class="dashboard-technology-grid">
@@ -179,7 +179,7 @@
 
     <section class="dashboard-section wrap" id="workflowHealth" aria-labelledby="workflowHealthTitle">
       <div class="dashboard-section-heading">
-        <div><p class="eyebrow">05 / AUTOMATED VERIFICATION</p><h2 id="workflowHealthTitle">What the latest checks say.</h2></div>
+        <div><p class="eyebrow">05 / AUTOMATED VERIFICATION</p><h2 id="workflowHealthTitle">Latest checks. Real verdicts.</h2></div>
         <p>Latest main-branch runs are selected by workflow file, not by whichever unrelated repository action ran most recently.</p>
       </div>
       <div class="dashboard-check-groups">
@@ -201,7 +201,7 @@
 
     <section class="dashboard-section wrap dashboard-activity-section" id="githubActivity" aria-labelledby="activityTitle">
       <div class="dashboard-section-heading">
-        <div><p class="eyebrow">06 / PUBLIC DEVELOPMENT ACTIVITY</p><h2 id="activityTitle">Recent work on GitHub.</h2></div>
+        <div><p class="eyebrow">06 / PUBLIC DEVELOPMENT ACTIVITY</p><h2 id="activityTitle">Recent work, in public.</h2></div>
         <a class="dashboard-inline-link" href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">Open GitHub profile ↗</a>
       </div>
       <div class="dashboard-activity-panel">
@@ -210,17 +210,17 @@
       </div>
       <p class="dashboard-data-note">Live repository counts and activity are read from GitHub’s public API when this page is opened or refreshed. API rate limits, privacy settings and GitHub availability can affect what appears here. A push or passing workflow does not by itself establish production readiness.</p>
     </section>
-    <section class="page-next wrap reveal"><div class="page-next-copy"><p class="eyebrow">NEXT / PROJECT JOURNEY</p><h2>Read the validation notes behind the dashboard.</h2><p>See which checks are automated and what still needs a real device or environment.</p></div><a class="button button-primary" href="journey.html">View journey <span>↗</span></a></section>
+    <section class="page-next wrap reveal"><div class="page-next-copy"><p class="eyebrow">NEXT / PROJECT JOURNEY</p><h2>Proof behind the pulse.</h2><p>Which checks are automated, which still need a real device or environment — stated plainly, project by project.</p></div><a class="button button-primary" href="journey.html">View journey <span>↗</span></a></section>
   </main>
   <footer class="footer">
-    <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>SOFTWARE / SYSTEMS</small></span></a><p>Software, applications and systems — built in public.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
+    <div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
     <div class="wrap footer-links">
       <nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html" aria-current="page">Dashboard</a><a href="analytics.html">Insights</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
       <div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a></div>
       <div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:jamiltajwar2007@gmail.com">Email ↗</a></div>
       <div class="footer-shortcut" aria-label="Open quick navigation with Control or Command and K"><span>QUICK NAVIGATION</span><kbd>CTRL</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></div>
     </div>
-    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>SOFTWARE · SYSTEMS · ENGINEERING</span></div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>AI/ML · SYSTEMS · DHAKA</span></div>
   </footer>
   <button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
   <div class="command-overlay" id="commandOverlay" hidden>

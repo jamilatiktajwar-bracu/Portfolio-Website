@@ -133,7 +133,7 @@
   }
   function renderProject(key){
     const project=repos[key];if(!project)return;
-    stopTrace('Explore the path across layers');
+    stopTrace('Trace the path across layers');
     el('architecturePanel').setAttribute('aria-labelledby','tab-'+key);
     tabs.forEach(tab=>{
       const active=tab.dataset.project===key;
