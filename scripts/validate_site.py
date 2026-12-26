@@ -294,6 +294,11 @@ check("home-card-bottom" in home_html, "index.html: project cards must have clea
 check(home_html.count('class="home-work-item home-work-') == 3, "index.html: expected three featured project cards")
 for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html"):
     check(f'href="{project_page}"' in home_html, f"index.html: missing featured project link to {project_page}")
+case_css = (ROOT / "case-study.css").read_text(encoding="utf-8")
+for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html"):
+    check('href="case-study.css?v=20261226-1"' in (ROOT / project_page).read_text(encoding="utf-8"), f"{project_page}: missing case-study 5.0 stylesheet")
+check(case_css.count("{") == case_css.count("}"), "case-study.css: unbalanced curly braces")
+check('"./case-study.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: case-study stylesheet must be cached offline")
 check('href="focus.html"' in home_html, "index.html: Focus page must be discoverable from the homepage")
 check('href="notebook.html"' in home_html, "index.html: Notebook page must be discoverable from the homepage")
 check('href="data-structures.html"' in home_html, "index.html: Data Structures Lab must be discoverable from the homepage")
