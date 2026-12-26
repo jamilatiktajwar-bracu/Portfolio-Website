@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261226-3">
-<link rel="stylesheet" href="contrast.css?v=20261224-1">
-<script src="script.js?v=20261226-2" defer></script><script src="contrast.js?v=20261224-1" defer></script>
+<link rel="stylesheet" href="contrast.css?v=20261226-1">
+<script src="script.js?v=20261226-2" defer></script><script src="contrast.js?v=20261226-1" defer></script>
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jamil Portfolio"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="pwa.css"><script src="pwa.js" defer></script>
@@ -29,13 +29,15 @@
 <div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div>
 </nav></header>
 <main id="main">
-<section class="page-intro wrap">
-<p class="eyebrow">ACCESSIBILITY / CONTRAST STUDIO</p>
-<h1>Make every colour<br><span class="gradient-text">easier to read.</span></h1>
+<section class="page-intro wrap cs-hero">
+<p class="cs-dateline"><span>OPTICAL BENCH Nº 01</span><span>ACCESSIBILITY / CONTRAST STUDIO</span><span>380–750 NM · WCAG 2.x</span></p>
+<h1>Light,<br><span class="cs-spectrum-text">measured.</span></h1>
+<div class="cs-prism" aria-hidden="true"><svg viewBox="0 0 420 240" role="presentation" focusable="false"><line class="cs-beam-in" x1="4" y1="150" x2="168" y2="118"/><polygon class="cs-prism-body" points="210,28 292,196 128,196"/><g class="cs-fan"><line class="cs-ray cs-ray-1" x1="252" y1="112" x2="414" y2="52"/><line class="cs-ray cs-ray-2" x1="256" y1="122" x2="414" y2="84"/><line class="cs-ray cs-ray-3" x1="258" y1="132" x2="414" y2="116"/><line class="cs-ray cs-ray-4" x1="258" y1="142" x2="414" y2="148"/><line class="cs-ray cs-ray-5" x1="256" y1="152" x2="414" y2="180"/><line class="cs-ray cs-ray-6" x1="252" y1="162" x2="414" y2="212"/></g><circle class="cs-source" cx="8" cy="150" r="5"/></svg><span>WHITE LIGHT IN · SPECTRUM OUT · RATIO READ</span></div>
 <p>What this is: a WCAG contrast checker with a live preview and an AA fixer. Try this: load the Low contrast preset, watch it fail, then let the studio find a passing colour. What it teaches: readability is a number, not a vibe — and accessible design is engineering, not decoration.</p>
 <div class="contrast-intro-tags"><span>WCAG 2.x RATIO</span><span>LIVE PREVIEW</span><span>NO DATA UPLOAD</span></div>
+<div class="cs-spectrum-band" aria-hidden="true"><span>1:1</span><span>INVISIBLE</span><span>4.5:1 · AA</span><span>7:1 · AAA</span><span>21:1</span></div>
 </section>
-<nav class="page-index wrap" aria-label="On this page"><span>ON THIS PAGE</span><a href="#studio">Contrast studio</a><a href="#standards">WCAG thresholds</a></nav>
+<nav class="page-index wrap cs-index" aria-label="On this page"><span>ON THIS PAGE</span><a href="#studio">Contrast studio</a><a href="#standards">WCAG thresholds</a></nav>
 <section class="section wrap" id="studio" aria-labelledby="studioTitle">
 <div class="section-head reveal"><div><p class="eyebrow">01 / COLOUR WORKBENCH</p><h2 id="studioTitle">Tune the pair. Read the verdict.</h2></div><p class="section-aside">Foreground is your text. Background is what sits behind it. Start from a preset or enter any six-digit HEX pair — the ratio updates live.</p></div>
 <div class="contrast-workbench">
@@ -70,6 +72,7 @@
 <div class="contrast-preview-footer"><span>FOREGROUND <b id="previewForeground">#F3F7F4</b></span><span>BACKGROUND <b id="previewBackground">#0B1216</b></span></div>
 </div>
 <div class="contrast-ratio-panel"><div><span>YOUR CURRENT PAIR</span><strong id="contrastRatio">—</strong></div><p id="contrastSummary" role="status" aria-live="polite">Calculating the contrast of your pair.</p></div>
+<div class="cs-scale" id="contrastScale" aria-hidden="true"><div class="cs-scale-track"><i class="cs-scale-marker" id="contrastScaleMarker"></i><b class="cs-tick" style="--at:10%"><span>3 · AA LARGE</span></b><b class="cs-tick" style="--at:17.5%"><span>4.5 · AA</span></b><b class="cs-tick" style="--at:30%"><span>7 · AAA</span></b></div><div class="cs-scale-ends"><span>1:1 · SAME COLOUR</span><span>21:1 · BLACK ON WHITE</span></div></div>
 <div class="contrast-check-grid">
 <article class="contrast-check" data-check="aa-normal"><div><span>WCAG AA</span><b>Normal text</b></div><strong id="checkAaNormal">—</strong><small>4.5:1 required</small></article>
 <article class="contrast-check" data-check="aa-large"><div><span>WCAG AA</span><b>Large text</b></div><strong id="checkAaLarge">—</strong><small>3:1 required</small></article>
@@ -92,7 +95,7 @@ background-color: #0B1216;</code></pre>
 <article><span>AAA / LARGE</span><strong>4.5:1</strong><p>Enhanced contrast for large text under WCAG AAA.</p></article>
 </div></div>
 </section>
-<section class="page-next wrap reveal"><div class="page-next-copy"><p class="eyebrow">NEXT / INTERACTIVE LABS</p><h2>More labs. Same standard.</h2><p>Run the algorithms, bend the data structures, program the tiny CPU — every lab held to the same bar.</p></div><a class="button button-primary" href="data-structures.html">Run the labs <span>↗</span></a></section>
+<section class="page-next wrap reveal cs-next"><div class="page-next-copy"><p class="eyebrow">NEXT / INTERACTIVE LABS</p><h2>More labs. Same standard.</h2><p>Run the algorithms, bend the data structures, program the tiny CPU — every lab held to the same bar.</p></div><a class="button button-primary" href="data-structures.html">Run the labs <span>↗</span></a></section>
 </main>
 <footer class="footer"><div class="wrap footer-main"><a class="wordmark" href="index.html"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div>
 <div class="wrap footer-links"><nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="dashboard.html">Dashboard</a><a href="contrast.html" aria-current="page">Contrast Studio</a><a href="contact.html">Contact</a></nav><div class="footer-link-group"><span class="footer-link-label">INTERACTIVE LABS</span><a href="architecture.html">Architecture</a><a href="playground.html">CPU Playground</a><a href="algorithms.html">Algorithms Lab</a><a href="data-structures.html">Data Structures Lab</a></div><div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:jamiltajwar2007@gmail.com">Email ↗</a></div></div>

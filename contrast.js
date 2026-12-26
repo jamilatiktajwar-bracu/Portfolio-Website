@@ -84,6 +84,8 @@ function updatePreview(){
 function render(){
   const ratio=contrastRatio(state.foreground,state.background);
   ratioOutput.textContent=ratio.toFixed(2)+':1';
+  const scaleMarker=document.getElementById('contrastScaleMarker');
+  if(scaleMarker)scaleMarker.style.setProperty('--at',(((ratio-1)/20)*100).toFixed(2)+'%');
   const results=checks.map(check=>{
     const pass=ratio>=check.minimum;
     const card=document.querySelector('[data-check="'+check.key+'"]');
