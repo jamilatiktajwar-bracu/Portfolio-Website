@@ -11,9 +11,9 @@
   <title>Data Structures Lab — Jamil Atik Tajwar</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/data-structures.html">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261224-6"><link rel="stylesheet" href="data-structures.css?v=20261224-1"><link rel="stylesheet" href="pwa.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261224-6"><link rel="stylesheet" href="data-structures.css?v=20261226-1"><link rel="stylesheet" href="pwa.css">
   <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
-  <script src="script.js?v=20261224-5" defer></script><script src="data-structures.js?v=20261224-1" defer></script><script src="pwa.js" defer></script>
+  <script src="script.js?v=20261224-5" defer></script><script src="data-structures.js?v=20261224-1" defer></script><script src="hash-table.js?v=20261226-1" defer></script><script src="pwa.js" defer></script>
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Jamil Portfolio"><meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
@@ -32,8 +32,8 @@
     <section class="page-intro wrap structures-intro">
       <p class="eyebrow">FUNDAMENTALS / DATA STRUCTURES LAB</p>
       <h1>Pick the shape.<br><span class="gradient-text">Own the behaviour.</span></h1>
-      <p>What this is: three structures, live — stack, queue, linked list. Try this: push 99 onto the stack, pop it, then try the same move on the queue and watch the order flip. What it teaches: the shape you choose decides which operations are cheap and which ones hurt.</p>
-      <div class="structures-facts" aria-label="Lab capabilities"><span><b>03</b> DATA STRUCTURES</span><span><b>LIVE</b> OPERATIONS</span><span><b>UNDO</b> / RESET</span><span><b>LOCAL</b> STATE</span></div>
+      <p>What this is: four structures, live — stack, queue, linked list, and a hash table you can collide and resize. Try this: push 99 onto the stack, pop it, then try the same move on the queue and watch the order flip. What it teaches: the shape you choose decides which operations are cheap and which ones hurt.</p>
+      <div class="structures-facts" aria-label="Lab capabilities"><span><b>04</b> DATA STRUCTURES</span><span><b>LIVE</b> OPERATIONS</span><span><b>UNDO</b> / RESET</span><span><b>LOCAL</b> STATE</span></div>
     </section>
 
     <section class="structures-section wrap" aria-labelledby="structuresTitle">
@@ -88,12 +88,53 @@
       </div>
     </section>
 
+    <section class="hash-section wrap" aria-labelledby="hashTitle">
+      <div class="structures-heading"><div><p class="eyebrow">02 / HASH TABLE LAB</p><h2 id="hashTitle">Hash it. Chain it. Resize it.</h2></div><p>What this is: a real hash table with separate chaining — the structure behind every dictionary, set and cache lookup. Try this: load the collision hunt, then keep inserting until the load factor forces a resize. What it teaches: O(1) is a promise the hash function and the load factor have to keep together.</p></div>
+      <div class="hash-workbench">
+        <section class="structure-panel hash-controls" aria-labelledby="hashControlsTitle">
+          <div class="structure-panel-heading"><div><span class="structure-kicker">OPERATIONS / 01</span><h3 id="hashControlsTitle">Insert, search, delete.</h3></div><span class="structure-file-tag">CHAINING</span></div>
+          <form id="hashForm">
+            <label class="structure-label" for="hashKeyInput">KEY</label>
+            <input class="structure-input" id="hashKeyInput" type="text" maxlength="24" value="kernel" autocomplete="off" spellcheck="false" aria-describedby="hashFormula">
+            <div class="hash-actions">
+              <button type="submit" class="structure-apply hash-insert">Insert <span>↗</span></button>
+              <button type="button" id="hashSearch">Search</button>
+              <button type="button" id="hashDelete">Delete</button>
+              <button type="button" id="hashClear">Clear</button>
+            </div>
+          </form>
+          <p class="hash-formula" id="hashFormula">hash(key) = h·31 + code, per character  →  bucket = hash mod capacity</p>
+          <div class="hash-presets" role="group" aria-label="Load a preset key set">
+            <span>PRESETS</span>
+            <button type="button" data-hash-preset="courses">BRAC courses</button>
+            <button type="button" data-hash-preset="systems">Systems words</button>
+            <button type="button" data-hash-preset="collisions">Collision hunt</button>
+          </div>
+          <p class="structure-status" id="hashStatus" role="status" aria-live="polite">Empty table, 8 buckets. Insert a key and watch the hash choose its bucket.</p>
+        </section>
+        <section class="structure-panel hash-visual" aria-labelledby="hashVisualTitle">
+          <div class="structure-panel-heading"><div><span class="structure-kicker">BUCKETS / 02</span><h3 id="hashVisualTitle">Bucket array</h3></div><span class="structure-file-tag">LOAD ≤ 0.75</span></div>
+          <ol class="hash-buckets" id="hashBuckets" aria-label="Hash table with 8 buckets holding 0 keys"></ol>
+          <div class="hash-load" aria-hidden="true"><span id="hashLoadBar"></span></div>
+          <div class="structure-metrics hash-metrics">
+            <div><span>KEYS</span><strong id="hashSize">0</strong></div>
+            <div><span>BUCKETS</span><strong id="hashCapacity">8</strong></div>
+            <div><span>LOAD FACTOR</span><strong id="hashLoad">0.00</strong></div>
+            <div><span>COLLISIONS</span><strong id="hashCollisions">0</strong></div>
+            <div><span>LONGEST CHAIN</span><strong id="hashLongestChain">0</strong></div>
+          </div>
+          <p class="hash-note">Honest limit: this table hashes short strings with a polynomial rolling hash (h·31 + code, the family Java's String.hashCode uses) and chains collisions in lists. Production tables add randomized seeds against hash-flooding attacks and treeify long chains — the load-factor discipline is the same.</p>
+        </section>
+      </div>
+    </section>
+
     <section class="structures-guide wrap" aria-labelledby="guideTitle">
-      <div class="structures-guide-heading"><p class="eyebrow">02 / COMPARE THE MODELS</p><h2 id="guideTitle">Same values.<br><span class="gradient-text">Different rules. Different costs.</span></h2><p>Structure choice is system design in miniature: it decides which operations are natural, which are expensive, and how the bill grows with size.</p></div>
+      <div class="structures-guide-heading"><p class="eyebrow">03 / COMPARE THE MODELS</p><h2 id="guideTitle">Same values.<br><span class="gradient-text">Different rules. Different costs.</span></h2><p>Structure choice is system design in miniature: it decides which operations are natural, which are expensive, and how the bill grows with size.</p></div>
       <div class="structures-comparison">
         <article><span>01 / STACK</span><h3>One open end</h3><p>Push and pop at the top. The newest value is always next. One open end, zero searching.</p><div><b>Push</b><code>O(1)</code></div><div><b>Pop</b><code>O(1)</code></div></article>
         <article><span>02 / QUEUE</span><h3>Two open ends</h3><p>Enqueue at the back, dequeue from the front. Arrival order preserved — fairness as a data structure.</p><div><b>Enqueue</b><code>O(1)*</code></div><div><b>Dequeue</b><code>O(1)*</code></div></article>
         <article><span>03 / LINKED LIST</span><h3>Connected nodes</h3><p>Each node holds a value and a link. Flexible, but reaching an index means walking — pointers are power with a price.</p><div><b>Prepend</b><code>O(1)</code></div><div><b>Find</b><code>O(n)</code></div></article>
+        <article><span>04 / HASH TABLE</span><h3>Computed address</h3><p>The key computes its own address. No searching the whole set — one hash, one bucket, one short chain.</p><div><b>Insert</b><code>O(1)*</code></div><div><b>Search</b><code>O(1)*</code></div></article>
         <p class="structures-footnote">* Queue operations are shown using a moving head index, so enqueue and dequeue are amortized O(1). Linked-list insertion at a known node is O(1); finding that position is O(n).</p>
       </div>
     </section>

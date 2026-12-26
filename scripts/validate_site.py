@@ -569,6 +569,21 @@ except Exception as exc:
     errors.append(f"Data structures lab: could not validate interactive assets: {exc}")
 
 try:
+    hash_page = (ROOT / "data-structures.html").read_text(encoding="utf-8")
+    hash_script = (ROOT / "hash-table.js").read_text(encoding="utf-8")
+    hash_css = (ROOT / "data-structures.css").read_text(encoding="utf-8")
+    check('id="hashForm"' in hash_page and 'id="hashBuckets"' in hash_page and 'id="hashStatus"' in hash_page, "data-structures.html: hash table controls/buckets/status missing")
+    check('data-hash-preset="collisions"' in hash_page and "Collision hunt" in hash_page, "data-structures.html: hash collision preset missing")
+    check('hash-table.js?v=20261226-1' in hash_page and 'data-structures.css?v=20261226-1' in hash_page, "data-structures.html: hash lab asset versions missing")
+    check(all(token in hash_script for token in ("function hashKey", "function insert", "function search", "function remove", "function resize", "LOAD_THRESHOLD")), "hash-table.js: hash/chaining/resize engine missing")
+    check("prefers-reduced-motion" in hash_script and "aria-live" in hash_page, "hash-table.js: reduced-motion or live status handling missing")
+    check("eval(" not in hash_script and "innerHTML" not in hash_script, "hash-table.js: unsafe dynamic HTML or code execution is not allowed")
+    check('".' + '/hash-table.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: hash table lab missing from offline app shell")
+    check(hash_css.count("{") == hash_css.count("}"), "data-structures.css: unbalanced curly braces")
+except Exception as exc:
+    errors.append(f"Hash table lab: could not validate interactive assets: {exc}")
+
+try:
     worker = (ROOT / "sw.js").read_text(encoding="utf-8")
     pwa_script = (ROOT / "pwa.js").read_text(encoding="utf-8")
     pwa_css = (ROOT / "pwa.css").read_text(encoding="utf-8")
