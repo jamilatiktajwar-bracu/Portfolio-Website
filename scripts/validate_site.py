@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
@@ -295,15 +295,19 @@ check(home_html.count('class="home-work-item home-work-') == 3, "index.html: exp
 for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html"):
     check(f'href="{project_page}"' in home_html, f"index.html: missing featured project link to {project_page}")
 case_css = (ROOT / "case-study.css").read_text(encoding="utf-8")
-for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html"):
+for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html"):
     project_html = (ROOT / project_page).read_text(encoding="utf-8")
-    check('href="case-study.css?v=20261226-2"' in project_html, f"{project_page}: missing case-study 5.0 stylesheet")
+    check('href="case-study.css?v=20261226-3"' in project_html, f"{project_page}: missing case-study 5.0 stylesheet")
     check('id="depth"' in project_html and 'href="#depth"' in project_html, f"{project_page}: missing engineering depth section")
     check('class="depth-diagram reveal"' in project_html and 'role="img"' in project_html, f"{project_page}: depth architecture diagram missing or unlabelled")
     check('class="depth-table"' in project_html and "Decisions I would defend in a design review" in project_html, f"{project_page}: depth trade-offs table missing")
     check('class="depth-evidence reveal"' in project_html, f"{project_page}: depth evidence strip missing")
 check(case_css.count("{") == case_css.count("}"), "case-study.css: unbalanced curly braces")
 check('"./case-study.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: case-study stylesheet must be cached offline")
+metro_html = (ROOT / "metro-dash.html").read_text(encoding="utf-8")
+check('class="case-study case-metro"' in metro_html and "body.case-metro{--case-accent:var(--aurora-amber)}" in case_css, "metro-dash.html: missing amber case-study accent")
+check(all(token in metro_html for token in ("Dhaka Metro", "45 commits", "in-memory", "Node leaderboard API", "Honest limit")), "metro-dash.html: missing researched facts or honest limit")
+check('href="metro-dash.html"' in (ROOT / "projects.html").read_text(encoding="utf-8"), "projects.html: Metro Dash card must link to its case study")
 check('href="focus.html"' in home_html, "index.html: Focus page must be discoverable from the homepage")
 check('href="notebook.html"' in home_html, "index.html: Notebook page must be discoverable from the homepage")
 check('href="data-structures.html"' in home_html, "index.html: Data Structures Lab must be discoverable from the homepage")

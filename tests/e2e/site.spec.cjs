@@ -4,7 +4,7 @@ const PAGES = [
   'index.html', 'about.html', 'projects.html', 'dashboard.html', 'analytics.html',
   'architecture.html', 'technologies.html', 'playground.html', 'algorithms.html',
   'data-structures.html', 'timeline.html', 'contrast.html', 'neural-lab.html',
-  'workbench.html', 'nexa-machine.html', 'storyspace.html', 'mac-os.html',
+  'workbench.html', 'nexa-machine.html', 'storyspace.html', 'mac-os.html', 'metro-dash.html',
   'journey.html', 'focus.html', 'notebook.html', 'contact.html'
 ];
 

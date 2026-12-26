@@ -1,11 +1,12 @@
 /* Case studies 5.0 — homepage aurora language for the three project pages.
-   Loaded only by nexa-machine.html, storyspace.html and mac-os.html.
+   Loaded only by the four case-study pages (nexa, storyspace, mac, metro).
    Each page sets its own accent through a body class. */
 :root{--aurora-mint:#8ff0bd;--aurora-cyan:#7dd7e8;--aurora-violet:#b7a6ff;--aurora-amber:#f2c98a;--case-accent:var(--aurora-mint)}
 html[data-theme="light"]{--aurora-mint:#1d7a4f;--aurora-cyan:#247b8c;--aurora-violet:#6552b8;--aurora-amber:#9a6414}
 body.case-nexa{--case-accent:var(--aurora-mint)}
 body.case-storyspace{--case-accent:var(--aurora-violet)}
 body.case-mac{--case-accent:var(--aurora-cyan)}
+body.case-metro{--case-accent:var(--aurora-amber)}
 
 /* Hero: aurora glow behind the intro, serif gradient headline */
 .page-intro{isolation:isolate}
