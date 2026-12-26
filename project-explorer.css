@@ -52,3 +52,36 @@
 .project-backup-button:focus-visible{outline:2px solid var(--accent,#82d8c0);outline-offset:3px}
 @media(max-width:560px){.project-bookmark-tools{display:grid;grid-template-columns:1fr 1fr}.project-backup-button{width:100%}}
 @media(prefers-reduced-motion:reduce){.project-backup-button{transition:none}}
+
+/* Projects 5.0 — homepage aurora language */
+:root{--aurora-mint:#8ff0bd;--aurora-cyan:#7dd7e8;--aurora-violet:#b7a6ff;--aurora-amber:#f2c98a}
+html[data-theme="light"]{--aurora-mint:#1d7a4f;--aurora-cyan:#247b8c;--aurora-violet:#6552b8;--aurora-amber:#9a6414}
+.page-intro{isolation:isolate}
+.page-intro::before{position:absolute;inset:-180px -12vw auto;height:680px;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent);z-index:-1;pointer-events:none;content:"";background:radial-gradient(560px 300px at 18% 8%,color-mix(in srgb,var(--aurora-mint) 15%,transparent),transparent 70%),radial-gradient(520px 300px at 82% 0%,color-mix(in srgb,var(--aurora-violet) 13%,transparent),transparent 70%),radial-gradient(420px 260px at 55% 30%,color-mix(in srgb,var(--aurora-cyan) 10%,transparent),transparent 70%)}
+.page-intro h1 .gradient-text,.section-head h2 .gradient-text{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;background:linear-gradient(100deg,var(--aurora-mint),var(--aurora-cyan) 45%,var(--aurora-violet));background-size:180% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:projects-aurora 9s ease-in-out infinite alternate}
+@keyframes projects-aurora{from{background-position:0% 50%}to{background-position:100% 50%}}
+.page-index a{transition:color .18s ease}
+.project-explorer{position:relative;border-radius:22px;background:linear-gradient(155deg,color-mix(in srgb,var(--surface-raised,#1a2c32) 82%,transparent),color-mix(in srgb,var(--surface,#142229) 60%,transparent));box-shadow:0 24px 60px -32px rgba(0,0,0,.55)}
+.project-explorer::before{position:absolute;inset:0 0 auto;height:1px;border-radius:22px 22px 0 0;content:"";background:linear-gradient(90deg,transparent,var(--aurora-mint),var(--aurora-cyan),var(--aurora-violet),transparent);opacity:.75}
+.project-filter.is-active{background:linear-gradient(100deg,color-mix(in srgb,var(--aurora-mint) 20%,transparent),color-mix(in srgb,var(--aurora-cyan) 16%,transparent));border-color:color-mix(in srgb,var(--aurora-mint) 65%,transparent);color:var(--text,inherit)}
+.project-record-list{counter-reset:project-record}
+.project-record{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(155deg,color-mix(in srgb,var(--surface-raised,#1a2c32) 78%,transparent),color-mix(in srgb,var(--surface,#142229) 55%,transparent));transition:border-color .25s ease,box-shadow .25s ease}
+.project-record::before{position:absolute;inset:0 0 auto;height:1px;content:"";background:linear-gradient(90deg,transparent,var(--aurora-mint),var(--aurora-cyan),transparent);opacity:.55;transition:opacity .25s ease}
+.project-record::after{position:absolute;right:10px;bottom:-34px;counter-increment:project-record;content:"0" counter(project-record);font:italic 400 150px/1 "Instrument Serif",Georgia,serif;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--aurora-mint) 16%,transparent);pointer-events:none}
+.project-record:hover{border-color:color-mix(in srgb,var(--aurora-mint) 45%,var(--line,rgba(255,255,255,.14)));box-shadow:0 30px 70px -38px rgba(0,0,0,.65),0 0 0 1px color-mix(in srgb,var(--aurora-mint) 12%,transparent)}
+.project-record:hover::before{opacity:1}
+.project-record-head h3{font-size:clamp(28px,3.4vw,40px)}
+.project-record-status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:color-mix(in srgb,var(--aurora-mint) 9%,transparent)}
+.project-record-status::before{width:6px;height:6px;border-radius:50%;background:var(--aurora-mint);box-shadow:0 0 10px var(--aurora-mint);content:""}
+.project-record .chips span{border-radius:999px;transition:border-color .18s ease,color .18s ease}
+.project-record .chips span:hover{border-color:color-mix(in srgb,var(--aurora-cyan) 60%,transparent);color:var(--text,inherit)}
+.project-compare-card{overflow:hidden;border-radius:24px}
+.project-compare-card::before{position:absolute;inset:0 0 auto;height:2px;content:"";background:linear-gradient(90deg,var(--aurora-mint),transparent 80%)}
+.project-compare-storyspace::before{background:linear-gradient(90deg,var(--aurora-violet),transparent 80%)}
+.project-compare-mac::before{background:linear-gradient(90deg,var(--aurora-cyan),transparent 80%)}
+.project-compare-question{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:1.02rem}
+@media(max-width:620px){.project-record::after{font-size:96px;bottom:-22px}.page-intro::before{inset-inline:-6vw}}
+@media(prefers-reduced-motion:reduce){.page-intro h1 .gradient-text,.section-head h2 .gradient-text{animation:none}.project-record,.project-record::before,.project-record .chips span{transition:none}}
+@media(forced-colors:active){.page-intro::before,.project-explorer::before,.project-record::before,.project-record::after,.project-compare-card::before{display:none}.page-intro h1 .gradient-text,.section-head h2 .gradient-text{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}.project-record-status::before{background:CanvasText;box-shadow:none}}
+@media print{.page-intro::before,.project-record::after{display:none}.project-record,.project-explorer,.project-compare-card{box-shadow:none;background:none}}
+html[data-theme="light"] .page-intro::before{opacity:.5}
