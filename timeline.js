@@ -27,16 +27,16 @@ function renderTimeline(){
  count.textContent=visible.length+' / '+state.events.length;list.setAttribute('aria-busy',String(state.loading));list.replaceChildren();
  if(!visible.length){list.append(el('p','timeline-empty',state.events.length?'No commits match these filters. Try another project, year or search term.':state.loading?'Loading recent commits from GitHub…':'No public commit history could be loaded. Check your connection and refresh the feed.'));return}
  const groups=new Map();
- visible.forEach(item=>{const date=new Date(item.date),key=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');if(!groups.has(key))groups.set(key,{label:monthText(item.date),events:[]});groups.get(key).events.push(item)});
+ visible.forEach(item=>{const date=new Date(item.date),key=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');if(!groups.has(key))groups.set(key,{key,label:monthText(item.date),events:[]});groups.get(key).events.push(item)});
  groups.forEach(group=>{
-  const section=el('section','timeline-month');section.append(el('h3','',group.label));
+  const section=el('section','timeline-month'),monthHead=el('h3'),monthNum=el('span','timeline-month-num',group.key.slice(5));monthHead.append(monthNum,document.createTextNode(group.label));section.append(monthHead);
   group.events.forEach(item=>{
    const card=el('article','timeline-event'),main=el('div','timeline-event-main'),top=el('div','timeline-event-top');
    top.append(el('span','timeline-repo-label',item.repoLabel),el('span','timeline-author',item.author||'GitHub contributor'));main.append(top);
    const heading=el('h4'),link=el('a','',item.message||'Untitled commit');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';heading.append(link);main.append(heading);
    const meta=el('div','timeline-event-meta');meta.append(el('span','',item.sha.slice(0,7)));
    const repoLink=el('a','','View repository ↗');repoLink.href=item.repoUrl;repoLink.target='_blank';repoLink.rel='noopener noreferrer';meta.append(repoLink);main.append(meta);
-   const time=el('time','',dateText(item.date));time.dateTime=item.date;card.append(main,time);section.append(card);
+   const time=el('time','',dateText(item.date));time.dateTime=item.date;card.dataset.repo=item.repoKey;card.append(main,time);section.append(card);
   });
   list.append(section);
  });

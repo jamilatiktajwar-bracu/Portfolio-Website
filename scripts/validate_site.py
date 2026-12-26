@@ -704,6 +704,10 @@ check("innerHTML" not in timeline_script and "eval(" not in timeline_script and 
 check("noopener noreferrer" in timeline_script and "createElement" in timeline_script, "timeline.js: commit links must be created safely")
 check(timeline_css.count("{") == timeline_css.count("}"), "timeline.css: unbalanced curly braces")
 check("timeline.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing Engineering Timeline")
+check("tl-graph" in timeline_html and "FIVE LINES / ONE RECORD" in timeline_html, "timeline.html: missing five-line git-graph hero")
+check("card.dataset.repo" in timeline_script and "timeline-month-num" in timeline_script, "timeline.js: events must carry repository colour and month numerals")
+check(all(f"--repo-{name}" in timeline_css for name in ("nexa","storyspace","mac","metro","portfolio")), "timeline.css: missing per-repository line colours")
+check("forced-colors" in timeline_css and "prefers-reduced-motion" in timeline_css, "timeline.css: missing forced-colours or reduced-motion rules")
 # Content overhaul 3: about/journey/timeline/technologies speak in the bold voice with real facts.
 for story_page in ("about.html", "journey.html", "timeline.html", "technologies.html"):
     story_html = (ROOT / story_page).read_text(encoding="utf-8")
