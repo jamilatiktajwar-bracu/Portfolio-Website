@@ -573,3 +573,21 @@ test('Halo Field follows the pointer and buttons lean in magnetically', async ({
   await page.mouse.move(10, 10);
   await expect.poll(() => cta.evaluate(el => el.style.transform)).toBe('');
 });
+
+
+test('Thumb Deck docks five lamps on mobile and lights the current section', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/labs.html');
+  const deck = page.locator('.thumb-deck');
+  await expect(deck).toBeVisible();
+  await expect(deck.locator('.deck-item')).toHaveCount(5);
+  await expect(deck.locator('.deck-item.is-active')).toContainText('Labs');
+  await expect(deck.locator('[aria-current="page"]')).toHaveCount(1);
+  const box = await deck.locator('.deck-item').first().boundingBox();
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  await deck.getByRole('link', { name: 'Work' }).click();
+  await expect(page).toHaveURL(/projects\.html/);
+  await expect(page.locator('.thumb-deck .deck-item.is-active')).toContainText('Work');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(deck).toBeHidden();
+});

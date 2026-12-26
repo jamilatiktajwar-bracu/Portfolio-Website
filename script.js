@@ -51,7 +51,18 @@
   if(custom)return String(custom).slice(0,10).toUpperCase();
   return {a:'GO',button:'PRESS',input:'TYPE',textarea:'TYPE',select:'PICK'}[kind]||'';
  };
- if(typeof module!=='undefined'&&module.exports)module.exports={paletteFuzzy,paletteRank,paletteSanitizeRecents,haloMagnetic,haloVerb};
+
+ // Thumb Deck core (pure; unit-tested in Node): which dock lamp is lit.
+ const thumbDeckSection=(page)=>{
+  const p=String(page||'').split('/').pop().toLowerCase();
+  if(p===''||p==='index.html')return 'home';
+  if(['projects.html','nexa-machine.html','storyspace.html','mac-os.html','metro-dash.html'].includes(p))return 'work';
+  if(['labs.html','playground.html','architecture.html','algorithms.html','data-structures.html','ml-lab.html','neural-lab.html','contrast.html','focus.html','dashboard.html','analytics.html','workbench.html'].includes(p))return 'labs';
+  if(['about.html','journey.html','timeline.html','notebook.html','technologies.html','resume.html'].includes(p))return 'story';
+  if(p==='contact.html')return 'contact';
+  return null;
+ };
+ if(typeof module!=='undefined'&&module.exports)module.exports={paletteFuzzy,paletteRank,paletteSanitizeRecents,haloMagnetic,haloVerb,thumbDeckSection};
  if(typeof document==='undefined')return;
  const $=(selector,scope=document)=>scope.querySelector(selector);
  const $$=(selector,scope=document)=>Array.from(scope.querySelectorAll(selector));
@@ -800,6 +811,38 @@
     setTimeout(()=>el.classList.remove('magnetic-home'),500);
    });
   });
+ }
+
+ // The Thumb Deck: a floating bottom dock for one-thumb navigation on
+ // small screens — five lit lamps, safe-area aware, tucks away while
+ // scrolling down and returns on the way up. Desktop never sees it.
+ {
+  const deck=document.createElement('nav');
+  deck.className='thumb-deck';deck.setAttribute('aria-label','Thumb deck');
+  const icon=(paths)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
+  const items=[
+   ['home','index.html','Home','--deck-mint',icon('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/>')],
+   ['work','projects.html','Work','--deck-violet',icon('<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/><path d="M3 13h18"/>')],
+   ['labs','labs.html','Labs','--deck-cyan',icon('<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-24 12 12)"/><circle cx="20.4" cy="7.6" r="1.3" fill="currentColor" stroke="none"/>')],
+   ['story','about.html','Story','--deck-amber',icon('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7z"/><path d="M5 19.5V4.5"/><path d="M9 8h6M9 11.5h4"/>')],
+   ['contact','contact.html','Contact','--deck-coral',icon('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>')]
+  ];
+  const active=thumbDeckSection(window.location.pathname);
+  deck.innerHTML=items.map(([key,href,label,hue,svg])=>
+   '<a class="deck-item'+(key===active?' is-active':'')+'" style="--hue:var('+hue+')" href="'+href+'"'+(key===active?' aria-current="page"':'')+'>'+svg+'<span>'+label+'</span><i aria-hidden="true"></i></a>').join('');
+  document.body.append(deck);document.body.classList.add('has-thumb-deck');
+  let lastY=window.scrollY,ticking=false;
+  const onScroll=()=>{
+   if(ticking)return;ticking=true;
+   requestAnimationFrame(()=>{
+    const y=window.scrollY;
+    if(y>170&&y>lastY+8)deck.classList.add('is-tucked');
+    else if(y<lastY-8||y<170)deck.classList.remove('is-tucked');
+    lastY=y;ticking=false;
+   });
+  };
+  addEventListener('scroll',onScroll,{passive:true});
+  deck.addEventListener('focusin',()=>deck.classList.remove('is-tucked'));
  }
 
  // Clear transition state when a page is restored from the back-forward cache.

@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v75" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the halo field")
+check("jt-portfolio-shell-v76" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the thumb deck")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -989,8 +989,8 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261226-5' in page_html and 'script.js?v=20261226-5' in page_html,
-          f"{page}: halo field asset cache versions not bumped")
+    check('style.css?v=20261226-6' in page_html and 'script.js?v=20261226-6' in page_html,
+          f"{page}: thumb deck asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
 check("haloMagnetic" in palette_script and "haloVerb" in palette_script and "halo-ring" in palette_script and "is-magnetic" in palette_script,
@@ -999,6 +999,15 @@ check("finePointer&&!reduceMotion" in palette_script and "forced-colors: active"
       "script.js: halo field must stay off for touch, reduced motion and forced colours")
 check(".halo-ring" in palette_css and "halo-pulse" in palette_css and ".magnetic-home" in palette_css and "@media print" in palette_css,
       "style.css: halo ring, pulse, magnetic spring or print rules missing")
+
+# The Thumb Deck — mobile bottom dock + safe-area + 44px targets.
+check("thumbDeckSection" in palette_script and "thumb-deck" in palette_script and "is-tucked" in palette_script,
+      "script.js: thumb deck core, dock or scroll-tuck missing")
+check(".thumb-deck" in palette_css and "safe-area-inset-bottom" in palette_css and "min-height:44px" in palette_css and "deck-item.is-active" in palette_css,
+      "style.css: thumb deck, safe-area or tap-target rules missing")
+for page in ALL_PAGES:
+    check("viewport-fit=cover" in (ROOT / page).read_text(encoding="utf-8"),
+          f"{page}: viewport-fit=cover missing for the thumb deck safe area")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
