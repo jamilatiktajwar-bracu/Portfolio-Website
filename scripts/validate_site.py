@@ -50,8 +50,17 @@ class PageAudit(HTMLParser):
         self.meta_names: set[str] = set()
         self.meta_properties: set[str] = set()
         self.robots = ""
+        self.tag_stack: list[str] = []
+        self.tag_mismatches: list[str] = []
+        self.heading_levels: list[int] = []
+
+    VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag not in self.VOID_TAGS:
+            self.tag_stack.append(tag)
+        if len(tag) == 2 and tag[0] == "h" and tag[1] in "123456":
+            self.heading_levels.append(int(tag[1]))
         data = {key.lower(): (value or "") for key, value in attrs}
         element_id = data.get("id", "")
         if element_id:
@@ -110,7 +119,23 @@ class PageAudit(HTMLParser):
                 self.aria_refs.append((attr, data[attr]))
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        depth = len(self.tag_stack)
         self.handle_starttag(tag, attrs)
+        del self.tag_stack[depth:]
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self.VOID_TAGS:
+            return
+        if self.tag_stack and self.tag_stack[-1] == tag:
+            self.tag_stack.pop()
+        elif tag in self.tag_stack:
+            self.tag_mismatches.append(f"</{tag}> closes unclosed <{self.tag_stack[-1]}>")
+            while self.tag_stack and self.tag_stack[-1] != tag:
+                self.tag_stack.pop()
+            if self.tag_stack:
+                self.tag_stack.pop()
+        else:
+            self.tag_mismatches.append(f"stray </{tag}>")
 
 
 def load_page(path: str) -> PageAudit:
@@ -132,6 +157,8 @@ for path, page in parsers.items():
     check(not page.duplicates, f"{path}: duplicate IDs: {', '.join(sorted(page.duplicates))}")
     check(page.main_count == 1, f"{path}: expected one <main>, found {page.main_count}")
     check(page.h1_count == 1, f"{path}: expected one <h1>, found {page.h1_count}")
+    check(not page.tag_mismatches and not page.tag_stack, f"{path}: unbalanced HTML tags: {'; '.join(page.tag_mismatches[:3])} unclosed={page.tag_stack[-3:]}")
+    check(all(b <= a + 1 for a, b in zip(page.heading_levels, page.heading_levels[1:])), f"{path}: heading levels skip a rank: {page.heading_levels}")
     check(page.buttons_without_type == 0, f"{path}: {page.buttons_without_type} button(s) missing an explicit type")
     check(page.inputs_without_name == 0, f"{path}: {page.inputs_without_name} form control(s) missing an accessible name")
     for label_target in page.label_targets:
@@ -189,6 +216,10 @@ for path in PUBLIC_PAGES:
     check("og:description" in page.meta_properties, f"{path}: missing Open Graph description")
     check("og:url" in page.meta_properties, f"{path}: missing Open Graph URL")
     check("twitter:card" in page.meta_names, f"{path}: missing Twitter card metadata")
+    check("og:image" in page.meta_properties, f"{path}: missing Open Graph image")
+    check("twitter:image" in page.meta_names, f"{path}: missing Twitter image")
+    check("twitter:title" in page.meta_names, f"{path}: missing Twitter title")
+    check("twitter:description" in page.meta_names, f"{path}: missing Twitter description")
 
 check("noindex" in parsers["404.html"].robots.lower(), "404.html: expected noindex metadata")
 check("noindex" in parsers["offline.html"].robots.lower(), "offline.html: expected noindex metadata")
@@ -332,7 +363,10 @@ for path in ALL_PAGES:
 # Homepage CSS is bundled in the same order as its editable source layers.
 home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 home_css = (ROOT / "homepage.css").read_text(encoding="utf-8")
-check('href="homepage.css?v=20261226-2"' in home_html, "index.html: missing bundled homepage stylesheet")
+check('href="homepage.css?v=20261226-3"' in home_html, "index.html: missing bundled homepage stylesheet")
+check('id="now"' in home_html and 'datetime="2026-12-26"' in home_html, "index.html: Now section must exist and be dated")
+check('id="services"' in home_html and "Spring Boot backends" in home_html and "process-strip" in home_html, "index.html: services section with process strip is missing")
+check("Open to freelance" in home_html or "open to freelance" in home_html, "index.html: freelance/research availability must be stated")
 check('id="homeProgramExample"' in home_html and 'id="homeShareProgram"' in home_html, "index.html: CPU demo is missing example picker or share control")
 check("new URLSearchParams(window.location.hash.slice(1))" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "homepage.js: shared CPU programs are not restored from the URL")
 check("navigator.clipboard.writeText(shareUrl.href)" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "homepage.js: CPU demo cannot copy a shareable program link")
