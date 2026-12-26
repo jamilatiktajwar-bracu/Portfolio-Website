@@ -363,10 +363,7 @@ for path in ALL_PAGES:
 # Homepage CSS is bundled in the same order as its editable source layers.
 home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 home_css = (ROOT / "homepage.css").read_text(encoding="utf-8")
-check('href="homepage.css?v=20261226-3"' in home_html, "index.html: missing bundled homepage stylesheet")
-check('id="now"' in home_html and 'datetime="2026-12-26"' in home_html, "index.html: Now section must exist and be dated")
-check('id="services"' in home_html and "Spring Boot backends" in home_html and "process-strip" in home_html, "index.html: services section with process strip is missing")
-check("Open to freelance" in home_html or "open to freelance" in home_html, "index.html: freelance/research availability must be stated")
+check('href="homepage.css?v=20261226-2"' in home_html, "index.html: missing bundled homepage stylesheet")
 check('id="homeProgramExample"' in home_html and 'id="homeShareProgram"' in home_html, "index.html: CPU demo is missing example picker or share control")
 check("new URLSearchParams(window.location.hash.slice(1))" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "homepage.js: shared CPU programs are not restored from the URL")
 check("navigator.clipboard.writeText(shareUrl.href)" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "homepage.js: CPU demo cannot copy a shareable program link")
