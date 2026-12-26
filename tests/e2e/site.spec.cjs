@@ -517,3 +517,17 @@ test('contact composer builds a prefilled mailto from intent, name and message',
   expect(decodeURIComponent(href)).toContain('A research question with teeth.');
   await expect(page.locator('#composerSend')).toHaveAttribute('aria-disabled', 'false');
 });
+
+test('404 reroute game stops the packet and scores or spends a life', async ({ page }) => {
+  await page.goto('/404.html');
+  await expect(page.locator('#rerouteStop')).toBeVisible();
+  await expect(page.locator('.route-line a')).toHaveCount(5);
+  await page.locator('#reroutePause').click();
+  await expect(page.locator('#rerouteStatus')).toContainText('paused');
+  await page.locator('#reroutePause').click();
+  await page.locator('#rerouteStop').click();
+  await expect(page.locator('#rerouteStatus')).toContainText(/Perfect stop|Stopped at the station|Missed the station/);
+  const score = Number(await page.locator('#rerouteScore').textContent());
+  const lives = await page.locator('#rerouteLives').textContent();
+  expect(score > 0 || lives.includes('\u25cb')).toBe(true);
+});

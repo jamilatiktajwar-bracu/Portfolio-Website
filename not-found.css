@@ -1,0 +1,125 @@
+/* 404 — blueprint sheet + transit ticket. Deliberately NOT aurora glass:
+   fine grid linework, outlined editorial numerals, coral signal accent,
+   a perforated ticket stub for the game and a station route map below. */
+.error-page{--signal:#ff7a59;--signal-deep:#e85a38;--signal-ink:#2a0f08}
+html[data-theme="light"] .error-page{--signal:#d64c26;--signal-deep:#b93c1a;--signal-ink:#fff7f2}
+
+.lost{position:relative;padding-block:clamp(44px,6vw,76px) 30px;overflow:hidden}
+.lost::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(color-mix(in srgb,var(--cool) 13%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--cool) 13%,transparent) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent 96%);mask-image:linear-gradient(#000 55%,transparent 96%)}
+.lost-sheet{position:relative}
+.lost-coords{display:flex;justify-content:space-between;gap:16px;color:var(--subtle);font:8px var(--mono);letter-spacing:1.4px}
+.lost-coords b{color:var(--signal);font-weight:500}
+.lost-numerals{margin:6px 0 0;font:700 clamp(150px,26vw,330px)/.86 var(--display);letter-spacing:-.045em;
+  color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--text) 55%,transparent);user-select:none}
+.lost-numerals .lost-zero{-webkit-text-stroke:2px var(--signal)}
+@supports not (-webkit-text-stroke:1px #000){.lost-numerals{color:var(--surface-raised)}.lost-numerals .lost-zero{color:var(--signal)}}
+.lost-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(320px,.98fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:clamp(-64px,-4vw,-30px)}
+.lost-copy{position:relative}
+.lost-eyebrow{display:flex;align-items:center;gap:10px;margin:0;color:var(--signal);font:9px var(--mono);letter-spacing:1.6px}
+.lost-eyebrow::before{content:"";width:26px;height:1px;background:var(--signal)}
+.lost-copy h1{margin:16px 0 14px;font:600 clamp(42px,5.6vw,68px)/1.02 var(--display);letter-spacing:-.055em;text-wrap:balance}
+.lost-copy h1 em{font-style:normal;color:var(--signal)}
+.lost-lede{max-width:470px;margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+.lost-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.lost-help{margin:18px 0 0;color:var(--subtle);font-size:11.5px}
+.lost-help a{color:var(--signal);text-decoration:underline;text-underline-offset:3px}
+
+/* Ticket stub game */
+.ticket{position:relative;padding:24px 26px 22px 34px;border:1.5px solid var(--text);border-radius:6px;
+  background:var(--bg-elevated);box-shadow:8px 8px 0 color-mix(in srgb,var(--signal) 72%,transparent)}
+.ticket::before{content:"";position:absolute;top:0;bottom:0;left:16px;width:0;border-left:2px dashed color-mix(in srgb,var(--text) 38%,transparent)}
+.ticket::after{content:"";position:absolute;left:9px;top:50%;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:1.5px solid var(--text);transform:translateY(-50%)}
+.ticket-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+.ticket-head h2{margin:0;font:600 24px/1.15 var(--display);letter-spacing:-.03em}
+.ticket-head span{color:var(--signal);font:8.5px var(--mono);letter-spacing:1.4px}
+.ticket p{margin:8px 0 0;color:var(--muted);font-size:12.5px;line-height:1.75}
+.ticket-stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin:18px 0 6px;font:9px var(--mono);letter-spacing:1.1px;color:var(--subtle)}
+.ticket-stats b{display:block;margin-top:2px;color:var(--text);font:600 19px var(--display);letter-spacing:0}
+.ticket-stats .ticket-lives b{color:var(--signal);font-size:14px;letter-spacing:3px;padding-top:4px}
+.reroute-track{position:relative;height:54px;margin-top:10px;border-block:1.5px solid var(--text);
+  background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--text) 22%,transparent) 0 1px,transparent 1px 44px)}
+.reroute-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:color-mix(in srgb,var(--text) 45%,transparent);transform:translateY(-50%)}
+.reroute-zone{position:absolute;top:6px;bottom:6px;background:color-mix(in srgb,var(--signal) 26%,transparent);
+  border-inline:2px solid var(--signal)}
+.reroute-zone::after{content:"STATION";position:absolute;inset:auto 0 -19px;color:var(--signal);font:7.5px var(--mono);letter-spacing:1.2px;text-align:center}
+.reroute-packet{position:absolute;top:50%;width:17px;height:17px;margin-left:-8.5px;border:2.5px solid var(--text);
+  border-radius:50%;background:var(--signal);transform:translateY(-50%);z-index:1}
+.reroute-track[data-result="perfect"] .reroute-zone,.reroute-track[data-result="hit"] .reroute-zone{background:color-mix(in srgb,var(--accent) 42%,transparent)}
+.reroute-track[data-result="miss"]{animation:ticketShake .4s ease}
+@keyframes ticketShake{25%{transform:translateX(-4px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+.ticket-status{min-height:42px;margin:30px 0 0;color:var(--muted);font-size:12.5px;line-height:1.7}
+.ticket-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ticket-stop{min-height:50px;padding:13px 26px;border:1.5px solid var(--signal-deep);border-radius:4px;
+  background:var(--signal);color:var(--signal-ink);cursor:pointer;font:600 13px var(--display);letter-spacing:.02em;
+  box-shadow:4px 4px 0 color-mix(in srgb,var(--text) 80%,transparent);transition:transform .15s,box-shadow .15s}
+.ticket-stop:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 color-mix(in srgb,var(--text) 80%,transparent)}
+.ticket-stop:active{transform:translate(3px,3px);box-shadow:1px 1px 0 color-mix(in srgb,var(--text) 80%,transparent)}
+.ticket-pause{min-height:50px;padding:13px 20px;border:1.5px solid var(--line-strong);border-radius:4px;
+  background:transparent;color:var(--muted);cursor:pointer;font:500 12px var(--display)}
+.ticket-pause:hover{border-color:var(--text);color:var(--text)}
+.ticket-barcode{height:26px;margin-top:20px;opacity:.75;
+  background:repeating-linear-gradient(90deg,var(--text) 0 2px,transparent 2px 5px,var(--text) 5px 6px,transparent 6px 11px,var(--text) 11px 14px,transparent 14px 17px)}
+
+/* Route map of real stations */
+.route-map{position:relative;margin-top:clamp(52px,7vw,84px)}
+.route-map-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:8px}
+.route-map-head h2{margin:0;font:600 clamp(26px,3.4vw,38px)/1.12 var(--display);letter-spacing:-.04em}
+.route-map-head span{color:var(--subtle);font:8.5px var(--mono);letter-spacing:1.4px}
+.route-line{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:44px 0 6px;padding:0;list-style:none}
+.route-line::before{content:"";position:absolute;left:4%;right:4%;top:9px;height:3px;border-radius:2px;
+  background:repeating-linear-gradient(90deg,var(--signal) 0 14px,transparent 14px 24px)}
+.route-line li{position:relative;text-align:center}
+.route-line a{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 6px 8px;color:var(--muted)}
+.route-dot{width:19px;height:19px;border:3px solid var(--signal);border-radius:50%;background:var(--bg);transition:background .18s,transform .18s}
+.route-line a:hover .route-dot,.route-line a:focus-visible .route-dot{background:var(--signal);transform:scale(1.18)}
+.route-name{color:var(--text);font:600 14px var(--display);letter-spacing:-.01em}
+.route-note{max-width:170px;color:var(--subtle);font-size:11px;line-height:1.65}
+.route-code{color:var(--signal);font:8px var(--mono);letter-spacing:1.3px}
+.lost-ticker{margin-top:clamp(40px,6vw,64px);padding-block:12px;border-block:1.5px solid var(--text);overflow:hidden;white-space:nowrap}
+.lost-ticker-track{display:inline-block;color:var(--muted);font:10px var(--mono);letter-spacing:2.2px;animation:tickerMove 26s linear infinite}
+.lost-ticker-track b{color:var(--signal);font-weight:500}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+.lost-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-block:17px 26px;color:var(--subtle);font:8px var(--mono);letter-spacing:1px}
+.lost-bottom a{color:var(--muted)}
+.lost-bottom b{margin-left:8px;color:var(--signal);font-size:12px}
+
+@media (max-width:900px){
+  .lost-grid{grid-template-columns:1fr;margin-top:-26px}
+  .ticket{max-width:560px}
+}
+@media (max-width:640px){
+  .lost-numerals{font-size:clamp(118px,38vw,180px)}
+  .lost-actions{align-items:stretch;flex-direction:column;max-width:300px}
+  .route-line{grid-template-columns:1fr;margin-top:26px;gap:4px}
+  .route-line::before{left:9px;right:auto;top:2%;bottom:2%;width:3px;height:auto;
+    background:repeating-linear-gradient(180deg,var(--signal) 0 14px,transparent 14px 24px)}
+  .route-line li{text-align:left}
+  .route-line a{flex-direction:row;align-items:center;gap:16px;padding:10px 4px}
+  .route-note{max-width:none}
+  .route-code{margin-left:auto}
+  .lost-bottom{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lost-ticker-track{animation:none}
+  .reroute-track[data-result="miss"]{animation:none}
+  .ticket-stop,.route-dot{transition:none}
+}
+@media (forced-colors:active){
+  .lost-numerals{color:CanvasText;-webkit-text-stroke:0}
+  .lost-numerals .lost-zero{color:Highlight}
+  .ticket,.ticket-stop,.ticket-pause{border:1px solid ButtonText;box-shadow:none}
+  .reroute-zone{border:2px solid Highlight;background:transparent}
+  .reroute-packet{background:Highlight;border-color:ButtonText}
+  .route-dot{border-color:Highlight}
+  .ticket-barcode{display:none}
+}
+@media print{
+  .ticket-actions,.lost-ticker{display:none}
+  .ticket{box-shadow:none}
+  .lost::before{display:none}
+}

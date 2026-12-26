@@ -781,6 +781,27 @@ check(contact_css.count("{") == contact_css.count("}"), "contact.css: unbalanced
 check("forced-colors" in contact_css and "@media print" in contact_css, "contact.css: forced-colours and print rules are required")
 
 
+# 404 reroute game: blueprint sheet, ticket-stub mini-game, station route map.
+lost_html = (ROOT / "404.html").read_text(encoding="utf-8")
+lost_js = (ROOT / "not-found.js").read_text(encoding="utf-8")
+lost_css = (ROOT / "not-found.css").read_text(encoding="utf-8")
+check(all(token in lost_html for token in ('id="rerouteTrack"', 'id="rerouteStop"', 'id="reroutePause"', 'aria-live="polite"', 'class="route-line"')),
+      "404.html: reroute game controls, live status and route map are required")
+check(all(token in lost_html for token in ('href="playground.html"', 'href="ml-lab.html"', 'href="projects.html"', 'href="contact.html"')),
+      "404.html: route map must link the real stations")
+check('href="not-found.css?v=20261226-1"' in lost_html and 'src="not-found.js?v=20261226-1"' in lost_html,
+      "404.html: reroute assets must be versioned")
+check(all(token in lost_js for token in ("zoneForRound", "speedForRound", "judge", "applyResult", "PERFECT_POINTS")),
+      "not-found.js: missing reroute game core")
+check("innerHTML" not in lost_js and "eval(" not in lost_js and "fetch(" not in lost_js,
+      "not-found.js: game must stay local-only with no unsafe HTML or network calls")
+check('"./not-found.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./not-found.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: reroute assets must be cached offline")
+check(lost_css.count("{") == lost_css.count("}"), "not-found.css: unbalanced curly braces")
+check("forced-colors" in lost_css and "@media print" in lost_css and "prefers-reduced-motion" in lost_css,
+      "not-found.css: forced-colours, print and reduced-motion rules are required")
+
+
 # WCAG Contrast Studio: standards math, safe suggestions and local-only interaction.
 contrast_html = (ROOT / "contrast.html").read_text(encoding="utf-8")
 contrast_script = (ROOT / "contrast.js").read_text(encoding="utf-8")

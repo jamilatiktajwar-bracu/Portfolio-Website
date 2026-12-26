@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="pwa.css">
   <script src="pwa.js" defer></script>
   <link rel="stylesheet" href="signature-motion.css?v=20261224-1">
+  <link rel="stylesheet" href="not-found.css?v=20261226-1">
+  <script src="not-found.js?v=20261226-1" defer></script>
 </head>
 <body class="error-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,23 +41,55 @@
     </nav>
   </header>
   <main id="main">
-    <section class="not-found wrap" aria-labelledby="notFoundTitle">
-      <div class="not-found-copy">
-        <p class="eyebrow"><span class="status-dot"></span> ERROR / 404</p>
-        <h1 id="notFoundTitle">This route<br><span class="gradient-text">doesn't exist.</span></h1>
-        <p class="not-found-description">Old link or a typo — either way, nothing lives here. The builds do. Start from the homepage, run the tiny computer, or go straight to the projects.</p>
-        <div class="not-found-actions">
-          <a class="button button-primary" href="index.html">Back to homepage <span>↗</span></a>
-          <a class="button button-outline" href="projects.html">See the projects <span>→</span></a>
+    <section class="lost" aria-labelledby="notFoundTitle">
+      <div class="wrap lost-sheet">
+        <p class="lost-coords"><span>SHEET <b>404</b> / ROUTE SURVEY</span><span>DHAKA · 23.81° N, 90.41° E</span><span>SCALE 1 : LOST</span></p>
+        <p class="lost-numerals" aria-hidden="true">4<span class="lost-zero">0</span>4</p>
+        <div class="lost-grid">
+          <div class="lost-copy">
+            <p class="lost-eyebrow">ERROR / 404 — END OF THE LINE</p>
+            <h1 id="notFoundTitle">This route<br>doesn&rsquo;t <em>exist.</em></h1>
+            <p class="lost-lede">Old link or a typo — either way, nothing lives here. The builds do. Ride the reroute game, pick a real station below, or go straight to the projects.</p>
+            <div class="lost-actions">
+              <a class="button button-primary" href="index.html">Back to homepage <span>↗</span></a>
+              <a class="button button-outline" href="projects.html">See the projects <span>→</span></a>
+            </div>
+            <p class="lost-help">Still lost? <a href="contact.html">Get in touch</a> — or run the <a href="playground.html">tiny computer</a> instead.</p>
+          </div>
+          <div class="ticket" aria-labelledby="rerouteTitle">
+            <div class="ticket-head"><h2 id="rerouteTitle">Reroute the packet</h2><span>ADMIT ONE · NO REFUNDS</span></div>
+            <p>A packet is racing the line. Stop it inside the station window — dead centre pays 150, anywhere in the window pays 100. Three misses and the line closes.</p>
+            <div class="ticket-stats">
+              <span>SCORE<b id="rerouteScore">0</b></span>
+              <span>ROUND<b id="rerouteRound">1</b></span>
+              <span>BEST<b id="rerouteBest">0</b></span>
+              <span class="ticket-lives">LIVES<b id="rerouteLives" aria-label="3 lives left">●●●</b></span>
+            </div>
+            <div class="reroute-track" id="rerouteTrack" aria-hidden="true">
+              <div class="reroute-zone" id="rerouteZone"></div>
+              <div class="reroute-packet" id="reroutePacket"></div>
+            </div>
+            <p class="ticket-status" id="rerouteStatus" role="status" aria-live="polite">A packet is racing the line. Stop it inside the station window.</p>
+            <div class="ticket-actions">
+              <button class="ticket-stop" id="rerouteStop" type="button">Stop the packet</button>
+              <button class="ticket-pause" id="reroutePause" type="button" aria-pressed="false">Pause</button>
+            </div>
+            <div class="ticket-barcode" aria-hidden="true"></div>
+          </div>
         </div>
-        <p class="not-found-help">Lost? Email me. <a href="contact.html">Get in touch.</a></p>
+        <nav class="route-map" aria-labelledby="routeMapTitle">
+          <div class="route-map-head"><h2 id="routeMapTitle">Real stations, this way.</h2><span>LINE J · FIVE STOPS · ALL OPEN</span></div>
+          <ol class="route-line">
+            <li><a href="index.html"><span class="route-dot"></span><span class="route-name">Home</span><span class="route-note">The whole story, top to bottom.</span><span class="route-code">J-01</span></a></li>
+            <li><a href="projects.html"><span class="route-dot"></span><span class="route-name">Projects</span><span class="route-note">Nexa, StorySpace, MAC, Metro Dash 3D.</span><span class="route-code">J-02</span></a></li>
+            <li><a href="playground.html"><span class="route-dot"></span><span class="route-name">Tiny computer</span><span class="route-note">A VM you can actually run.</span><span class="route-code">J-03</span></a></li>
+            <li><a href="ml-lab.html"><span class="route-dot"></span><span class="route-name">ML lab</span><span class="route-note">Train a perceptron by hand.</span><span class="route-code">J-04</span></a></li>
+            <li><a href="contact.html"><span class="route-dot"></span><span class="route-name">Contact</span><span class="route-note">Freelance and research, open.</span><span class="route-code">J-05</span></a></li>
+          </ol>
+        </nav>
+        <div class="lost-ticker" aria-hidden="true"><span class="lost-ticker-track">ROUTE NOT FOUND <b>◆</b> RECALCULATING <b>◆</b> NEXT STATION: THE BUILDS <b>◆</b> MIND THE GAP <b>◆</b> ROUTE NOT FOUND <b>◆</b> RECALCULATING <b>◆</b> NEXT STATION: THE BUILDS <b>◆</b> MIND THE GAP <b>◆</b>&nbsp;</span></div>
+        <div class="lost-bottom"><span>JAMIL ATIK TAJWAR / PORTFOLIO</span><a href="index.html">RETURN TO START <b>↑</b></a></div>
       </div>
-      <div class="not-found-art" aria-hidden="true">
-        <div class="not-found-orbit orbit-a"></div><div class="not-found-orbit orbit-b"></div>
-        <div class="not-found-mark">4<span>0</span>4</div>
-        <span class="not-found-coordinate">ROUTE NOT FOUND <i>·</i> RE-CALCULATING</span>
-      </div>
-      <div class="not-found-bottom"><span>JAMIL ATIK TAJWAR / PORTFOLIO</span><a href="index.html">RETURN TO START <b>↑</b></a></div>
     </section>
   </main>
   <footer class="footer">
