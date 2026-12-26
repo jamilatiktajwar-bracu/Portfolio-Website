@@ -55,3 +55,17 @@
 @media(max-width:900px){.ml-workbench{grid-template-columns:1fr}.ml-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-controls .ml-control-card:first-child{grid-row:span 2}}
 @media(max-width:600px){.ml-controls{grid-template-columns:1fr}.ml-controls .ml-control-card:first-child{grid-row:auto}.ml-method-grid{grid-template-columns:1fr}.ml-caveat{grid-template-columns:1fr;gap:8px}.ml-plot-actions .ml-button{flex:1 1 120px}.ml-plot-legend{gap:10px;font-size:7px}}
 @media(prefers-reduced-motion:reduce){.ml-vote-track span,.ml-button{transition:none}}
+/* Trainable perceptron */
+.ml-shade-a{fill:#dba65e}.ml-shade-b{fill:#72c5a2}
+.ml-boundary{stroke:var(--text);stroke-width:2;stroke-dasharray:6 4;opacity:.85}
+.ml-point-wrong{stroke:var(--text);stroke-width:2.5;stroke-dasharray:3 2}
+.ml-train-cursor{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 3}
+.ml-train-readout{color:var(--accent)}
+.ml-preset-actions{margin-top:0}
+.ml-add-form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:14px}
+.ml-add-form label{display:grid;gap:5px;color:var(--muted);font:9px var(--mono)}
+.ml-add-form input{width:74px;min-height:39px;padding:0 9px;border:1px solid var(--line-strong);border-radius:6px;background:var(--bg);color:var(--text);font:11px var(--mono)}
+.ml-add-form input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ml-control-card code{color:var(--accent);font:10px var(--mono)}
+@media(forced-colors:active){.ml-shade-a,.ml-shade-b{fill:none}.ml-boundary{stroke:CanvasText}.ml-point-A{fill:Mark}.ml-point-B{fill:Highlight}.ml-train-cursor{stroke:CanvasText}}
+@media print{.ml-plot-actions,.ml-add-form{display:none}.ml-shade-a,.ml-shade-b{opacity:.18}}
