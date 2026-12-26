@@ -1,19 +1,85 @@
 {
   "id": "./",
-  "name": "Jamil Atik Tajwar — Engineering Portfolio",
+  "name": "Jamil Atik Tajwar \u2014 Engineering Portfolio",
   "short_name": "Jamil Portfolio",
-  "description": "Explore software, systems and application projects by Jamil Atik Tajwar.",
+  "description": "AI/ML and systems design, built and proven in Dhaka \u2014 projects, eleven interactive labs and a tiny computer, online or off.",
   "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#0b1216",
   "theme_color": "#0b1216",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
-    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
-    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Projects",
+      "short_name": "Projects",
+      "description": "Four builds with proof",
+      "url": "./projects.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Labs observatory",
+      "short_name": "Labs",
+      "description": "Eleven interactive instruments",
+      "url": "./labs.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Tiny computer",
+      "short_name": "Tiny VM",
+      "description": "Run a virtual machine in the browser",
+      "url": "./playground.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Resume",
+      "short_name": "Resume",
+      "description": "Proof, not promises",
+      "url": "./resume.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

@@ -16,8 +16,17 @@
     notice.setAttribute('aria-live', 'polite');
     notice.setAttribute('aria-atomic', 'true');
 
+    const signal = document.createElement('div');
+    signal.className = 'connection-notice-signal';
+    signal.setAttribute('aria-hidden', 'true');
+    signal.innerHTML = '<span class="notice-lamp"></span><span class="notice-bars"><i></i><i></i><i></i><i></i><i></i></span>';
+    const body = document.createElement('div');
+    body.className = 'connection-notice-body';
+    const title = document.createElement('strong');
+    title.className = 'connection-notice-title';
     const copy = document.createElement('p');
     copy.className = 'connection-notice-copy';
+    body.append(title, copy);
     const actions = document.createElement('div');
     actions.className = 'connection-notice-actions';
 
@@ -32,12 +41,13 @@
     });
 
     actions.append(close);
-    notice.append(copy, actions);
+    notice.append(signal, body, actions);
     document.body.append(notice);
     return notice;
   };
 
-  const showNotice = (message, actionLabel = '', action = null, persistent = false) => {
+  const TITLES = { offline: 'NO SIGNAL — STILL ON AIR', online: 'SIGNAL RESTORED', update: 'NEW BROADCAST READY', applying: 'TUNING…' };
+  const showNotice = (message, actionLabel = '', action = null, persistent = false, kind = 'online') => {
     const notice = getNotice();
     notice.style.left = (document.documentElement.clientWidth / 2) + 'px';
     const copy = notice.querySelector('.connection-notice-copy');
@@ -45,6 +55,8 @@
     const dismiss = actions.querySelector('.connection-notice-dismiss');
 
     window.clearTimeout(noticeTimer);
+    notice.dataset.kind = kind;
+    notice.querySelector('.connection-notice-title').textContent = TITLES[kind] || TITLES.online;
     copy.textContent = message;
     actions.replaceChildren();
 
@@ -73,7 +85,7 @@
       () => {
         if (!waitingWorker || updateRequested) return;
         updateRequested = true;
-        showNotice('Applying the portfolio update…', '', null, true);
+        showNotice('Applying the portfolio update…', '', null, true, 'applying');
         try {
           waitingWorker.postMessage({ type: 'SKIP_WAITING' });
         } catch {
@@ -81,7 +93,8 @@
           showUpdateNotice(waitingWorker);
         }
       },
-      true
+      true,
+      'update'
     );
   };
 
@@ -90,7 +103,7 @@
       showUpdateNotice(waitingWorker);
       return;
     }
-    showNotice('You’re offline. Cached pages and local learning labs remain available.', '', null, true);
+    showNotice('You’re offline. Cached pages and local learning labs remain available.', '', null, true, 'offline');
   });
 
   window.addEventListener('online', () => {
@@ -102,7 +115,7 @@
   });
 
   if (!navigator.onLine) {
-    showNotice('You’re offline. Cached pages and local learning labs remain available.', '', null, true);
+    showNotice('You’re offline. Cached pages and local learning labs remain available.', '', null, true, 'offline');
   }
 
   if ('serviceWorker' in navigator &&

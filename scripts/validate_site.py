@@ -545,8 +545,8 @@ except Exception as exc:
 for path in ALL_PAGES:
     page_text = (ROOT / path).read_text(encoding="utf-8")
     check('rel="manifest" href="manifest.webmanifest"' in page_text, f"{path}: missing web app manifest")
-    check('href="pwa.css"' in page_text, f"{path}: missing PWA install styles")
-    check('src="pwa.js"' in page_text, f"{path}: missing PWA registration script")
+    check('href="pwa.css?v=20261227-1"' in page_text, f"{path}: missing versioned PWA signal-station styles")
+    check('src="pwa.js?v=20261227-1"' in page_text, f"{path}: missing versioned PWA registration script")
     check('name="apple-mobile-web-app-capable"' in page_text, f"{path}: missing iOS home-screen metadata")
     check('href="dashboard.html"' in page_text, f"{path}: missing dashboard navigation link")
 
@@ -748,13 +748,31 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v76" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the thumb deck")
+check("jt-portfolio-shell-v77" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the signal station")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
 wb_css = (ROOT / "workbench.css").read_text(encoding="utf-8")
 check("wb-tag-queue" in wb_css and "prefers-reduced-motion" in wb_css and "forced-colors" in wb_css and "@media print" in wb_css, "workbench.css: missing pegboard tags or reduced-motion/forced-colours/print rules")
 check("Metro Dash 3D" in (ROOT / "journey.html").read_text(encoding="utf-8"), "journey.html: missing Metro Dash 3D in the story")
+# The Signal Station — offline receiver, signal-deck toast, manifest shortcuts.
+station_html = (ROOT / "offline.html").read_text(encoding="utf-8")
+station_css = (ROOT / "pwa.css").read_text(encoding="utf-8")
+station_js = (ROOT / "offline.js").read_text(encoding="utf-8")
+check("station-deck" in station_html and "Still on air." in station_html and station_html.count("station-preset band-") == 12,
+      "offline.html: missing signal-station deck or its twelve presets")
+check('src="offline.js?v=20261227-1"' in station_html and '"./offline.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "offline station script must be versioned and precached")
+check("statusFor" in station_js and "inventoryLine" in station_js and "caches.keys" in station_js,
+      "offline.js: missing status core or cache inventory readout")
+check(".connection-notice-signal" in station_css and "notice-bars" in station_css and "needle-sweep" in station_css
+      and "prefers-reduced-motion" in station_css and "forced-colors" in station_css and "@media print" in station_css,
+      "pwa.css: missing signal-deck toast, dial motion or reduced-motion/forced-colours/print rules")
+check("TITLES" in (ROOT / "pwa.js").read_text(encoding="utf-8") and "data-kind" not in station_html,
+      "pwa.js: missing signal-deck notice titles")
+manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+check(len(manifest.get("shortcuts", [])) == 4 and all(s["url"].startswith("./") for s in manifest["shortcuts"]),
+      "manifest.webmanifest: expected four app shortcuts")
 technologies_script = (ROOT / "technologies.js").read_text(encoding="utf-8")
 check(all(skill in technologies_script for skill in ("Python", "C++20", "Java 17", "Spring Boot", "JavaScript", "React", "SQL", "Docker", "Machine Learning", "System Design", "Debian 13", "Git / GitHub")), "technologies.js: confirmed stack must be tied to proof cards")
 technologies_html = (ROOT / "technologies.html").read_text(encoding="utf-8")

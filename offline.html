@@ -11,10 +11,11 @@
   <title>Offline — Jamil Atik Tajwar</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css?v=20261226-6">
-  <link rel="stylesheet" href="pwa.css">
+  <link rel="stylesheet" href="pwa.css?v=20261227-1">
   <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
   <script src="script.js?v=20261226-6" defer></script>
-  <script src="pwa.js" defer></script>
+  <script src="pwa.js?v=20261227-1" defer></script>
+  <script src="offline.js?v=20261227-1" defer></script>
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Jamil Portfolio">
@@ -36,23 +37,47 @@
       </div>
     </nav>
   </header>
-  <main class="offline-page wrap" id="main">
-    <section class="offline-panel" aria-labelledby="offlineTitle">
-      <span class="offline-kicker">CONNECTION INTERRUPTED / OFFLINE MODE</span>
-      <h1 id="offlineTitle">No connection.<span>The work still runs.</span></h1>
-      <p>That page is not in this device's saved copy yet. Everything cached on an earlier visit still works — projects, labs, the tiny computer. Reconnect and reload for the rest.</p>
-      <nav class="offline-links" aria-label="Available portfolio pages">
-        <a href="index.html"><span>Portfolio home</span><span>↗</span></a>
-        <a href="projects.html"><span>Projects</span><span>↗</span></a>
-        <a href="dashboard.html"><span>Engineering dashboard</span><span>↗</span></a>
-        <a href="architecture.html"><span>Architecture map</span><span>↗</span></a>
-        <a href="algorithms.html"><span>Algorithms lab</span><span>↗</span></a>
-        <a href="data-structures.html"><span>Data structures lab</span><span>↗</span></a>
-        <a href="ml-lab.html"><span>Machine learning lab</span><span>↗</span></a>
-        <a href="timeline.html"><span>Engineering timeline</span><span>↗</span></a>
-        <a href="contact.html"><span>Contact</span><span>↗</span></a>
+  <main class="station wrap" id="main">
+    <p class="station-dateline"><span>JT · SHORTWAVE</span><span>DHAKA · 23.81° N, 90.41° E</span><span>OFFLINE RECEIVER</span></p>
+    <section class="station-deck" aria-labelledby="offlineTitle">
+      <div class="station-head">
+        <div>
+          <span class="offline-kicker">CONNECTION INTERRUPTED / OFFLINE MODE</span>
+          <h1 id="offlineTitle">No signal.<span>Still on air.</span></h1>
+          <p class="station-lede">The network dropped, the work did not. This receiver runs on the copy saved to your device — every preset below is cached, and the labs still compute.</p>
+        </div>
+        <div class="station-meter" aria-hidden="true">
+          <div class="meter-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          <span>SIGNAL<br>LOCAL</span>
+        </div>
+      </div>
+      <div class="station-dial" aria-hidden="true">
+        <div class="dial-scale"><span class="dial-tick major" style="--x:0.0%"></span><span class="dial-tick" style="--x:2.5%"></span><span class="dial-tick" style="--x:5.0%"></span><span class="dial-tick" style="--x:7.5%"></span><span class="dial-tick" style="--x:10.0%"></span><span class="dial-tick major" style="--x:12.5%"></span><span class="dial-tick" style="--x:15.0%"></span><span class="dial-tick" style="--x:17.5%"></span><span class="dial-tick" style="--x:20.0%"></span><span class="dial-tick" style="--x:22.5%"></span><span class="dial-tick major" style="--x:25.0%"></span><span class="dial-tick" style="--x:27.5%"></span><span class="dial-tick" style="--x:30.0%"></span><span class="dial-tick" style="--x:32.5%"></span><span class="dial-tick" style="--x:35.0%"></span><span class="dial-tick major" style="--x:37.5%"></span><span class="dial-tick" style="--x:40.0%"></span><span class="dial-tick" style="--x:42.5%"></span><span class="dial-tick" style="--x:45.0%"></span><span class="dial-tick" style="--x:47.5%"></span><span class="dial-tick major" style="--x:50.0%"></span><span class="dial-tick" style="--x:52.5%"></span><span class="dial-tick" style="--x:55.0%"></span><span class="dial-tick" style="--x:57.5%"></span><span class="dial-tick" style="--x:60.0%"></span><span class="dial-tick major" style="--x:62.5%"></span><span class="dial-tick" style="--x:65.0%"></span><span class="dial-tick" style="--x:67.5%"></span><span class="dial-tick" style="--x:70.0%"></span><span class="dial-tick" style="--x:72.5%"></span><span class="dial-tick major" style="--x:75.0%"></span><span class="dial-tick" style="--x:77.5%"></span><span class="dial-tick" style="--x:80.0%"></span><span class="dial-tick" style="--x:82.5%"></span><span class="dial-tick" style="--x:85.0%"></span><span class="dial-tick major" style="--x:87.5%"></span><span class="dial-tick" style="--x:90.0%"></span><span class="dial-tick" style="--x:92.5%"></span><span class="dial-tick" style="--x:95.0%"></span><span class="dial-tick" style="--x:97.5%"></span><span class="dial-tick major" style="--x:100.0%"></span><span class="dial-needle"></span></div>
+        <div class="dial-labels"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108 MHz</span></div>
+      </div>
+      <div class="station-status" id="stationStatus" data-lamp="off" role="status" aria-live="polite">
+        <span class="status-lamp" aria-hidden="true"></span>
+        <div><strong id="stationStatusTitle">NO SIGNAL — STILL ON AIR</strong>
+        <p id="stationStatusLine">That page is not saved on this device yet. Every preset below is cached and runs without a network.</p></div>
+        <button class="station-reload" id="stationReload" type="button" hidden>RELOAD PAGE ↻</button>
+      </div>
+      <h2 class="station-presets-title">STATION PRESETS <span>— tap a frequency, no network required</span></h2>
+      <nav class="station-presets" aria-label="Cached portfolio pages">
+        <a class="station-preset band-mint" href="index.html"><span class="preset-freq">88.1<small>MHz</small></span><span class="preset-name">Portfolio home</span><span class="preset-note">The front door, cached whole.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-violet" href="projects.html"><span class="preset-freq">89.7<small>MHz</small></span><span class="preset-name">Projects</span><span class="preset-note">Four builds, proof included.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-cyan" href="labs.html"><span class="preset-freq">91.3<small>MHz</small></span><span class="preset-name">Labs observatory</span><span class="preset-note">Eleven instruments, one dome.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-mint" href="playground.html"><span class="preset-freq">92.9<small>MHz</small></span><span class="preset-name">Tiny computer</span><span class="preset-note">A VM you can run right now.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-cyan" href="ml-lab.html"><span class="preset-freq">94.5<small>MHz</small></span><span class="preset-name">ML lab</span><span class="preset-note">Train a perceptron by hand.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-violet" href="neural-lab.html"><span class="preset-freq">96.1<small>MHz</small></span><span class="preset-name">Neural lab</span><span class="preset-note">Backprop, live on XOR.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-amber" href="algorithms.html"><span class="preset-freq">97.7<small>MHz</small></span><span class="preset-name">Algorithms</span><span class="preset-note">Five sorts, one race.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-cyan" href="architecture.html"><span class="preset-freq">99.3<small>MHz</small></span><span class="preset-name">Architecture</span><span class="preset-note">Cache hierarchy simulator.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-amber" href="dashboard.html"><span class="preset-freq">100.9<small>MHz</small></span><span class="preset-name">Dashboard</span><span class="preset-note">The work, in motion.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-violet" href="notebook.html"><span class="preset-freq">102.5<small>MHz</small></span><span class="preset-name">Notebook</span><span class="preset-note">Trade-offs in the margin.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-mint" href="resume.html"><span class="preset-freq">104.1<small>MHz</small></span><span class="preset-name">Resume</span><span class="preset-note">Proof, not promises.</span><span class="preset-tune">TUNE IN ↗</span></a>
+        <a class="station-preset band-coral" href="contact.html"><span class="preset-freq">105.7<small>MHz</small></span><span class="preset-name">Contact</span><span class="preset-note">Compose now, send later.</span><span class="preset-tune">TUNE IN ↗</span></a>
       </nav>
-      <p class="offline-retry-note">WHEN YOU’RE BACK ONLINE, RELOAD THE PAGE TO TRY AGAIN.</p>
+      <p class="station-inventory" id="stationInventory">Saved pages and labs on this device remain available offline.</p>
+      <p class="offline-retry-note">WHEN YOU’RE BACK ONLINE, RELOAD THE PAGE TO TRY AGAIN. INSTALL THE APP AND THE WHOLE STATION TRAVELS WITH YOU.</p>
     </section>
   </main>
   <footer class="footer offline-footer">

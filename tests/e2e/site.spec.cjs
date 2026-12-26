@@ -591,3 +591,16 @@ test('Thumb Deck docks five lamps on mobile and lights the current section', asy
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(deck).toBeHidden();
 });
+
+test('Signal Station offline page tunes twelve cached presets and reports status', async ({ page }) => {
+  await page.goto('/offline.html');
+  await expect(page.locator('.station-deck')).toBeVisible();
+  await expect(page.locator('.station-preset')).toHaveCount(12);
+  await expect(page.locator('#stationStatusTitle')).toContainText(/SIGNAL/);
+  await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+  await expect(page.locator('.connection-notice')).toBeVisible();
+  await expect(page.locator('.connection-notice-title')).toHaveText('NO SIGNAL — STILL ON AIR');
+  await expect(page.locator('.connection-notice')).toHaveAttribute('data-kind', 'offline');
+  await page.locator('.station-preset[href="playground.html"]').click();
+  await expect(page).toHaveURL(/playground\.html/);
+});
