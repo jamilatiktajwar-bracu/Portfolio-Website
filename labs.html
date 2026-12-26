@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1216" id="themeColorMeta">
+<meta name="color-scheme" content="dark light">
+<script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
+<meta name="description" content="Eleven interactive labs by Jamil Atik Tajwar — a tiny CPU, sorting races, a hash table, trainable ML and neural networks, cache simulation and more. Run them in the browser, zero installs.">
+<meta name="author" content="Jamil Atik Tajwar">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio"><meta property="og:title" content="The Observatory — Interactive Labs · Jamil Atik Tajwar"><meta property="og:description" content="Eleven instruments. One observatory. Every lab runs in your browser — poke it, step it, break it safely."><meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/labs.html">
+<meta name="twitter:card" content="summary"><meta property="og:image" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/icon-512.png"><meta name="twitter:image" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/icon-512.png"><meta name="twitter:title" content="The Observatory — Interactive Labs · Jamil Atik Tajwar"><meta name="twitter:description" content="Eleven instruments. One observatory. Every lab runs in your browser.">
+<title>The Observatory — Interactive Labs · Jamil Atik Tajwar</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/labs.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261226-3"><link rel="stylesheet" href="labs.css?v=20261226-1"><script src="script.js?v=20261226-3" defer></script><script src="labs.js?v=20261226-1" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jamil Atik Tajwar","url":"https://jamilatiktajwar-bracu.github.io/Portfolio-Website/","email":"mailto:jamiltajwar2007@gmail.com","description":"AI/ML and systems designer. BRAC University CSE, class of 2030. Builds virtual machines, platforms and desktops in Dhaka; open to freelance and research.","sameAs":["https://github.com/jamilatiktajwar-bracu"]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jamil Portfolio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="pwa.css">
+<script src="pwa.js" defer></script>
+</head>
+<body class="labs-page">
+<a class="skip-link" href="#main">Skip to content</a><div class="page-noise" aria-hidden="true"></div><div class="reading-line" id="readingLine" aria-hidden="true"></div>
+<header class="header" id="top"><nav class="nav wrap" aria-label="Main navigation"><a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button><div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="labs.html" aria-current="page">Labs</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div></nav></header>
+<main id="main">
+<section class="obs-hero wrap">
+  <div class="obs-hero-copy">
+    <p class="obs-dateline"><span>THE OBSERVATORY · DHAKA</span><span>23.81° N — 90.41° E</span><span>EST. DEC 2026</span></p>
+    <h1>Eleven instruments.<br><span class="obs-serif">One observatory.</span></h1>
+    <p class="obs-lede">What this is: every interactive lab on this site, charted like stars — a tiny CPU, a sorting race, a trainable perceptron, a cache you can watch miss. Try this: pick a star, or take a guided route below. What it teaches: systems are learned by running them, not by reading claims about them. Honest limit: these are teaching models — small, exact, and labelled where they simplify.</p>
+    <div class="obs-stats" aria-label="Observatory scope">
+      <span><b>11</b> LABS</span><span><b>05</b> WINGS</span><span><b>00</b> INSTALLS</span><span><b>00</b> TRACKING SCRIPTS</span>
+    </div>
+  </div>
+  <div class="obs-dome" id="obsDome" role="group" aria-label="Star chart of the eleven labs. Activate a star to jump to its lab card.">
+    <svg class="obs-rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <circle cx="200" cy="200" r="188"/><circle cx="200" cy="200" r="142" class="obs-ring-dash"/><circle cx="200" cy="200" r="96"/><circle cx="200" cy="200" r="50" class="obs-ring-dash"/>
+      <line x1="200" y1="8" x2="200" y2="392"/><line x1="8" y1="200" x2="392" y2="200"/>
+      <polyline class="obs-constellation" points="200,52 286,96 330,200 272,300 168,338 84,282 66,168 128,84 200,52"/>
+    </svg>
+    <span class="obs-dome-label obs-dome-n" aria-hidden="true">N</span>
+    <span class="obs-dome-label obs-dome-s" aria-hidden="true">CHART 01 · MAGNITUDE = DEPTH</span>
+    <!-- stars injected labels are static for no-JS anchors -->
+    <a class="obs-star" style="--x:50%;--y:13%" data-star="playground" href="#lab-playground" aria-label="CPU Playground — jump to card"><i></i><span>CPU</span></a>
+    <a class="obs-star" style="--x:71.5%;--y:24%" data-star="architecture" href="#lab-architecture" aria-label="Architecture Explorer — jump to card"><i></i><span>ARCH</span></a>
+    <a class="obs-star" style="--x:82.5%;--y:50%" data-star="algorithms" href="#lab-algorithms" aria-label="Algorithms Lab — jump to card"><i></i><span>ALGO</span></a>
+    <a class="obs-star" style="--x:68%;--y:75%" data-star="data-structures" href="#lab-data-structures" aria-label="Data Structures Lab — jump to card"><i></i><span>DATA</span></a>
+    <a class="obs-star" style="--x:42%;--y:84.5%" data-star="ml-lab" href="#lab-ml-lab" aria-label="Machine Learning Lab — jump to card"><i></i><span>ML</span></a>
+    <a class="obs-star" style="--x:21%;--y:70.5%" data-star="neural-lab" href="#lab-neural-lab" aria-label="Neural Network Lab — jump to card"><i></i><span>NEURAL</span></a>
+    <a class="obs-star" style="--x:16.5%;--y:42%" data-star="contrast" href="#lab-contrast" aria-label="Contrast Studio — jump to card"><i></i><span>CONTRAST</span></a>
+    <a class="obs-star" style="--x:32%;--y:21%" data-star="focus" href="#lab-focus" aria-label="Focus field map — jump to card"><i></i><span>FOCUS</span></a>
+    <a class="obs-star obs-star-small" style="--x:58%;--y:38%" data-star="dashboard" href="#lab-dashboard" aria-label="Dashboard flight recorder — jump to card"><i></i><span>DASH</span></a>
+    <a class="obs-star obs-star-small" style="--x:38%;--y:62%" data-star="analytics" href="#lab-analytics" aria-label="Analytics — jump to card"><i></i><span>STATS</span></a>
+    <a class="obs-star obs-star-small" style="--x:62%;--y:62%" data-star="workbench" href="#lab-workbench" aria-label="Engineering Workbench — jump to card"><i></i><span>BENCH</span></a>
+    <span class="obs-core" aria-hidden="true">J<i>.</i></span>
+  </div>
+</section>
+
+<nav class="page-index wrap" aria-label="On this page"><span>CHART</span><a href="#instruments">Instruments</a><a href="#routes">Guided routes</a><a href="#field-notes">Field notes</a></nav>
+
+<section class="wrap obs-controls" id="obsControls" hidden aria-label="Filter the labs">
+  <div class="obs-wings" role="group" aria-label="Filter by wing">
+    <button type="button" class="obs-wing" data-wing="all" aria-pressed="true">All wings</button>
+    <button type="button" class="obs-wing" data-wing="systems" aria-pressed="false">Systems</button>
+    <button type="button" class="obs-wing" data-wing="ai" aria-pressed="false">AI / ML</button>
+    <button type="button" class="obs-wing" data-wing="algorithms" aria-pressed="false">Algorithms</button>
+    <button type="button" class="obs-wing" data-wing="design" aria-pressed="false">Design &amp; access</button>
+    <button type="button" class="obs-wing" data-wing="practice" aria-pressed="false">Practice</button>
+  </div>
+  <div class="obs-tools">
+    <label class="obs-search"><span class="visually-hidden">Search labs</span><input id="obsSearch" type="search" name="lab-search" aria-label="Search labs" placeholder="Search instruments…  ( / )" autocomplete="off" maxlength="60"></label>
+    <button type="button" class="obs-random" id="obsRandom">✦ Surprise me</button>
+  </div>
+  <p class="obs-count" id="obsCount" aria-live="polite">Showing all 11 instruments.</p>
+  <div class="obs-progress" aria-label="Labs you have visited on this device">
+    <span id="obsProgressLabel">0 of 11 visited</span>
+    <span class="obs-progress-track" aria-hidden="true"><i id="obsProgressFill"></i></span>
+    <button type="button" class="obs-reset" id="obsReset">Reset</button>
+  </div>
+</section>
+
+<section class="wrap obs-grid-section" id="instruments" aria-labelledby="instrumentsTitle">
+  <div class="obs-section-head"><p class="eyebrow">01 / THE INSTRUMENTS</p><h2 id="instrumentsTitle">Pick a star.<br><span>Run the thing.</span></h2></div>
+  <div class="obs-grid" id="obsGrid">
+    <a class="obs-card obs-featured wing-systems" id="lab-playground" data-lab="playground" data-wing="systems" data-search="cpu assembly vm virtual machine registers memory fibonacci nexa tiny computer" href="playground.html">
+      <span class="obs-motif motif-cpu" aria-hidden="true"><i></i><i></i><i></i><i></i><b>CPU</b></span>
+      <span class="obs-card-meta"><span>★ 01 · SYSTEMS</span><span class="obs-depth" aria-label="Depth 3 of 3">●●●</span></span>
+      <b class="obs-card-title">CPU Playground</b>
+      <span class="obs-card-copy">Write assembly, step the CPU, watch registers and 256 bytes of RAM obey. The browser sibling of Nexa Machine, my C++20 VM.</span>
+      <span class="obs-try">Try: run Fibonacci, then break it with overflow.</span>
+      <span class="obs-open">Open the lab <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-systems" id="lab-architecture" data-lab="architecture" data-wing="systems" data-search="architecture system design modules cache hierarchy l1 l2 amat nexa storyspace mac" href="architecture.html">
+      <span class="obs-motif motif-cache" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="obs-card-meta"><span>★ 02 · SYSTEMS</span><span class="obs-depth" aria-label="Depth 3 of 3">●●●</span></span>
+      <b class="obs-card-title">Architecture Explorer</b>
+      <span class="obs-card-copy">Module maps of the three flagships — plus a cache hierarchy simulator where L1 hits cost 1 cycle and RAM costs 111.</span>
+      <span class="obs-try">Try: make the working set fit, watch AMAT collapse.</span>
+      <span class="obs-open">Open the map <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-algorithms" id="lab-algorithms" data-lab="algorithms" data-wing="algorithms" data-search="algorithms sorting race bubble insertion selection merge quick searching comparisons" href="algorithms.html">
+      <span class="obs-motif motif-sort" aria-hidden="true"><i style="--h:38%"></i><i style="--h:72%"></i><i style="--h:52%"></i><i style="--h:92%"></i><i style="--h:64%"></i></span>
+      <span class="obs-card-meta"><span>★ 03 · ALGORITHMS</span><span class="obs-depth" aria-label="Depth 2 of 3">●●○</span></span>
+      <b class="obs-card-title">Algorithms Lab</b>
+      <span class="obs-card-copy">Five sorting algorithms race the same array, operation by operation, with live comparison and swap counters.</span>
+      <span class="obs-try">Try: race merge against bubble at size 24.</span>
+      <span class="obs-open">Start the race <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-algorithms" id="lab-data-structures" data-lab="data-structures" data-wing="algorithms" data-search="data structures stack queue linked list hash table chaining collisions load factor" href="data-structures.html">
+      <span class="obs-motif motif-hash" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="obs-card-meta"><span>★ 04 · ALGORITHMS</span><span class="obs-depth" aria-label="Depth 3 of 3">●●●</span></span>
+      <b class="obs-card-title">Data Structures Lab</b>
+      <span class="obs-card-copy">Stacks, queues, linked lists — and a hash table with the polynomial hash shown live, collisions, chains and rehashing.</span>
+      <span class="obs-try">Try: the engineered five-key collision hunt.</span>
+      <span class="obs-open">Open the lab <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-ai" id="lab-ml-lab" data-lab="ml-lab" data-wing="ai" data-search="machine learning perceptron logistic regression knn classifier decision boundary train xor" href="ml-lab.html">
+      <span class="obs-motif motif-ml" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></span>
+      <span class="obs-card-meta"><span>★ 05 · AI / ML</span><span class="obs-depth" aria-label="Depth 2 of 3">●●○</span></span>
+      <b class="obs-card-title">Machine Learning Lab</b>
+      <span class="obs-card-copy">Place points, train a logistic-regression perceptron by hand, watch the decision boundary earn its accuracy.</span>
+      <span class="obs-try">Try: XOR — and see exactly why one line fails.</span>
+      <span class="obs-open">Train it <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-ai" id="lab-neural-lab" data-lab="neural-lab" data-wing="ai" data-search="neural network backpropagation xor hidden layer tanh sigmoid loss weights deep learning" href="neural-lab.html">
+      <span class="obs-motif motif-neural" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="obs-card-meta"><span>★ 06 · AI / ML</span><span class="obs-depth" aria-label="Depth 3 of 3">●●●</span></span>
+      <b class="obs-card-title">Neural Network Lab</b>
+      <span class="obs-card-copy">A real 2-H-1 network trained by backpropagation in your browser — loss curve, weights heatmap, honest stuck seeds.</span>
+      <span class="obs-try">Try: solve XOR, then shrink the hidden layer.</span>
+      <span class="obs-open">Run the network <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-design" id="lab-contrast" data-lab="contrast" data-wing="design" data-search="contrast wcag accessibility colour color ratio aa aaa prism optical" href="contrast.html">
+      <span class="obs-motif motif-prism" aria-hidden="true"><i></i></span>
+      <span class="obs-card-meta"><span>★ 07 · DESIGN &amp; ACCESS</span><span class="obs-depth" aria-label="Depth 1 of 3">●○○</span></span>
+      <b class="obs-card-title">Contrast Studio</b>
+      <span class="obs-card-copy">An optical bench for WCAG colour pairs — live ratio, spectrum scale, PASS/FAIL verdict stamps. Shareable by URL.</span>
+      <span class="obs-try">Try: drag a pair from FAIL to AAA.</span>
+      <span class="obs-open">Check contrast <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-design" id="lab-focus" data-lab="focus" data-wing="design" data-search="focus technologies stack compass field map direction learning questions" href="focus.html">
+      <span class="obs-motif motif-compass" aria-hidden="true"><i></i></span>
+      <span class="obs-card-meta"><span>★ 08 · DESIGN &amp; ACCESS</span><span class="obs-depth" aria-label="Depth 1 of 3">●○○</span></span>
+      <b class="obs-card-title">Focus Field Map</b>
+      <span class="obs-card-copy">The stack my projects actually prove, surveyed as waypoints — and the next mountains, honestly marked unsurveyed.</span>
+      <span class="obs-try">Try: follow a waypoint into its project.</span>
+      <span class="obs-open">Read the map <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-practice" id="lab-dashboard" data-lab="dashboard" data-wing="practice" data-search="dashboard flight recorder oscilloscope github activity channels projects live" href="dashboard.html">
+      <span class="obs-motif motif-scope" aria-hidden="true"><i></i></span>
+      <span class="obs-card-meta"><span>★ 09 · PRACTICE</span><span class="obs-depth" aria-label="Depth 2 of 3">●●○</span></span>
+      <b class="obs-card-title">Dashboard</b>
+      <span class="obs-card-copy">A flight recorder for the work itself — four project channels, live GitHub signals, no vanity metrics.</span>
+      <span class="obs-try">Try: read the four channels like instruments.</span>
+      <span class="obs-open">Open the recorder <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-practice" id="lab-analytics" data-lab="analytics" data-wing="practice" data-search="analytics insights statistics lighthouse performance measured site validator checks" href="analytics.html">
+      <span class="obs-motif motif-chart" aria-hidden="true"><i style="--h:34%"></i><i style="--h:58%"></i><i style="--h:46%"></i><i style="--h:84%"></i></span>
+      <span class="obs-card-meta"><span>★ 10 · PRACTICE</span><span class="obs-depth" aria-label="Depth 2 of 3">●●○</span></span>
+      <b class="obs-card-title">Analytics</b>
+      <span class="obs-card-copy">This site, measured — pages, validator checks, code composition, Lighthouse history. Zero tracking scripts.</span>
+      <span class="obs-try">Try: find the number that surprised me.</span>
+      <span class="obs-open">See the measurements <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+    <a class="obs-card wing-practice" id="lab-workbench" data-lab="workbench" data-wing="practice" data-search="workbench tasks focus timer pomodoro pegboard queue backup local board" href="workbench.html">
+      <span class="obs-motif motif-peg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="obs-card-meta"><span>★ 11 · PRACTICE</span><span class="obs-depth" aria-label="Depth 1 of 3">●○○</span></span>
+      <b class="obs-card-title">Engineering Workbench</b>
+      <span class="obs-card-copy">A pegboard for deep work — task queue, focus timer, weekly pulse. Private to your browser, exportable.</span>
+      <span class="obs-try">Try: hang one task, start 25 minutes.</span>
+      <span class="obs-open">Pick a tool <b aria-hidden="true">↗</b></span><span class="obs-visited" hidden>VISITED ✓</span>
+    </a>
+  </div>
+  <p class="obs-empty" id="obsEmpty" hidden>No instrument matches that search. <button type="button" id="obsClear">Clear the chart</button></p>
+</section>
+
+<section class="wrap obs-routes" id="routes" aria-labelledby="routesTitle">
+  <div class="obs-section-head"><p class="eyebrow">02 / GUIDED ROUTES</p><h2 id="routesTitle">Three constellations<br><span>worth tracing.</span></h2></div>
+  <div class="obs-route-grid">
+    <article class="obs-route route-systems">
+      <p class="obs-route-kicker">ROUTE A · THE DESCENT</p><h3>Down to the metal</h3>
+      <p>From system boundaries to single instructions — the systems wing in the order I would teach it.</p>
+      <ol>
+        <li><a href="architecture.html">Architecture Explorer</a><span>boundaries first</span></li>
+        <li><a href="playground.html">CPU Playground</a><span>then the machine</span></li>
+        <li><a href="data-structures.html">Data Structures</a><span>then the memory</span></li>
+        <li><a href="algorithms.html">Algorithms Race</a><span>then the cost</span></li>
+      </ol>
+    </article>
+    <article class="obs-route route-ai">
+      <p class="obs-route-kicker">ROUTE B · THE ASCENT</p><h3>One line, then a network</h3>
+      <p>Watch a single decision boundary fail on XOR — then give it a hidden layer and watch it learn.</p>
+      <ol>
+        <li><a href="ml-lab.html">ML Lab</a><span>train the line</span></li>
+        <li><a href="neural-lab.html">Neural Lab</a><span>break XOR open</span></li>
+        <li><a href="contrast.html">Contrast Studio</a><span>ship it readable</span></li>
+        <li><a href="storyspace.html">StorySpace</a><span>where ranking lives</span></li>
+      </ol>
+    </article>
+    <article class="obs-route route-practice">
+      <p class="obs-route-kicker">ROUTE C · THE LOOP</p><h3>Measure, plan, ship</h3>
+      <p>The builder's loop this portfolio runs on: instrument the work, queue the next thing, write it down.</p>
+      <ol>
+        <li><a href="dashboard.html">Dashboard</a><span>read the channels</span></li>
+        <li><a href="analytics.html">Analytics</a><span>check the numbers</span></li>
+        <li><a href="workbench.html">Workbench</a><span>queue one task</span></li>
+        <li><a href="notebook.html">Notebook</a><span>record the trade-off</span></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section class="wrap obs-notes" id="field-notes" aria-labelledby="notesTitle">
+  <p class="eyebrow">03 / FIELD NOTES</p>
+  <h2 id="notesTitle">Built like instruments,<br><span>labelled like instruments.</span></h2>
+  <div class="obs-note-grid">
+    <article><b>Real computation</b><p>Every lab runs the actual algorithm in your browser — backpropagation, hash functions, cache eviction — not a recording of one.</p></article>
+    <article><b>Honest limits</b><p>Each instrument states where its model simplifies. A teaching model that hides its edges teaches the wrong lesson.</p></article>
+    <article><b>Keyboard first</b><p>Press <kbd>g</kbd> then <kbd>l</kbd> from any page to land here. Press <kbd>⌘K</kbd> to jump anywhere. Nothing needs a mouse.</p></article>
+  </div>
+</section>
+
+<section class="page-next wrap"><div class="page-next-copy"><p class="eyebrow">NEXT / THE BUILDS BEHIND THE LABS</p><h2>The labs are the proof of method. The flagships are the proof of scale.</h2><p>Nexa Machine, StorySpace, MAC and Metro Dash 3D — case studies with architecture, trade-offs and honest limits.</p></div><a class="button button-primary" href="projects.html">See the builds <span aria-hidden="true">↗</span></a></section>
+</main>
+<footer class="footer"><div class="wrap footer-top"><a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div><div class="wrap footer-links">
+<nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="labs.html">Labs</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
+<div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a><a href="metro-dash.html">Metro Dash 3D</a></div>
+<div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
+<div class="footer-shortcut" aria-label="Open quick navigation with Control or Command and K"><span>QUICK NAVIGATION</span><kbd>CTRL</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></div>
+</div><div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>AI/ML · SYSTEMS · DHAKA</span></div></footer>
+<button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
+<div class="command-overlay" id="commandOverlay" hidden><section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="commandTitle"><div class="command-search"><span>⌕</span><input id="commandInput" type="search" aria-controls="commandResults" aria-label="Search portfolio pages" placeholder="Where would you like to go?"><kbd>ESC</kbd></div><div class="command-heading"><span id="commandTitle">QUICK NAVIGATION</span><span>Choose a destination · ↑ ↓ to move · ↵ to open</span></div><div class="command-results" id="commandResults" role="group" aria-label="Navigation results"><a class="command-item" href="index.html" data-command="home portfolio"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Portfolio homepage</small></span><kbd>01</kbd></a><a class="command-item" href="projects.html" data-command="projects work builds"><span class="command-item-icon">▦</span><span><b>Projects</b><small>All public projects</small></span><kbd>02</kbd></a><a class="command-item" href="labs.html" data-command="labs observatory instruments interactive experiments" aria-current="page"><span class="command-item-icon">✦</span><span><b>Labs — The Observatory</b><small>Eleven interactive instruments</small></span><kbd>03</kbd></a><a class="command-item" href="about.html" data-command="about profile"><span class="command-item-icon">✳</span><span><b>About</b><small>Profile and engineering interests</small></span><kbd>04</kbd></a><a class="command-item" href="nexa-machine.html" data-command="nexa c++20 virtual machine os kernel simulator"><span class="command-item-icon">⌘</span><span><b>Nexa Machine</b><small>C++ VM and OS-kernel simulator</small></span><kbd>05</kbd></a><a class="command-item" href="storyspace.html" data-command="storyspace java spring boot discovery application"><span class="command-item-icon">▶</span><span><b>StorySpace</b><small>Java-backed discovery platform</small></span><kbd>06</kbd></a><a class="command-item" href="mac-os.html" data-command="mac os debian gnome linux desktop"><span class="command-item-icon">▤</span><span><b>MAC OS</b><small>Linux desktop experiment</small></span><kbd>07</kbd></a><a class="command-item" href="journey.html" data-command="journey progress validation"><span class="command-item-icon">↗</span><span><b>Journey</b><small>Project status and next tests</small></span><kbd>08</kbd></a><a class="command-item" href="notebook.html" data-command="notebook engineering notes"><span class="command-item-icon">≡</span><span><b>Notebook</b><small>Technical decisions and trade-offs</small></span><kbd>09</kbd></a><a class="command-item" href="contact.html" data-command="contact email"><span class="command-item-icon">@</span><span><b>Contact</b><small>Email and GitHub</small></span><kbd>10</kbd></a><button class="command-item" type="button" id="commandTheme" data-command="theme appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button></div><div class="command-footer"><span>⌘ K TO OPEN</span><span>JAMIL ATIK TAJWAR · PORTFOLIO <span id="commandYear">2026</span></span></div></section></div>
+</body></html>

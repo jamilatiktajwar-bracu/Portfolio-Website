@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const PAGES = [
-  'index.html', 'about.html', 'projects.html', 'dashboard.html', 'analytics.html',
+  'index.html', 'about.html', 'projects.html', 'labs.html', 'dashboard.html', 'analytics.html',
   'architecture.html', 'technologies.html', 'playground.html', 'algorithms.html',
   'data-structures.html', 'timeline.html', 'contrast.html', 'neural-lab.html',
   'workbench.html', 'nexa-machine.html', 'storyspace.html', 'mac-os.html', 'metro-dash.html',
@@ -530,4 +530,16 @@ test('404 reroute game stops the packet and scores or spends a life', async ({ p
   const score = Number(await page.locator('#rerouteScore').textContent());
   const lives = await page.locator('#rerouteLives').textContent();
   expect(score > 0 || lives.includes('\u25cb')).toBe(true);
+});
+
+test('Labs observatory filters by wing and search', async ({ page }) => {
+  await page.goto('/labs.html');
+  await expect(page.locator('.obs-card:visible')).toHaveCount(11);
+  await page.getByRole('button', { name: 'AI / ML' }).click();
+  await expect(page.locator('.obs-card:visible')).toHaveCount(2);
+  await expect(page.locator('#obsCount')).toContainText('2 of 11');
+  await page.getByRole('button', { name: 'All wings' }).click();
+  await page.locator('#obsSearch').fill('hash');
+  await expect(page.locator('.obs-card:visible')).toHaveCount(1);
+  await expect(page.locator('#lab-data-structures')).toBeVisible();
 });

@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "contact.html", "resume.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "contact.html", "resume.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v72" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for workbench pegboard")
+check("jt-portfolio-shell-v73" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the observatory labs index")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -944,6 +944,37 @@ try:
 except Exception as exc:
     errors.append(f"PWA validation: could not inspect offline updates: {exc}")
 
+
+# The Observatory — labs index (24h session, 2026-12-26 22:20)
+labs_html = (ROOT / "labs.html").read_text(encoding="utf-8")
+labs_css = (ROOT / "labs.css").read_text(encoding="utf-8")
+labs_js = (ROOT / "labs.js").read_text(encoding="utf-8")
+check("Eleven instruments." in labs_html and "One observatory." in labs_html and 'id="obsDome"' in labs_html,
+      "labs.html: missing observatory hero or dome star chart")
+check(labs_html.count('data-lab=') == 11 and labs_html.count('class="obs-star') >= 11,
+      "labs.html: expected eleven instrument cards and eleven chart stars")
+for lab_href in ("playground.html", "architecture.html", "algorithms.html", "data-structures.html", "ml-lab.html",
+                 "neural-lab.html", "contrast.html", "focus.html", "dashboard.html", "analytics.html", "workbench.html"):
+    check(f'href="{lab_href}"' in labs_html, f"labs.html: missing instrument link to {lab_href}")
+check('href="labs.css?v=20261226-1"' in labs_html and 'src="labs.js?v=20261226-1"' in labs_html,
+      "labs.html: observatory asset cache versions missing")
+check('id="obsSearch"' in labs_html and 'id="obsRandom"' in labs_html and 'aria-live="polite"' in labs_html,
+      "labs.html: missing search, surprise-me or live result count")
+check("prefers-reduced-motion" in labs_css and "forced-colors" in labs_css and "@media print" in labs_css,
+      "labs.css: missing reduced-motion, forced-colours or print rules")
+check(labs_css.count("{") == labs_css.count("}"), "labs.css: unbalanced curly braces")
+check("filterLabs" in labs_js and "sanitiseVisited" in labs_js and "jt-labs-visited-v1" in labs_js,
+      "labs.js: missing filter core or visited-stamp storage")
+check("eval(" not in labs_js and "new Function(" not in labs_js and "innerHTML" not in labs_js,
+      "labs.js: unsafe HTML or dynamic code execution is not allowed")
+check('"./labs.html"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./labs.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./labs.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: observatory page and assets must be cached offline")
+check("labs.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml: missing labs observatory")
+check('href="labs.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
+      "index.html: labs observatory must be discoverable from the homepage")
+shared_script = (ROOT / "script.js").read_text(encoding="utf-8")
+check("labs.html" in shared_script and "'l','labs.html'" in shared_script,
+      "script.js: labs observatory missing from command palette or g-l shortcut")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")

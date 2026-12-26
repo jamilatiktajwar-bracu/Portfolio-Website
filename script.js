@@ -333,6 +333,7 @@
  const commandOverlay=$('#commandOverlay'),commandInput=$('#commandInput');
  const commandResults=$('.command-results',commandOverlay||document);
  const additionalPages=[
+  {href:'labs.html',name:'Labs — The Observatory',detail:'Eleven interactive instruments: CPU, sorting race, ML, neural, cache and more',keywords:'labs observatory instruments interactive experiments cpu sorting hash perceptron neural cache'},
   {href:'dashboard.html',name:'Dashboard',detail:'Live project, technology and GitHub activity',keywords:'dashboard engineering github repositories progress'},
   {href:'analytics.html',name:'Insights',detail:'Public project signals and Lighthouse performance history',keywords:'analytics insights statistics repository stars forks lighthouse performance accessibility'},
   {href:'architecture.html',name:'Architecture',detail:'Interactive source maps for Nexa, StorySpace and MAC',keywords:'architecture systems diagram modules source files nexa storyspace mac'},
@@ -418,7 +419,7 @@
  // Keyboard shortcuts overlay (?) and vim-style navigation (g then a letter).
  const shortcutDestinations=[
   ['h','index.html','Home'],['p','projects.html','Projects'],['a','about.html','About'],
-  ['l','playground.html','CPU Playground'],['n','notebook.html','Notebook'],
+  ['l','labs.html','Labs — The Observatory'],['n','notebook.html','Notebook'],
   ['r','resume.html','Resume'],['c','contact.html','Contact']
  ];
  const shortcutOverlay=document.createElement('div');
