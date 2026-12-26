@@ -354,6 +354,19 @@ for lab_page in ("playground.html", "algorithms.html", "data-structures.html", "
     check("AI/ML" in lab_html, f"{lab_page}: missing AI/ML identity chrome (content overhaul 4)")
     check("KEEP EXPLORING" not in lab_html and "SOFTWARE / SYSTEMS" not in lab_html, f"{lab_page}: old-voice filler remains (content overhaul 4)")
 
+for page_name in ALL_PAGES:
+    page_html = (ROOT / page_name).read_text(encoding="utf-8")
+    check("AI/ML" in page_html, f"{page_name}: missing AI/ML identity chrome (content overhaul 5)")
+    check("SOFTWARE / SYSTEMS" not in page_html and "Aspiring" not in page_html and "DLSS" not in page_html,
+          f"{page_name}: old-voice filler remains (content overhaul 5)")
+
+contact_html = (ROOT / "contact.html").read_text(encoding="utf-8")
+check("freelance" in contact_html.lower() and "research" in contact_html.lower() and "Dhaka" in contact_html,
+      "contact.html: missing freelance/research/Dhaka CTA (content overhaul 5)")
+notebook_html = (ROOT / "notebook.html").read_text(encoding="utf-8")
+check("trade-offs" in notebook_html and "Inspect" not in notebook_html,
+      "notebook.html: missing honest trade-off framing (content overhaul 5)")
+
 architecture_html = (ROOT / "architecture.html").read_text(encoding="utf-8")
 architecture_script = (ROOT / "architecture.js").read_text(encoding="utf-8")
 check('id="architectureStage"' in architecture_html and 'id="architectureInspector"' in architecture_html, "architecture.html: missing map or module inspector")
