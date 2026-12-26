@@ -231,10 +231,31 @@
  // Reading progress and back-to-top.
  const readingLine=$('#readingLine'),backTop=$('#backTop'),header=$('.header');
  const pageIndexLinks=$$('.page-index a[href^="#"]');let scrollFrame=0;
+ // Section indicator rail: mirrors the page index as a fixed dot rail on wide screens.
+ let railLinks=[],railProgress=null;
+ if(pageIndexLinks.length>=3){
+  const rail=document.createElement('nav');
+  rail.className='section-rail';rail.setAttribute('aria-label','On this page');
+  railProgress=document.createElement('span');
+  railProgress.className='rail-progress';railProgress.setAttribute('aria-hidden','true');railProgress.textContent='0%';
+  rail.append(railProgress);
+  pageIndexLinks.forEach(link=>{
+   const label=link.textContent.replace(/\s+/g,' ').trim();
+   const item=document.createElement('a');
+   item.href=link.getAttribute('href');item.setAttribute('aria-label',label);
+   const text=document.createElement('span');text.className='rail-label';text.textContent=label;
+   const dot=document.createElement('span');dot.className='rail-dot';dot.setAttribute('aria-hidden','true');
+   item.append(text,dot);rail.append(item);
+  });
+  document.body.append(rail);
+  railLinks=$$('a[href^="#"]',rail);
+ }
  const updateScroll=()=>{
   const total=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   const position=Math.max(0,window.scrollY||window.pageYOffset||0);
-  if(readingLine)readingLine.style.width=(total?Math.min(100,position/total*100):0)+'%';
+  const progress=total?Math.min(100,position/total*100):0;
+  if(readingLine)readingLine.style.width=progress+'%';
+  if(railProgress)railProgress.textContent=Math.round(progress)+'%';
   if(pageIndexLinks.length){
    const marker=(header?.offsetHeight||0)+105;let active=pageIndexLinks[0];
    pageIndexLinks.forEach(link=>{
@@ -243,6 +264,10 @@
    });
    pageIndexLinks.forEach(link=>{
     if(link===active)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+   });
+   railLinks.forEach(link=>{
+    if(active&&link.getAttribute('href')===active.getAttribute('href'))link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
    });
   }

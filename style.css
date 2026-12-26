@@ -424,6 +424,32 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}b
  .shortcut-overlay,.shortcut-pending,.footer-keys{display:none!important}
 }
 
+/* Section indicator rail (wide screens, long pages with a page index) */
+.section-rail{display:none}
+@media(min-width:1180px){
+ .section-rail{position:fixed;right:18px;top:50%;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:12px 10px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:translateY(-50%)}
+ .rail-progress{margin:0 auto 7px;color:var(--subtle);font:7px var(--mono);letter-spacing:.5px}
+ .section-rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:24px;padding:2px 3px;text-decoration:none}
+ .rail-dot{flex:0 0 auto;width:6px;height:6px;border:1px solid var(--line-strong);border-radius:50%;background:transparent;transition:background .18s,border-color .18s,transform .18s}
+ .rail-label{max-width:0;overflow:hidden;color:var(--muted);font:8px var(--mono);letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;opacity:0;transition:max-width .22s ease,opacity .18s}
+ .section-rail a:hover .rail-label,.section-rail a:focus-visible .rail-label,.section-rail a[aria-current="location"] .rail-label{max-width:180px;opacity:1}
+ .section-rail a:hover .rail-dot{border-color:var(--accent)}
+ .section-rail a[aria-current="location"] .rail-dot{border-color:var(--accent);background:var(--accent);transform:scale(1.45)}
+ .section-rail a[aria-current="location"] .rail-label{color:var(--accent)}
+ .section-rail a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .rail-dot,.rail-label{transition:none}
+}
+@media(forced-colors:active){
+ .section-rail{border:1px solid CanvasText;background:Canvas}
+ .rail-dot{border-color:CanvasText}
+ .section-rail a[aria-current="location"] .rail-dot{background:Highlight;border-color:Highlight}
+}
+@media print{
+ .section-rail{display:none!important}
+}
+
 /* Progressive enhancement */
 .reveal{opacity:1;transform:none}
 html.has-reveal .reveal:not(.in-view){opacity:0;transform:translateY(13px)}

@@ -811,6 +811,10 @@ try:
     shared_css = (ROOT / "style.css").read_text(encoding="utf-8")
     check(".shortcut-overlay" in shared_css and ".shortcut-pending" in shared_css, "style.css: keyboard shortcuts overlay styles are missing")
     check("@media print" in shared_css and ".shortcut-overlay,.shortcut-pending" in shared_css, "style.css: shortcuts overlay must stay out of print output")
+    check("section-rail" in command_palette and "railProgress" in command_palette, "script.js: section indicator rail is missing")
+    check(".section-rail" in shared_css and "@media(min-width:1180px)" in shared_css, "style.css: section rail must be wide-screen only")
+    check('aria-current' in command_palette and "railLinks.forEach" in command_palette, "script.js: section rail must track the active section")
+    check(".section-rail{display:none!important}" in shared_css, "style.css: section rail must stay out of print output")
 except Exception as exc:
     errors.append(f"Workbench validation: could not inspect backup handling: {exc}")
 
