@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "contact.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "contact.html", "resume.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
@@ -363,7 +363,10 @@ for path in ALL_PAGES:
 # Homepage CSS is bundled in the same order as its editable source layers.
 home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 home_css = (ROOT / "homepage.css").read_text(encoding="utf-8")
-check('href="homepage.css?v=20261226-2"' in home_html, "index.html: missing bundled homepage stylesheet")
+check('href="homepage.css?v=20261226-3"' in home_html, "index.html: missing bundled homepage stylesheet")
+check('id="now"' in home_html and 'datetime="2026-12-26"' in home_html, "index.html: Now section must exist and be dated")
+check('id="services"' in home_html and "Spring Boot backends" in home_html and "process-strip" in home_html, "index.html: services section with process strip is missing")
+check("Open to freelance" in home_html or "open to freelance" in home_html, "index.html: freelance/research availability must be stated")
 check('id="homeProgramExample"' in home_html and 'id="homeShareProgram"' in home_html, "index.html: CPU demo is missing example picker or share control")
 check("new URLSearchParams(window.location.hash.slice(1))" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "homepage.js: shared CPU programs are not restored from the URL")
 check("navigator.clipboard.writeText(shareUrl.href)" in (ROOT / "homepage.js").read_text(encoding="utf-8"), "homepage.js: CPU demo cannot copy a shareable program link")
@@ -694,6 +697,13 @@ check('maxlength="80"' in projects_html and 'aria-describedby="projectSearchHint
 check('id="projectReset"' in projects_html and 'id="projectEmptyState"' in projects_html, "projects.html: missing reset control or no-results state")
 check(".project-empty-state[hidden]" in projects_css and ".project-reset-button:disabled" in projects_css, "project-explorer.css: empty state and reset disabled state are required")
 check(projects_css.count("{") == projects_css.count("}"), "project-explorer.css: unbalanced curly braces")
+resume_html = (ROOT / "resume.html").read_text(encoding="utf-8")
+check("AI/ML &amp; Systems Designer" in resume_html and "class of 2030" in resume_html and "freelance" in resume_html.lower(), "resume.html: missing identity facts")
+check(all(token in resume_html for token in ("Nexa Machine", "StorySpace", "MAC", "Metro Dash 3D", "Honest limit", "THE STAGE", "CSE Research Day")), "resume.html: missing builds or records")
+check("DLSS" not in resume_html and "LinkedIn" not in resume_html, "resume.html: must not feature DLSS or invent LinkedIn")
+check('href="resume.html"' in (ROOT / "contact.html").read_text(encoding="utf-8"), "contact.html: must link to the resume")
+check('"./resume.html"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./resume.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: resume page and stylesheet must be cached offline")
+check("@media print" in (ROOT / "resume.css").read_text(encoding="utf-8"), "resume.css: missing print layout")
 check('"./project-explorer.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./project-explorer.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: project explorer assets must be cached offline")
 
 

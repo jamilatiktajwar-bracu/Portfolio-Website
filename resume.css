@@ -1,0 +1,72 @@
+/* Resume — aurora glass on screen, clean professional print */
+.resume-hero{position:relative;padding:64px 0 8px}
+.resume-hero::before{content:"";position:absolute;inset:-40px -10% auto;height:420px;pointer-events:none;background:radial-gradient(ellipse at 18% 0%,rgba(166,227,192,.20),transparent 55%),radial-gradient(ellipse at 82% 10%,rgba(169,203,208,.16),transparent 55%),radial-gradient(ellipse at 55% 0%,rgba(190,170,255,.12),transparent 60%);filter:blur(6px)}
+.resume-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 6px}
+.resume-print{appearance:none;border:1px solid var(--line-strong);border-radius:999px;padding:13px 24px;background:linear-gradient(105deg,var(--accent),var(--cool));color:#0b1216;font:600 12px/1 var(--mono);letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.resume-print:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(166,227,192,.28)}
+.resume-actions a{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:999px;padding:13px 24px;color:var(--text);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.resume-sheet{position:relative;margin:34px auto 90px;padding:clamp(28px,5vw,58px);border:1px solid var(--line-strong);border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 88%,transparent),color-mix(in srgb,var(--bg-elevated) 92%,transparent));box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.resume-sheet::before{content:"";position:absolute;inset:0 0 auto;height:5px;border-radius:26px 26px 0 0;background:linear-gradient(90deg,#a6e3c0,#a9cbd0,#beaaff,#f2c98a)}
+.resume-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.resume-head h2{margin:0;font:600 clamp(34px,5.4vw,54px)/1.02 var(--display);letter-spacing:-.05em}
+.resume-role{margin:10px 0 0;color:var(--accent);font:600 12px/1.6 var(--mono);letter-spacing:2px;text-transform:uppercase}
+.resume-contact{margin:0;padding:0;list-style:none;text-align:right;color:var(--muted);font-size:13px;line-height:2}
+.resume-contact a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.resume-summary{margin:24px 0 0;color:var(--muted);font-size:15px;line-height:1.85;max-width:76ch}
+.resume-summary strong{color:var(--text)}
+.resume-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(26px,4vw,52px);margin-top:34px}
+.resume-section{margin-top:30px}
+.resume-section:first-child{margin-top:0}
+.resume-section>h3{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:600 11px/1 var(--mono);letter-spacing:2.4px;text-transform:uppercase;color:var(--accent)}
+.resume-section>h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-strong),transparent)}
+.resume-job{padding:18px 20px;margin-bottom:14px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface-raised) 55%,transparent)}
+.resume-job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.resume-job h4{margin:0;font:600 19px/1.25 var(--display);letter-spacing:-.02em}
+.resume-job h4 a{color:inherit;text-decoration:none}
+.resume-job h4 a:hover{color:var(--accent)}
+.resume-meta{color:var(--subtle);font:500 10px/1.6 var(--mono);letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap}
+.resume-job p{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.8}
+.resume-job .resume-limit{color:var(--subtle);font-size:12.5px}
+.resume-tags{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 0;padding:0;list-style:none}
+.resume-tags li{border:1px solid var(--line-strong);border-radius:999px;padding:4px 11px;color:var(--muted);font:500 10px/1.6 var(--mono);letter-spacing:.8px;text-transform:uppercase}
+.resume-skills{margin:0;padding:0;list-style:none}
+.resume-skills li{padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.7;color:var(--muted)}
+.resume-skills li:last-child{border-bottom:0}
+.resume-skills b{display:block;color:var(--text);font:600 10px/1.6 var(--mono);letter-spacing:1.8px;text-transform:uppercase}
+.resume-fact{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.8}
+.resume-fact b{color:var(--text)}
+.resume-note{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--subtle);font-size:12px;line-height:1.8}
+@media(max-width:820px){.resume-grid{grid-template-columns:1fr}.resume-contact{text-align:left}.resume-head{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.resume-print{transition:none}.resume-print:hover{transform:none}}
+@media(forced-colors:active){.resume-sheet,.resume-job{border:1px solid CanvasText;background:Canvas;box-shadow:none}.resume-sheet::before,.resume-hero::before{display:none}.resume-print{border:1px solid ButtonText}}
+@media print{
+ @page{margin:14mm 15mm}
+ .resume-hero,.resume-actions,.footer,.skip-link{display:none!important}
+ body{background:#fff!important;color:#111!important;font-size:10.5pt;line-height:1.55}
+ .resume-sheet{margin:0;padding:0;border:0;border-radius:0;background:#fff!important;box-shadow:none;backdrop-filter:none}
+ .resume-sheet::before{display:none}
+ .resume-head{flex-direction:row;flex-wrap:nowrap;padding-bottom:12px;border-bottom:2px solid #111}
+ .resume-contact{text-align:right;flex:none}
+ .resume-head h2{font-size:26pt;color:#111}
+ .resume-role{color:#1f6848}
+ .resume-contact{color:#333;font-size:9.5pt;line-height:1.7}
+ .resume-contact a{color:#111;border:0}
+ .resume-summary{color:#222;font-size:10.5pt;line-height:1.6;margin-top:14px}
+ .resume-summary strong{color:#111}
+ .resume-grid{grid-template-columns:1.65fr 1fr;gap:28px;margin-top:20px}
+ .resume-section{margin-top:18px}
+ .resume-section>h3{color:#1f6848;margin-bottom:10px}
+ .resume-job{padding:0 0 12px;margin-bottom:12px;border:0;border-bottom:1px solid #ddd;border-radius:0;background:#fff!important;break-inside:avoid}
+ .resume-job h4{font-size:12.5pt;color:#111}
+ .resume-meta{color:#555}
+ .resume-job p{color:#222;font-size:10pt;line-height:1.55;margin-top:5px}
+ .resume-job .resume-limit{color:#555;font-size:9pt}
+ .resume-tags{gap:5px;margin-top:7px}
+ .resume-tags li{border-color:#bbb;color:#333;padding:1px 8px;font-size:7.5pt}
+ .resume-skills li{color:#222;font-size:9.5pt;padding:7px 0;border-bottom-color:#e3e3e3}
+ .resume-skills b{color:#111}
+ .resume-fact{color:#222;font-size:9.5pt;line-height:1.6}
+ .resume-fact b{color:#111}
+ .resume-note{color:#555;border-top-color:#ddd;margin-top:16px;padding-top:10px;font-size:8.5pt}
+ a{text-decoration:none!important}
+}
