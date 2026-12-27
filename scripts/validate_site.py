@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v94" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the monolith")
+check("jt-portfolio-shell-v95" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the glass folio")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1464,6 +1464,34 @@ check("eval(" not in mono_js and "new Function(" not in mono_js and "innerHTML" 
       "resume-3d.js: unsafe HTML or dynamic code execution is not allowed")
 check(all(f'"./resume-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: credential monolith assets must be cached offline")
+
+# The Glass Folio — gorgeous 3D notebook page (2026-12-27).
+folio_html = (ROOT / "notebook.html").read_text(encoding="utf-8")
+folio_css = (ROOT / "notebook-3d.css").read_text(encoding="utf-8")
+folio_js = (ROOT / "notebook-3d.js").read_text(encoding="utf-8")
+check('id="glass-folio"' in folio_html and 'notebook-3d.css?v=20261227-1' in folio_html
+      and 'notebook-3d.js?v=20261227-1' in folio_html
+      and all(k in folio_html for k in ("folio-board", "folio-book", "folio-pages",
+              "folio-meter-fill", "THE GLASS FOLIO",
+              "Copy the house rule", 'data-build="portfolio"',
+              "EIGHT ENTRIES, FIVE BUILDS", "failure paths are features too")),
+      "notebook.html: glass folio section or assets missing")
+check(folio_html.count('class="folio-tab"') + folio_html.count('class="folio-tab is-on"') == 5 and folio_html.count('class="folio-stat"') == 4
+      and folio_html.count('class="folio-chip ') == 3,
+      "notebook.html: folio must carry five build tabs, four stats, three chips")
+check(all(k in folio_css for k in ("folioFloat", "folioShine", "folioTurn",
+      "folioSwap", "preserve-3d", "backdrop-filter", "folio-meter-fill",
+      "prefers-reduced-motion", "forced-colors", "@media print")),
+      "notebook-3d.css: missing folio, page-turn or accessibility rules")
+check(folio_css.count("{") == folio_css.count("}"), "notebook-3d.css: unbalanced curly braces")
+check(all(k in folio_js for k in ("buildFor", "isValidBuild", "notesPercent",
+      "houseLine", "tiltFor", "countValue", "formatCount",
+      "IntersectionObserver", "visibilitychange", "clipboard")),
+      "notebook-3d.js: missing folio core, build switch or copy wiring")
+check("eval(" not in folio_js and "new Function(" not in folio_js and "innerHTML" not in folio_js,
+      "notebook-3d.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./notebook-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: glass folio assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
