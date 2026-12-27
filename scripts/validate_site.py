@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v83" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the coverflow deck")
+check("jt-portfolio-shell-v84" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the diorama")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1213,6 +1213,26 @@ check("preserve-3d" in deck_css and "perspective" in deck_css
 check(deck_css.count("{") == deck_css.count("}"), "projects-3d.css: unbalanced curly braces")
 check(all(f'"./projects-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: coverflow deck assets must be cached offline")
+
+# The Diorama — case-study pages full 3D.
+for case_page in ("nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html"):
+    case_html = (ROOT / case_page).read_text(encoding="utf-8")
+    check('case-3d.css?v=20261227-1' in case_html and 'case-3d.js?v=20261227-1' in case_html,
+          f"{case_page}: diorama 3D assets missing")
+dio_js = (ROOT / "case-3d.js").read_text(encoding="utf-8")
+dio_css = (ROOT / "case-3d.css").read_text(encoding="utf-8")
+check("tiltAngles" in dio_js and "parallaxShift" in dio_js and "dio-cube" in dio_js
+      and "prefers-reduced-motion" in dio_js and "IntersectionObserver" in dio_js,
+      "case-3d.js: diorama core, cube or motion guards missing")
+check("innerHTML" not in dio_js and "eval(" not in dio_js,
+      "case-3d.js: unsafe code is not allowed")
+check("preserve-3d" in dio_css and "translateZ(84px)" in dio_css and "dio-spin" in dio_css
+      and "prefers-reduced-motion" in dio_css and "forced-colors" in dio_css
+      and "@media print" in dio_css,
+      "case-3d.css: 3D layers or accessibility rules missing")
+check(dio_css.count("{") == dio_css.count("}"), "case-3d.css: unbalanced curly braces")
+check(all(f'"./case-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: diorama assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
