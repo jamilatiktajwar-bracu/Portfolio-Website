@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="signature-motion.css?v=20261227-1">
   <link rel="stylesheet" href="command-center.css?v=20261224-1">
-<script src="motion.js?v=20261227-1" defer></script></head>
+<script src="motion.js?v=20261227-1" defer></script><link rel="stylesheet" href="dashboard-3d.css?v=20261227-1"><script src="dashboard-3d.js?v=20261227-1" defer></script></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page-noise" aria-hidden="true"></div>
@@ -65,6 +65,50 @@
       <div class="dashboard-toolbar">
         <span class="dashboard-sync" id="dashboardStatus" role="status" aria-live="polite"><i aria-hidden="true"></i> Connecting to public GitHub data…</span>
         <button class="dashboard-refresh" id="refreshDashboard" type="button"><span aria-hidden="true">↻</span> Refresh data</button>
+      </div>
+    </section>
+
+    <section class="dome-board wrap" id="telemetry-dome" data-channel="nexa" aria-labelledby="domeHeading">
+      <div class="dome-orb dome-orb-a" aria-hidden="true"></div><div class="dome-orb dome-orb-b" aria-hidden="true"></div><div class="dome-stars" aria-hidden="true"></div>
+      <div class="dome-head"><p class="dome-eyebrow">THE TELEMETRY DOME · FIVE BUILDS, ONE CORE</p>
+      <h2 id="domeHeading">Every build in orbit.<br><em>Every signal public.</em></h2>
+      <p class="dome-lede">Five channels circle one core: systems, application, desktop, game — and this site itself. Tune a channel and the dome re-lights with its real evidence: commits, checks and honest limits. Nothing here needs your trust; it needs your click.</p></div>
+      <div class="dome-tabs" role="group" aria-label="Choose a build channel"><button type="button" class="dome-tab is-on" data-channel="nexa" aria-pressed="true"><small>CH1</small>Nexa</button><button type="button" class="dome-tab" data-channel="story" aria-pressed="false"><small>CH2</small>StorySpace</button><button type="button" class="dome-tab" data-channel="mac" aria-pressed="false"><small>CH3</small>MAC</button><button type="button" class="dome-tab" data-channel="metro" aria-pressed="false"><small>CH4</small>Metro Dash</button><button type="button" class="dome-tab" data-channel="portfolio" aria-pressed="false"><small>CH5</small>Portfolio</button></div>
+      <div class="dome-grid">
+        <div class="dome-scene">
+          <div class="dome-stage" aria-hidden="true">
+            <div class="dome-halo"></div><div class="dome-sweep"></div>
+            <div class="dome-ring dome-ring-a"></div><div class="dome-ring dome-ring-b"></div><div class="dome-ring dome-ring-c"></div>
+            <div class="dome-floor"></div>
+            <div class="dome-core"><b>J.</b><span>AI/ML · SYSTEMS</span></div>
+            <div class="dome-sat dome-sat-nexa"><i>CH1</i>NEXA</div>
+            <div class="dome-sat dome-sat-story"><i>CH2</i>STORY</div>
+            <div class="dome-sat dome-sat-mac"><i>CH3</i>MAC</div>
+            <div class="dome-sat dome-sat-metro"><i>CH4</i>METRO</div>
+            <div class="dome-sat dome-sat-portfolio"><i>CH5</i>SITE</div>
+            <span class="dome-chip dome-chip-a">REC ● LIVE TELEMETRY</span>
+            <span class="dome-chip dome-chip-b">DHAKA 23.81°N 90.41°E</span>
+          </div>
+          <div class="dome-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="dome-caption">SIGNAL ≠ CLAIM · EVERY CHANNEL OPENS</p>
+        </div>
+        <div class="dome-panel">
+          <p class="dome-kicker">CH1 · SYSTEMS · CI VERIFIED</p>
+          <h3>Nexa Machine — a kernel you can interrogate.</h3>
+          <p class="dome-copy">A C++20 virtual machine and OS-kernel simulator: demand paging, IPC quotas, scheduler, per-process memory limits and a C ABI, with frontends for desktop, Android and iOS. Honest limit: signed releases and physical-device proof are still next.</p>
+          <span class="dome-stamp">SIGNAL · CI VERIFIED</span>
+          <ul class="dome-evidence"><li>100+ public commits · C++20 core behind a C ABI</li><li>Demand paging · TLB · swap · IPC mailbox quotas</li><li>CI across Linux, Windows, macOS, iOS and Android</li></ul>
+          <div class="dome-meter-label"><span>PUBLIC COMMITS ON RECORD</span><span class="dome-meter-value">100+ COMMITS</span></div>
+          <div class="dome-meter" aria-hidden="true"><div class="dome-meter-fill"></div></div>
+          <div class="dome-actions"><a class="dome-link" href="nexa-machine.html">See Nexa Machine ↗</a><button type="button" class="dome-copy-btn">Copy the telemetry line</button></div>
+          <p class="dome-status" role="status" aria-live="polite">Five channels in orbit around one core. Pick a build — every signal here is public and checkable.</p>
+        </div>
+      </div>
+      <div class="dome-stats">
+        <div class="dome-stat"><b data-count="5">5</b><span>BUILDS IN ORBIT</span></div>
+        <div class="dome-stat"><b data-count="31">31</b><span>PAGES PUBLISHED</span></div>
+        <div class="dome-stat"><b data-count="3600" data-suffix="+">3,600+</b><span>VALIDATOR CHECKS</span></div>
+        <div class="dome-stat"><b data-count="11">11</b><span>RUNNABLE LABS</span></div>
       </div>
     </section>
 
