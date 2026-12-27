@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v90" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the offer deck")
+check("jt-portfolio-shell-v91" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the prism portrait")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1360,6 +1360,30 @@ check("eval(" not in offer_js and "new Function(" not in offer_js and "innerHTML
       "offer.js: unsafe HTML or dynamic code execution is not allowed")
 check(all(f'"./offer.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: offer deck assets must be cached offline")
+
+# The Prism Portrait — gorgeous 3D about page (2026-12-27).
+prism_css = (ROOT / "about-3d.css").read_text(encoding="utf-8")
+prism_js = (ROOT / "about-3d.js").read_text(encoding="utf-8")
+check('id="prism"' in about_html and 'about-3d.css?v=20261227-1' in about_html
+      and 'about-3d.js?v=20261227-1' in about_html
+      and all(k in about_html for k in ("prism-board", "prism-gem", "prism-facet",
+              "prism-chip", "Copy the one-liner",
+              'data-count="300"', 'data-mode="night"', "THE PRISM")),
+      "about.html: prism portrait section or assets missing")
+check(about_html.count('class="prism-facet"') == 4 and about_html.count('class="prism-face"') == 4,
+      "about.html: prism must refract into four facets around a four-face gem")
+check(all(k in prism_css for k in ("prism-gem", "prGem", "prFlipIn", "preserve-3d",
+      "backdrop-filter",
+      "prism-chip", "prefers-reduced-motion", "forced-colors", "@media print")),
+      "about-3d.css: missing gem, facets, chips or accessibility rules")
+check(prism_css.count("{") == prism_css.count("}"), "about-3d.css: unbalanced curly braces")
+check(all(k in prism_js for k in ("modeCopy", "isValidMode", "tiltFor", "countValue",
+      "oneLiner", "IntersectionObserver", "visibilitychange", "clipboard")),
+      "about-3d.js: missing prism core, switch, tilt or copy wiring")
+check("eval(" not in prism_js and "new Function(" not in prism_js and "innerHTML" not in prism_js,
+      "about-3d.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./about-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: prism portrait assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
