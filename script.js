@@ -53,12 +53,12 @@
  };
 
  // Thumb Deck core (pure; unit-tested in Node): which dock lamp is lit.
- // Lamps mirror the site map sections: Home · Work · Labs · Story(+Proof) · Contact.
+ // Lamps mirror the site map sections: Home · Work · Labs · Story · Proof · Contact.
  const thumbDeckSection=(page)=>{
   const p=String(page||'').split('/').pop().toLowerCase();
   if(p===''||p==='index.html')return 'home';
   if(['projects.html','nexa-machine.html','storyspace.html','mac-os.html','metro-dash.html'].includes(p))return 'work';
-  if(['labs.html','playground.html','architecture.html','algorithms.html','data-structures.html','ml-lab.html','neural-lab.html','contrast.html','focus.html','dashboard.html','analytics.html','workbench.html','dimension.html'].includes(p))return 'labs';
+  if(['labs.html','playground.html','ml-lab.html','neural-lab.html','algorithms.html','data-structures.html','architecture.html','dimension.html','contrast.html','focus.html','dashboard.html','analytics.html','workbench.html'].includes(p))return 'labs';
   if(['about.html','journey.html','timeline.html','notebook.html'].includes(p))return 'story';
   if(['technologies.html','deep-dives.html','gallery.html','changelog.html','resume.html'].includes(p))return 'proof';
   if(p==='contact.html')return 'contact';
@@ -415,35 +415,35 @@
   document.body.append(commandOverlay);
  }
  const paletteCatalogue=[
-  ['index.html','Home','AI/ML & systems designer — the front door','Pages','home start jamil portfolio','⌂'],
-  ['projects.html','Projects','Four builds, measured in proof','Pages','projects builds work','▦'],
-  ['about.html','About','Systems by day, stage by night','Pages','about singing stage dhaka','◎'],
-  ['journey.html','Journey — Proof Ledger','Milestones as a broadsheet ledger','Pages','journey ledger milestones','≣'],
-  ['timeline.html','Timeline','Five repository lines, commits not claims','Pages','timeline commits github history','⎇'],
-  ['technologies.html','Technologies','No skill bars. Only proof.','Pages','skills stack evidence python cpp java react docker','⬡'],
-  ['notebook.html','Notebook','Trade-offs, with proof in the margin','Pages','notebook notes decisions tradeoffs','✎'],
-  ['deep-dives.html','Service Manual','Three systems taken apart — paging, auth, ISO pipeline','Pages','deep dives manual paging bcrypt iso architecture tradeoffs','⚙'],
-  ['changelog.html','Dispatch Tape','Shipped, not promised — 41 dispatches from the real git log','Pages','changelog shipped dispatch releases history','№'],
-  ['gallery.html','Specimen Cabinet','Real code, pinned and labelled — eight verbatim specimens','Pages','code gallery specimens source verbatim','❦'],
-  ['focus.html','Focus — Field Map','Surveyed waypoints and next mountains','Pages','focus learning compass','✦'],
-  ['resume.html','Resume','Proof, not promises — print-ready','Pages','resume cv hire print pdf','▤'],
-  ['contact.html','Contact','Freelance + research — compose it here','Pages','contact email hire freelance research','✉'],
-  ['nexa-machine.html','Nexa Machine','C++20 VM + OS-kernel simulator, demand paging, IPC quotas','Projects','nexa vm kernel cpp paging scheduler abi','⬢'],
-  ['storyspace.html','StorySpace','Spring Boot streaming platform, BCrypt auth, recommendations','Projects','storyspace java spring boot auth streaming android','▶'],
-  ['mac-os.html','MAC','Debian 13 / GNOME desktop experiment, 1.8 GB SHA-256 ISO','Projects','mac debian gnome linux iso orca pipewire','◐'],
-  ['metro-dash.html','Metro Dash 3D','Three.js endless runner through Dhaka Metro','Projects','metro dash game threejs runner leaderboard','⚑'],
+  ['index.html','Home','AI/ML & systems designer — the front door','Start','home start jamil portfolio','⌂'],
+  ['contact.html','Contact','Freelance + research — compose it here','Start','contact email hire freelance research','✉'],
+  ['projects.html','Projects','Four builds, measured in proof','Work','projects builds work','▦'],
+  ['nexa-machine.html','Nexa Machine','C++20 VM + OS-kernel simulator, demand paging, IPC quotas','Work','nexa vm kernel cpp paging scheduler abi','⬢'],
+  ['storyspace.html','StorySpace','Spring Boot streaming platform, BCrypt auth, recommendations','Work','storyspace java spring boot auth streaming android','▶'],
+  ['mac-os.html','MAC','Debian 13 / GNOME desktop experiment, 1.8 GB SHA-256 ISO','Work','mac debian gnome linux iso orca pipewire','◐'],
+  ['metro-dash.html','Metro Dash 3D','Three.js endless runner through Dhaka Metro','Work','metro dash game threejs runner leaderboard','⚑'],
   ['labs.html','Labs — The Observatory','Twelve interactive instruments under one dome','Labs','labs observatory instruments experiments','✧'],
-  ['dimension.html','Dimension Engine','Software 3D renderer — no WebGL, no library, drag the hologram','Labs','3d dimension renderer hologram mesh wireframe projection culling','⬡'],
   ['playground.html','Tiny Computer','Run a tiny VM: registers, memory, assembly','Labs','cpu vm assembly registers memory fibonacci','▣'],
-  ['algorithms.html','Algorithms Lab','Sorting race — five algorithms, one array','Labs','algorithms sorting race bubble merge quick binary','↗'],
-  ['data-structures.html','Data Structures Lab','Hash table with live chaining and rehash','Labs','hash table stack queue linked list chaining','⛓'],
   ['ml-lab.html','ML Lab','Train a perceptron on points you place','Labs','machine learning perceptron logistic xor train','◍'],
   ['neural-lab.html','Neural Lab','Backpropagation solves XOR, live','Labs','neural network backpropagation xor weights','⬣'],
+  ['algorithms.html','Algorithms Lab','Sorting race — five algorithms, one array','Labs','algorithms sorting race bubble merge quick binary','↗'],
+  ['data-structures.html','Data Structures Lab','Hash table with live chaining and rehash','Labs','hash table stack queue linked list chaining','⛓'],
   ['architecture.html','Architecture Lab','Cache hierarchy: L1, L2, RAM, AMAT','Labs','cache l1 l2 amat architecture systems','▥'],
-  ['analytics.html','Analytics','This site, measured — 30 pages, 0 trackers','Labs','analytics stats lighthouse performance','◔'],
-  ['dashboard.html','Dashboard','Flight recorder — four live channels','Labs','dashboard github channels recorder','∿'],
-  ['workbench.html','Workbench','Pegboard tasks, timer and rituals','Labs','workbench tasks pomodoro timer backup','⚒'],
+  ['dimension.html','Dimension Engine','Software 3D renderer — no WebGL, no library, drag the hologram','Labs','3d dimension renderer hologram mesh wireframe projection culling','⬡'],
   ['contrast.html','Contrast Studio','WCAG ratios on an optical bench','Labs','contrast wcag accessibility colour aa aaa','◑'],
+  ['focus.html','Focus — Field Map','Surveyed waypoints and next mountains','Labs','focus learning compass','✦'],
+  ['dashboard.html','Dashboard','Flight recorder — four live channels','Labs','dashboard github channels recorder','∿'],
+  ['analytics.html','Analytics','This site, measured — 31 pages, 0 trackers','Labs','analytics stats lighthouse performance','◔'],
+  ['workbench.html','Workbench','Pegboard tasks, timer and rituals','Labs','workbench tasks pomodoro timer backup','⚒'],
+  ['about.html','About','Systems by day, stage by night','Story','about singing stage dhaka','◎'],
+  ['journey.html','Journey — Proof Ledger','Milestones as a broadsheet ledger','Story','journey ledger milestones','≣'],
+  ['timeline.html','Timeline','Five repository lines, commits not claims','Story','timeline commits github history','⎇'],
+  ['notebook.html','Notebook','Trade-offs, with proof in the margin','Story','notebook notes decisions tradeoffs','✎'],
+  ['technologies.html','Technologies','No skill bars. Only proof.','Proof','skills stack evidence python cpp java react docker','⬡'],
+  ['deep-dives.html','Service Manual','Three systems taken apart — paging, auth, ISO pipeline','Proof','deep dives manual paging bcrypt iso architecture tradeoffs','⚙'],
+  ['gallery.html','Specimen Cabinet','Real code, pinned and labelled — eight verbatim specimens','Proof','code gallery specimens source verbatim','❦'],
+  ['changelog.html','Dispatch Tape','Shipped, not promised — 41 dispatches from the real git log','Proof','changelog shipped dispatch releases history','№'],
+  ['resume.html','Resume','Proof, not promises — print-ready','Proof','resume cv hire print pdf','▤'],
   ['action:theme','Toggle theme','Switch dark / light, remembered','Actions','theme dark light mode toggle','☾'],
   ['action:shortcuts','Keyboard shortcuts','Vim navigation and every key','Actions','keyboard shortcuts vim keys help','⌨'],
   ['action:email','Copy email address','jamiltajwar2007@gmail.com','Actions','copy email address contact','⧉'],
@@ -460,9 +460,9 @@
  };
  commandOverlay.innerHTML=
   '<div class="command-dialog switchboard" role="dialog" aria-modal="true" aria-labelledby="commandTitle">'+
-  '<div class="switchboard-mast"><div><p class="switchboard-kicker">SWITCHBOARD · 25 DESTINATIONS · 11 LABS · 5 ACTIONS</p>'+
+  '<div class="switchboard-mast"><div><p class="switchboard-kicker">SWITCHBOARD · 29 DESTINATIONS · START WORK LABS STORY PROOF · 5 ACTIONS</p>'+
   '<h2 id="commandTitle">Where to <em>next?</em></h2></div>'+
-  '<div class="switchboard-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>'+
+  '<div class="switchboard-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'+
   '<label class="command-search"><span aria-hidden="true">⌕</span>'+
   '<input id="commandInput" type="text" placeholder="Type a place, a project, a lab… try “nxm”" autocomplete="off" spellcheck="false" aria-label="Search pages, projects, labs and actions">'+
   '<kbd>ESC</kbd></label>'+
@@ -484,7 +484,7 @@
   [...name].forEach((ch,i)=>{out+=set.has(i)?'<mark>'+escapeHtml(ch)+'</mark>':escapeHtml(ch)});
   return out;
  };
- const groupHue={'Recent':'#ffb454','Pages':'#7ee2b8','Projects':'#b79cff','Labs':'#6fd3e7','Actions':'#ff8a7a'};
+ const groupHue={'Recent':'#e8e8ff','Start':'#17e8a2','Work':'#8b6cff','Labs':'#22d3ee','Story':'#ffb042','Proof':'#ff8a7a','Actions':'#fda4af'};
  const renderCommand=()=>{
   const query=commandInput.value.trim();
   let rows;

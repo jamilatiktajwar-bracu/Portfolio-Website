@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v100" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for one-map dock and footer")
+check("jt-portfolio-shell-v101" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for one-map dock and footer")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1024,7 +1024,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-4' in page_html and 'script.js?v=20261227-7' in page_html and 'site-nav.css?v=20261227-2' in page_html and 'site-nav.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-4' in page_html and 'script.js?v=20261227-8' in page_html and 'site-nav.css?v=20261227-2' in page_html and 'site-nav.js?v=20261227-2' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1206,7 +1206,7 @@ check(depth_css.count("{") == depth_css.count("}"), "home-depth.css: unbalanced 
 check(all(f'"./home-depth.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: depth field assets must be cached offline")
 check("dimension.html" in palette_script and "3d dimension renderer hologram" in palette_script
-      and "'workbench.html','dimension.html'" in palette_script,
+      and "'architecture.html','dimension.html','contrast.html','focus.html'" in palette_script,
       "script.js: dimension engine missing from command palette or thumb deck labs list")
 
 # The Coverflow Deck — projects page full 3D.
@@ -1612,6 +1612,16 @@ for page in ALL_PAGES:
 for page in ("technologies.html", "workbench.html"):
     check('class="wrap footer-main"' in (ROOT / page).read_text(encoding="utf-8"),
           f"{page}: standard footer brand row missing")
+
+# One map everywhere, part 3: command palette speaks the same groups.
+check("29 DESTINATIONS" in palette_script and "'Pages':" not in palette_script and "'Projects':" not in palette_script
+      and all(f"'{g}'" in palette_script for g in ("Start","Work","Labs","Story","Proof","Actions")),
+      "script.js: command palette groups drifted from the canonical Start/Work/Labs/Story/Proof map")
+check("'focus.html','dashboard.html','analytics.html','workbench.html'" in palette_script,
+      "script.js: thumb deck labs list drifted from canonical IA order")
+contact_html = (ROOT / "contact.html").read_text(encoding="utf-8")
+check('aria-label="Next section: Work"' in contact_html and "Previous in Start" not in contact_html,
+      "contact.html: breadcrumb prev/next must not loop Home to Home")
 
 
 if errors:
