@@ -1,0 +1,97 @@
+/* The Specimen Cabinet — code gallery (24h session, 2026-12-27).
+   A museum cabinet of real code: deep-green drawers, brass labels,
+   parchment cards, latin names. Deliberately unlike tape/manual/observatory. */
+.cabinet-page{--cab-green:#0d1f16;--cab-green-2:#12291c;--cab-brass:#c9a35c;--cab-brass-2:#e8cf9a;--cab-parch:#f3ecd9;--cab-ink:#20301f;--cab-mint:#7fd6a8;--cab-violet:#c4a6ff;--cab-amber:#f2b04e;--cab-coral:#ff8a6b}
+html[data-theme="light"] .cabinet-page{--cab-green:#e9e0c6;--cab-green-2:#f3ecd9;--cab-parch:#fffaf0;--cab-ink:#26331f}
+.cabinet-page main{background:radial-gradient(1100px 520px at 85% -80px,rgba(201,163,92,.16),transparent 60%),radial-gradient(800px 480px at -10% 30%,rgba(127,214,168,.08),transparent 55%),var(--cab-green);color:var(--cab-parch);overflow:hidden}
+html[data-theme="light"] .cabinet-page main{color:var(--cab-ink)}
+.cab-cover>*{min-width:0}.cab-cover{padding:clamp(3rem,7vw,5.5rem) 0 2.2rem;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.cab-plate{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.18em;color:var(--cab-brass-2);border:1px solid rgba(201,163,92,.45);padding:.65rem 1rem;background:rgba(201,163,92,.07)}
+html[data-theme="light"] .cab-plate{color:#7a5c1e}
+.cab-plate b{color:var(--cab-brass)}
+.cab-cover h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(3rem,8.5vw,6.4rem);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;margin:1.4rem 0 1.1rem}
+.cab-cover h1 .cab-serif{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--cab-brass-2);font-size:.92em}
+html[data-theme="light"] .cab-cover h1 .cab-serif{color:#8a6420}
+.cab-cover h1 .cab-outline{display:block;color:transparent;-webkit-text-stroke:2px var(--cab-parch)}
+html[data-theme="light"] .cab-cover h1 .cab-outline{-webkit-text-stroke:2px var(--cab-ink)}
+.cab-lede{max-width:56ch;font-size:1.06rem;line-height:1.65;opacity:.92}
+.cab-lede b{color:var(--cab-brass-2)}
+html[data-theme="light"] .cab-lede b{color:#7a5c1e}
+/* Drawer cabinet illustration */
+.cab-drawers{border:2px solid var(--cab-brass);padding:.7rem;background:linear-gradient(160deg,var(--cab-green-2),transparent);box-shadow:14px 14px 0 rgba(201,163,92,.18)}
+.cab-drawer-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.cab-drawer{border:1px solid rgba(201,163,92,.55);padding:.7rem .8rem .55rem;position:relative;background:rgba(0,0,0,.18)}
+html[data-theme="light"] .cab-drawer{background:rgba(255,250,240,.65)}
+.cab-drawer span{font-family:"DM Mono",monospace;font-size:.62rem;letter-spacing:.16em;color:var(--cab-brass-2);display:block}
+html[data-theme="light"] .cab-drawer span{color:#7a5c1e}
+.cab-drawer b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.02rem;display:block;margin:.15rem 0 .5rem}
+.cab-drawer i{display:block;width:44px;height:7px;border:1.5px solid var(--cab-brass);border-radius:99px;margin:0 auto}
+.cab-drawer.is-open{background:rgba(201,163,92,.16);transform:translateY(4px)}
+.cab-drawer.is-open i{background:var(--cab-brass)}
+.cab-cabinet-note{font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-align:center;margin:.7rem 0 0;color:var(--cab-brass-2)}
+html[data-theme="light"] .cab-cabinet-note{color:#7a5c1e}
+.cab-ledger{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid rgba(201,163,92,.45);margin:0 0 2.4rem;background:rgba(0,0,0,.16)}
+html[data-theme="light"] .cab-ledger{background:rgba(255,250,240,.6)}
+.cab-ledger li{list-style:none;padding:1rem 1.1rem;border-left:1px solid rgba(201,163,92,.3)}
+.cab-ledger li:first-child{border-left:0}
+.cab-ledger{padding:0}
+.cab-ledger strong{font-family:"Space Grotesk",sans-serif;font-size:1.9rem;display:block;color:var(--cab-brass-2)}
+html[data-theme="light"] .cab-ledger strong{color:#8a6420}
+.cab-ledger span{font-family:"DM Mono",monospace;font-size:.64rem;letter-spacing:.15em;opacity:.85}
+/* Controls */
+.cab-controls{padding-bottom:1.6rem}
+.cab-search-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between}
+.cab-search{display:grid;gap:.45rem;flex:1 1 340px;max-width:560px}
+.cab-search span{font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.18em;color:var(--cab-brass-2)}
+html[data-theme="light"] .cab-search span{color:#7a5c1e}
+.cab-search input{min-height:48px;padding:.7rem 1rem;border:1.5px solid var(--cab-brass);background:rgba(0,0,0,.25);color:inherit;font:inherit;border-radius:0}
+html[data-theme="light"] .cab-search input{background:#fffaf0}
+.cab-search input:focus-visible,.cab-pill:focus-visible,.cab-copy:focus-visible,.cab-run:focus-visible{outline:3px solid var(--cab-brass-2);outline-offset:2px}
+.cab-count{font-family:"DM Mono",monospace;font-size:.75rem;letter-spacing:.12em;color:var(--cab-brass-2)}
+html[data-theme="light"] .cab-count{color:#7a5c1e}
+.cab-pills{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem}
+.cab-pill{min-height:44px;padding:.55rem 1rem;border:1.5px solid rgba(201,163,92,.6);background:transparent;color:inherit;font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.13em;cursor:pointer;border-radius:99px}
+.cab-pill b{color:var(--cab-brass)}
+.cab-pill.is-active{background:var(--cab-brass);color:#1d1607;border-color:var(--cab-brass)}
+.cab-pill.is-active b{color:#1d1607}
+/* Specimens */
+.cab-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;padding-bottom:2.6rem}.cab-grid>*{min-width:0}
+.cab-specimen{position:relative;background:var(--cab-parch);color:var(--cab-ink);border:1px solid var(--cab-brass);box-shadow:8px 8px 0 rgba(201,163,92,.22);padding:1.5rem 1.5rem 1.3rem;display:flex;flex-direction:column;gap:.9rem}
+.cab-specimen::before{content:"";position:absolute;inset:7px;border:1px solid rgba(122,92,30,.35);pointer-events:none}
+.cab-pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b8,var(--cab-brass) 60%,#7a5c1e);box-shadow:0 3px 6px rgba(0,0,0,.35);transform:translateX(-50%)}
+.cab-spec-head{display:flex;justify-content:space-between;gap:1rem;font-family:"DM Mono",monospace;font-size:.66rem;letter-spacing:.15em;color:#7a5c1e}
+.cab-wing{padding:.2rem .55rem;border:1px solid currentColor;border-radius:99px}
+.cab-wing--systems{color:#14663f}.cab-wing--ai{color:#5b3ea8}.cab-wing--algorithms{color:#9a5b00}.cab-wing--craft{color:#b03a1e}
+.cab-specimen h2{font-family:"Space Grotesk",sans-serif;font-size:1.55rem;line-height:1.1;margin:0}
+.cab-latin{font-family:"Instrument Serif",serif;font-style:italic;font-size:1.12rem;color:#7a5c1e;margin:-.55rem 0 0}
+.cab-habitat{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.08em;color:#4c5a44;margin:0}
+.cab-habitat a{color:#14663f;font-weight:700}
+.cab-code{background:#0d1f16;color:#e9f2e4;padding:1rem 1.05rem;overflow-x:auto;font-family:"DM Mono",monospace;font-size:.78rem;line-height:1.55;margin:0;border-left:4px solid var(--cab-brass);max-height:340px;overflow-y:auto}
+.cab-code code{font:inherit;white-space:pre}
+.tok-kw{color:#7fd6a8;font-weight:700}.tok-str{color:#f2cf8a}.tok-num{color:#ff9d7a}.tok-com{color:#8fae97;font-style:italic}.tok-fn{color:#c4a6ff}
+.cab-notes{margin:0;padding:0;display:grid;gap:.5rem}
+.cab-notes li{list-style:none;font-size:.94rem;line-height:1.55;padding-left:1.1rem;position:relative}
+.cab-notes li::before{content:"§";position:absolute;left:0;color:#b03a1e;font-family:"Instrument Serif",serif}
+.cab-notes b{font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.13em;color:#7a5c1e;display:block}
+.cab-spec-foot{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:.4rem}
+.cab-copy,.cab-run{min-height:44px;padding:.55rem 1rem;font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.12em;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;border-radius:0}
+.cab-copy{background:transparent;border:1.5px solid #7a5c1e;color:#5c4512}
+.cab-run{background:#14663f;border:1.5px solid #14663f;color:#f3ecd9}
+.cab-empty{font-family:"DM Mono",monospace;letter-spacing:.1em;text-align:center;padding:2rem 1rem 3rem;color:var(--cab-brass-2)}
+html[data-theme="light"] .cab-empty{color:#7a5c1e}
+.cab-colophon{display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;border-top:1px solid rgba(201,163,92,.45);padding:2.6rem 0 3.4rem}
+.cab-kicker{font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.2em;color:var(--cab-brass-2)}
+html[data-theme="light"] .cab-kicker{color:#7a5c1e}
+.cab-colophon h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.05;margin:.6rem 0}
+.cab-colophon h2 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--cab-brass-2)}
+html[data-theme="light"] .cab-colophon h2 em{color:#8a6420}
+.cab-colophon p{line-height:1.65;max-width:58ch}
+.cab-colophon-actions{display:grid;gap:.8rem;justify-items:start}
+.cab-repo-link{font-family:"DM Mono",monospace;font-size:.74rem;letter-spacing:.13em;color:var(--cab-brass-2)}
+html[data-theme="light"] .cab-repo-link{color:#7a5c1e}
+@media (max-width:920px){.cab-cover{grid-template-columns:1fr}.cab-grid{grid-template-columns:1fr}.cab-ledger{grid-template-columns:repeat(2,1fr)}.cab-ledger li{border-top:1px solid rgba(201,163,92,.3)}.cab-colophon{grid-template-columns:1fr}}
+@media (max-width:520px){.cab-specimen{padding:1.25rem 1.05rem 1.1rem}.cab-code{font-size:.72rem}.cab-ledger strong{font-size:1.5rem}}
+@media (prefers-reduced-motion:no-preference){.cab-specimen{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}.cab-specimen:hover{transform:translateY(-5px) rotate(-.25deg);box-shadow:12px 14px 0 rgba(201,163,92,.28)}.cab-drawer.is-open{transition:transform .4s cubic-bezier(.22,1,.36,1)}}
+@media (prefers-reduced-motion:reduce){.cab-specimen,.cab-drawer{transition:none!important;transform:none!important}}
+@media (forced-colors:active){.cab-specimen,.cab-drawers,.cab-drawer,.cab-ledger,.cab-plate{border:1px solid CanvasText;box-shadow:none}.cab-code{border:1px solid CanvasText}.cab-cover h1 .cab-outline{color:CanvasText;-webkit-text-stroke:0}.cab-pill.is-active{forced-color-adjust:none}}
+@media print{.cab-controls,.cab-spec-foot,.cab-drawers{display:none!important}.cabinet-page main{background:#fff;color:#000}.cab-grid{grid-template-columns:1fr}.cab-specimen{box-shadow:none;break-inside:avoid}.cab-code{background:#fff;color:#000;border:1px solid #000;max-height:none}}

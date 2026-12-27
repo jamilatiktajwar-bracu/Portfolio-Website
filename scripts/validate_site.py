@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "deep-dives.html", "changelog.html", "contact.html", "resume.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "deep-dives.html", "changelog.html", "gallery.html", "contact.html", "resume.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v79" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the dispatch tape")
+check("jt-portfolio-shell-v80" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the dispatch tape")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1007,7 +1007,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-2' in page_html and 'script.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-2' in page_html and 'script.js?v=20261227-3' in page_html,
           f"{page}: dispatch tape asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1099,8 +1099,46 @@ check('href="changelog.html"' in (ROOT / "notebook.html").read_text(encoding="ut
       and 'href="changelog.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "notebook/index: dispatch tape must be discoverable")
 check("changelog.html" in palette_script and "changelog shipped dispatch releases history" in palette_script
-      and "'changelog.html','technologies.html'" in palette_script,
+      and "'changelog.html','gallery.html','technologies.html'" in palette_script,
       "script.js: dispatch tape missing from command palette or thumb deck story list")
+
+# The Specimen Cabinet — verbatim code gallery (24h session, 2026-12-27).
+cab_html = (ROOT / "gallery.html").read_text(encoding="utf-8")
+cab_css = (ROOT / "gallery.css").read_text(encoding="utf-8")
+cab_js = (ROOT / "gallery.js").read_text(encoding="utf-8")
+check("Specimen Cabinet" in cab_html and "JT-2026-08" in cab_html and "pinned" in cab_html,
+      "gallery.html: missing specimen-cabinet cover")
+check(cab_html.count('class="cab-specimen"') == 8
+      and cab_html.count("data-copy-specimen=") == 8
+      and cab_html.count("HONEST LIMIT") == 8,
+      "gallery.html: expected eight specimens, copy buttons and honest limits")
+check(all(token in cab_html for token in ("value &amp; 255", "h * 31", "dOut = out - label",
+      "0.2126*red", "paletteFuzzy", "left[i] &lt;= right[j]", "VERBATIM")),
+      "gallery.html: verbatim specimen code missing")
+cab_main = cab_html.split("<main", 1)[1].split("</main>", 1)[0].lower()
+check("dlss" not in cab_main
+      and re.search(r"\b(passionate|aspiring|explore|discover)\b", cab_main) is None,
+      "gallery.html: banned filler or non-owned project present")
+check('href="gallery.css?v=20261227-1"' in cab_html and 'src="gallery.js?v=20261227-1"' in cab_html,
+      "gallery.html: specimen cabinet asset cache versions missing")
+check("prefers-reduced-motion" in cab_css and "forced-colors" in cab_css and "@media print" in cab_css,
+      "gallery.css: missing reduced-motion, forced-colours or print rules")
+check(cab_css.count("{") == cab_css.count("}"), "gallery.css: unbalanced curly braces")
+check(all(token in cab_js for token in ("sanitiseWing", "filterSpecimens", "tokenizeCode",
+      "parseState", "stateToQuery", "data-copy-specimen")),
+      "gallery.js: missing filter/search/copy/tokenizer core")
+check("eval(" not in cab_js and "new Function(" not in cab_js and "innerHTML" not in cab_js,
+      "gallery.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./gallery.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("html", "css", "js")),
+      "sw.js: specimen cabinet page and assets must be cached offline")
+check("gallery.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
+      "sitemap.xml: missing specimen cabinet")
+check('href="gallery.html"' in (ROOT / "notebook.html").read_text(encoding="utf-8")
+      and 'href="gallery.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
+      "notebook/index: specimen cabinet must be discoverable")
+check("gallery.html" in palette_script and "code gallery specimens source" in palette_script
+      and "'changelog.html','gallery.html','technologies.html'" in palette_script,
+      "script.js: specimen cabinet missing from command palette or thumb deck story list")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")

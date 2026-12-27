@@ -5,7 +5,7 @@ const PAGES = [
   'architecture.html', 'technologies.html', 'playground.html', 'algorithms.html',
   'data-structures.html', 'timeline.html', 'contrast.html', 'neural-lab.html',
   'workbench.html', 'nexa-machine.html', 'storyspace.html', 'mac-os.html', 'metro-dash.html',
-  'journey.html', 'focus.html', 'notebook.html', 'deep-dives.html', 'changelog.html',
+  'journey.html', 'focus.html', 'notebook.html', 'deep-dives.html', 'changelog.html', 'gallery.html',
   'contact.html', 'resume.html'
 ];
 
@@ -641,4 +641,27 @@ test('Dispatch Tape filters by category, searches the wire and copies a hash', a
   await page.goto('/changelog.html?cat=fix');
   await expect(page.locator('.tape-strip:visible')).toHaveCount(1);
   await expect(page.locator('[data-filter="fix"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('Specimen Cabinet filters by wing, searches the catalogue and copies a specimen', async ({ page }) => {
+  await page.goto('/gallery.html');
+  await expect(page.locator('.cab-specimen:visible')).toHaveCount(8);
+  await page.locator('[data-wing="ai"]').click();
+  await expect(page.locator('.cab-specimen:visible')).toHaveCount(2);
+  await expect(page.locator('#cabCount')).toContainText('2 OF 8');
+  await expect(page).toHaveURL(/wing=ai/);
+  await page.locator('#cabSearch').fill('xor');
+  await expect(page.locator('.cab-specimen:visible')).toHaveCount(1);
+  await expect(page.locator('.cab-specimen:visible')).toContainText('dOut = out - label');
+  await page.locator('[data-wing="all"]').click();
+  await page.locator('#cabSearch').fill('lru');
+  await expect(page.locator('.cab-specimen:visible')).toHaveCount(1);
+  await page.locator('[data-copy-specimen="JT-SPEC-002"]').click();
+  await expect(page.locator('#cabCopyStatus')).toContainText('JT-SPEC-002');
+  await page.locator('#cabSearch').fill('no-such-specimen-zzz');
+  await expect(page.locator('.cab-specimen:visible')).toHaveCount(0);
+  await expect(page.locator('#cabEmpty')).toBeVisible();
+  await page.goto('/gallery.html?wing=craft');
+  await expect(page.locator('.cab-specimen:visible')).toHaveCount(2);
+  await expect(page.locator('[data-wing="craft"]')).toHaveAttribute('aria-pressed', 'true');
 });
