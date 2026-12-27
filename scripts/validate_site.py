@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v98" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for integrated navigation")
+check("jt-portfolio-shell-v99" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for fancy flawless navigation")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1024,7 +1024,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-3' in page_html and 'script.js?v=20261227-5' in page_html,
+    check('style.css?v=20261227-3' in page_html and 'script.js?v=20261227-6' in page_html and 'site-nav.css?v=20261227-2' in page_html and 'site-nav.js?v=20261227-2' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1255,7 +1255,7 @@ check(all(f'"./case-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") f
 # The Kinetic Loom — site-wide animation system.
 for loom_page in ALL_PAGES:
     loom_html = (ROOT / loom_page).read_text(encoding="utf-8")
-    check('motion.css?v=20261227-1' in loom_html and 'motion.js?v=20261227-1' in loom_html,
+    check('motion.css?v=20261227-2' in loom_html and 'motion.js?v=20261227-2' in loom_html,
           f"{loom_page}: kinetic loom assets missing")
 loom_js = (ROOT / "motion.js").read_text(encoding="utf-8")
 loom_css = (ROOT / "motion.css").read_text(encoding="utf-8")

@@ -6,3 +6,75 @@
 @media(max-width:900px){.footer-map{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.footer-map a{min-height:40px;display:flex;align-items:center}}
 @media print{.footer-map{display:none!important}}
+
+/* === Fancy flawless navigation v2 (2026-12-27 bug-fix) ===
+   Gorgeous glass/3D site map, but the open state is guaranteed:
+   opacity/visibility/pointer-events switch instantly, only the
+   transform animates, so a stalled transition can never leave an
+   invisible-but-open (or visible-but-closed) menu. */
+body.menu-open .header{z-index:950}
+body.menu-open .thumb-deck,body.command-open .thumb-deck{opacity:0;pointer-events:none;transform:translateY(18px) scale(.94)}
+@media(max-width:820px){.thumb-deck.is-tucked{transform:translateY(7px) scale(.955);opacity:.92;pointer-events:auto}}
+/* Labelled MAP pill — discoverable, 44px target, aurora border */
+html.js-enabled .header .nav .menu-button{width:auto;min-width:76px;height:44px;flex-basis:auto;padding:0 14px 0 30px;border-radius:999px;position:relative;cursor:pointer;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--surface-raised,var(--surface)) 92%,var(--accent)),var(--surface)) padding-box,linear-gradient(120deg,#17e8a2,#22d3ee,#8b6cff,#ffb042) border-box;
+ border:1px solid transparent;box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .18s,box-shadow .18s}
+html.js-enabled .header .nav .menu-button::after{content:"MAP";font:700 10px/1 var(--mono,monospace);letter-spacing:2.2px;color:var(--text)}
+html.js-enabled .header .nav .menu-button[aria-expanded="true"]::after{content:"CLOSE"}
+html.js-enabled .header .nav .menu-button:hover{transform:translateY(-1px);box-shadow:0 12px 32px color-mix(in srgb,var(--accent) 34%,transparent)}
+html.js-enabled .header .nav .menu-button:active{transform:scale(.96)}
+html.js-enabled .header .nav .menu-button span{left:13px}
+/* Primary bar earlier (tablet) + fancy sweep */
+@media(min-width:860px){.nav-primary{display:flex}}
+@media(min-width:860px) and (max-width:1080px){.nav-primary a{padding:9px 8px;font-size:9.5px;letter-spacing:.7px}}
+.nav-primary a{overflow:hidden;min-height:40px;display:inline-flex;align-items:center}
+.nav-primary a::before{content:"";position:absolute;inset:auto 12px 5px;height:2px;border-radius:2px;background:linear-gradient(90deg,#17e8a2,#22d3ee,#8b6cff);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.nav-primary a:hover::before,.nav-primary a.is-active::before{transform:scaleX(1)}
+/* Floating glass mega-map: fixed, always inside the viewport */
+html.js-enabled .header .nav .nav-menu{position:fixed;top:84px;left:12px;right:12px;margin-inline:auto;width:min(940px,calc(100vw - 24px));max-height:calc(100svh - 104px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:960;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 94%,var(--accent)),var(--surface)) padding-box,linear-gradient(135deg,rgba(23,232,162,.65),rgba(34,211,238,.4),rgba(139,108,255,.65),rgba(255,176,66,.5)) border-box;
+ border:1px solid transparent;border-radius:22px;box-shadow:0 34px 90px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);
+ opacity:0;visibility:hidden;pointer-events:none;transform:perspective(1100px) rotateX(-7deg) translateY(-12px) scale(.985);transform-origin:top right;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+html.js-enabled .header .nav .nav-menu.open{opacity:1;visibility:visible;pointer-events:auto;transform:perspective(1100px) rotateX(0) translateY(0) scale(1)}
+.nav-menu-head{position:sticky;top:-18px;z-index:2;padding-top:14px;background:inherit}
+.nav-group{--g:var(--accent)}
+.nav-group-start{--g:#17e8a2}.nav-group-work{--g:#8b6cff}.nav-group-labs{--g:#22d3ee}.nav-group-story{--g:#ffb042}.nav-group-proof{--g:#ff8a7a}
+.nav-group-label{color:var(--g);display:flex;align-items:center;gap:7px}
+.nav-group-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.nav-group a{min-height:40px;transition:background .15s,color .15s,transform .15s}
+.nav-group a:hover{background:color-mix(in srgb,var(--g) 13%,transparent);transform:translateX(3px)}
+.nav-group a.is-current{background:color-mix(in srgb,var(--g) 17%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 50%,transparent)}
+.nav-group a.is-current::after{color:var(--g)}
+html.js-enabled .nav-menu.open .nav-group a{animation:navLinkIn .34s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*16ms)}
+@keyframes navLinkIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.nav-menu-tools{position:sticky;bottom:-14px;z-index:2;padding-bottom:14px;background:inherit}
+.nav-menu-tools .nav-control{min-height:44px}
+@media(max-width:760px){
+ html.js-enabled .header .nav .nav-menu{top:68px;max-height:calc(100svh - 88px);grid-template-columns:1fr 1fr;padding:14px}
+ .nav-group-labs{grid-column:1/-1}
+ .nav-group a{min-height:44px;font-size:11px}
+ html.js-enabled .header .nav .menu-button{min-width:72px}
+}
+@media(max-width:420px){
+ html.js-enabled .header .nav .nav-menu{grid-template-columns:1fr 1fr;gap:4px 10px;padding:12px}
+ .nav-group a{padding-inline:7px;font-size:10.5px}
+ .nav-group-labs a{width:50%}
+ .wordmark-copy small{display:none}
+}
+.crumb a,.crumb-flow a{min-height:40px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:reduce){
+ html.js-enabled .header .nav .nav-menu{transition:none;transform:none}
+ html.js-enabled .nav-menu.open .nav-group a{animation:none}
+ .nav-primary a::before{transition:none}
+}
+@media(forced-colors:active){
+ html.js-enabled .header .nav .menu-button{border:1px solid ButtonText}
+ html.js-enabled .header .nav .nav-menu{border:1px solid CanvasText}
+}
+/* Centre the fixed map even inside the transformed/filtered header pill */
+html.js-enabled .header .nav .nav-menu{left:50%;right:auto;margin-left:calc(-1 * min(470px,(100vw - 24px)/2))}
+html,body{overflow-x:clip}
+@media(max-width:760px){
+ html.js-enabled .header .nav .nav-menu{max-height:calc(100svh - 104px)}
+ .nav-group-labs a{display:inline-flex;width:calc(50% - 3px);vertical-align:top}
+}

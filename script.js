@@ -86,6 +86,9 @@
   window.visualViewport?.addEventListener('resize',syncFixedViewportUI,{passive:true});
  // Keep the non-JavaScript layout usable if initialization encounters an error.
  const restoreStaticLayout=()=>{
+  /* Never tear down a wired-up nav because some other script errored:
+     removing js-enabled expands the site map into the header. */
+  if(root.classList.contains('js-enabled')){$$('.reveal').forEach(item=>item.classList.add('in-view'));return}
   root.classList.remove('js-enabled','has-reveal');
   $$('.reveal').forEach(item=>item.classList.add('in-view'));
   $('.page-intro')?.classList.remove('intro-ready');
@@ -200,12 +203,15 @@
   navMenu?.classList.remove('open');document.body.classList.remove('menu-open');
   if(restoreFocus)menuButton.focus({preventScroll:true});
  };
- menuButton?.addEventListener('click',()=>{
+ menuButton?.addEventListener('click',event=>{
   const opening=!menuIsOpen();
   menuButton.setAttribute('aria-expanded',String(opening));
   menuButton.setAttribute('aria-label',opening?'Close navigation':'Open site map');
   navMenu?.classList.toggle('open',opening);document.body.classList.toggle('menu-open',opening);
-  if(opening)menuFocusables()[0]?.focus({preventScroll:true});else menuButton.focus({preventScroll:true});
+  /* Keyboard opens land on the first link; touch/mouse opens keep focus
+     on the button so the page never scroll-jumps under the thumb. */
+  if(opening&&event.detail===0)menuFocusables()[0]?.focus({preventScroll:true});
+  else if(!opening)menuButton.focus({preventScroll:true});
  });
  $$('#navMenu a').forEach(link=>link.addEventListener('click',()=>closeMenu()));
  document.addEventListener('pointerdown',event=>{
@@ -213,7 +219,12 @@
   const target=event.target;
   if(target instanceof Node&&!navMenu?.contains(target)&&!menuButton?.contains(target))closeMenu();
  });
- window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu()},{passive:true});
+ let navWasNarrow=window.innerWidth<=760;
+ window.addEventListener('resize',()=>{
+  const narrow=window.innerWidth<=760;
+  if(narrow!==navWasNarrow)closeMenu();
+  navWasNarrow=narrow;
+ },{passive:true});
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&menuIsOpen()){event.preventDefault();closeMenu(true);return}
   if(!menuIsOpen()||event.key!=='Tab')return;

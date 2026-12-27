@@ -54,14 +54,19 @@
     ["t1", "t2", "t3"].forEach(function (t) { loom.appendChild(el("div", "km-thread " + t)); });
     doc.body.appendChild(loom);
 
-    /* intro sweep — brief, non-blocking, once per page load */
+    /* intro sweep — brief, non-blocking, once per session so it never
+       covers the nav on every page change */
+    var seenIntro = false;
+    try { seenIntro = sessionStorage.getItem("jt-intro-seen") === "1"; sessionStorage.setItem("jt-intro-seen", "1"); } catch (e) {}
+    if (!seenIntro) {
     var intro = el("div", "km-intro");
     intro.setAttribute("aria-hidden", "true");
     intro.appendChild(el("i")); intro.appendChild(el("i")); intro.appendChild(el("i"));
     var chip = el("b"); chip.textContent = "J·T";
     intro.appendChild(chip);
     doc.body.appendChild(intro);
-    window.setTimeout(function () { intro.remove(); }, 1150);
+    window.setTimeout(function () { intro.remove(); }, 950);
+    }
   }
 
   /* animated progress thread */
