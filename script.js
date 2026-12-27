@@ -57,7 +57,7 @@
   const p=String(page||'').split('/').pop().toLowerCase();
   if(p===''||p==='index.html')return 'home';
   if(['projects.html','nexa-machine.html','storyspace.html','mac-os.html','metro-dash.html'].includes(p))return 'work';
-  if(['labs.html','playground.html','architecture.html','algorithms.html','data-structures.html','ml-lab.html','neural-lab.html','contrast.html','focus.html','dashboard.html','analytics.html','workbench.html'].includes(p))return 'labs';
+  if(['labs.html','playground.html','architecture.html','algorithms.html','data-structures.html','ml-lab.html','neural-lab.html','contrast.html','focus.html','dashboard.html','analytics.html','workbench.html','dimension.html'].includes(p))return 'labs';
   if(['about.html','journey.html','timeline.html','notebook.html','deep-dives.html','changelog.html','gallery.html','technologies.html','resume.html'].includes(p))return 'story';
   if(p==='contact.html')return 'contact';
   return null;
@@ -419,7 +419,8 @@
   ['storyspace.html','StorySpace','Spring Boot streaming platform, BCrypt auth, recommendations','Projects','storyspace java spring boot auth streaming android','▶'],
   ['mac-os.html','MAC','Debian 13 / GNOME desktop experiment, 1.8 GB SHA-256 ISO','Projects','mac debian gnome linux iso orca pipewire','◐'],
   ['metro-dash.html','Metro Dash 3D','Three.js endless runner through Dhaka Metro','Projects','metro dash game threejs runner leaderboard','⚑'],
-  ['labs.html','Labs — The Observatory','Eleven interactive instruments under one dome','Labs','labs observatory instruments experiments','✧'],
+  ['labs.html','Labs — The Observatory','Twelve interactive instruments under one dome','Labs','labs observatory instruments experiments','✧'],
+  ['dimension.html','Dimension Engine','Software 3D renderer — no WebGL, no library, drag the hologram','Labs','3d dimension renderer hologram mesh wireframe projection culling','⬡'],
   ['playground.html','Tiny Computer','Run a tiny VM: registers, memory, assembly','Labs','cpu vm assembly registers memory fibonacci','▣'],
   ['algorithms.html','Algorithms Lab','Sorting race — five algorithms, one array','Labs','algorithms sorting race bubble merge quick binary','↗'],
   ['data-structures.html','Data Structures Lab','Hash table with live chaining and rehash','Labs','hash table stack queue linked list chaining','⛓'],

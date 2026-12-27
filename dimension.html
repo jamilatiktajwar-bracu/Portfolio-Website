@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1216" id="themeColorMeta">
+<meta name="color-scheme" content="dark light">
+<script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
+<meta name="description" content="The Dimension Engine: a software 3D renderer written from scratch by Jamil Atik Tajwar — rotation matrices, perspective projection, back-face culling and flat shading in vanilla JavaScript. No WebGL, no library. Drag the hologram.">
+<meta name="author" content="Jamil Atik Tajwar">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio"><meta property="og:title" content="The Dimension Engine — Software 3D Renderer · Jamil Atik Tajwar"><meta property="og:description" content="A 3D renderer with no WebGL and no library. Five generated meshes, painter's-algorithm depth, flat shading — drag it, explode it, cull it."><meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/dimension.html">
+<meta name="twitter:card" content="summary"><meta property="og:image" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/icon-512.png"><meta name="twitter:image" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/icon-512.png"><meta name="twitter:title" content="The Dimension Engine — Software 3D Renderer · Jamil Atik Tajwar"><meta name="twitter:description" content="Rotation matrices, perspective division, back-face culling, flat shading — a whole 3D pipeline in vanilla JS.">
+<title>The Dimension Engine — Software 3D Renderer · Jamil Atik Tajwar</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/dimension.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261227-2"><link rel="stylesheet" href="dimension.css?v=20261227-1"><script src="script.js?v=20261227-4" defer></script><script src="dimension.js?v=20261227-1" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jamil Atik Tajwar","url":"https://jamilatiktajwar-bracu.github.io/Portfolio-Website/","email":"mailto:jamiltajwar2007@gmail.com","description":"AI/ML and systems designer. BRAC University CSE, class of 2030. Builds virtual machines, platforms and desktops in Dhaka; open to freelance and research.","sameAs":["https://github.com/jamilatiktajwar-bracu"]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jamil Portfolio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="pwa.css?v=20261227-1">
+<script src="pwa.js?v=20261227-1" defer></script>
+</head>
+<body class="dim-page">
+<a class="skip-link" href="#main">Skip to content</a><div class="page-noise" aria-hidden="true"></div><div class="reading-line" id="readingLine" aria-hidden="true"></div>
+<header class="header" id="top"><nav class="nav wrap" aria-label="Main navigation"><a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button><div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="labs.html" aria-current="page">Labs</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div></nav></header>
+<main id="main">
+<section class="dim-hero wrap" aria-labelledby="dimTitle">
+<div class="dim-hero-copy">
+<p class="dim-plate"><span>LAB № <b>12</b></span><span>SOFTWARE RENDERER</span><span>NO WEBGL · NO LIBRARY</span></p>
+<h1 id="dimTitle">Depth,<br><em>computed</em><span class="dim-outline">by hand.</span></h1>
+<p class="dim-lede">Every pixel of the hologram beside this text is <b>arithmetic, not GPU</b> — rotation matrices, perspective division, back-face culling, a painter's-algorithm depth sort and flat shading, written from scratch in vanilla JavaScript. <b>Drag it.</b> Explode it. Watch half the faces get culled before they are ever drawn.</p>
+<ul class="dim-ledger" aria-label="Renderer ledger">
+<li><strong>05</strong><span>GENERATED MESHES</span></li>
+<li><strong>04</strong><span>RENDER MODES</span></li>
+<li><strong>00</strong><span>LIBRARIES LOADED</span></li>
+<li><strong>60</strong><span>FPS TARGET, DPR-CAPPED</span></li>
+</ul>
+</div>
+<div class="dim-stage" id="stage">
+<div class="dim-stage-bar"><span>HOLOGRAM TABLE — DHAKA</span><span id="dimFps">— FPS</span></div>
+<canvas id="dimCanvas" tabindex="0" role="img" aria-label="Interactive 3D hologram. Drag to rotate, scroll to zoom, or focus and use arrow keys, plus and minus, and space to pause."></canvas>
+<div class="dim-stage-foot"><span id="dimRot">X 000° · Y 000° · Z 000°</span><span id="dimStats">— vertices · — faces</span></div>
+<i class="dim-corner tl" aria-hidden="true"></i><i class="dim-corner tr" aria-hidden="true"></i><i class="dim-corner bl" aria-hidden="true"></i><i class="dim-corner br" aria-hidden="true"></i>
+</div>
+</section>
+<section class="dim-console wrap" aria-labelledby="dimConsoleTitle">
+<h2 id="dimConsoleTitle" class="visually-hidden">Renderer controls</h2>
+<div class="dim-panel">
+<p class="dim-panel-label">01 / CHOOSE A MESH</p>
+<div class="dim-chips" role="group" aria-label="Mesh">
+<button type="button" data-mesh="icosahedron" aria-pressed="true">Icosahedron</button>
+<button type="button" data-mesh="knot" aria-pressed="false">Torus knot</button>
+<button type="button" data-mesh="metro" aria-pressed="false">Dhaka Metro train</button>
+<button type="button" data-mesh="neural" aria-pressed="false">Neural lattice</button>
+<button type="button" data-mesh="terrain" aria-pressed="false">Heightfield terrain</button>
+</div>
+<p class="dim-note" id="dimNote"></p>
+</div>
+<div class="dim-panel">
+<p class="dim-panel-label">02 / RENDER MODE</p>
+<div class="dim-chips" role="group" aria-label="Render mode">
+<button type="button" data-mode="solid" aria-pressed="true">Solid · flat shade</button>
+<button type="button" data-mode="wire" aria-pressed="false">Wireframe</button>
+<button type="button" data-mode="xray" aria-pressed="false">X-ray</button>
+<button type="button" data-mode="points" aria-pressed="false">Point cloud</button>
+</div>
+<div class="dim-actions">
+<button type="button" id="dimPlay" aria-pressed="false">Pause rotation</button>
+<button type="button" id="dimGrid" aria-pressed="true">Floor grid</button>
+<button type="button" id="dimReset">Reset view</button>
+</div>
+</div>
+<div class="dim-panel dim-sliders">
+<p class="dim-panel-label">03 / OPTICS &amp; MOTION</p>
+<label>Field of view <output id="dimFovOut">52°</output><input id="dimFov" aria-label="Field of view" type="range" min="300" max="900" step="10" value="520"></label>
+<label>Explode faces <output id="dimExplodeOut">0%</output><input id="dimExplode" aria-label="Explode faces" type="range" min="0" max="1" step="0.01" value="0"></label>
+<label>Spin speed <output id="dimSpinOut">0.45 rad/s</output><input id="dimSpin" aria-label="Spin speed" type="range" min="0" max="1.6" step="0.05" value="0.45"></label>
+</div>
+<p class="visually-hidden" id="dimStatus" aria-live="polite"></p>
+</section>
+<section class="dim-pipeline wrap" aria-labelledby="dimPipeTitle">
+<p class="dim-kicker">HOW A FRAME IS BORN</p>
+<h2 id="dimPipeTitle">Five steps between <em>numbers</em> and light.</h2>
+<ol class="dim-steps">
+<li><b>01</b><h3>Generate</h3><p>Meshes are built by code, never loaded: a subdivided icosahedron, a swept torus knot, nineteen boxes for the Metro train, a 3-5-5-2 lattice, 676 sine-wave quads.</p></li>
+<li><b>02</b><h3>Rotate</h3><p>Every vertex passes through three rotation matrices — X, then Y, then Z. Dragging changes two angles; the maths does the rest.</p></li>
+<li><b>03</b><h3>Cull</h3><p>Face normals point away from the centre. If a face points away from you, it is never drawn — the counter under the hologram proves it live.</p></li>
+<li><b>04</b><h3>Sort &amp; shade</h3><p>Surviving faces sort far-to-near (painter's algorithm) and take a flat shade from the dot product of normal and one fixed light.</p></li>
+<li><b>05</b><h3>Project</h3><p>Perspective division — <code>fov / (dist + z)</code> — flattens depth onto the canvas. Honest limit: no z-buffer, so intersecting faces can sort wrong. That is the trade, stated plainly.</p></li>
+</ol>
+</section>
+<section class="dim-next wrap" aria-labelledby="dimNextTitle">
+<div>
+<p class="dim-kicker">NEXT LAB</p>
+<h2 id="dimNextTitle">Geometry done. <em>Now run a computer.</em></h2>
+<p>The same from-scratch instinct built the tiny CPU in the Observatory — registers, memory and assembly you can step by hand. <b>BRAC University CSE, class of 2030, Dhaka</b> — open to freelance builds and research collaboration.</p>
+</div>
+<div class="dim-next-actions">
+<a class="button button-primary" href="playground.html">Run the tiny computer <span aria-hidden="true">↗</span></a>
+<a class="dim-repo" href="metro-dash.html">SEE THE REAL 3D GAME — METRO DASH ↗</a>
+</div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-top"><a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div><div class="wrap footer-links">
+<nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="labs.html">Labs</a><a href="dashboard.html">Dashboard</a><a href="dimension.html" aria-current="page">Dimension Engine</a><a href="gallery.html">Specimen Cabinet</a><a href="changelog.html">Dispatch Tape</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
+<div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a><a href="metro-dash.html">Metro Dash 3D</a></div>
+<div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
+<div class="footer-shortcut" aria-label="Open quick navigation with Control or Command and K"><span>QUICK NAVIGATION</span><kbd>CTRL</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></div>
+</div><div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>AI/ML · SYSTEMS · DHAKA</span></div></footer>
+<button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
+<div class="command-overlay" id="commandOverlay" hidden><section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="commandTitle"><div class="command-search"><span>⌕</span><input id="commandInput" type="search" aria-controls="commandResults" aria-label="Search portfolio pages" placeholder="Where would you like to go?"><kbd>ESC</kbd></div><div class="command-heading"><span id="commandTitle">QUICK NAVIGATION</span><span>Choose a destination · ↑ ↓ to move · ↵ to open</span></div><div class="command-results" id="commandResults" role="group" aria-label="Navigation results"><a class="command-item" href="index.html" data-command="home portfolio"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Portfolio homepage</small></span><kbd>01</kbd></a><a class="command-item" href="dimension.html" data-command="3d dimension renderer hologram mesh wireframe" aria-current="page"><span class="command-item-icon">⬡</span><span><b>Dimension Engine</b><small>Software 3D renderer, no WebGL</small></span><kbd>02</kbd></a><a class="command-item" href="labs.html" data-command="labs observatory instruments"><span class="command-item-icon">✧</span><span><b>Labs</b><small>Twelve interactive instruments</small></span><kbd>03</kbd></a><a class="command-item" href="projects.html" data-command="projects work builds"><span class="command-item-icon">▦</span><span><b>Projects</b><small>All public projects</small></span><kbd>04</kbd></a><a class="command-item" href="contact.html" data-command="contact email"><span class="command-item-icon">@</span><span><b>Contact</b><small>Email and GitHub</small></span><kbd>05</kbd></a><button class="command-item" type="button" id="commandTheme" data-command="theme appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button></div><div class="command-footer"><span>⌘ K TO OPEN</span><span>JAMIL ATIK TAJWAR · PORTFOLIO <span id="commandYear">2026</span></span></div></section></div>
+</body></html>

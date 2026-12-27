@@ -6,7 +6,7 @@ const PAGES = [
   'data-structures.html', 'timeline.html', 'contrast.html', 'neural-lab.html',
   'workbench.html', 'nexa-machine.html', 'storyspace.html', 'mac-os.html', 'metro-dash.html',
   'journey.html', 'focus.html', 'notebook.html', 'deep-dives.html', 'changelog.html', 'gallery.html',
-  'contact.html', 'resume.html'
+  'contact.html', 'resume.html', 'dimension.html'
 ];
 
 const OWNER = 'jamilatiktajwar-bracu';

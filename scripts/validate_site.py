@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "deep-dives.html", "changelog.html", "gallery.html", "contact.html", "resume.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "deep-dives.html", "changelog.html", "gallery.html", "dimension.html", "contact.html", "resume.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v80" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the dispatch tape")
+check("jt-portfolio-shell-v81" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the dispatch tape")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -967,12 +967,12 @@ except Exception as exc:
 labs_html = (ROOT / "labs.html").read_text(encoding="utf-8")
 labs_css = (ROOT / "labs.css").read_text(encoding="utf-8")
 labs_js = (ROOT / "labs.js").read_text(encoding="utf-8")
-check("Eleven instruments." in labs_html and "One observatory." in labs_html and 'id="obsDome"' in labs_html,
+check("Twelve instruments." in labs_html and "One observatory." in labs_html and 'id="obsDome"' in labs_html,
       "labs.html: missing observatory hero or dome star chart")
-check(labs_html.count('data-lab=') == 11 and labs_html.count('class="obs-star') >= 11,
-      "labs.html: expected eleven instrument cards and eleven chart stars")
+check(labs_html.count('data-lab=') == 12 and labs_html.count('class="obs-star') >= 12,
+      "labs.html: expected twelve instrument cards and twelve chart stars")
 for lab_href in ("playground.html", "architecture.html", "algorithms.html", "data-structures.html", "ml-lab.html",
-                 "neural-lab.html", "contrast.html", "focus.html", "dashboard.html", "analytics.html", "workbench.html"):
+                 "neural-lab.html", "contrast.html", "focus.html", "dashboard.html", "analytics.html", "workbench.html", "dimension.html"):
     check(f'href="{lab_href}"' in labs_html, f"labs.html: missing instrument link to {lab_href}")
 check('href="labs.css?v=20261226-1"' in labs_html and 'src="labs.js?v=20261226-1"' in labs_html,
       "labs.html: observatory asset cache versions missing")
@@ -1007,7 +1007,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-2' in page_html and 'script.js?v=20261227-3' in page_html,
+    check('style.css?v=20261227-2' in page_html and 'script.js?v=20261227-4' in page_html,
           f"{page}: dispatch tape asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1139,6 +1139,42 @@ check('href="gallery.html"' in (ROOT / "notebook.html").read_text(encoding="utf-
 check("gallery.html" in palette_script and "code gallery specimens source" in palette_script
       and "'changelog.html','gallery.html','technologies.html'" in palette_script,
       "script.js: specimen cabinet missing from command palette or thumb deck story list")
+
+# The Dimension Engine — software 3D renderer lab (24h session, 2026-12-27, 3D direction).
+dim_html = (ROOT / "dimension.html").read_text(encoding="utf-8")
+dim_css = (ROOT / "dimension.css").read_text(encoding="utf-8")
+dim_js = (ROOT / "dimension.js").read_text(encoding="utf-8")
+check("Depth," in dim_html and "computed" in dim_html and 'id="dimCanvas"' in dim_html
+      and "NO WEBGL" in dim_html,
+      "dimension.html: missing hologram cover or canvas stage")
+check(dim_html.count("data-mesh=") == 5 and dim_html.count("data-mode=") == 4
+      and "Honest limit" in dim_html and "painter" in dim_html,
+      "dimension.html: expected five meshes, four modes and honest limit")
+dim_main = dim_html.split("<main", 1)[1].split("</main>", 1)[0].lower()
+check("dlss" not in dim_main
+      and re.search(r"\b(passionate|aspiring|explore|discover)\b", dim_main) is None,
+      "dimension.html: banned filler or non-owned project present")
+check('href="dimension.css?v=20261227-1"' in dim_html and 'src="dimension.js?v=20261227-1"' in dim_html,
+      "dimension.html: dimension asset cache versions missing")
+check("prefers-reduced-motion" in dim_css and "forced-colors" in dim_css and "@media print" in dim_css,
+      "dimension.css: missing reduced-motion, forced-colours or print rules")
+check(dim_css.count("{") == dim_css.count("}"), "dimension.css: unbalanced curly braces")
+check(all(token in dim_js for token in ("buildMesh", "renderFrame", "faceNormal", "torusKnot",
+      "metroTrain", "sanitiseState", "culled")),
+      "dimension.js: missing renderer pipeline core")
+check("eval(" not in dim_js and "new Function(" not in dim_js and "innerHTML" not in dim_js
+      and "webgl" not in dim_js.lower().replace("no webgl", ""),
+      "dimension.js: unsafe code or WebGL shortcut is not allowed")
+check(all(f'"./dimension.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("html", "css", "js")),
+      "sw.js: dimension page and assets must be cached offline")
+check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
+      "sitemap.xml: missing dimension engine")
+check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
+      and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
+      "labs/index: dimension engine must be discoverable")
+check("dimension.html" in palette_script and "3d dimension renderer hologram" in palette_script
+      and "'workbench.html','dimension.html'" in palette_script,
+      "script.js: dimension engine missing from command palette or thumb deck labs list")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
