@@ -145,6 +145,8 @@
         var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
         tYaw = 0.35 + nx * 0.55;
         tPitch = -0.12 + ny * 0.3;
+        hero.style.setProperty("--scene-x", nx.toFixed(3));
+        hero.style.setProperty("--scene-y", ny.toFixed(3));
       }, { passive: true });
     }
     if ("IntersectionObserver" in window) {
