@@ -1,0 +1,135 @@
+/* The Signal Trace — timeline 3D/animation layer (2026-12-27).
+   The five repository lines become a live oscilloscope: a tilting glass
+   trace panel, pulses travelling each line, marching merge dashes,
+   popping station nodes, flip-in commit plates and a flowing rail.
+   Transform/opacity only; reduced-motion, forced-colours, print and
+   no-JS all keep the page fully readable. */
+
+/* ---- Hero type: extruded depth, legend plates flip in ---- */
+.timeline-page .tl-hero{perspective:1200px}
+.timeline-page .tl-hero h1{
+  text-shadow:0 1px 0 color-mix(in srgb,var(--text) 22%,transparent),
+    0 3px 0 color-mix(in srgb,var(--text) 12%,transparent),
+    0 10px 28px color-mix(in srgb,var(--accent) 22%,transparent)}
+.tl-legend li{transform-origin:left center;animation:stLegendIn .8s cubic-bezier(.2,1.4,.3,1) both}
+.tl-legend li:nth-child(1){animation-delay:.15s}.tl-legend li:nth-child(2){animation-delay:.27s}
+.tl-legend li:nth-child(3){animation-delay:.39s}.tl-legend li:nth-child(4){animation-delay:.51s}
+.tl-legend li:nth-child(5){animation-delay:.63s}
+@keyframes stLegendIn{from{opacity:0;transform:rotateX(-72deg) translateX(-14px)}to{opacity:1;transform:none}}
+.tl-legend li span{transition:flex-basis .45s cubic-bezier(.2,1.6,.3,1),height .3s}
+.tl-legend li:hover span{flex-basis:52px;height:7px}
+
+/* ---- Oscilloscope trace panel ---- */
+.st-scope{position:relative;margin-top:clamp(30px,4.5vw,52px);padding:18px 14px 8px;
+  border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;
+  background:
+    linear-gradient(color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px),
+    linear-gradient(160deg,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--bg) 88%,transparent));
+  background-size:44px 44px,44px 44px,100% 100%;
+  box-shadow:0 24px 50px -28px color-mix(in srgb,var(--text) 45%,transparent),
+    inset 0 1px 0 color-mix(in srgb,var(--text) 14%,transparent);
+  transform-style:preserve-3d;will-change:transform}
+.st-scope .tl-graph{margin-top:0;transform:translateZ(34px)}
+.st-scope .tl-months{transform:translateZ(20px)}
+.st-scan{position:absolute;top:0;bottom:0;left:0;width:110px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 13%,transparent),transparent);
+  animation:stScan 7s cubic-bezier(.45,0,.55,1) infinite alternate;transform:translateZ(46px)}
+@keyframes stScan{from{transform:translateX(-130px) translateZ(46px)}to{transform:translateX(calc(100cqw + 40px)) translateZ(46px)}}
+.st-scope{container-type:inline-size}
+.st-tag{position:absolute;top:10px;right:14px;color:var(--subtle);font:8px var(--mono);
+  letter-spacing:1.6px;transform:translateZ(46px)}
+.st-tag b{color:var(--repo-nexa);animation:stBlink 1.6s steps(2,start) infinite}
+@keyframes stBlink{to{visibility:hidden}}
+/* glowing traces + marching merges + popping nodes */
+.timeline-page .tl-line{filter:drop-shadow(0 0 5px currentColor)}
+.tl-line-nexa{color:var(--repo-nexa)}.tl-line-storyspace{color:var(--repo-storyspace)}
+.tl-line-mac{color:var(--repo-mac)}.tl-line-metro{color:var(--repo-metro)}
+.tl-line-portfolio{color:var(--repo-portfolio)}
+.timeline-page .tl-merge{animation:stMarch 1.1s linear infinite}
+@keyframes stMarch{to{stroke-dashoffset:-22}}
+.tl-nodes circle{transform-box:fill-box;transform-origin:center;animation:stNodePop .7s cubic-bezier(.2,1.8,.3,1) both}
+.tl-nodes circle:nth-child(2){animation-delay:.2s}.tl-nodes circle:nth-child(3){animation-delay:.4s}
+.tl-nodes circle:nth-child(4){animation-delay:.3s}.tl-nodes circle:nth-child(5){animation-delay:.55s}
+.tl-nodes circle:nth-child(6){animation-delay:.45s}.tl-nodes circle:nth-child(7){animation-delay:.7s}
+.tl-nodes circle:nth-child(8){animation-delay:.6s}.tl-nodes circle:nth-child(9){animation-delay:.85s}
+.tl-nodes circle:nth-child(10){animation-delay:.75s}.tl-nodes circle:nth-child(11){animation-delay:.95s}
+@keyframes stNodePop{from{transform:scale(0)}to{transform:scale(1)}}
+/* travelling pulses (positioned by timeline-3d.js) */
+.st-pulse{position:absolute;top:0;left:0;width:11px;height:11px;margin:-5px 0 0 -5px;
+  border-radius:50%;pointer-events:none;transform:translateZ(52px);
+  background:var(--pulse,var(--accent));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--pulse,var(--accent)) 30%,transparent),
+    0 0 16px 4px color-mix(in srgb,var(--pulse,var(--accent)) 65%,transparent)}
+.st-pulse::after{position:absolute;top:50%;right:100%;width:56px;height:3px;margin-top:-1.5px;
+  border-radius:2px;content:"";
+  background:linear-gradient(90deg,transparent,var(--pulse,var(--accent)))}
+
+/* ---- Metrics: flip-in departure plates, sweeping top rules ---- */
+.timeline-metrics{perspective:1000px}
+.timeline-metric{position:relative;overflow:hidden;transform-origin:center top}
+.timeline-metric::before{position:absolute;top:0;left:0;height:3px;width:100%;content:"";
+  background:linear-gradient(90deg,var(--repo-nexa),var(--repo-storyspace),var(--repo-mac),var(--repo-metro),var(--repo-portfolio));
+  background-size:220% 100%;animation:stRuleFlow 5s linear infinite}
+@keyframes stRuleFlow{to{background-position:-220% 0}}
+.st-flip{animation:stFlipIn .85s cubic-bezier(.2,1.35,.3,1) both;animation-delay:var(--st-delay,0ms)}
+@keyframes stFlipIn{from{opacity:0;transform:perspective(900px) rotateX(-58deg) translateY(26px)}
+  to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}}
+
+/* ---- Toolbar: elastic filter pills, spinning refresh ---- */
+.timeline-filters button{transition:color .2s,border-color .2s,background .2s,transform .35s cubic-bezier(.2,1.8,.3,1)}
+.timeline-filters button:hover{transform:translateY(-2px) scale(1.05)}
+.timeline-filters button:active{transform:scale(.92)}
+.timeline-filters button[aria-pressed="true"]{animation:stPillPop .5s cubic-bezier(.2,1.9,.3,1)}
+@keyframes stPillPop{0%{transform:scale(.86)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+.timeline-refresh[aria-busy="true"] span{display:inline-block;animation:stSpin .8s linear infinite}
+@keyframes stSpin{to{transform:rotate(360deg)}}
+
+/* ---- Feed: flowing rail, flip-in plates, pulsing stations, glare ---- */
+.timeline-month::before{background-size:100% 220%;animation:stRailFlow 6s linear infinite}
+@keyframes stRailFlow{to{background-position:0 -220%}}
+.timeline-month-num{display:inline-block;animation:stNumSlide .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes stNumSlide{from{opacity:0;transform:translateX(-34px) rotate(-4deg)}to{opacity:1;transform:none}}
+.timeline-event{transform-style:preserve-3d;overflow:hidden}
+.timeline-event::after{position:absolute;inset:0;pointer-events:none;content:"";
+  background:linear-gradient(115deg,transparent 32%,color-mix(in srgb,var(--repo,var(--accent)) 16%,transparent) 50%,transparent 68%);
+  transform:translateX(-130%);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.timeline-event:hover::after{transform:translateX(130%)}
+.timeline-event:hover{transform:translateX(5px) translateY(-2px);
+  box-shadow:0 16px 34px -20px color-mix(in srgb,var(--repo,var(--accent)) 75%,transparent)}
+.timeline-event::before{animation:stStation 2.6s ease-out infinite}
+@keyframes stStation{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--repo,var(--accent)) 55%,transparent)}
+  70%{box-shadow:0 0 0 11px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.st-plate{animation:stFlipIn .8s cubic-bezier(.2,1.35,.3,1) both;animation-delay:var(--st-delay,0ms)}
+
+/* ---- Method columns + next panel ---- */
+.timeline-method-grid article{transform-origin:center top}
+.timeline-page .page-next{background-size:100% 100%,240% 100%;animation:stRuleFlow 7s linear infinite}
+
+/* ---- Guards ---- */
+@media(max-width:640px){
+  .st-scope{padding:14px 8px 6px;border-radius:10px}
+  .st-pulse::after{width:34px}
+  .timeline-event:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .tl-legend li,.tl-nodes circle,.timeline-month-num,.st-flip,.st-plate,
+  .timeline-filters button[aria-pressed="true"]{animation:none}
+  .st-scan,.st-tag b,.timeline-page .tl-merge,.timeline-metric::before,
+  .timeline-month::before,.timeline-event::before,.timeline-page .page-next,
+  .timeline-refresh[aria-busy="true"] span{animation:none}
+  .timeline-filters button,.timeline-event::after{transition:none}
+  .timeline-filters button:hover,.timeline-event:hover{transform:none}
+  .st-pulse{display:none}
+}
+@media(forced-colors:active){
+  .st-scope{border:1px solid CanvasText;box-shadow:none}
+  .st-scan,.st-pulse,.timeline-event::after{display:none}
+  .timeline-page .tl-line{filter:none;stroke:CanvasText}
+  .timeline-metric::before,.timeline-month::before{background:CanvasText}
+}
+@media print{
+  .st-scan,.st-pulse,.st-tag{display:none}
+  .st-scope{box-shadow:none;transform:none!important}
+  .st-flip,.st-plate,.tl-legend li{animation:none}
+}
