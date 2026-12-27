@@ -27,11 +27,13 @@
   <link rel="stylesheet" href="homepage.css?v=20261226-3">
   <link rel="stylesheet" href="home-depth.css?v=20261227-1">
   <link rel="stylesheet" href="briefing.css?v=20261227-1">
+  <link rel="stylesheet" href="offer.css?v=20261227-1">
   <script src="script.js?v=20261227-4" defer></script>
   <script src="cpu-core.js?v=20261225-1" defer></script>
   <script src="homepage.js?v=20261226-3" defer></script>
   <script src="home-depth.js?v=20261227-1" defer></script>
   <script src="briefing.js?v=20261227-1" defer></script>
+  <script src="offer.js?v=20261227-1" defer></script>
   <script src="pwa.js?v=20261227-1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jamil Atik Tajwar","url":"https://jamilatiktajwar-bracu.github.io/Portfolio-Website/","email":"mailto:jamiltajwar2007@gmail.com","description":"AI/ML and systems designer. CSE undergraduate at BRAC University, Dhaka. Builder of Nexa Machine, StorySpace and MAC.","jobTitle":"AI/ML & Systems Designer","affiliation":{"@type":"CollegeOrUniversity","name":"BRAC University"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"sameAs":["https://github.com/jamilatiktajwar-bracu"]}</script>
   <meta name="mobile-web-app-capable" content="yes">
@@ -452,7 +454,7 @@ HALT</textarea>
         <article class="now-card now-card-mint">
           <p class="now-tag">SHIPPING</p>
           <h3>This portfolio, rebuilt in the open.</h3>
-          <p>Every page redesigned, every claim tied to evidence, a runnable tiny computer in the hero, and a validator with 2,300+ checks standing guard. Commits land on main the same day they pass.</p>
+          <p>Every page redesigned, every claim tied to evidence, a runnable tiny computer in the hero, and a validator with 3,500+ checks standing guard. Commits land on main the same day they pass.</p>
           <a class="home-text-link" href="projects.html">See the builds <b aria-hidden="true">↗</b></a>
         </article>
         <article class="now-card now-card-cyan">
@@ -470,32 +472,71 @@ HALT</textarea>
       </div>
     </section>
 
-    <section class="home-services wrap" id="services" aria-labelledby="servicesTitle">
+    <section class="home-services offer-deck wrap" id="services" aria-labelledby="servicesTitle">
+      <div class="offer-orb offer-orb-a" aria-hidden="true"></div>
+      <div class="offer-orb offer-orb-b" aria-hidden="true"></div>
       <div class="home-section-heading">
-        <div><p class="home-eyebrow">FREELANCE · RESEARCH</p><h2 id="servicesTitle">Work with me.<br><span>Here's exactly how.</span></h2></div>
-        <p class="now-updated">Based in Dhaka, working worldwide. Open to freelance builds and research collaboration.</p>
+        <div><p class="home-eyebrow">FREELANCE · RESEARCH · THE OFFER DECK</p><h2 id="servicesTitle">Work with me.<br><span>Here's exactly how.</span></h2></div>
+        <p class="now-updated">Based in Dhaka, working worldwide. Open to freelance builds and research collaboration. Pick your problem — the deck lights up the offer, the proof, and your first message.</p>
+      </div>
+      <div class="offer-picker" role="group" aria-label="Pick your problem">
+        <span class="offer-picker-label">PICK YOUR PROBLEM →</span>
+        <button type="button" class="offer-chip is-picked" data-offer-key="web" aria-pressed="true">WEB APP</button>
+        <button type="button" class="offer-chip" data-offer-key="backend" aria-pressed="false">BACKEND API</button>
+        <button type="button" class="offer-chip" data-offer-key="ml" aria-pressed="false">ML FEATURE</button>
+        <button type="button" class="offer-chip" data-offer-key="systems" aria-pressed="false">DEEP SYSTEM</button>
       </div>
       <div class="services-grid">
-        <article class="service-card">
+        <article class="service-card of-reveal" data-offer="web" style="--i:0">
+          <span class="offer-ghost" aria-hidden="true">01</span>
           <p class="now-tag">FREELANCE</p>
           <h3>Web applications</h3>
-          <p>Complete, fast, accessible web apps — React or vanilla JavaScript front ends that load instantly and work on every screen. This site is the demo: 25 pages, offline support, no framework bloat.</p>
+          <p>Complete, fast, accessible web apps — React or vanilla JavaScript front ends that load instantly and work on every screen. This site is the demo: 31 pages, offline support, no framework bloat.</p>
+          <ul class="offer-deliverables" aria-label="Web application deliverables"><li>REACT / VANILLA JS</li><li>ACCESSIBLE + RESPONSIVE</li><li>OFFLINE-READY PWA</li><li>3D + MOTION</li></ul>
+          <p class="offer-proof"><b>PROOF ON THIS SITE</b>31 hand-built pages and 12 labs you can run. <a href="labs.html">Run the labs ↗</a></p>
         </article>
-        <article class="service-card">
+        <article class="service-card of-reveal" data-offer="backend" style="--i:1">
+          <span class="offer-ghost" aria-hidden="true">02</span>
           <p class="now-tag">FREELANCE</p>
           <h3>Spring Boot backends</h3>
           <p>Java 17 APIs with real auth — BCrypt, bearer tokens, PostgreSQL, Flyway migrations, signed payment webhooks. The StorySpace backend runs ~28 controllers; yours gets the same discipline.</p>
+          <ul class="offer-deliverables" aria-label="Backend deliverables"><li>JAVA 17 · SPRING BOOT</li><li>BCRYPT + TOKENS</li><li>POSTGRESQL · FLYWAY</li><li>TESTS ON EVERY INCREMENT</li></ul>
+          <p class="offer-proof"><b>PROOF IN PRODUCTION SHAPE</b>StorySpace auth, catalog and admin APIs. <a href="storyspace.html">Read the case study ↗</a></p>
         </article>
-        <article class="service-card">
+        <article class="service-card of-reveal" data-offer="ml" style="--i:2">
+          <span class="offer-ghost" aria-hidden="true">03</span>
           <p class="now-tag">FREELANCE · RESEARCH</p>
           <h3>ML features</h3>
           <p>Recommendation and classification features designed into the product, not bolted on — adaptive ranking, mood-aware discovery, models with honest limits stated up front.</p>
+          <ul class="offer-deliverables" aria-label="ML feature deliverables"><li>ADAPTIVE RANKING</li><li>RECOMMENDATIONS</li><li>CLASSIFICATION</li><li>HONEST LIMITS, STATED</li></ul>
+          <p class="offer-proof"><b>PROOF YOU CAN TRAIN</b>Perceptron and XOR network labs, live in your browser. <a href="ml-lab.html">Train a model ↗</a></p>
         </article>
-        <article class="service-card">
+        <article class="service-card of-reveal" data-offer="systems" style="--i:3">
+          <span class="offer-ghost" aria-hidden="true">04</span>
           <p class="now-tag">RESEARCH</p>
           <h3>Systems &amp; research collaboration</h3>
           <p>Virtual machines, operating-system simulation, Linux desktop engineering, streaming architecture. If the problem is deep and the evidence matters, I want in.</p>
+          <ul class="offer-deliverables" aria-label="Systems deliverables"><li>C++20 · VM / KERNEL</li><li>LINUX / DEBIAN</li><li>STREAMING ARCHITECTURE</li><li>EVIDENCE-FIRST RESEARCH</li></ul>
+          <p class="offer-proof"><b>PROOF AT THE METAL</b>Nexa Machine and a CI-verified 1.8 GB Debian ISO. <a href="nexa-machine.html">Read the case study ↗</a></p>
         </article>
+      </div>
+      <div class="offer-why" aria-label="Why work with Jamil">
+        <article class="of-reveal" style="--i:0"><span class="offer-why-num">WHY 01</span><b>Direct with the builder</b><p>No agency layer, no handoffs. You talk to the engineer who designs it, builds it and ships it — from Dhaka, working worldwide.</p></article>
+        <article class="of-reveal" style="--i:1"><span class="offer-why-num">WHY 02</span><b>Proof before promises</b><p>Every claim on this site links to a case study, a runnable lab or a commit. Your project gets the same evidence standard.</p></article>
+        <article class="of-reveal" style="--i:2"><span class="offer-why-num">WHY 03</span><b>Honest limits, stated</b><p>What a system cannot do yet is written down plainly, with the next step named. No roadmap theatre, no inflated labels.</p></article>
+        <article class="of-reveal" style="--i:3"><span class="offer-why-num">WHY 04</span><b>Commits you can read</b><p>Complete paths, not demos. Automated checks on every increment, trade-offs documented before the code lands.</p></article>
+      </div>
+      <div class="offer-brief of-reveal" style="--i:1">
+        <div>
+          <p class="offer-brief-label">YOUR FIRST MESSAGE — ALREADY DRAFTED</p>
+          <p class="offer-brief-text">Hi Jamil — I need a web application. Here is the problem it has to solve, who it is for, and what "done" looks like. Can we talk scope and timeline?</p>
+          <p class="offer-brief-proof">This portfolio: 31 hand-built pages, 12 runnable labs, offline support.</p>
+        </div>
+        <div class="offer-brief-actions">
+          <button type="button" class="offer-copy">COPY THE BRIEF STARTER</button>
+          <a href="contact.html" class="home-button home-button-primary">Start a conversation <span aria-hidden="true">↗</span></a>
+          <p class="offer-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
       <ol class="process-strip" aria-label="How a project runs">
         <li><span>01</span><b>Discover</b><p>The problem, the constraints, the honest scope.</p></li>
