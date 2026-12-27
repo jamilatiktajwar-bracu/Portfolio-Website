@@ -58,7 +58,7 @@
   if(p===''||p==='index.html')return 'home';
   if(['projects.html','nexa-machine.html','storyspace.html','mac-os.html','metro-dash.html'].includes(p))return 'work';
   if(['labs.html','playground.html','architecture.html','algorithms.html','data-structures.html','ml-lab.html','neural-lab.html','contrast.html','focus.html','dashboard.html','analytics.html','workbench.html'].includes(p))return 'labs';
-  if(['about.html','journey.html','timeline.html','notebook.html','technologies.html','resume.html'].includes(p))return 'story';
+  if(['about.html','journey.html','timeline.html','notebook.html','deep-dives.html','technologies.html','resume.html'].includes(p))return 'story';
   if(p==='contact.html')return 'contact';
   return null;
  };
@@ -409,6 +409,7 @@
   ['timeline.html','Timeline','Five repository lines, commits not claims','Pages','timeline commits github history','⎇'],
   ['technologies.html','Technologies','No skill bars. Only proof.','Pages','skills stack evidence python cpp java react docker','⬡'],
   ['notebook.html','Notebook','Trade-offs, with proof in the margin','Pages','notebook notes decisions tradeoffs','✎'],
+  ['deep-dives.html','Service Manual','Three systems taken apart — paging, auth, ISO pipeline','Pages','deep dives manual paging bcrypt iso architecture tradeoffs','⚙'],
   ['focus.html','Focus — Field Map','Surveyed waypoints and next mountains','Pages','focus learning compass','✦'],
   ['resume.html','Resume','Proof, not promises — print-ready','Pages','resume cv hire print pdf','▤'],
   ['contact.html','Contact','Freelance + research — compose it here','Pages','contact email hire freelance research','✉'],
@@ -423,7 +424,7 @@
   ['ml-lab.html','ML Lab','Train a perceptron on points you place','Labs','machine learning perceptron logistic xor train','◍'],
   ['neural-lab.html','Neural Lab','Backpropagation solves XOR, live','Labs','neural network backpropagation xor weights','⬣'],
   ['architecture.html','Architecture Lab','Cache hierarchy: L1, L2, RAM, AMAT','Labs','cache l1 l2 amat architecture systems','▥'],
-  ['analytics.html','Analytics','This site, measured — 27 pages, 0 trackers','Labs','analytics stats lighthouse performance','◔'],
+  ['analytics.html','Analytics','This site, measured — 28 pages, 0 trackers','Labs','analytics stats lighthouse performance','◔'],
   ['dashboard.html','Dashboard','Flight recorder — four live channels','Labs','dashboard github channels recorder','∿'],
   ['workbench.html','Workbench','Pegboard tasks, timer and rituals','Labs','workbench tasks pomodoro timer backup','⚒'],
   ['contrast.html','Contrast Studio','WCAG ratios on an optical bench','Labs','contrast wcag accessibility colour aa aaa','◑'],

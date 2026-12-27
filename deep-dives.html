@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1216" id="themeColorMeta">
+<meta name="color-scheme" content="dark light">
+<script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
+<meta name="description" content="The Service Manual: three engineering deep dives by Jamil Atik Tajwar — Nexa Machine demand paging and IPC quotas, StorySpace BCrypt auth and recommendations, and the MAC Debian ISO pipeline. Exploded diagrams, procedures, trade-offs, honest limits.">
+<meta name="author" content="Jamil Atik Tajwar">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio"><meta property="og:title" content="The Service Manual — Engineering Deep Dives · Jamil Atik Tajwar"><meta property="og:description" content="Open the casing. Three flagship systems taken apart: paging, auth, ISO pipeline — with the trade-offs and the honest limits printed in red."><meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/deep-dives.html">
+<meta name="twitter:card" content="summary"><meta property="og:image" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/icon-512.png"><meta name="twitter:image" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/icon-512.png"><meta name="twitter:title" content="The Service Manual — Engineering Deep Dives · Jamil Atik Tajwar"><meta name="twitter:description" content="Three systems, taken apart. Procedures, spec tables and caution boxes — no adjectives.">
+<title>The Service Manual — Engineering Deep Dives · Jamil Atik Tajwar</title><link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/deep-dives.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261227-1"><link rel="stylesheet" href="deep-dives.css?v=20261227-1"><script src="script.js?v=20261227-1" defer></script><script src="deep-dives.js?v=20261227-1" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jamil Atik Tajwar","url":"https://jamilatiktajwar-bracu.github.io/Portfolio-Website/","email":"mailto:jamiltajwar2007@gmail.com","description":"AI/ML and systems designer. BRAC University CSE, class of 2030. Builds virtual machines, platforms and desktops in Dhaka; open to freelance and research.","sameAs":["https://github.com/jamilatiktajwar-bracu"]}</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jamil Portfolio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="pwa.css?v=20261227-1">
+<script src="pwa.js?v=20261227-1" defer></script>
+</head>
+<body class="man-page">
+<a class="skip-link" href="#main">Skip to content</a><div class="page-noise" aria-hidden="true"></div><div class="reading-line" id="readingLine" aria-hidden="true"></div>
+<header class="header" id="top"><nav class="nav wrap" aria-label="Main navigation"><a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><button type="button" class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button><div class="nav-menu" id="navMenu"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="labs.html">Labs</a><a href="journey.html">Journey</a><a href="contact.html" class="nav-cta">Contact <span>↗</span></a></div></nav></header>
+<main id="main">
+
+<section class="man-cover wrap" aria-labelledby="manualTitle">
+  <div class="man-hazard" aria-hidden="true"></div>
+  <div class="man-cover-frame">
+    <p class="man-cover-top"><span>MANUAL NO. <b>JT-2026-03</b></span><span>REVISION C · DEC 2026</span><span>DHAKA WORKSHOP</span><span>NO USER-SERVICEABLE CLAIMS INSIDE</span></p>
+    <h1 id="manualTitle">The Service<span class="man-outline">Manual<span class="man-red">.</span></span></h1>
+    <p class="man-lede">Case studies tell you what shipped. This manual takes the casing off. <b>Three flagship systems, disassembled</b> — exploded diagrams, numbered procedures, spec tables, and the honest limits printed in red where a manual would print its warnings. Every number below traces to the public repositories.</p>
+    <div class="man-cover-grid">
+      <nav class="man-toc" aria-label="Manual contents">
+        <a href="#chapter-nexa"><span class="man-ch man-ch-nexa">CH. 01</span><strong>Nexa Machine<small>Demand paging, IPC quotas and a C ABI — how a C++20 kernel simulator keeps processes honest.</small></strong><span class="man-page-no">P. 01</span></a>
+        <a href="#chapter-storyspace"><span class="man-ch man-ch-story">CH. 02</span><strong>StorySpace<small>BCrypt auth, signed tokens and diversity-aware ranking in a Spring Boot discovery platform.</small></strong><span class="man-page-no">P. 02</span></a>
+        <a href="#chapter-mac"><span class="man-ch man-ch-mac">CH. 03</span><strong>MAC Desktop<small>From Debian 13 packages to a SHA-256-verified 1.8 GB live ISO with an accessibility stack.</small></strong><span class="man-page-no">P. 03</span></a>
+      </nav>
+      <aside class="man-cover-side" aria-label="How to use this manual">
+        <h2>⚠ BEFORE YOU OPEN ANYTHING</h2>
+        <p>Tap a <b>red numbered callout</b> on any diagram and the matching procedure step lights up. Finish a chapter, <b>stamp it read</b> — the stamp is kept on this device only.</p>
+        <p class="man-progress" id="manualProgress" role="status" aria-live="polite">No chapters stamped yet. Start with Chapter 01.</p>
+        <button type="button" class="man-print" id="manualPrint">⎙ PRINT THE MANUAL</button>
+      </aside>
+    </div>
+    <nav class="man-index page-index" aria-label="On this page">
+      <a href="#chapter-nexa">01 · NEXA</a><a href="#chapter-storyspace">02 · STORYSPACE</a><a href="#chapter-mac">03 · MAC</a><a href="#colophon">COLOPHON</a>
+    </nav>
+  </div>
+  <p class="man-status" id="manualStatus" role="status" aria-live="polite"></p>
+</section>
+
+<article class="man-chapter man-chapter--nexa wrap" id="chapter-nexa" aria-labelledby="nexaTitle">
+  <header class="man-chapter-head">
+    <span class="man-ghost" aria-hidden="true">01</span>
+    <div>
+      <p class="man-kicker">CHAPTER 01 · C++20 · VIRTUAL MACHINE + KERNEL SIMULATOR</p>
+      <h2 id="nexaTitle">Memory that <em>answers back</em></h2>
+    </div>
+    <span class="man-stamp-mark" data-stamp-mark="nexa" aria-hidden="true">Read ✓</span>
+  </header>
+  <div class="man-body">
+    <p class="man-problem"><b>The problem.</b> A toy VM runs instructions and stops there. Nexa Machine asks the harder question: what happens when several processes share one machine and one of them misbehaves? The answer is accounting everywhere — <b>per-process page-fault counts, memory limits, IPC mailbox quotas</b> — so a greedy process hits its own ceiling, not everybody else's. The portable core, <code>nexa_vm_core</code>, builds without the host CLI, OpenSSL or Qt, and exposes a <code>C ABI</code> so Swift and Kotlin frontends drive the same engine.</p>
+    <div class="man-split">
+      <figure class="man-fig">
+        <svg viewBox="0 0 420 300" role="img" aria-label="Exploded diagram: Qt, SwiftUI and Compose frontends over a C ABI, over the nexa_vm_core with paging, scheduler and IPC quotas, over the host">
+          <rect class="fig-box" x="30" y="18" width="110" height="40"/><text x="48" y="43">QT 6 DESKTOP</text>
+          <rect class="fig-box" x="155" y="18" width="110" height="40"/><text x="178" y="43">SWIFTUI iOS</text>
+          <rect class="fig-box" x="280" y="18" width="110" height="40"/><text x="312" y="43">COMPOSE</text>
+          <line class="fig-line" x1="210" y1="58" x2="210" y2="84"/>
+          <rect class="fig-fill" x="90" y="84" width="240" height="38"/><text x="168" y="108">C ABI · c_api.h</text>
+          <line class="fig-line" x1="210" y1="122" x2="210" y2="148"/>
+          <rect class="fig-box" x="30" y="148" width="360" height="86"/>
+          <text x="46" y="172">nexa_vm_core</text>
+          <rect class="fig-box" x="46" y="184" width="100" height="34"/><text class="fig-small" x="58" y="205">DEMAND PAGING</text>
+          <rect class="fig-box" x="160" y="184" width="100" height="34"/><text class="fig-small" x="182" y="205">SCHEDULER</text>
+          <rect class="fig-box" x="274" y="184" width="100" height="34"/><text class="fig-small" x="288" y="205">IPC QUOTAS</text>
+          <path class="fig-arrow" d="M210 234 V262 M202 252 L210 262 L218 252"/>
+          <rect class="fig-box" x="120" y="262" width="180" height="30"/><text x="166" y="282">HOST · SWAP · SHELL</text>
+        </svg>
+        <figcaption>FIG. 1.1 — EXPLODED STACK. THREE FRONTENDS, ONE CORE, NO HOST DEPENDENCIES IN THE ENGINE.</figcaption>
+        <div class="man-callouts" role="group" aria-label="Nexa diagram callouts">
+          <button type="button" class="man-callout" data-callout="nexa-1" aria-pressed="false" aria-label="Callout 1: fault, counted">1</button>
+          <button type="button" class="man-callout" data-callout="nexa-2" aria-pressed="false" aria-label="Callout 2: limit, enforced">2</button>
+          <button type="button" class="man-callout" data-callout="nexa-3" aria-pressed="false" aria-label="Callout 3: mailbox, quota'd">3</button>
+          <button type="button" class="man-callout" data-callout="nexa-4" aria-pressed="false" aria-label="Callout 4: core, portable">4</button>
+        </div>
+        <p class="man-callout-hint">TAP A CALLOUT → THE PROCEDURE STEP LIGHTS UP</p>
+      </figure>
+      <ol class="man-steps">
+        <li class="man-step" id="step-nexa-1"><div><b>Fault, counted.</b><p>Demand paging loads pages on first touch. Every fault is charged to the process that caused it, with recovery telemetry recorded — so "the VM felt slow" becomes a number with an owner.</p></div></li>
+        <li class="man-step" id="step-nexa-2"><div><b>Limit, enforced.</b><p>Per-process memory limits and guarded allocation recovery mean one process exhausting its budget triggers recovery for that process, not a collapse for the session. Isolation is tested, not assumed.</p></div></li>
+        <li class="man-step" id="step-nexa-3"><div><b>Mailbox, quota'd.</b><p>IPC runs through mailboxes with quotas. A producer that floods its mailbox is throttled by its own quota — back-pressure as a kernel rule, not a hope.</p></div></li>
+        <li class="man-step" id="step-nexa-4"><div><b>Core, portable.</b><p>The engine is a static library behind a C ABI. Qt, SwiftUI and Jetpack Compose frontends are replaceable shells; CMake/CTest suites cover session isolation, the C API and memory accounting.</p></div></li>
+      </ol>
+    </div>
+    <table class="man-spec">
+      <caption>SPEC TABLE 1.2 — DECISIONS AND WHAT THEY COST</caption>
+      <thead><tr><th scope="col">Decision</th><th scope="col">Chosen</th><th scope="col">The cost, stated plainly</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Paging</th><td><b>Demand paging + swap</b>, fault accounting per process</td><td>More bookkeeping on every access; telemetry code is surface area that must itself be tested.</td></tr>
+        <tr><th scope="row">IPC</th><td><b>Quota'd mailboxes</b> over unbounded queues</td><td>Producers must handle refusal. Simpler code would just grow memory and call it a feature.</td></tr>
+        <tr><th scope="row">Portability</th><td><b>C ABI core</b>, three native frontends</td><td>Every feature crosses an FFI boundary; the ABI is a contract that cannot be casually broken.</td></tr>
+        <tr><th scope="row">Verification</th><td><b>CI on Linux / Windows / macOS</b> + iOS simulator + Android emulator</td><td>Five targets to keep green. A red matrix blocks the merge, every time.</td></tr>
+      </tbody>
+    </table>
+    <div class="man-foot">
+      <div class="man-caution"><h3>⚠ CAUTION — HONEST LIMIT</h3><p>Nexa is an <b>educational kernel simulator</b>, not a production hypervisor. Signed, installable releases are <b>not yet proven</b> — the README says so, and so does this manual.</p></div>
+      <div class="man-evidence"><h3>EVIDENCE ON FILE</h3><ul>
+        <li>100+ commits · C++20 · versioned releases past 2.33</li>
+        <li>CMake/CTest: session isolation, C API, memory accounting</li>
+        <li><a href="nexa-machine.html">Full case study ↗</a> · <a href="playground.html">Run the tiny sibling VM ↗</a></li>
+      </ul></div>
+    </div>
+    <div class="man-chapter-actions">
+      <button type="button" class="man-stamp-btn" data-stamp="nexa" aria-pressed="false">Stamp chapter read</button>
+      <a class="man-next-link" href="#chapter-storyspace">NEXT CHAPTER → STORYSPACE</a>
+    </div>
+  </div>
+</article>
+
+<article class="man-chapter man-chapter--storyspace wrap" id="chapter-storyspace" aria-labelledby="storyTitle">
+  <header class="man-chapter-head">
+    <span class="man-ghost" aria-hidden="true">02</span>
+    <div>
+      <p class="man-kicker">CHAPTER 02 · JAVA 17 · SPRING BOOT · DISCOVERY PLATFORM</p>
+      <h2 id="storyTitle">Trust first, <em>then taste</em></h2>
+    </div>
+    <span class="man-stamp-mark" data-stamp-mark="storyspace" aria-hidden="true">Read ✓</span>
+  </header>
+  <div class="man-body">
+    <p class="man-problem"><b>The problem.</b> A discovery platform holds two sensitive things: accounts and taste. StorySpace treats them in that order. Passwords are hashed with <b>BCrypt</b>, sessions ride on <b>signed bearer tokens</b>, and every library, rating and watchlist is scoped per account. Only then does ranking start — <b>diversity-aware recommendations</b> and mood-based exploration, so the feed widens taste instead of narrowing it to one genre.</p>
+    <div class="man-split">
+      <figure class="man-fig">
+        <svg viewBox="0 0 420 300" role="img" aria-label="Exploded diagram: client over signed bearer token, over Spring Boot API with BCrypt auth and ranking, over H2 development and PostgreSQL with Flyway migrations">
+          <rect class="fig-box" x="110" y="16" width="200" height="38"/><text x="140" y="40">WEB · ANDROID APK</text>
+          <path class="fig-arrow" d="M210 54 V80 M202 70 L210 80 L218 70"/>
+          <rect class="fig-fill" x="90" y="80" width="240" height="36"/><text x="128" y="103">SIGNED BEARER TOKEN</text>
+          <line class="fig-line" x1="210" y1="116" x2="210" y2="140"/>
+          <rect class="fig-box" x="30" y="140" width="360" height="84"/>
+          <text x="46" y="164">SPRING BOOT API</text>
+          <rect class="fig-box" x="46" y="176" width="100" height="34"/><text class="fig-small" x="66" y="197">BCRYPT AUTH</text>
+          <rect class="fig-box" x="160" y="176" width="100" height="34"/><text class="fig-small" x="176" y="197">RANKING</text>
+          <rect class="fig-box" x="274" y="176" width="100" height="34"/><text class="fig-small" x="292" y="197">ADMIN · METRICS</text>
+          <line class="fig-line" x1="140" y1="224" x2="140" y2="250"/><line class="fig-line" x1="280" y1="224" x2="280" y2="250"/>
+          <rect class="fig-box" x="50" y="250" width="180" height="36"/><text x="96" y="273">H2 · DEV</text>
+          <rect class="fig-box" x="240" y="250" width="150" height="36"/><text x="258" y="273">POSTGRESQL</text>
+        </svg>
+        <figcaption>FIG. 2.1 — EXPLODED STACK. IDENTITY AT THE GATE, RANKING BEHIND IT, MIGRATIONS UNDERNEATH.</figcaption>
+        <div class="man-callouts" role="group" aria-label="StorySpace diagram callouts">
+          <button type="button" class="man-callout" data-callout="storyspace-1" aria-pressed="false" aria-label="Callout 1: hash, never store">1</button>
+          <button type="button" class="man-callout" data-callout="storyspace-2" aria-pressed="false" aria-label="Callout 2: token, signed">2</button>
+          <button type="button" class="man-callout" data-callout="storyspace-3" aria-pressed="false" aria-label="Callout 3: rank, with diversity">3</button>
+          <button type="button" class="man-callout" data-callout="storyspace-4" aria-pressed="false" aria-label="Callout 4: migrate, don't pray">4</button>
+        </div>
+        <p class="man-callout-hint">TAP A CALLOUT → THE PROCEDURE STEP LIGHTS UP</p>
+      </figure>
+      <ol class="man-steps">
+        <li class="man-step" id="step-storyspace-1"><div><b>Hash, never store.</b><p>BCrypt with its built-in salt and work factor. A leaked database leaks hashes that are expensive to attack, not passwords that are free to replay.</p></div></li>
+        <li class="man-step" id="step-storyspace-2"><div><b>Token, signed.</b><p>Signed bearer tokens carry the session; the API verifies the signature on every request. Per-account scoping means your watchlist is yours — enforced in queries, not in the UI.</p></div></li>
+        <li class="man-step" id="step-storyspace-3"><div><b>Rank, with diversity.</b><p>Recommendations blend personal signals with a diversity term and mood-based exploration. Continue Watching, profiles and search sit on the same per-account data.</p></div></li>
+        <li class="man-step" id="step-storyspace-4"><div><b>Migrate, don't pray.</b><p>H2 for development speed, PostgreSQL for the real deployment, Flyway migrations so the schema's history is versioned code — plus an admin role with catalog management and metrics.</p></div></li>
+      </ol>
+    </div>
+    <table class="man-spec">
+      <caption>SPEC TABLE 2.2 — DECISIONS AND WHAT THEY COST</caption>
+      <thead><tr><th scope="col">Decision</th><th scope="col">Chosen</th><th scope="col">The cost, stated plainly</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Passwords</th><td><b>BCrypt</b> over fast hashes</td><td>Login is deliberately slower. That is the point — and it must be budgeted, not discovered.</td></tr>
+        <tr><th scope="row">Sessions</th><td><b>Signed bearer tokens</b> over server sessions</td><td>Revocation is harder than deleting a session row; token lifetime becomes a design decision.</td></tr>
+        <tr><th scope="row">Ranking</th><td><b>Diversity-aware</b> over pure similarity</td><td>Short-term click-through can dip. The bet is on taste that widens instead of a filter bubble.</td></tr>
+        <tr><th scope="row">Database</th><td><b>H2 dev → PostgreSQL</b>, Flyway migrations</td><td>Two dialects to respect; migrations are forever — a bad one ships with the schema.</td></tr>
+      </tbody>
+    </table>
+    <div class="man-foot">
+      <div class="man-caution"><h3>⚠ CAUTION — HONEST LIMIT</h3><p>The catalog is <b>fictional seed data</b>, membership is a demo, there is <b>no payment provider</b>, and real content delivery is not connected. The streaming platform is the named next phase — not a shipped claim.</p></div>
+      <div class="man-evidence"><h3>EVIDENCE ON FILE</h3><ul>
+        <li>Java 17 · Spring Boot · BCrypt · Flyway · PostgreSQL</li>
+        <li>Android debug APK built by GitHub Actions</li>
+        <li><a href="storyspace.html">Full case study ↗</a> · <a href="ml-lab.html">Train the perceptron lab ↗</a></li>
+      </ul></div>
+    </div>
+    <div class="man-chapter-actions">
+      <button type="button" class="man-stamp-btn" data-stamp="storyspace" aria-pressed="false">Stamp chapter read</button>
+      <a class="man-next-link" href="#chapter-mac">NEXT CHAPTER → MAC</a>
+    </div>
+  </div>
+</article>
+
+<article class="man-chapter man-chapter--mac wrap" id="chapter-mac" aria-labelledby="macTitle">
+  <header class="man-chapter-head">
+    <span class="man-ghost" aria-hidden="true">03</span>
+    <div>
+      <p class="man-kicker">CHAPTER 03 · DEBIAN 13 · GNOME / WAYLAND · LIVE ISO</p>
+      <h2 id="macTitle">An OS you can <em>checksum</em></h2>
+    </div>
+    <span class="man-stamp-mark" data-stamp-mark="mac" aria-hidden="true">Read ✓</span>
+  </header>
+  <div class="man-body">
+    <p class="man-problem"><b>The problem.</b> Anyone can theme a desktop and screenshot it. MAC goes further: a <b>live-ISO build pipeline</b> that assembles Debian 13 (Trixie) with a GNOME/Wayland layer into a bootable image — <b>1,806,630,912 bytes, SHA-256 verified in CI</b>, with BIOS and UEFI entries. Audio runs on PipeWire/WirePlumber, and the accessibility stack — <b>Orca screen reader over AT-SPI</b> — is packaged in, not bolted on.</p>
+    <div class="man-split">
+      <figure class="man-fig">
+        <svg viewBox="0 0 420 300" role="img" aria-label="Exploded diagram: Debian 13 base and GNOME layer feeding a live-build pipeline, producing a SHA-256 verified ISO with BIOS and UEFI entries">
+          <rect class="fig-box" x="30" y="16" width="170" height="40"/><text x="52" y="41">DEBIAN 13 BASE</text>
+          <rect class="fig-box" x="220" y="16" width="170" height="40"/><text x="240" y="41">GNOME / WAYLAND</text>
+          <rect class="fig-box" x="30" y="72" width="170" height="40"/><text x="44" y="97">PIPEWIRE · ORCA</text>
+          <rect class="fig-box" x="220" y="72" width="170" height="40"/><text x="238" y="97">FIRMWARE · NOTES</text>
+          <path class="fig-arrow" d="M210 112 V138 M202 128 L210 138 L218 128"/>
+          <rect class="fig-fill" x="110" y="138" width="200" height="40"/><text x="152" y="163">LIVE-BUILD PIPELINE</text>
+          <path class="fig-arrow" d="M210 178 V204 M202 194 L210 204 L218 194"/>
+          <rect class="fig-box" x="60" y="204" width="300" height="52"/>
+          <text x="92" y="228">ISO · 1,806,630,912 BYTES</text>
+          <text class="fig-small" x="118" y="246">SHA-256 CHECKED · BIOS + UEFI</text>
+        </svg>
+        <figcaption>FIG. 3.1 — EXPLODED PIPELINE. PACKAGES IN AT THE TOP, A VERIFIED IMAGE OUT AT THE BOTTOM.</figcaption>
+        <div class="man-callouts" role="group" aria-label="MAC diagram callouts">
+          <button type="button" class="man-callout" data-callout="mac-1" aria-pressed="false" aria-label="Callout 1: layer, don't fork">1</button>
+          <button type="button" class="man-callout" data-callout="mac-2" aria-pressed="false" aria-label="Callout 2: accessibility, packaged">2</button>
+          <button type="button" class="man-callout" data-callout="mac-3" aria-pressed="false" aria-label="Callout 3: build, in CI">3</button>
+          <button type="button" class="man-callout" data-callout="mac-4" aria-pressed="false" aria-label="Callout 4: verify, by hash">4</button>
+        </div>
+        <p class="man-callout-hint">TAP A CALLOUT → THE PROCEDURE STEP LIGHTS UP</p>
+      </figure>
+      <ol class="man-steps">
+        <li class="man-step" id="step-mac-1"><div><b>Layer, don't fork.</b><p>Original branding and implementation over Debian 13 + GNOME/Wayland — no Apple code or assets. The desktop experiment stays a layer that upstream updates can flow under.</p></div></li>
+        <li class="man-step" id="step-mac-2"><div><b>Accessibility, packaged.</b><p>Orca and AT-SPI ship inside the image alongside PipeWire/WirePlumber audio and Wi-Fi/graphics/audio firmware. A native libadwaita Notes app carries 6 passing unit tests and a GTK autosave smoke test.</p></div></li>
+        <li class="man-step" id="step-mac-3"><div><b>Build, in CI.</b><p>The live-build pipeline runs in continuous integration, so the ISO is reproducible from the repository — not an artifact of one laptop's afternoon.</p></div></li>
+        <li class="man-step" id="step-mac-4"><div><b>Verify, by hash.</b><p>The image is SHA-256 checked at exactly 1,806,630,912 bytes with BIOS and UEFI boot entries. If the hash differs, the image is wrong — no debate.</p></div></li>
+      </ol>
+    </div>
+    <table class="man-spec">
+      <caption>SPEC TABLE 3.2 — DECISIONS AND WHAT THEY COST</caption>
+      <thead><tr><th scope="col">Decision</th><th scope="col">Chosen</th><th scope="col">The cost, stated plainly</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Base</th><td><b>Debian 13 layer</b> over a from-scratch OS</td><td>Bound by Debian's release rhythm and GNOME's design decisions, for better and worse.</td></tr>
+        <tr><th scope="row">Distribution</th><td><b>CI-built live ISO</b> over install scripts</td><td>A 1.8 GB image is heavy to build, host and download. Scripts would be lighter and less honest.</td></tr>
+        <tr><th scope="row">Accessibility</th><td><b>Orca/AT-SPI in the image</b></td><td>Image size and test surface grow; a screen reader you package is a screen reader you must verify.</td></tr>
+        <tr><th scope="row">Identity</th><td><b>Original branding</b>, macOS-inspired only</td><td>No borrowed recognition. The work has to earn its own name.</td></tr>
+      </tbody>
+    </table>
+    <div class="man-foot">
+      <div class="man-caution"><h3>⚠ CAUTION — HONEST LIMIT</h3><p>VirtualBox and physical-hardware boot, plus live screen-reader behaviour, are <b>unverified</b>. MAC is an experiment with a verified image — <b>not a release-ready OS</b>, and it does not claim to be.</p></div>
+      <div class="man-evidence"><h3>EVIDENCE ON FILE</h3><ul>
+        <li>1,806,630,912-byte ISO · SHA-256 · BIOS + UEFI</li>
+        <li>Notes app: 6 unit tests + GTK autosave smoke test</li>
+        <li><a href="mac-os.html">Full case study ↗</a> · <a href="contrast.html">Check the contrast bench ↗</a></li>
+      </ul></div>
+    </div>
+    <div class="man-chapter-actions">
+      <button type="button" class="man-stamp-btn" data-stamp="mac" aria-pressed="false">Stamp chapter read</button>
+      <a class="man-next-link" href="#colophon">END OF MANUAL → COLOPHON</a>
+    </div>
+  </div>
+</article>
+
+<section class="man-colophon wrap" id="colophon" aria-labelledby="colophonTitle">
+  <div>
+    <p class="man-kicker" style="color:var(--man-red)">COLOPHON</p>
+    <h2 id="colophonTitle" style="margin:0 0 10px;font:700 clamp(26px,4vw,40px)/1.1 var(--display);text-transform:uppercase">Manual closed.<br>Workshop open.</h2>
+    <p>Three systems, three sets of trade-offs, zero invented numbers. <b>BRAC University CSE, class of 2030, Dhaka</b> — open to freelance builds and research collaboration. Bring a hard problem; the manual gets a new chapter.</p>
+  </div>
+  <a class="button button-primary" href="contact.html">Start a build <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-top"><a class="wordmark" href="index.html" aria-label="Jamil Atik Tajwar home"><span class="wordmark-icon">J<span>.</span></span><span class="wordmark-copy">JAMIL ATIK TAJWAR<small>AI/ML · SYSTEMS DESIGN</small></span></a><p>AI/ML and systems design — built, tested, published.</p><a class="footer-top-link" href="#top">BACK TO TOP ↑</a></div><div class="wrap footer-links">
+<nav class="footer-link-group" aria-label="Footer navigation"><span class="footer-link-label">EXPLORE</span><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="labs.html">Labs</a><a href="dashboard.html">Dashboard</a><a href="deep-dives.html">Service Manual</a><a href="journey.html">Journey</a><a href="contact.html">Contact</a></nav>
+<div class="footer-link-group"><span class="footer-link-label">PROJECTS</span><a href="nexa-machine.html">Nexa Machine</a><a href="storyspace.html">StorySpace</a><a href="mac-os.html">MAC OS</a><a href="metro-dash.html">Metro Dash 3D</a></div>
+<div class="footer-link-group"><span class="footer-link-label">CONNECT</span><a href="https://github.com/jamilatiktajwar-bracu" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:jamiltajwar2007@gmail.com">Email <span>↗</span></a></div>
+<div class="footer-shortcut" aria-label="Open quick navigation with Control or Command and K"><span>QUICK NAVIGATION</span><kbd>CTRL</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></div>
+</div><div class="wrap footer-bottom"><span>© <span id="year"></span> JAMIL ATIK TAJWAR. ALL RIGHTS RESERVED.</span><span>AI/ML · SYSTEMS · DHAKA</span></div></footer>
+<button class="back-top" id="backTop" type="button" disabled aria-label="Back to top">↑</button>
+<div class="command-overlay" id="commandOverlay" hidden><section class="command-dialog" role="dialog" aria-modal="true" aria-labelledby="commandTitle"><div class="command-search"><span>⌕</span><input id="commandInput" type="search" aria-controls="commandResults" aria-label="Search portfolio pages" placeholder="Where would you like to go?"><kbd>ESC</kbd></div><div class="command-heading"><span id="commandTitle">QUICK NAVIGATION</span><span>Choose a destination · ↑ ↓ to move · ↵ to open</span></div><div class="command-results" id="commandResults" role="group" aria-label="Navigation results"><a class="command-item" href="index.html" data-command="home portfolio"><span class="command-item-icon">⌂</span><span><b>Home</b><small>Portfolio homepage</small></span><kbd>01</kbd></a><a class="command-item" href="projects.html" data-command="projects work builds"><span class="command-item-icon">▦</span><span><b>Projects</b><small>All public projects</small></span><kbd>02</kbd></a><a class="command-item" href="deep-dives.html" data-command="service manual deep dives paging auth iso" aria-current="page"><span class="command-item-icon">⚙</span><span><b>Service Manual</b><small>Three engineering deep dives</small></span><kbd>03</kbd></a><a class="command-item" href="notebook.html" data-command="notebook engineering notes"><span class="command-item-icon">≡</span><span><b>Notebook</b><small>Technical decisions and trade-offs</small></span><kbd>04</kbd></a><a class="command-item" href="contact.html" data-command="contact email"><span class="command-item-icon">@</span><span><b>Contact</b><small>Email and GitHub</small></span><kbd>05</kbd></a><button class="command-item" type="button" id="commandTheme" data-command="theme appearance"><span class="command-item-icon">☼</span><span><b>Switch appearance</b><small>Toggle dark and light theme</small></span><kbd>↵</kbd></button></div><div class="command-footer"><span>⌘ K TO OPEN</span><span>JAMIL ATIK TAJWAR · PORTFOLIO <span id="commandYear">2026</span></span></div></section></div>
+</body></html>

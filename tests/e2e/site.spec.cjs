@@ -5,7 +5,7 @@ const PAGES = [
   'architecture.html', 'technologies.html', 'playground.html', 'algorithms.html',
   'data-structures.html', 'timeline.html', 'contrast.html', 'neural-lab.html',
   'workbench.html', 'nexa-machine.html', 'storyspace.html', 'mac-os.html', 'metro-dash.html',
-  'journey.html', 'focus.html', 'notebook.html', 'contact.html', 'resume.html'
+  'journey.html', 'focus.html', 'notebook.html', 'deep-dives.html', 'contact.html', 'resume.html'
 ];
 
 const OWNER = 'jamilatiktajwar-bracu';
@@ -603,4 +603,18 @@ test('Signal Station offline page tunes twelve cached presets and reports status
   await expect(page.locator('.connection-notice')).toHaveAttribute('data-kind', 'offline');
   await page.locator('.station-preset[href="playground.html"]').click();
   await expect(page).toHaveURL(/playground\.html/);
+});
+
+test('Service Manual callouts light procedure steps and stamps persist', async ({ page }) => {
+  await page.goto('/deep-dives.html');
+  await expect(page.locator('.man-chapter')).toHaveCount(3);
+  await expect(page.locator('[data-callout]')).toHaveCount(12);
+  await page.locator('[data-callout="nexa-3"]').click();
+  await expect(page.locator('#step-nexa-3')).toHaveClass(/is-lit/);
+  await expect(page.locator('[data-callout="nexa-3"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-stamp="nexa"]').click();
+  await expect(page.locator('#manualProgress')).toContainText('1 of 3');
+  await page.reload();
+  await expect(page.locator('[data-stamp="nexa"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-stamp-mark="nexa"]')).toHaveClass(/is-stamped/);
 });

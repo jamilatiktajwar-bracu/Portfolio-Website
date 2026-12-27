@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "contact.html", "resume.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "deep-dives.html", "contact.html", "resume.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v77" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the signal station")
+check("jt-portfolio-shell-v78" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the service manual")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1007,8 +1007,8 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261226-6' in page_html and 'script.js?v=20261226-6' in page_html,
-          f"{page}: thumb deck asset cache versions not bumped")
+    check('style.css?v=20261227-1' in page_html and 'script.js?v=20261227-1' in page_html,
+          f"{page}: service manual asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
 check("haloMagnetic" in palette_script and "haloVerb" in palette_script and "halo-ring" in palette_script and "is-magnetic" in palette_script,
@@ -1026,6 +1026,39 @@ check(".thumb-deck" in palette_css and "safe-area-inset-bottom" in palette_css a
 for page in ALL_PAGES:
     check("viewport-fit=cover" in (ROOT / page).read_text(encoding="utf-8"),
           f"{page}: viewport-fit=cover missing for the thumb deck safe area")
+
+
+# The Service Manual — three deep-dive chapters (24h session, 2026-12-27).
+manual_html = (ROOT / "deep-dives.html").read_text(encoding="utf-8")
+manual_css = (ROOT / "deep-dives.css").read_text(encoding="utf-8")
+manual_js = (ROOT / "deep-dives.js").read_text(encoding="utf-8")
+check("The Service" in manual_html and "MANUAL NO." in manual_html and "JT-2026-03" in manual_html,
+      "deep-dives.html: missing service-manual cover")
+check(manual_html.count('class="man-chapter ') == 3 and manual_html.count('data-callout=') == 12
+      and manual_html.count('class="man-step"') == 12,
+      "deep-dives.html: expected three chapters, twelve callouts and twelve procedure steps")
+check(all(token in manual_html for token in ("demand paging", "BCrypt", "1,806,630,912", "CAUTION — HONEST LIMIT")),
+      "deep-dives.html: chapter evidence or caution boxes missing")
+check("DLSS" not in manual_html and "aspiring" not in manual_html.lower(),
+      "deep-dives.html: banned filler or non-owned project present")
+check('href="deep-dives.css?v=20261227-1"' in manual_html and 'src="deep-dives.js?v=20261227-1"' in manual_html,
+      "deep-dives.html: manual asset cache versions missing")
+check("prefers-reduced-motion" in manual_css and "forced-colors" in manual_css and "@media print" in manual_css,
+      "deep-dives.css: missing reduced-motion, forced-colours or print rules")
+check(manual_css.count("{") == manual_css.count("}"), "deep-dives.css: unbalanced curly braces")
+check(all(token in manual_js for token in ("sanitiseRead", "toggleRead", "calloutTarget", "jt-manual-read-v1")),
+      "deep-dives.js: missing callout/read-stamp core")
+check("eval(" not in manual_js and "new Function(" not in manual_js and "innerHTML" not in manual_js,
+      "deep-dives.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./deep-dives.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("html", "css", "js")),
+      "sw.js: service manual page and assets must be cached offline")
+check("deep-dives.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
+      "sitemap.xml: missing service manual")
+check('href="deep-dives.html"' in (ROOT / "notebook.html").read_text(encoding="utf-8")
+      and 'href="deep-dives.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
+      "notebook/index: service manual must be discoverable")
+check("deep-dives.html" in palette_script and "thumbDeckSection" in palette_script,
+      "script.js: service manual missing from command palette")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
