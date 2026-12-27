@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v91" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the prism portrait")
+check("jt-portfolio-shell-v92" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the transmission chamber")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1384,6 +1384,32 @@ check("eval(" not in prism_js and "new Function(" not in prism_js and "innerHTML
       "about-3d.js: unsafe HTML or dynamic code execution is not allowed")
 check(all(f'"./about-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: prism portrait assets must be cached offline")
+
+# The Transmission Chamber — gorgeous 3D contact page (2026-12-27).
+tx_html = (ROOT / "contact.html").read_text(encoding="utf-8")
+tx_css = (ROOT / "contact-3d.css").read_text(encoding="utf-8")
+tx_js = (ROOT / "contact-3d.js").read_text(encoding="utf-8")
+check('id="transmit"' in tx_html and 'contact-3d.css?v=20261227-1' in tx_html
+      and 'contact-3d.js?v=20261227-1' in tx_html
+      and all(k in tx_html for k in ("tx-board", "tx-ring", "tx-core",
+              "tx-plate", "tx-meter", "THE TRANSMISSION CHAMBER",
+              "Copy the opener", 'data-channel="research"')),
+      "contact.html: transmission chamber section or assets missing")
+check(tx_html.count('class="tx-plate"') == 3 and tx_html.count('class="tx-orbit-chip') == 3,
+      "contact.html: chamber must orbit three channels over three plates")
+check(all(k in tx_css for k in ("txOrbit1", "txPulse", "txFlipIn", "preserve-3d",
+      "backdrop-filter", "tx-meter-fill", "prefers-reduced-motion",
+      "forced-colors", "@media print")),
+      "contact-3d.css: missing orbit, meter, plates or accessibility rules")
+check(tx_css.count("{") == tx_css.count("}"), "contact-3d.css: unbalanced curly braces")
+check(all(k in tx_js for k in ("channelFor", "isValidChannel", "signalFor",
+      "openerFor", "tiltFor", "IntersectionObserver", "visibilitychange",
+      "clipboard", "composerIntent")),
+      "contact-3d.js: missing chamber core, channel sync or meter wiring")
+check("eval(" not in tx_js and "new Function(" not in tx_js and "innerHTML" not in tx_js,
+      "contact-3d.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./contact-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: transmission chamber assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
