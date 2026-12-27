@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v97" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the telemetry dome")
+check("jt-portfolio-shell-v98" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for integrated navigation")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1024,8 +1024,8 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-2' in page_html and 'script.js?v=20261227-4' in page_html,
-          f"{page}: dispatch tape asset cache versions not bumped")
+    check('style.css?v=20261227-3' in page_html and 'script.js?v=20261227-5' in page_html,
+          f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
 check("haloMagnetic" in palette_script and "haloVerb" in palette_script and "halo-ring" in palette_script and "is-magnetic" in palette_script,
@@ -1553,6 +1553,50 @@ check(all(f'"./dashboard-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-
       "sw.js: telemetry dome assets must be cached offline")
 check("DLSS" not in dome_html and "DLSS" not in dome_js,
       "telemetry dome must never feature DLSS")
+
+
+# Integrated navigation (2026-12-27): one grouped map on every page, no orphans.
+IA_GROUPS = {
+    "Work": ["projects.html","nexa-machine.html","storyspace.html","mac-os.html","metro-dash.html"],
+    "Labs": ["labs.html","playground.html","ml-lab.html","neural-lab.html","algorithms.html",
+             "data-structures.html","architecture.html","dimension.html","contrast.html",
+             "focus.html","dashboard.html","analytics.html","workbench.html"],
+    "Story": ["about.html","journey.html","timeline.html","notebook.html"],
+    "Proof": ["technologies.html","deep-dives.html","gallery.html","changelog.html","resume.html"],
+}
+IA_PAGES = ["index.html","contact.html"] + [p for items in IA_GROUPS.values() for p in items]
+check(sorted(IA_PAGES + ["404.html","offline.html"]) == sorted(ALL_PAGES),
+      "navigation IA must cover every page exactly once (no orphans, no duplicates)")
+home_html = (ROOT / "index.html").read_text(encoding="utf-8")
+check('id="start-here"' in home_html and 'id="site-map"' in home_html
+      and all(k in home_html for k in ("RECRUITER","FREELANCE","RESEARCH","EXPLORE")),
+      "index.html: Start-here routes or site map section missing")
+for target in IA_PAGES:
+    check(f'href="{target}"' in home_html, f"index.html: {target} not reachable from homepage site map")
+for page in ALL_PAGES:
+    page_html = (ROOT / page).read_text(encoding="utf-8")
+    check('class="nav-primary"' in page_html and page_html.count('class="nav-group nav-group-') == 5,
+          f"{page}: grouped primary nav / site-map menu missing")
+    check("SITE MAP" in page_html and 'id="commandOpen"' in page_html and 'id="themeToggle"' in page_html,
+          f"{page}: site-map head, search or theme control missing from menu")
+    for target in IA_PAGES:
+        check(f'href="{target}"' in page_html, f"{page}: site map missing link to {target}")
+    if page != "index.html":
+        check('class="crumb wrap"' in page_html and 'aria-label="Breadcrumb"' in page_html
+              and 'class="crumb-flow"' in page_html,
+              f"{page}: breadcrumb / prev-next flow missing")
+    if page in IA_PAGES:
+        check(f'href="{page}" aria-current="page" class="is-current"' in page_html,
+              f"{page}: current page not marked in site map")
+nav_css = (ROOT / "style.css").read_text(encoding="utf-8")
+check(all(k in nav_css for k in (".nav-primary",".nav-group-labs",".crumb-flow",".route-grid",".sitemap-grid",
+      "html:not(.js-enabled) .nav-primary")),
+      "style.css: integrated navigation styles or no-JS fallback missing")
+check(nav_css.count("{") == nav_css.count("}"), "style.css: unbalanced curly braces")
+check("Open site map" in palette_script, "script.js: menu button must announce the site map")
+for page in ALL_PAGES:
+    check('class="footer-map"' in (ROOT / page).read_text(encoding="utf-8"), f"{page}: footer site map missing")
+check("./site-nav.css" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: site-nav assets must be cached offline")
 
 
 if errors:

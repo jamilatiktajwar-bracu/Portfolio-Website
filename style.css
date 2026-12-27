@@ -2150,3 +2150,127 @@ body.halo-on .halo-dot,body.halo-on .halo-ring{display:block}
 @media(max-width:820px) and (prefers-reduced-motion:reduce){.thumb-deck,.deck-item{transition:none}}
 @media(forced-colors:active){.thumb-deck{border:1px solid CanvasText}.deck-item.is-active{outline:2px solid Highlight}}
 @media print{.thumb-deck{display:none!important}}
+
+/* === Integrated navigation (2026-12-27): one map for the whole site ===
+   Five sections everywhere — Work · Labs · Story · Proof · Contact.
+   Visible primary bar on wide screens, grouped site-map menu behind the
+   hamburger, breadcrumb + prev/next under the header on every page. */
+html .header .nav{gap:14px}
+.nav-primary{display:none;align-items:center;gap:2px;margin-left:auto}
+.nav-primary a{position:relative;padding:9px 12px;border-radius:999px;color:var(--muted);
+  font:500 10.5px/1 var(--mono);letter-spacing:1.1px;text-transform:uppercase;transition:color .18s,background .18s}
+.nav-primary a:hover{color:var(--text);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.nav-primary a.is-active{color:var(--text);background:color-mix(in srgb,var(--accent) 14%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+.nav-primary a.is-active::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;
+  border-radius:50%;background:var(--accent);transform:translateX(-50%)}
+@media(min-width:1020px){.nav-primary{display:flex}}
+html.js-enabled .header .nav .nav-menu{width:min(920px,calc(100vw - 32px));max-height:min(82svh,640px);
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 22px;padding:18px 20px 14px;border-radius:18px}
+html .header .nav .nav-menu::before{content:none}
+.nav-menu-head{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;
+  margin:0 0 6px;padding:2px 2px 12px;border-bottom:1px solid var(--line);
+  color:var(--text);font:500 10px/1.5 var(--mono);letter-spacing:1.6px}
+.nav-menu-head span{color:var(--subtle);letter-spacing:1px}
+.nav-group{display:flex;flex-direction:column;align-items:stretch;gap:1px;min-width:0}
+.nav-group-labs{grid-column:span 2}
+.nav-group-labs a{width:50%}
+.nav-group-labs{display:block}
+.nav-group-labs .nav-group-label{display:block}
+.nav-group-labs a{display:inline-flex}
+.nav-group-label{display:block;padding:6px 9px 7px;color:var(--accent);
+  font:500 9px/1 var(--mono);letter-spacing:2px}
+.nav-group a{display:flex;align-items:center;min-height:36px;padding:7px 9px;border-radius:9px;
+  color:var(--muted);font:500 11px/1.35 var(--mono);transition:background .15s,color .15s}
+.nav-group a:hover{background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--text)}
+.nav-group a.is-current{color:var(--text);background:color-mix(in srgb,var(--accent) 15%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 42%,transparent)}
+.nav-group a.is-current::after{content:"●";margin-left:auto;padding-left:8px;color:var(--accent);font-size:7px}
+.nav-menu-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;
+  padding-top:12px;border-top:1px solid var(--line)}
+.nav-menu-tools .nav-control{display:inline-flex;align-items:center;gap:8px;min-height:40px;
+  padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;
+  color:var(--muted);font:500 10px/1 var(--mono);letter-spacing:1px;cursor:pointer;transition:color .15s,border-color .15s}
+.nav-menu-tools .nav-control:hover{color:var(--text);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.nav-menu-tools kbd{padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;font:9px var(--mono)}
+@media(max-width:760px){
+  html.js-enabled .header .nav .nav-menu{grid-template-columns:1fr 1fr;width:calc(100vw - 24px);padding:14px}
+  .nav-group-labs{grid-column:1/-1}
+  .nav-group a{min-height:40px}
+}
+@media(max-width:420px){
+  html.js-enabled .header .nav .nav-menu{grid-template-columns:1fr}
+  .nav-group-labs a{width:50%}
+}
+/* No-JS fallback: primary bar + full site map stay visible, nothing hidden. */
+html:not(.js-enabled) .header .nav{height:auto;min-height:54px;flex-wrap:wrap;padding-block:8px}
+html:not(.js-enabled) .nav-primary{display:flex;flex-wrap:wrap;margin-left:0}
+html:not(.js-enabled) .header .nav .nav-menu{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px 22px;width:100%;max-height:none;overflow:visible;padding:12px 2px;opacity:1;visibility:visible;
+  pointer-events:auto;transform:none;border:0;background:transparent;box-shadow:none}
+html:not(.js-enabled) .menu-button{display:none}
+
+/* Breadcrumb + prev/next flow */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;
+  padding-block:11px;border-bottom:1px solid var(--line)}
+.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0;padding:0;list-style:none;
+  font:500 10px/1.5 var(--mono);letter-spacing:1.1px;text-transform:uppercase}
+.crumb li{display:flex;align-items:center;gap:7px;color:var(--subtle)}
+.crumb li+li::before{content:"/";color:var(--subtle);opacity:.6}
+.crumb a{color:var(--muted);padding-block:4px}
+.crumb a:hover{color:var(--accent)}
+.crumb li[aria-current="page"]{color:var(--text)}
+.crumb-flow{display:flex;gap:8px}
+.crumb-flow a{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;
+  border:1px solid var(--line);border-radius:999px;color:var(--muted);
+  font:500 10px/1 var(--mono);letter-spacing:.6px;transition:color .15s,border-color .15s,transform .15s}
+.crumb-flow a:hover{color:var(--text);border-color:color-mix(in srgb,var(--accent) 50%,var(--line));transform:translateY(-1px)}
+@media(max-width:560px){.crumb-flow{width:100%}.crumb-flow a{flex:1;justify-content:center;min-height:40px}}
+
+/* Homepage guided routes + site map */
+.start-here,.site-map{padding-block:clamp(44px,7vw,76px)}
+.start-here-eyebrow{margin:0 0 10px;color:var(--accent);font:500 10px/1.5 var(--mono);letter-spacing:2px}
+.start-here h2,.site-map h2{margin:0 0 12px;font:600 clamp(28px,4.4vw,44px)/1.12 var(--display);letter-spacing:-.02em}
+.start-here-lede{max-width:68ch;margin:0 0 28px;color:var(--muted)}
+.route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.route-card{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);
+  border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface));
+  transition:transform .2s,border-color .2s}
+.route-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.route-tag{color:var(--accent);font:500 9px/1 var(--mono);letter-spacing:2.2px}
+.route-card h3{margin:0;font:600 19px/1.25 var(--display)}
+.route-card ol{margin:0;padding:0;list-style:none;counter-reset:route;display:flex;flex-direction:column;gap:2px}
+.route-card li{counter-increment:route}
+.route-card li a{display:flex;align-items:center;gap:9px;min-height:36px;padding:6px 8px;border-radius:8px;
+  color:var(--muted);font:500 11.5px/1.4 var(--mono)}
+.route-card li a::before{content:counter(route,decimal-leading-zero);color:var(--accent);font-size:9px}
+.route-card li a:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--text)}
+.route-go{margin-top:auto;padding-top:8px;color:var(--text);font:500 11px/1.4 var(--mono);letter-spacing:.4px}
+.route-go:hover{color:var(--accent)}
+.sitemap-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.sitemap-group{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.sitemap-group h3{margin:0 0 10px;font:600 15px/1.3 var(--display)}
+.sitemap-group h3 a:hover{color:var(--accent)}
+.sitemap-group>a{display:flex;align-items:center;min-height:34px;padding:5px 7px;border-radius:7px;
+  color:var(--muted);font:500 11px/1.4 var(--mono)}
+.sitemap-group>a:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--text)}
+@media(max-width:1020px){.route-grid{grid-template-columns:1fr 1fr}.sitemap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.route-grid{grid-template-columns:1fr}.sitemap-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.sitemap-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.route-card,.crumb-flow a,.nav-primary a,.nav-group a{transition:none}}
+@media(forced-colors:active){.nav-primary a.is-active,.nav-group a.is-current{outline:2px solid Highlight}}
+@media print{.crumb,.nav-primary{display:none!important}}
+
+/* Integrated navigation fixes from screenshot review */
+html.js-enabled .header .nav .nav-menu::before{content:none}
+html.js-enabled .header .nav .nav-menu{grid-template-columns:.65fr 1fr 1.9fr .85fr .9fr;align-items:start}
+.nav-group-labs{grid-column:auto}
+.crumb-flow{min-width:0}
+.crumb-flow a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){
+  html.js-enabled .header .nav .nav-menu{grid-template-columns:1fr 1fr}
+  .nav-group-labs{grid-column:1/-1}
+}
+@media(max-width:420px){
+  html.js-enabled .header .nav .nav-menu{grid-template-columns:1fr}
+}

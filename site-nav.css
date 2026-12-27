@@ -1,0 +1,8 @@
+/* Site Atlas footer map — grouped sitemap in every footer (merged with integrated navigation in style.css) */
+.footer-map{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:34px 0;border-top:1px solid var(--line);margin-top:34px;text-align:left}
+.footer-map h3{font:9px var(--mono);letter-spacing:1.3px;color:var(--accent);margin:0 0 10px}
+.footer-map a{display:block;padding:4px 0;color:var(--muted);font-size:12px}
+.footer-map a:hover{color:var(--text)}
+@media(max-width:900px){.footer-map{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.footer-map a{min-height:40px;display:flex;align-items:center}}
+@media print{.footer-map{display:none!important}}

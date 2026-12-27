@@ -53,6 +53,7 @@
  };
 
  // Thumb Deck core (pure; unit-tested in Node): which dock lamp is lit.
+ // Lamps mirror the site map sections: Home · Work · Labs · Story(+Proof) · Contact.
  const thumbDeckSection=(page)=>{
   const p=String(page||'').split('/').pop().toLowerCase();
   if(p===''||p==='index.html')return 'home';
@@ -195,14 +196,14 @@
  const closeMenu=(restoreFocus=false)=>{
   if(!menuButton||!menuIsOpen())return;
   menuButton.setAttribute('aria-expanded','false');
-  menuButton.setAttribute('aria-label','Open navigation');
+  menuButton.setAttribute('aria-label','Open site map');
   navMenu?.classList.remove('open');document.body.classList.remove('menu-open');
   if(restoreFocus)menuButton.focus({preventScroll:true});
  };
  menuButton?.addEventListener('click',()=>{
   const opening=!menuIsOpen();
   menuButton.setAttribute('aria-expanded',String(opening));
-  menuButton.setAttribute('aria-label',opening?'Close navigation':'Open navigation');
+  menuButton.setAttribute('aria-label',opening?'Close navigation':'Open site map');
   navMenu?.classList.toggle('open',opening);document.body.classList.toggle('menu-open',opening);
   if(opening)menuFocusables()[0]?.focus({preventScroll:true});else menuButton.focus({preventScroll:true});
  });
