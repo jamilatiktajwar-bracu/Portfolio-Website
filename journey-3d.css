@@ -99,3 +99,40 @@
 [data-theme="light"] .asc-board[data-build="metro"]{--asc-ink:#b45309}
 .asc-eyebrow,.asc-step small,.asc-kicker,.asc-next b,.asc-commits-value{color:var(--asc-ink,var(--asc))}
 [data-theme="light"] .asc-head h2 em{background:linear-gradient(92deg,var(--asc-ink),var(--asc));-webkit-background-clip:text;background-clip:text}
+
+/* === Gorgeous ledger aurora (2026-12-28) ===
+   The proof ledger gets a lit sky: mint, amber and violet bloom orbs,
+   a diagonal audit beam, rotating tilted glass rings, deeper extruded
+   headline with a glowing "proof.", ascent-board and card bloom. */
+.ledger-aurora{position:absolute;inset:-70px -4% -20px;z-index:0;pointer-events:none}
+.ledger-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.5;mix-blend-mode:multiply}
+html[data-theme="dark"] .ledger-aurora .orb{mix-blend-mode:screen;opacity:.56}
+.ledger-aurora .orb-mint{width:40vw;height:40vw;max-width:560px;max-height:560px;right:-7%;top:-52%;
+  background:radial-gradient(circle at 42% 40%,rgba(126,226,184,.85),rgba(61,220,151,.28) 55%,transparent 72%);animation:ledger-drift 17s ease-in-out infinite alternate}
+.ledger-aurora .orb-amber{width:32vw;height:32vw;max-width:460px;max-height:460px;left:-8%;top:-42%;
+  background:radial-gradient(circle at 44% 42%,rgba(255,196,110,.82),rgba(255,150,60,.26) 55%,transparent 72%);animation:ledger-drift 21s ease-in-out infinite alternate-reverse}
+.ledger-aurora .orb-violet{width:24vw;height:24vw;max-width:340px;max-height:340px;left:40%;bottom:-64%;
+  background:radial-gradient(circle at 45% 42%,rgba(167,139,250,.78),rgba(139,92,246,.24) 55%,transparent 72%);animation:ledger-drift 19s ease-in-out infinite alternate}
+@keyframes ledger-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+.ledger-beam{position:absolute;top:-16%;right:18%;width:150px;height:150%;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,196,110,.34),rgba(126,226,184,.12) 55%,transparent 82%);
+  filter:blur(16px);transform:rotate(-21deg);transform-origin:50% 0;animation:ledger-sway 12s ease-in-out infinite alternate}
+@keyframes ledger-sway{from{rotate:-2.2deg}to{rotate:2.2deg}}
+.ledger-ring{position:absolute;border-radius:50%;border:1px solid rgba(126,226,184,.45);
+  box-shadow:inset 0 0 38px rgba(126,226,184,.16),0 0 38px rgba(255,196,110,.2)}
+.ledger-aurora .ring-a{width:480px;height:480px;right:-110px;top:-200px;transform:rotateX(64deg) rotateZ(-14deg);animation:ledger-spin 44s linear infinite}
+.ledger-aurora .ring-b{width:300px;height:300px;left:-100px;bottom:-180px;border-style:dashed;border-color:rgba(255,196,110,.45);transform:rotateX(60deg) rotateZ(10deg);animation:ledger-spin 34s linear infinite reverse}
+@keyframes ledger-spin{from{rotate:0deg}to{rotate:360deg}}
+.ledger-hero>*:not(.ledger-aurora){position:relative;z-index:1}
+.ledger-hero h1{text-shadow:0 1px 0 color-mix(in srgb,var(--text) 24%,transparent),0 2px 0 color-mix(in srgb,var(--text) 14%,transparent),
+  0 3px 0 color-mix(in srgb,var(--text) 8%,transparent),0 10px 0 rgba(0,0,0,.1),0 22px 52px rgba(29,122,82,.3),0 40px 96px rgba(255,150,60,.24)}
+html[data-theme="dark"] .ledger-hero h1{text-shadow:0 1px 0 rgba(0,0,0,.6),0 3px 0 rgba(126,226,184,.12),
+  0 12px 32px rgba(126,226,184,.2),0 28px 64px rgba(255,150,60,.26)}
+.ledger-hero h1 .ledger-outline{text-shadow:none;filter:drop-shadow(0 10px 26px rgba(126,226,184,.34))}
+.ledger-hero h1 .ledger-proof{text-shadow:none;filter:drop-shadow(0 8px 24px rgba(126,226,184,.42)) drop-shadow(0 16px 48px rgba(255,196,110,.3))}
+.asc-board{box-shadow:0 54px 120px -24px rgba(0,0,0,.46),0 110px 180px -70px color-mix(in srgb,var(--asc) 55%,transparent),0 0 130px color-mix(in srgb,var(--asc) 34%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+.milestone-card,.roadmap-card{box-shadow:0 44px 96px -26px rgba(0,0,0,.4),0 90px 150px -64px rgba(126,226,184,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+@media(max-width:760px){.ledger-aurora .ring-a{width:300px;height:300px;right:-130px}.ledger-aurora .ring-b{display:none}.ledger-beam{width:84px}}
+@media(prefers-reduced-motion:reduce){.ledger-aurora .orb,.ledger-beam,.ledger-ring{animation:none}}
+@media(forced-colors:active){.ledger-aurora{display:none}.ledger-hero h1{text-shadow:none}.ledger-hero h1 .ledger-outline,.ledger-hero h1 .ledger-proof{filter:none}}
+@media print{.ledger-aurora{display:none!important}}

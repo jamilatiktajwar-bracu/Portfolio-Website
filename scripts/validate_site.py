@@ -448,6 +448,10 @@ check("ledger-hero" in journey_html and "THE PROOF LEDGER" in journey_html, "jou
 check(journey_html.count("data-ledger=") == 4 and "04 / METRO DASH 3D" in journey_html, "journey.html: ledger must carry all four builds incl. Metro Dash 3D")
 check("ledger-outline" in journey_css and "ledger-stats" in journey_css, "journey.css: missing ledger hero styles")
 check("journey.css?v=20261226-1" in journey_html, "journey.html: journey stylesheet cache version not bumped")
+journey3d_css = (ROOT / "journey-3d.css").read_text(encoding="utf-8")
+check("ledger-aurora" in journey_html and "ledger-ring" in journey3d_css and "ledger-beam" in journey3d_css
+      and "journey-3d.css?v=20261228-1" in journey_html,
+      "journey: gorgeous ledger aurora layer missing")
 
 dashboard_html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
 dashboard_script = (ROOT / "dashboard.js").read_text(encoding="utf-8")
@@ -748,7 +752,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v109" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for signal nebula")
+check("jt-portfolio-shell-v110" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for signal nebula")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1434,7 +1438,7 @@ check(all(f'"./contact-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8"
 asc_html = (ROOT / "journey.html").read_text(encoding="utf-8")
 asc_css = (ROOT / "journey-3d.css").read_text(encoding="utf-8")
 asc_js = (ROOT / "journey-3d.js").read_text(encoding="utf-8")
-check('id="ascent"' in asc_html and 'journey-3d.css?v=20261227-1' in asc_html
+check('id="ascent"' in asc_html and 'journey-3d.css?v=20261228-1' in asc_html
       and 'journey-3d.js?v=20261227-1' in asc_html
       and all(k in asc_html for k in ("asc-board", "asc-step", "asc-panel",
               "asc-meter-fill", "THE ASCENT", "Copy the ascent line",
@@ -1680,7 +1684,7 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v109" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v110" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v108 for stage aurora")
 
 
