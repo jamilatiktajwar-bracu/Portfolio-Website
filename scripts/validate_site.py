@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v84" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the diorama")
+check("jt-portfolio-shell-v85" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the kinetic loom")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1233,6 +1233,28 @@ check("preserve-3d" in dio_css and "translateZ(84px)" in dio_css and "dio-spin" 
 check(dio_css.count("{") == dio_css.count("}"), "case-3d.css: unbalanced curly braces")
 check(all(f'"./case-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: diorama assets must be cached offline")
+
+
+# The Kinetic Loom — site-wide animation system.
+for loom_page in ALL_PAGES:
+    loom_html = (ROOT / loom_page).read_text(encoding="utf-8")
+    check('motion.css?v=20261227-1' in loom_html and 'motion.js?v=20261227-1' in loom_html,
+          f"{loom_page}: kinetic loom assets missing")
+loom_js = (ROOT / "motion.js").read_text(encoding="utf-8")
+loom_css = (ROOT / "motion.css").read_text(encoding="utf-8")
+check(all(k in loom_js for k in ("staggerDelay", "magneticOffset", "particleStep",
+      "scrollProgress", "km-intro", "km-ticker", "IntersectionObserver",
+      "prefers-reduced-motion", "pointer: fine", "visibilitychange")),
+      "motion.js: loom core, intro, ticker or motion guards missing")
+check("innerHTML" not in loom_js and "eval(" not in loom_js,
+      "motion.js: unsafe code is not allowed")
+check(all(k in loom_css for k in ("km-sweep", "km-word-in", "km-marquee",
+      "km-drift-a", "km-shine", "prefers-reduced-motion", "forced-colors",
+      "@media print")),
+      "motion.css: loom animations or accessibility rules missing")
+check(loom_css.count("{") == loom_css.count("}"), "motion.css: unbalanced curly braces")
+check(all(f'"./motion.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: kinetic loom assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")

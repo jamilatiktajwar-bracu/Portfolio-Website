@@ -1,0 +1,103 @@
+/* The Kinetic Loom — site-wide animation language (2026-12-27).
+   Threads of light weave through every page: intro sweep, kinetic
+   headlines, staggered scroll reveals, magnetic elastic controls,
+   a cursor comet, an animated progress thread and a footer ticker.
+   Transform/opacity only; full reduced-motion / forced-colours / print
+   opt-outs at the end. No external assets. */
+
+/* ---- woven thread ribbons drifting behind the glass ---- */
+.km-loom{position:fixed;inset:-22vmax;z-index:1;pointer-events:none;overflow:hidden;opacity:.5;mix-blend-mode:soft-light}
+.km-thread{position:absolute;left:-10%;width:120%;height:34vmax;border-radius:50%;filter:blur(46px);will-change:transform}
+.km-thread.t1{top:-14vmax;background:radial-gradient(closest-side,rgba(52,255,178,.85),transparent 72%);animation:km-drift-a 26s ease-in-out infinite alternate}
+.km-thread.t2{top:26%;background:radial-gradient(closest-side,rgba(150,110,255,.8),transparent 72%);animation:km-drift-b 32s ease-in-out infinite alternate}
+.km-thread.t3{bottom:-16vmax;background:radial-gradient(closest-side,rgba(255,176,66,.75),transparent 72%);animation:km-drift-a 38s ease-in-out infinite alternate-reverse}
+[data-theme="light"] .km-loom{opacity:.34;mix-blend-mode:multiply}
+@keyframes km-drift-a{from{transform:translate3d(-6%,-3%,0) rotate(-7deg) scale(1)}to{transform:translate3d(7%,5%,0) rotate(6deg) scale(1.16)}}
+@keyframes km-drift-b{from{transform:translate3d(6%,4%,0) rotate(5deg) scale(1.12)}to{transform:translate3d(-7%,-4%,0) rotate(-6deg) scale(.96)}}
+
+/* ---- intro sweep: three threads + monogram chip ---- */
+.km-intro{position:fixed;inset:0;z-index:9990;pointer-events:none;display:grid;place-items:center}
+.km-intro i{position:absolute;left:0;width:100%;height:33.34%;transform-origin:left;animation:km-sweep .82s cubic-bezier(.76,0,.24,1) forwards}
+.km-intro i:nth-child(1){top:0;background:linear-gradient(90deg,#0d2b21,#17e8a2)}
+.km-intro i:nth-child(2){top:33.33%;background:linear-gradient(90deg,#1c1440,#8b6cff);animation-delay:.07s}
+.km-intro i:nth-child(3){top:66.66%;background:linear-gradient(90deg,#33200a,#ffb042);animation-delay:.14s}
+.km-intro b{position:relative;font:700 clamp(2rem,6vw,3.4rem)/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 10px 34px rgba(0,0,0,.45);animation:km-chip .82s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes km-sweep{0%{transform:scaleX(0);transform-origin:left}38%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes km-chip{0%{opacity:0;transform:translateY(18px) rotateX(70deg)}34%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(.94)}}
+
+/* ---- animated scroll-progress thread ---- */
+.km-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9980;pointer-events:none;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#17e8a2,#37c8ff,#8b6cff,#ffb042,#17e8a2);background-size:220% 100%;animation:km-flow 3.2s linear infinite}
+@keyframes km-flow{to{background-position:220% 0}}
+
+/* ---- kinetic headline words ---- */
+.km-word{display:inline-block;transform-origin:50% 100%;animation:km-word-in .78s cubic-bezier(.22,1.4,.36,1) both;animation-delay:calc(var(--km-i,0)*52ms)}
+@keyframes km-word-in{from{opacity:0;transform:translateY(.55em) rotateX(72deg) rotate(-2deg)}to{opacity:1;transform:none}}
+
+/* ---- staggered scroll reveals (JS adds .km-reveal, IO adds .km-in) ---- */
+.km-reveal{opacity:0;transition:opacity .72s ease,transform .82s cubic-bezier(.22,1.25,.36,1);transition-delay:calc(var(--km-d,0)*70ms);will-change:opacity,transform}
+.km-reveal.v-rise{transform:translateY(42px)}
+.km-reveal.v-left{transform:translateX(-46px) rotate(-.6deg)}
+.km-reveal.v-right{transform:translateX(46px) rotate(.6deg)}
+.km-reveal.v-flip{transform:perspective(900px) rotateX(14deg) translateY(30px);transform-origin:50% 100%}
+.km-reveal.km-in{opacity:1;transform:none}
+
+/* ---- section heading underline draws itself ---- */
+.km-h2{position:relative}
+.km-h2::after{content:"";position:absolute;left:0;bottom:-.16em;height:.09em;width:min(7.5rem,60%);border-radius:99px;background:linear-gradient(90deg,#17e8a2,#8b6cff,#ffb042);background-size:200% 100%;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1) .15s;animation:km-flow 4s linear infinite}
+.km-h2.km-in::after{transform:scaleX(1)}
+
+/* ---- magnetic elastic controls + shine sweep ---- */
+.km-magnetic{transition:transform .55s cubic-bezier(.34,1.8,.4,1);will-change:transform}
+.km-magnetic.km-pull{transition:transform .12s ease-out}
+a.km-magnetic,button.km-magnetic{position:relative;overflow:hidden}
+a.km-magnetic::before,button.km-magnetic::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.34) 50%,transparent 68%);transform:translateX(-130%);pointer-events:none}
+a.km-magnetic:hover::before,button.km-magnetic:hover::before{animation:km-shine .75s ease}
+@keyframes km-shine{to{transform:translateX(130%)}}
+
+/* ---- link underline draw in prose ---- */
+main p a,main li a{background-image:linear-gradient(90deg,#17e8a2,#8b6cff);background-repeat:no-repeat;background-size:0% 2px;background-position:0 100%;transition:background-size .45s cubic-bezier(.22,1,.36,1)}
+main p a:hover,main li a:hover,main p a:focus-visible,main li a:focus-visible{background-size:100% 2px}
+
+/* ---- cursor comet canvas ---- */
+.km-comet{position:fixed;inset:0;z-index:9970;pointer-events:none}
+
+/* ---- footer ticker marquee ---- */
+.km-ticker{overflow:hidden;white-space:nowrap;padding:.85rem 0;border-top:1px solid rgba(140,160,170,.28);border-bottom:1px solid rgba(140,160,170,.28);margin:2.6rem 0 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.km-ticker-track{display:inline-block;animation:km-marquee 26s linear infinite;font:600 .8rem/1 "DM Mono",ui-monospace,monospace;letter-spacing:.34em;text-transform:uppercase;opacity:.82}
+.km-ticker:hover .km-ticker-track{animation-play-state:paused}
+.km-ticker .s1{color:#17e8a2}.km-ticker .s2{color:#8b6cff}.km-ticker .s3{color:#ffb042}.km-ticker .s4{color:#37c8ff}
+@keyframes km-marquee{to{transform:translateX(-50%)}}
+
+/* ---- gentle float for hero visuals ---- */
+.km-float{animation:km-float 7s ease-in-out infinite alternate}
+@keyframes km-float{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
+
+/* ---- focus pulse ---- */
+:focus-visible{animation:km-focus 1.1s ease-in-out infinite alternate}
+@keyframes km-focus{from{outline-offset:2px}to{outline-offset:5px}}
+
+@media (max-width:700px){
+  .km-loom{opacity:.36}
+  .km-reveal.v-left,.km-reveal.v-right{transform:translateY(34px)}
+  .km-ticker-track{animation-duration:19s}
+}
+@media (prefers-reduced-motion:reduce){
+  .km-loom,.km-intro,.km-comet{display:none!important}
+  .km-word,.km-float,.km-ticker-track,.km-progress,.km-h2::after{animation:none!important}
+  .km-word{opacity:1;transform:none}
+  .km-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .km-h2::after{transform:scaleX(1);transition:none}
+  .km-magnetic{transition:none}
+  :focus-visible{animation:none}
+}
+@media (forced-colors:active){
+  .km-loom,.km-intro,.km-comet,.km-progress{display:none!important}
+  .km-reveal{opacity:1;transform:none}
+  .km-h2::after{background:CanvasText}
+  main p a,main li a{background-image:none}
+}
+@media print{
+  .km-loom,.km-intro,.km-comet,.km-progress,.km-ticker{display:none!important}
+  .km-reveal{opacity:1!important;transform:none!important}
+  .km-word{animation:none;opacity:1;transform:none}
+}
