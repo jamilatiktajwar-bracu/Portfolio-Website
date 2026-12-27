@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v81" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the dispatch tape")
+check("jt-portfolio-shell-v82" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the depth field")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1172,6 +1172,22 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
+check('id="depthField"' in home_html and 'home-depth.css?v=20261227-1' in home_html
+      and 'home-depth.js?v=20261227-1' in home_html and home_html.count("data-tilt") >= 6,
+      "index.html: depth field canvas, assets or tilt panels missing")
+depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
+depth_css = (ROOT / "home-depth.css").read_text(encoding="utf-8")
+check("makeField" in depth_js and "project" in depth_js and "tiltAngles" in depth_js
+      and "prefers-reduced-motion" in depth_js and "IntersectionObserver" in depth_js,
+      "home-depth.js: 3D field core or motion guards missing")
+check("innerHTML" not in depth_js and "eval(" not in depth_js,
+      "home-depth.js: unsafe code is not allowed")
+check("preserve-3d" in depth_css and "prefers-reduced-motion" in depth_css
+      and "forced-colors" in depth_css and "@media print" in depth_css,
+      "home-depth.css: depth layers or accessibility rules missing")
+check(depth_css.count("{") == depth_css.count("}"), "home-depth.css: unbalanced curly braces")
+check(all(f'"./home-depth.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: depth field assets must be cached offline")
 check("dimension.html" in palette_script and "3d dimension renderer hologram" in palette_script
       and "'workbench.html','dimension.html'" in palette_script,
       "script.js: dimension engine missing from command palette or thumb deck labs list")

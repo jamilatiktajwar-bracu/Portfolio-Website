@@ -25,9 +25,11 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css?v=20261227-2">
   <link rel="stylesheet" href="homepage.css?v=20261226-3">
+  <link rel="stylesheet" href="home-depth.css?v=20261227-1">
   <script src="script.js?v=20261227-4" defer></script>
   <script src="cpu-core.js?v=20261225-1" defer></script>
   <script src="homepage.js?v=20261226-3" defer></script>
+  <script src="home-depth.js?v=20261227-1" defer></script>
   <script src="pwa.js?v=20261227-1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jamil Atik Tajwar","url":"https://jamilatiktajwar-bracu.github.io/Portfolio-Website/","email":"mailto:jamiltajwar2007@gmail.com","description":"AI/ML and systems designer. CSE undergraduate at BRAC University, Dhaka. Builder of Nexa Machine, StorySpace and MAC.","jobTitle":"AI/ML & Systems Designer","affiliation":{"@type":"CollegeOrUniversity","name":"BRAC University"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"sameAs":["https://github.com/jamilatiktajwar-bracu"]}</script>
   <meta name="mobile-web-app-capable" content="yes">
@@ -63,6 +65,12 @@
 
   <main id="main" class="home-page-main">
     <section class="home-hero wrap" id="home" aria-labelledby="homeTitle">
+      <canvas class="depth-field" id="depthField" aria-hidden="true"></canvas>
+      <div class="depth-hud">
+        <span class="depth-hud-label">DEPTH FIELD · LIVE 3D · MOVE TO ORBIT</span>
+        <button type="button" id="depthToggle" aria-pressed="false">❚❚ Pause depth</button>
+        <a href="dimension.html">Full 3D renderer ↗</a>
+      </div>
       <div class="home-hero-copy">
         <p class="home-eyebrow"><span></span> AI/ML &amp; SYSTEMS DESIGN <i>·</i> DHAKA</p>
         <p class="home-greeting">Hello, I’m Jamil Atik Tajwar.</p>
@@ -161,9 +169,9 @@ HALT</textarea>
     </div>
 
     <section class="home-evidence wrap" aria-label="What you can explore">
-      <div class="evidence-item"><strong>03</strong><span>FLAGSHIP BUILDS</span><p>A VM, a platform, a desktop. Each 100+ commits deep.</p></div>
-      <div class="evidence-item"><strong>08</strong><span>INTERACTIVE LABS</span><p>Algorithms, ML, neural nets, contrast — run them, don't read about them.</p></div>
-      <div class="evidence-item"><strong>24</strong><span>PAGES, HAND-BUILT</span><p>This site is vanilla HTML/CSS/JS. No framework, no build step, works offline.</p></div>
+      <div class="evidence-item" data-tilt><strong>03</strong><span>FLAGSHIP BUILDS</span><p>A VM, a platform, a desktop. Each 100+ commits deep.</p></div>
+      <div class="evidence-item" data-tilt><strong>08</strong><span>INTERACTIVE LABS</span><p>Algorithms, ML, neural nets, contrast — run them, don't read about them.</p></div>
+      <div class="evidence-item" data-tilt><strong>24</strong><span>PAGES, HAND-BUILT</span><p>This site is vanilla HTML/CSS/JS. No framework, no build step, works offline.</p></div>
     </section>
 
     <section class="home-projects wrap" id="work" aria-labelledby="projectsTitle">
@@ -178,7 +186,7 @@ HALT</textarea>
           <button type="button" class="project-tab" id="projectTabMac" role="tab" aria-controls="projectPanelMac" aria-selected="false" data-project="mac" tabindex="-1"><span>03</span><b>MAC</b><i aria-hidden="true">↗</i></button>
         </div>
         <div class="project-stage">
-          <section class="home-work-item home-work-nexa project-panel" id="projectPanelNexa" role="tabpanel" aria-labelledby="projectTabNexa" data-project-panel="nexa">
+          <section class="home-work-item home-work-nexa project-panel" data-tilt id="projectPanelNexa" role="tabpanel" aria-labelledby="projectTabNexa" data-project-panel="nexa">
             <div class="project-panel-copy">
               <p class="home-eyebrow">COMPUTER SYSTEMS <span>·</span> C++20</p>
               <h3>Nexa Machine</h3>
@@ -199,7 +207,7 @@ HALT</textarea>
             </div>
           </section>
 
-          <section class="home-work-item home-work-story project-panel" id="projectPanelStorySpace" role="tabpanel" aria-labelledby="projectTabStorySpace" data-project-panel="storyspace" hidden>
+          <section class="home-work-item home-work-story project-panel" data-tilt id="projectPanelStorySpace" role="tabpanel" aria-labelledby="projectTabStorySpace" data-project-panel="storyspace" hidden>
             <div class="project-panel-copy">
               <p class="home-eyebrow">PRODUCT ENGINEERING <span>·</span> JAVA / SPRING BOOT</p>
               <h3>StorySpace</h3>
@@ -221,7 +229,7 @@ HALT</textarea>
             </div>
           </section>
 
-          <section class="home-work-item home-work-mac project-panel" id="projectPanelMac" role="tabpanel" aria-labelledby="projectTabMac" data-project-panel="mac" hidden>
+          <section class="home-work-item home-work-mac project-panel" data-tilt id="projectPanelMac" role="tabpanel" aria-labelledby="projectTabMac" data-project-panel="mac" hidden>
             <div class="project-panel-copy">
               <p class="home-eyebrow">LINUX SYSTEMS <span>·</span> DEBIAN 13 / GNOME</p>
               <h3>MAC</h3>

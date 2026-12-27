@@ -1,0 +1,88 @@
+/* The Depth Field — homepage 3D layer (home-depth.js).
+   Canvas constellation behind the hero, tilt/depth project panels,
+   scroll parallax. Transform/opacity only; reduced-motion, forced
+   colours and print all opt out cleanly. */
+
+.home-page-main .home-hero { position: relative; isolation: isolate; }
+.home-page-main .depth-field {
+  position: absolute; inset: 0; z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(120% 105% at 62% 42%, #000 55%, transparent 100%);
+          mask-image: radial-gradient(120% 105% at 62% 42%, #000 55%, transparent 100%);
+  opacity: .9;
+}
+html[data-theme="light"] .home-page-main .depth-field { opacity: .85; }
+
+.home-page-main .depth-hud {
+  position: absolute; right: clamp(4px, 2vw, 28px); bottom: 18px; z-index: 3;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end;
+  font: 500 9px/1.5 var(--mono, monospace); letter-spacing: .14em;
+}
+.home-page-main .depth-hud-label { opacity: .62; }
+.home-page-main .depth-hud a,
+.home-page-main .depth-hud button {
+  font: inherit; letter-spacing: inherit; cursor: pointer;
+  padding: 7px 12px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  background: color-mix(in srgb, var(--bg, #0b1216) 55%, transparent);
+  color: inherit; text-decoration: none;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: border-color .25s ease, transform .25s ease;
+}
+.home-page-main .depth-hud a:hover,
+.home-page-main .depth-hud button:hover { border-color: #5eead4; transform: translateY(-1px); }
+.home-page-main .depth-hud a:focus-visible,
+.home-page-main .depth-hud button:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+
+/* Scroll parallax depth (JS sets --depth-shift; transform only) */
+.home-page-main .home-hero-copy { transform: translateY(var(--depth-shift, 0px)); }
+.home-page-main .home-cpu-console { transform: translateY(var(--depth-shift, 0px)); }
+
+/* Pointer-tilt panels with real depth layers */
+.home-page-main [data-tilt] {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+.home-page-main [data-tilt].is-tilting { transition: transform .08s linear; }
+.home-page-main [data-tilt]::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(94, 234, 212, .14), transparent 65%);
+}
+.home-page-main [data-tilt].is-tilting::after { opacity: 1; }
+.home-page-main .project-panel { position: relative; }
+.home-page-main .project-panel .project-visual { transform: translateZ(38px); }
+.home-page-main .project-panel .project-panel-copy h3 { transform: translateZ(26px); }
+.home-page-main .project-panel .project-tags { transform: translateZ(18px); }
+.home-page-main .evidence-item { position: relative; }
+.home-page-main .evidence-item strong { display: inline-block; transform: translateZ(30px); }
+
+@media (max-width: 760px) {
+  .home-page-main .depth-hud { position: static; justify-content: flex-start; margin-top: 4px; }
+  .home-page-main .project-panel .project-visual { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page-main [data-tilt],
+  .home-page-main .home-hero-copy,
+  .home-page-main .home-cpu-console { transform: none !important; transition: none; }
+  .home-page-main .project-panel .project-visual,
+  .home-page-main .project-panel .project-panel-copy h3,
+  .home-page-main .project-panel .project-tags,
+  .home-page-main .evidence-item strong { transform: none; }
+  .home-page-main .depth-hud a, .home-page-main .depth-hud button { transition: none; }
+}
+@media (forced-colors: active) {
+  .home-page-main .depth-field { display: none; }
+  .home-page-main [data-tilt]::after { display: none; }
+  .home-page-main .depth-hud a, .home-page-main .depth-hud button { border: 1px solid ButtonText; }
+}
+@media print {
+  .home-page-main .depth-field, .home-page-main .depth-hud { display: none !important; }
+  .home-page-main [data-tilt],
+  .home-page-main .home-hero-copy,
+  .home-page-main .home-cpu-console { transform: none !important; }
+}

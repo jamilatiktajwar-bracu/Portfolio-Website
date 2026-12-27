@@ -1,0 +1,227 @@
+/* The Depth Field — homepage 3D layer.
+   A real 3D particle volume behind the hero (perspective projection,
+   camera orbits with the pointer), pointer-tilt project panels with
+   translateZ depth layers, and scroll parallax. No library, no WebGL.
+   Honest limit: canvas 2D painter projection — the full software
+   renderer lives in the Dimension Engine lab. */
+(function (root, factory) {
+  "use strict";
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  root.HomeDepth = api;
+  if (typeof document !== "undefined") api.init();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  /* Deterministic field: same constellation every visit. */
+  function makeField(seed, count) {
+    var s = seed >>> 0 || 1;
+    function rnd() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+    var pts = [];
+    for (var i = 0; i < count; i++) {
+      pts.push({
+        x: rnd() * 2 - 1, y: rnd() * 2 - 1, z: rnd() * 2 - 1,
+        r: 1.1 + rnd() * 2.4, hue: i % 4, drift: 0.2 + rnd() * 0.8
+      });
+    }
+    return pts;
+  }
+
+  /* Rotate around Y then X, perspective-divide. Returns screen coords
+     in unit space plus depth scale (bigger = nearer). */
+  function project(p, yaw, pitch, focal) {
+    var cy = Math.cos(yaw), sy = Math.sin(yaw);
+    var cx = Math.cos(pitch), sx = Math.sin(pitch);
+    var x1 = p.x * cy + p.z * sy;
+    var z1 = -p.x * sy + p.z * cy;
+    var y2 = p.y * cx - z1 * sx;
+    var z2 = p.y * sx + z1 * cx;
+    var scale = focal / (focal + z2 + 1.6);
+    return { x: x1 * scale, y: y2 * scale, z: z2, scale: scale };
+  }
+
+  /* Pointer position (-1..1) -> tilt angles in degrees. */
+  function tiltAngles(nx, ny, maxDeg) {
+    return {
+      rx: clamp(-ny, -1, 1) * maxDeg,
+      ry: clamp(nx, -1, 1) * maxDeg,
+      gx: (clamp(nx, -1, 1) + 1) * 50,
+      gy: (clamp(ny, -1, 1) + 1) * 50
+    };
+  }
+
+  var COLORS_DARK = ["#5eead4", "#a78bfa", "#67e8f9", "#fbbf24"];
+  var COLORS_LIGHT = ["#0f766e", "#6d28d9", "#0369a1", "#b45309"];
+
+  function init() {
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var fine = window.matchMedia("(pointer: fine)");
+    initField(reduced, fine);
+    initTilt(reduced, fine);
+    initParallax(reduced);
+  }
+
+  function initField(reduced, fine) {
+    var canvas = document.getElementById("depthField");
+    var hero = document.querySelector(".home-hero");
+    var toggle = document.getElementById("depthToggle");
+    if (!canvas || !hero || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var small = window.innerWidth < 700;
+    var field = makeField(20261227, small ? 90 : 170);
+    var yaw = 0.35, pitch = -0.12, tYaw = yaw, tPitch = pitch;
+    var running = true, visible = true, raf = 0, t0 = performance.now();
+    var W = 0, H = 0;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var rect = hero.getBoundingClientRect();
+      W = Math.max(320, rect.width); H = Math.max(320, rect.height);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!running || reduced.matches) draw(0);
+    }
+
+    function draw(now) {
+      var light = document.documentElement.dataset.theme === "light";
+      var colors = light ? COLORS_LIGHT : COLORS_DARK;
+      ctx.clearRect(0, 0, W, H);
+      var cxp = W * 0.62, cyp = H * 0.46, unit = Math.min(W, H) * 0.78;
+      var t = (now - t0) / 1000;
+      var screen = field.map(function (p) {
+        var q = { x: p.x, y: p.y + Math.sin(t * p.drift + p.x * 4) * 0.02, z: p.z };
+        var s = project(q, yaw, pitch, 2.4);
+        return { sx: cxp + s.x * unit, sy: cyp + s.y * unit * 0.72, z: s.z, scale: s.scale, r: p.r, hue: p.hue };
+      });
+      /* constellation links between near neighbours in 3D */
+      ctx.lineWidth = 1;
+      for (var i = 0; i < screen.length; i++) {
+        for (var j = i + 1; j < screen.length; j++) {
+          var a = field[i], b = field[j];
+          var d2 = (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
+          if (d2 < 0.095) {
+            var alpha = (1 - d2 / 0.095) * 0.55 * Math.min(screen[i].scale, screen[j].scale);
+            ctx.strokeStyle = hexA(colors[screen[i].hue], alpha);
+            ctx.beginPath();
+            ctx.moveTo(screen[i].sx, screen[i].sy);
+            ctx.lineTo(screen[j].sx, screen[j].sy);
+            ctx.stroke();
+          }
+        }
+      }
+      screen.sort(function (a, b) { return b.z - a.z; });
+      screen.forEach(function (s) {
+        ctx.fillStyle = hexA(colors[s.hue], clamp(0.45 + s.scale * 0.7, 0, 1));
+        ctx.beginPath();
+        ctx.arc(s.sx, s.sy, Math.max(0.5, s.r * s.scale), 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function hexA(hex, alpha) {
+      var n = parseInt(hex.slice(1), 16);
+      return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + clamp(alpha, 0, 1).toFixed(3) + ")";
+    }
+
+    function frame(now) {
+      if (!running || !visible || document.hidden) { raf = 0; return; }
+      yaw += (tYaw - yaw) * 0.045;
+      pitch += (tPitch - pitch) * 0.045;
+      if (!fine.matches) { tYaw = 0.35 + Math.sin(now / 5200) * 0.22; }
+      draw(now);
+      raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf && running && visible && !reduced.matches) raf = requestAnimationFrame(frame); }
+
+    if (fine.matches) {
+      hero.addEventListener("pointermove", function (e) {
+        var rect = hero.getBoundingClientRect();
+        var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        tYaw = 0.35 + nx * 0.55;
+        tPitch = -0.12 + ny * 0.3;
+      }, { passive: true });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) kick();
+      }).observe(hero);
+    }
+    document.addEventListener("visibilitychange", kick);
+    window.addEventListener("resize", resize, { passive: true });
+    new MutationObserver(function () { if (!running || reduced.matches) draw(0); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    if (toggle) {
+      var syncToggle = function () {
+        toggle.setAttribute("aria-pressed", String(!running));
+        toggle.textContent = running ? "❚❚ Pause depth" : "▶ Play depth";
+      };
+      if (reduced.matches) { running = false; }
+      syncToggle();
+      toggle.addEventListener("click", function () {
+        running = !running;
+        syncToggle();
+        if (running && !reduced.matches) kick(); else draw(0);
+      });
+    } else if (reduced.matches) running = false;
+
+    resize();
+    if (reduced.matches || !running) draw(0); else kick();
+  }
+
+  function initTilt(reduced, fine) {
+    if (reduced.matches || !fine.matches) return;
+    var targets = document.querySelectorAll("[data-tilt]");
+    targets.forEach(function (el) {
+      var raf = 0, last = null;
+      el.addEventListener("pointermove", function (e) {
+        var rect = el.getBoundingClientRect();
+        last = tiltAngles(((e.clientX - rect.left) / rect.width) * 2 - 1,
+                          ((e.clientY - rect.top) / rect.height) * 2 - 1, 6);
+        if (!raf) raf = requestAnimationFrame(function () {
+          raf = 0;
+          if (!last) return;
+          el.style.setProperty("--tilt-x", last.rx.toFixed(2) + "deg");
+          el.style.setProperty("--tilt-y", last.ry.toFixed(2) + "deg");
+          el.style.setProperty("--glare-x", last.gx.toFixed(1) + "%");
+          el.style.setProperty("--glare-y", last.gy.toFixed(1) + "%");
+          el.classList.add("is-tilting");
+        });
+      }, { passive: true });
+      el.addEventListener("pointerleave", function () {
+        last = null;
+        el.classList.remove("is-tilting");
+        el.style.removeProperty("--tilt-x");
+        el.style.removeProperty("--tilt-y");
+      });
+    });
+  }
+
+  function initParallax(reduced) {
+    if (reduced.matches) return;
+    var copy = document.querySelector(".home-hero-copy");
+    var console_ = document.querySelector(".home-cpu-console");
+    if (!copy || !console_) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY || 0;
+      if (y > window.innerHeight * 1.2) return;
+      copy.style.setProperty("--depth-shift", (y * 0.06).toFixed(1) + "px");
+      console_.style.setProperty("--depth-shift", (y * -0.035).toFixed(1) + "px");
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
+});
