@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v99" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for fancy flawless navigation")
+check("jt-portfolio-shell-v100" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for one-map dock and footer")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1024,7 +1024,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-3' in page_html and 'script.js?v=20261227-6' in page_html and 'site-nav.css?v=20261227-2' in page_html and 'site-nav.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-4' in page_html and 'script.js?v=20261227-7' in page_html and 'site-nav.css?v=20261227-2' in page_html and 'site-nav.js?v=20261227-2' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1116,8 +1116,8 @@ check('href="changelog.html"' in (ROOT / "notebook.html").read_text(encoding="ut
       and 'href="changelog.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "notebook/index: dispatch tape must be discoverable")
 check("changelog.html" in palette_script and "changelog shipped dispatch releases history" in palette_script
-      and "'changelog.html','gallery.html','technologies.html'" in palette_script,
-      "script.js: dispatch tape missing from command palette or thumb deck story list")
+      and "'technologies.html','deep-dives.html','gallery.html','changelog.html','resume.html'" in palette_script,
+      "script.js: dispatch tape missing from command palette or thumb deck proof list")
 
 # The Specimen Cabinet — verbatim code gallery (24h session, 2026-12-27).
 cab_html = (ROOT / "gallery.html").read_text(encoding="utf-8")
@@ -1154,8 +1154,8 @@ check('href="gallery.html"' in (ROOT / "notebook.html").read_text(encoding="utf-
       and 'href="gallery.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "notebook/index: specimen cabinet must be discoverable")
 check("gallery.html" in palette_script and "code gallery specimens source" in palette_script
-      and "'changelog.html','gallery.html','technologies.html'" in palette_script,
-      "script.js: specimen cabinet missing from command palette or thumb deck story list")
+      and "'technologies.html','deep-dives.html','gallery.html','changelog.html','resume.html'" in palette_script,
+      "script.js: specimen cabinet missing from command palette or thumb deck proof list")
 
 # The Dimension Engine — software 3D renderer lab (24h session, 2026-12-27, 3D direction).
 dim_html = (ROOT / "dimension.html").read_text(encoding="utf-8")
@@ -1597,6 +1597,21 @@ check("Open site map" in palette_script, "script.js: menu button must announce t
 for page in ALL_PAGES:
     check('class="footer-map"' in (ROOT / page).read_text(encoding="utf-8"), f"{page}: footer site map missing")
 check("./site-nav.css" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: site-nav assets must be cached offline")
+
+# One map everywhere, part 2: dock + footer speak the same six groups.
+check("return 'proof'" in palette_script and "'proof','technologies.html','Proof'" in palette_script,
+      "script.js: thumb deck must carry a Proof lamp for the proof pages")
+check("--deck-rose" in nav_css, "style.css: proof lamp colour missing from thumb deck")
+for page in ALL_PAGES:
+    page_html = (ROOT / page).read_text(encoding="utf-8")
+    check('<h3>LABS</h3><a href="labs.html">All 12 labs</a>' in page_html
+          and '<a href="focus.html">Focus Map</a><a href="dashboard.html">Dashboard</a><a href="analytics.html">Analytics</a><a href="workbench.html">Workbench</a>' in page_html
+          and '<h3>STORY</h3><a href="about.html">About Jamil</a><a href="journey.html">Journey</a><a href="timeline.html">Timeline</a><a href="notebook.html">Notebook</a></div>' in page_html
+          and '<h3>PROOF</h3><a href="technologies.html">Technologies</a><a href="deep-dives.html">Deep Dives</a><a href="gallery.html">Code Gallery</a><a href="changelog.html">Changelog</a><a href="resume.html">Resume</a></div>' in page_html,
+          f"{page}: footer map groups drifted from the canonical Work/Labs/Story/Proof map")
+for page in ("technologies.html", "workbench.html"):
+    check('class="wrap footer-main"' in (ROOT / page).read_text(encoding="utf-8"),
+          f"{page}: standard footer brand row missing")
 
 
 if errors:

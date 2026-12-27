@@ -59,7 +59,8 @@
   if(p===''||p==='index.html')return 'home';
   if(['projects.html','nexa-machine.html','storyspace.html','mac-os.html','metro-dash.html'].includes(p))return 'work';
   if(['labs.html','playground.html','architecture.html','algorithms.html','data-structures.html','ml-lab.html','neural-lab.html','contrast.html','focus.html','dashboard.html','analytics.html','workbench.html','dimension.html'].includes(p))return 'labs';
-  if(['about.html','journey.html','timeline.html','notebook.html','deep-dives.html','changelog.html','gallery.html','technologies.html','resume.html'].includes(p))return 'story';
+  if(['about.html','journey.html','timeline.html','notebook.html'].includes(p))return 'story';
+  if(['technologies.html','deep-dives.html','gallery.html','changelog.html','resume.html'].includes(p))return 'proof';
   if(p==='contact.html')return 'contact';
   return null;
  };
@@ -841,6 +842,7 @@
    ['work','projects.html','Work','--deck-violet',icon('<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/><path d="M3 13h18"/>')],
    ['labs','labs.html','Labs','--deck-cyan',icon('<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-24 12 12)"/><circle cx="20.4" cy="7.6" r="1.3" fill="currentColor" stroke="none"/>')],
    ['story','about.html','Story','--deck-amber',icon('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7z"/><path d="M5 19.5V4.5"/><path d="M9 8h6M9 11.5h4"/>')],
+   ['proof','technologies.html','Proof','--deck-rose',icon('<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>')],
    ['contact','contact.html','Contact','--deck-coral',icon('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>')]
   ];
   const active=thumbDeckSection(window.location.pathname);
