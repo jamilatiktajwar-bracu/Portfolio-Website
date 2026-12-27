@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v93" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the ascent")
+check("jt-portfolio-shell-v94" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the monolith")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1436,6 +1436,34 @@ check("eval(" not in asc_js and "new Function(" not in asc_js and "innerHTML" no
       "journey-3d.js: unsafe HTML or dynamic code execution is not allowed")
 check(all(f'"./journey-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: ascent assets must be cached offline")
+
+# The Credential Monolith — gorgeous 3D resume page (2026-12-27).
+mono_html = (ROOT / "resume.html").read_text(encoding="utf-8")
+mono_css = (ROOT / "resume-3d.css").read_text(encoding="utf-8")
+mono_js = (ROOT / "resume-3d.js").read_text(encoding="utf-8")
+check('id="monolith"' in mono_html and 'resume-3d.css?v=20261227-1' in mono_html
+      and 'resume-3d.js?v=20261227-1' in mono_html
+      and all(k in mono_html for k in ("mono-board", "mono-slab", "mono-card",
+              "mono-meter-fill", "THE CREDENTIAL MONOLITH",
+              "Copy the pitch line", 'data-lens="research"',
+              "31-page site", "3,600+ check")),
+      "resume.html: credential monolith section or assets missing")
+check(mono_html.count('class="mono-lens"') + mono_html.count('class="mono-lens is-on"') == 3 and mono_html.count('class="mono-stat"') == 4
+      and mono_html.count('class="mono-chip ') == 3,
+      "resume.html: monolith must carry three lenses, four stats, three chips")
+check(all(k in mono_css for k in ("monoFloat", "monoShine", "monoSwap",
+      "preserve-3d", "backdrop-filter", "mono-meter-fill",
+      "prefers-reduced-motion", "forced-colors", "@media print")),
+      "resume-3d.css: missing monolith, meter or accessibility rules")
+check(mono_css.count("{") == mono_css.count("}"), "resume-3d.css: unbalanced curly braces")
+check(all(k in mono_js for k in ("lensFor", "isValidLens", "citedPercent",
+      "pitchLine", "tiltFor", "countValue", "formatCount",
+      "IntersectionObserver", "visibilitychange", "clipboard")),
+      "resume-3d.js: missing monolith core, lens switch or copy wiring")
+check("eval(" not in mono_js and "new Function(" not in mono_js and "innerHTML" not in mono_js,
+      "resume-3d.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./resume-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: credential monolith assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
