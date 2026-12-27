@@ -1,0 +1,196 @@
+/* The Dispatch Tape — perforated telegraph tape, typewriter ink, rubber stamps.
+   Deep ink-navy tape room in dark; cream paper with red/blue ink in light.
+   Deliberately unlike the observatory, switchboard, pegboard and manual. */
+.tape-page{
+  --tape-room:#0a1122; --tape-strip:#141f3d; --tape-strip-2:#18264a;
+  --tape-ink:#ece3c8; --tape-faint:#a9b2cf; --tape-rule:rgba(236,227,200,.26);
+  --tape-red:#ff7a66; --tape-blue:#8db4ff; --tape-green:#7fd6a8;
+  --tape-amber:#f0b429; --tape-violet:#c4a6ff;
+}
+html[data-theme="light"] .tape-page{
+  --tape-room:#ece1c6; --tape-strip:#fbf4de; --tape-strip-2:#f6ecd2;
+  --tape-ink:#1c2442; --tape-faint:#4c4a5e; --tape-rule:rgba(28,36,66,.34);
+  --tape-red:#b3271e; --tape-blue:#1d4e9e; --tape-green:#1e7a4c;
+  --tape-amber:#8a5c00; --tape-violet:#6236b8;
+}
+.tape-page main{
+  background:
+    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--tape-ink) 7%,transparent) 1px,transparent 1.6px) 0 0/26px 26px,
+    var(--tape-room);
+  color:var(--tape-ink);overflow-x:clip}
+.tape-page [hidden]{display:none!important}
+
+/* ---------- cover ---------- */
+.tape-cover{padding:clamp(34px,6vw,68px) 0 clamp(26px,4vw,44px)}
+.tape-wire{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;
+  margin:0;padding:10px 14px;border:2px solid var(--tape-ink);
+  font:500 10.5px/1.7 var(--mono);letter-spacing:2.2px;color:var(--tape-faint);
+  background:var(--tape-strip)}
+.tape-wire b{color:var(--tape-blue)}
+.tape-wire-red{color:var(--tape-red);font-weight:700}
+.tape-cover h1{margin:clamp(26px,5vw,52px) 0 0;
+  font:500 clamp(40px,11vw,118px)/1.02 var(--mono);
+  letter-spacing:-.045em;text-transform:uppercase}
+.tape-cover h1 .tape-outline{display:block;color:transparent;
+  -webkit-text-stroke:2.5px var(--tape-ink)}
+.tape-cover h1 .tape-stop{color:var(--tape-red)}
+.tape-cover-row{display:flex;flex-wrap:wrap;gap:22px 44px;align-items:center;
+  justify-content:space-between;margin-top:clamp(20px,4vw,36px)}
+.tape-lede{max-width:58ch;margin:0;font:400 clamp(15.5px,2vw,18.5px)/1.75 var(--mono);
+  color:var(--tape-faint)}
+.tape-lede b{color:var(--tape-ink)}
+.tape-bigstamp{flex:none;display:grid;justify-items:center;gap:2px;
+  padding:14px 22px;border:3px double var(--tape-red);border-radius:6px;
+  color:var(--tape-red);font:700 clamp(24px,4vw,36px)/1 var(--mono);letter-spacing:3px;
+  transform:rotate(-6deg);opacity:.92;
+  animation:tape-slam .45s cubic-bezier(.2,1.6,.4,1) .25s both}
+.tape-bigstamp small{font-size:10px;letter-spacing:2.6px;font-weight:500}
+@keyframes tape-slam{from{transform:rotate(-16deg) scale(1.7);opacity:0}
+  to{transform:rotate(-6deg) scale(1);opacity:.92}}
+
+/* ---------- stats ledger (torn receipt) ---------- */
+.tape-ledger{margin-top:clamp(28px,5vw,48px);padding:18px clamp(16px,3vw,30px) 20px;
+  background:var(--tape-strip);border:1.5px solid var(--tape-rule);
+  background-image:
+    radial-gradient(circle at center,var(--tape-room) 4px,transparent 5px),
+    radial-gradient(circle at center,var(--tape-room) 4px,transparent 5px);
+  background-size:24px 12px;background-repeat:repeat-x;
+  background-position:0 -6px,0 calc(100% + 6px)}
+.tape-ledger-head{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;
+  margin:0 0 14px;padding-bottom:10px;border-bottom:1.5px dashed var(--tape-rule);
+  font:700 11px/1.6 var(--mono);letter-spacing:2.4px;color:var(--tape-blue)}
+.tape-ledger-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;
+  margin:0;padding:0;list-style:none}
+.tape-ledger-grid li{display:grid;gap:3px}
+.tape-ledger-grid strong{font:500 clamp(28px,4.6vw,46px)/1 var(--mono);letter-spacing:-.03em}
+.tape-ledger-grid li:nth-child(3) strong{color:var(--tape-red)}
+.tape-ledger-grid span{font:500 9.5px/1.55 var(--mono);letter-spacing:1.8px;color:var(--tape-faint)}
+
+/* ---------- controls ---------- */
+.tape-controls{padding:clamp(22px,4vw,38px) 0 6px}
+.tape-search-row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end}
+.tape-search{flex:1 1 340px;display:grid;gap:8px;
+  font:700 11px var(--mono);letter-spacing:2.4px;color:var(--tape-blue)}
+.tape-search input{width:100%;box-sizing:border-box;padding:14px 16px;
+  border:2px solid var(--tape-ink);border-radius:0;background:var(--tape-strip);
+  color:var(--tape-ink);font:500 16px var(--mono)}
+.tape-search input::placeholder{color:var(--tape-faint)}
+.tape-slash{font:500 10.5px var(--mono);letter-spacing:2px;color:var(--tape-faint);padding-bottom:16px}
+.tape-slash kbd{border:1.5px solid var(--tape-rule);border-bottom-width:3px;
+  padding:1px 7px;font:700 12px var(--mono);color:var(--tape-ink)}
+.tape-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tape-pill{cursor:pointer;padding:9px 15px;border:2px solid var(--tape-ink);border-radius:999px;
+  background:transparent;color:var(--tape-ink);
+  font:700 11.5px var(--mono);letter-spacing:1.8px;transition:transform .15s ease,background .15s ease}
+.tape-pill b{color:var(--tape-red)}
+.tape-pill:hover{transform:translateY(-2px) rotate(-.6deg)}
+.tape-pill.is-active{background:var(--tape-ink);color:var(--tape-room)}
+.tape-pill.is-active b{color:var(--tape-red)}
+html[data-theme="light"] .tape-pill.is-active b{color:#ffb3a7}
+.tape-count{margin:16px 0 0;font:500 12px var(--mono);letter-spacing:1.6px;color:var(--tape-faint)}
+.tape-copy-status{margin:6px 0 0;min-height:18px;
+  font:700 12px var(--mono);letter-spacing:1.4px;color:var(--tape-green)}
+
+/* ---------- sessions + tape strips ---------- */
+.tape-session{padding:clamp(26px,4.5vw,46px) 0 4px}
+.tape-session-head{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;
+  justify-content:space-between;margin-bottom:20px;
+  border-bottom:3px double var(--tape-ink);padding-bottom:12px}
+.tape-session-head h2{margin:0;font:500 clamp(26px,4.6vw,44px)/1.05 var(--mono);
+  letter-spacing:-.02em;text-transform:uppercase}
+.tape-session-head p{margin:0;font:500 10.5px/1.7 var(--mono);
+  letter-spacing:2px;color:var(--tape-red)}
+.tape-stack{display:grid;gap:14px}
+.tape-strip{position:relative;display:grid;
+  grid-template-columns:118px 1fr auto;gap:14px clamp(18px,3vw,34px);
+  align-items:start;padding:20px 46px 18px;
+  border:1.5px solid var(--tape-rule);
+  background-color:var(--tape-strip);
+  background-image:
+    radial-gradient(circle at center,var(--tape-room) 4.5px,transparent 5.5px),
+    radial-gradient(circle at center,var(--tape-room) 4.5px,transparent 5.5px),
+    linear-gradient(180deg,var(--tape-strip),var(--tape-strip-2));
+  background-size:22px 27px,22px 27px,100% 100%;
+  background-repeat:repeat-y,repeat-y,no-repeat;
+  background-position:7px 6px,calc(100% - 7px) 6px,0 0;
+  transition:transform .18s ease,border-color .18s ease}
+.tape-strip:hover{transform:translateX(4px);border-color:var(--tape-ink)}
+.tape-strip::before{content:"";position:absolute;inset:0 auto 0 34px;
+  border-left:1.5px dashed var(--tape-rule)}
+.tape-strip::after{content:"";position:absolute;inset:0 34px 0 auto;
+  border-right:1.5px dashed var(--tape-rule)}
+.tape-meta{display:grid;gap:4px;padding-top:2px}
+.tape-no{font:700 19px var(--mono);color:var(--tape-blue)}
+.tape-date{font:500 11px var(--mono);letter-spacing:1.6px;color:var(--tape-ink)}
+.tape-dateline{font:500 9.5px var(--mono);letter-spacing:2.4px;color:var(--tape-faint)}
+.tape-body h3{margin:0 0 6px;font:700 clamp(17px,2.4vw,22px)/1.25 var(--display);
+  letter-spacing:.005em}
+.tape-body p{margin:0;max-width:66ch;font:400 14.5px/1.65 var(--mono);color:var(--tape-faint)}
+.tape-side{display:grid;justify-items:end;gap:9px}
+.tape-tag{padding:3px 10px;border:1.5px solid currentColor;border-radius:999px;
+  font:700 10px var(--mono);letter-spacing:2px}
+.tape-tag--page{color:var(--tape-blue)} .tape-tag--lab{color:var(--tape-green)}
+.tape-tag--system{color:var(--tape-violet)} .tape-tag--content{color:var(--tape-amber)}
+.tape-tag--fix{color:var(--tape-red)}
+.tape-stamp{padding:2px 9px;border:2px double var(--tape-red);border-radius:3px;
+  color:var(--tape-red);font:700 10.5px var(--mono);letter-spacing:2.4px;
+  transform:rotate(-5deg);opacity:.88}
+.tape-sha{display:inline-flex;align-items:stretch;border:1.5px solid var(--tape-ink)}
+.tape-sha a{padding:6px 10px;color:var(--tape-ink);text-decoration:none;
+  font:700 13px var(--mono);letter-spacing:1px}
+.tape-sha a:hover{background:var(--tape-ink);color:var(--tape-room)}
+.tape-copy{cursor:pointer;border:0;border-left:1.5px dashed var(--tape-rule);
+  background:transparent;color:var(--tape-blue);padding:6px 9px;
+  font:700 10px var(--mono);letter-spacing:1.6px}
+.tape-copy:hover{background:color-mix(in srgb,var(--tape-blue) 18%,transparent)}
+.tape-empty{margin:34px auto;padding:26px;border:2px dashed var(--tape-red);
+  text-align:center;font:700 13px/1.8 var(--mono);letter-spacing:1.8px;color:var(--tape-red)}
+
+/* ---------- colophon ---------- */
+.tape-colophon{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;
+  justify-content:space-between;margin-top:clamp(36px,6vw,64px);
+  margin-bottom:clamp(40px,7vw,76px);padding:clamp(24px,4vw,42px);
+  border:2px solid var(--tape-ink);background:var(--tape-strip)}
+.tape-kicker{margin:0 0 10px;font:700 11px var(--mono);letter-spacing:2.6px;color:var(--tape-red)}
+.tape-colophon h2{margin:0 0 12px;font:500 clamp(28px,4.6vw,46px)/1.12 var(--mono);
+  letter-spacing:-.025em;text-transform:uppercase}
+.tape-colophon p{max-width:56ch;margin:0;font:400 14.5px/1.75 var(--mono);color:var(--tape-faint)}
+.tape-colophon p b{color:var(--tape-ink)}
+.tape-colophon-actions{display:grid;gap:14px;justify-items:start}
+.tape-repo-link{font:700 11.5px var(--mono);letter-spacing:1.8px;color:var(--tape-blue)}
+
+/* focus */
+.tape-page a:focus-visible,.tape-page button:focus-visible,.tape-page input:focus-visible{
+  outline:3px solid var(--tape-red);outline-offset:3px}
+
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+  .tape-ledger-grid{grid-template-columns:repeat(2,1fr)}
+  .tape-ledger-grid li:nth-child(3){grid-column:span 2}
+  .tape-strip{grid-template-columns:1fr;padding:18px 42px 16px;gap:10px}
+  .tape-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+  .tape-side{display:flex;flex-wrap:wrap;align-items:center;justify-items:start;gap:10px}
+  .tape-slash{display:none}
+  .tape-bigstamp{transform:rotate(-4deg)}
+}
+
+/* ---------- reduced motion / forced colours / print ---------- */
+@media (prefers-reduced-motion:reduce){
+  .tape-bigstamp{animation:none}
+  .tape-strip,.tape-pill{transition:none}
+  .tape-strip:hover,.tape-pill:hover{transform:none}
+}
+@media (forced-colors:active){
+  .tape-cover h1 .tape-outline{color:CanvasText;-webkit-text-stroke:0}
+  .tape-strip,.tape-ledger,.tape-wire,.tape-colophon{border-color:CanvasText;background:Canvas}
+  .tape-stamp,.tape-bigstamp{border-color:CanvasText;color:CanvasText}
+  .tape-pill.is-active{forced-color-adjust:none;background:Highlight;color:HighlightText}
+}
+@media print{
+  .tape-controls,.tape-bigstamp{display:none!important}
+  .tape-page main{background:#fff;color:#000}
+  .tape-strip,.tape-ledger,.tape-wire,.tape-colophon{
+    background:#fff;border-color:#000;break-inside:avoid}
+  .tape-body p,.tape-lede,.tape-colophon p,.tape-dateline{color:#222}
+  .tape-cover h1 .tape-outline{color:#000;-webkit-text-stroke:0}
+}

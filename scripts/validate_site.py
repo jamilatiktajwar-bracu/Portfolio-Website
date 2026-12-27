@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "deep-dives.html", "contact.html", "resume.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "deep-dives.html", "changelog.html", "contact.html", "resume.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v78" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the service manual")
+check("jt-portfolio-shell-v79" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the dispatch tape")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1007,8 +1007,8 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-1' in page_html and 'script.js?v=20261227-1' in page_html,
-          f"{page}: service manual asset cache versions not bumped")
+    check('style.css?v=20261227-2' in page_html and 'script.js?v=20261227-2' in page_html,
+          f"{page}: dispatch tape asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
 check("haloMagnetic" in palette_script and "haloVerb" in palette_script and "halo-ring" in palette_script and "is-magnetic" in palette_script,
@@ -1059,6 +1059,48 @@ check('href="deep-dives.html"' in (ROOT / "notebook.html").read_text(encoding="u
       "notebook/index: service manual must be discoverable")
 check("deep-dives.html" in palette_script and "thumbDeckSection" in palette_script,
       "script.js: service manual missing from command palette")
+
+# The Dispatch Tape — changelog from the real git log (24h session, 2026-12-27).
+tape_html = (ROOT / "changelog.html").read_text(encoding="utf-8")
+tape_css = (ROOT / "changelog.css").read_text(encoding="utf-8")
+tape_js = (ROOT / "changelog.js").read_text(encoding="utf-8")
+check("SHIPPED," in tape_html and "PROMISED" in tape_html and "Dispatch Tape" in tape_html
+      and "WIRE №" in tape_html,
+      "changelog.html: missing dispatch-tape cover or headline")
+check(tape_html.count('class="tape-strip"') >= 30
+      and tape_html.count('data-copy-sha=') == tape_html.count('class="tape-strip"')
+      and tape_html.count("/commit/") >= 30,
+      "changelog.html: expected 30+ dispatches, each with copy button and commit link")
+check(all(token in tape_html for token in ('id="tapeSearch"', 'data-filter="lab"',
+      'data-filter="fix"', 'id="tapeCount"', 'id="tapeCopyStatus"', 'aria-live="polite"',
+      "24-HOUR SESSION", "26 DEC — REDESIGN DAY", "LEDGER — CLOSED 27 DEC 2026")),
+      "changelog.html: filter/search/copy hooks, sessions or ledger missing")
+check(all(token in tape_html for token in ("af07f17", "dc58df8", "8b87778", "3de7af0")),
+      "changelog.html: anchor dispatches from the git log missing")
+tape_main = tape_html.split("<main", 1)[1].split("</main>", 1)[0].lower()
+check("dlss" not in tape_main
+      and re.search(r"\b(passionate|aspiring|explore|discover)\b", tape_main) is None,
+      "changelog.html: banned filler or non-owned project present")
+check('href="changelog.css?v=20261227-1"' in tape_html and 'src="changelog.js?v=20261227-1"' in tape_html,
+      "changelog.html: dispatch tape asset cache versions missing")
+check("prefers-reduced-motion" in tape_css and "forced-colors" in tape_css and "@media print" in tape_css,
+      "changelog.css: missing reduced-motion, forced-colours or print rules")
+check(tape_css.count("{") == tape_css.count("}"), "changelog.css: unbalanced curly braces")
+check(all(token in tape_js for token in ("sanitiseCategory", "filterEntries", "entryMatches",
+      "parseState", "stateToQuery", "data-copy-sha")),
+      "changelog.js: missing filter/search/copy core")
+check("eval(" not in tape_js and "new Function(" not in tape_js and "innerHTML" not in tape_js,
+      "changelog.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./changelog.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("html", "css", "js")),
+      "sw.js: dispatch tape page and assets must be cached offline")
+check("changelog.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
+      "sitemap.xml: missing dispatch tape")
+check('href="changelog.html"' in (ROOT / "notebook.html").read_text(encoding="utf-8")
+      and 'href="changelog.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
+      "notebook/index: dispatch tape must be discoverable")
+check("changelog.html" in palette_script and "changelog shipped dispatch releases history" in palette_script
+      and "'changelog.html','technologies.html'" in palette_script,
+      "script.js: dispatch tape missing from command palette or thumb deck story list")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")

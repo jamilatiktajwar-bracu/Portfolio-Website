@@ -5,7 +5,8 @@ const PAGES = [
   'architecture.html', 'technologies.html', 'playground.html', 'algorithms.html',
   'data-structures.html', 'timeline.html', 'contrast.html', 'neural-lab.html',
   'workbench.html', 'nexa-machine.html', 'storyspace.html', 'mac-os.html', 'metro-dash.html',
-  'journey.html', 'focus.html', 'notebook.html', 'deep-dives.html', 'contact.html', 'resume.html'
+  'journey.html', 'focus.html', 'notebook.html', 'deep-dives.html', 'changelog.html',
+  'contact.html', 'resume.html'
 ];
 
 const OWNER = 'jamilatiktajwar-bracu';
@@ -617,4 +618,27 @@ test('Service Manual callouts light procedure steps and stamps persist', async (
   await page.reload();
   await expect(page.locator('[data-stamp="nexa"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-stamp-mark="nexa"]')).toHaveClass(/is-stamped/);
+});
+
+test('Dispatch Tape filters by category, searches the wire and copies a hash', async ({ page }) => {
+  await page.goto('/changelog.html');
+  await expect(page.locator('.tape-strip:visible')).toHaveCount(41);
+  await page.locator('[data-filter="lab"]').click();
+  await expect(page.locator('.tape-strip:visible')).toHaveCount(7);
+  await expect(page.locator('#tapeCount')).toContainText('7 of 41');
+  await expect(page).toHaveURL(/cat=lab/);
+  await page.locator('#tapeSearch').fill('hash table');
+  await expect(page.locator('.tape-strip:visible')).toHaveCount(1);
+  await expect(page.locator('.tape-strip:visible')).toContainText('2292781');
+  await page.locator('[data-filter="all"]').click();
+  await page.locator('#tapeSearch').fill('545ef2f');
+  await expect(page.locator('.tape-strip:visible')).toHaveCount(1);
+  await page.locator('[data-copy-sha="545ef2f"]').click();
+  await expect(page.locator('#tapeCopyStatus')).toContainText('545ef2f');
+  await page.locator('#tapeSearch').fill('no-such-dispatch-zzz');
+  await expect(page.locator('.tape-strip:visible')).toHaveCount(0);
+  await expect(page.locator('#tapeEmpty')).toBeVisible();
+  await page.goto('/changelog.html?cat=fix');
+  await expect(page.locator('.tape-strip:visible')).toHaveCount(1);
+  await expect(page.locator('[data-filter="fix"]')).toHaveAttribute('aria-pressed', 'true');
 });
