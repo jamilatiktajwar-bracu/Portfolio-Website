@@ -1,0 +1,165 @@
+/* The Proof Reactor — technologies 3D/animation layer (2026-12-27).
+   The stack becomes a reactor core: a rotating 3D cube of flagship
+   technologies, tilted orbit rings, floating skill chips, elastic
+   evidence pills, popping proof plates with pointer glare, flip-in
+   technology cards and count-up facts. Transform/opacity only;
+   reduced-motion, forced-colours, print and no-JS stay readable. */
+
+/* ---- Hero: copy left, reactor right ---- */
+.technology-intro.pr-intro{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);
+  column-gap:clamp(24px,4vw,56px);align-items:center}
+.technology-intro.pr-intro>*{grid-column:1}
+.technology-intro.pr-intro .pr-reactor{grid-column:2;grid-row:1/6}
+.technology-intro h1{text-shadow:0 1px 0 color-mix(in srgb,var(--text) 20%,transparent),
+  0 3px 0 color-mix(in srgb,var(--text) 10%,transparent),
+  0 12px 30px color-mix(in srgb,var(--accent) 20%,transparent)}
+.technology-facts span{transition:transform .4s cubic-bezier(.2,1.8,.3,1),border-color .25s}
+.technology-facts span:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--accent)}
+.technology-facts b{display:inline-block;min-width:2ch}
+
+/* ---- Reactor stage ---- */
+.pr-reactor{position:relative;min-height:380px;border:1px solid var(--line-strong);border-radius:18px;
+  overflow:hidden;perspective:1100px;
+  background:
+    radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 58%),
+    linear-gradient(color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),
+    linear-gradient(160deg,color-mix(in srgb,var(--surface) 94%,transparent),color-mix(in srgb,var(--bg) 90%,transparent));
+  background-size:100% 100%,40px 40px,40px 40px,100% 100%;
+  box-shadow:0 30px 60px -32px color-mix(in srgb,var(--text) 50%,transparent),
+    inset 0 1px 0 color-mix(in srgb,var(--text) 14%,transparent)}
+.pr-tag{position:absolute;top:12px;left:14px;color:var(--subtle);font:8px var(--mono);letter-spacing:1.8px}
+.pr-tag b{color:var(--accent);animation:prBlink 1.6s steps(2,start) infinite}
+@keyframes prBlink{to{visibility:hidden}}
+.pr-stage{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
+.pr-cube{position:relative;width:152px;height:152px;transform-style:preserve-3d;
+  animation:prSpin 20s linear infinite}
+@keyframes prSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.pr-face{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;
+  border:1px solid color-mix(in srgb,var(--face,var(--accent)) 72%,transparent);border-radius:10px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--face,var(--accent)) 26%,transparent),
+    color-mix(in srgb,var(--bg) 72%,transparent));
+  color:var(--text);font:700 15px/1.25 var(--display);letter-spacing:.06em;
+  text-shadow:0 2px 14px color-mix(in srgb,var(--face,var(--accent)) 65%,transparent);
+  backface-visibility:hidden}
+.pr-face small{display:block;margin-top:5px;color:var(--muted);font:8px var(--mono);letter-spacing:2px}
+.pr-f1{--face:#34d399;transform:rotateY(0) translateZ(76px)}
+.pr-f2{--face:#a78bfa;transform:rotateY(90deg) translateZ(76px)}
+.pr-f3{--face:#f472b6;transform:rotateY(180deg) translateZ(76px)}
+.pr-f4{--face:#22d3ee;transform:rotateY(270deg) translateZ(76px)}
+.pr-f5{--face:#fbbf24;transform:rotateX(90deg) translateZ(76px)}
+.pr-f6{--face:#fb7185;transform:rotateX(-90deg) translateZ(76px)}
+.pr-ring{position:absolute;width:308px;height:308px;border-radius:50%;pointer-events:none;
+  border:1px dashed color-mix(in srgb,var(--accent) 46%,transparent);transform-style:preserve-3d}
+.pr-ring i{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--dot,var(--accent));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--dot,var(--accent)) 28%,transparent),
+    0 0 16px 3px color-mix(in srgb,var(--dot,var(--accent)) 60%,transparent)}
+.pr-ring i:nth-child(1){top:-5px;left:calc(50% - 5px)}
+.pr-ring i:nth-child(2){bottom:12%;right:4%;--dot:#a78bfa}
+.pr-ring i:nth-child(3){bottom:12%;left:4%;--dot:#fbbf24}
+.pr-r1{animation:prOrbitA 13s linear infinite}
+.pr-r2{width:252px;height:252px;border-style:solid;border-color:color-mix(in srgb,#a78bfa 34%,transparent);
+  animation:prOrbitB 17s linear infinite reverse}
+@keyframes prOrbitA{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes prOrbitB{from{transform:rotateX(64deg) rotateY(18deg) rotateZ(0)}
+  to{transform:rotateX(64deg) rotateY(18deg) rotateZ(360deg)}}
+.pr-chip{position:absolute;padding:7px 11px;border:1px solid var(--line-strong);border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--text);
+  font:600 10px var(--mono);letter-spacing:.08em;box-shadow:0 12px 26px -14px rgb(0 0 0/.55);
+  animation:prFloat 5.2s ease-in-out infinite alternate}
+.pr-chip::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;
+  background:var(--dot,var(--accent));box-shadow:0 0 10px var(--dot,var(--accent))}
+.pr-c1{top:15%;left:6%;--dot:#34d399}
+.pr-c2{top:20%;right:5%;--dot:#a78bfa;animation-delay:-1.4s}
+.pr-c3{bottom:16%;left:8%;--dot:#22d3ee;animation-delay:-2.6s}
+.pr-c4{bottom:12%;right:7%;--dot:#fbbf24;animation-delay:-3.8s}
+@keyframes prFloat{from{transform:translateY(-6px) rotate(-1.4deg)}to{transform:translateY(8px) rotate(1.4deg)}}
+.pr-paused .pr-cube,.pr-paused .pr-ring,.pr-paused .pr-chip,.pr-paused .pr-tag b{animation-play-state:paused}
+
+/* ---- Evidence: elastic pills, popping proof plates, glare ---- */
+.evidence-skills{perspective:900px}
+.evidence-skill{transition:transform .38s cubic-bezier(.2,1.9,.3,1),border-color .18s,background .18s,color .18s}
+.evidence-skill:hover{transform:translateY(-3px) scale(1.05) rotate(-.6deg)}
+.evidence-skill:active{transform:scale(.92)}
+.evidence-skill[aria-pressed="true"]{animation:prPillPop .55s cubic-bezier(.2,2,.3,1);
+  box-shadow:0 12px 28px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
+@keyframes prPillPop{0%{transform:scale(.84) rotate(2deg)}55%{transform:scale(1.14) rotate(-1deg)}100%{transform:scale(1)}}
+.evidence-project,.technology-card{position:relative;overflow:hidden;transform-style:preserve-3d;
+  transform:perspective(900px) rotateX(var(--pr-rx,0deg)) rotateY(var(--pr-ry,0deg)) translateY(var(--pr-lift,0px))}
+.evidence-project::after,.technology-card::after{position:absolute;inset:0;pointer-events:none;content:"";
+  background:radial-gradient(240px circle at var(--pr-mx,50%) var(--pr-my,50%),
+    color-mix(in srgb,var(--accent) 18%,transparent),transparent 62%);
+  opacity:0;transition:opacity .3s}
+.evidence-project:hover::after,.technology-card:hover::after{opacity:1}
+.evidence-project::before{position:absolute;top:0;left:0;height:3px;width:100%;content:"";
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:220% 100%;
+  opacity:0;transition:opacity .3s}
+.evidence-map.has-selection .evidence-project.is-proof{--pr-lift:-4px;
+  transform:perspective(900px) rotateX(var(--pr-rx,0deg)) rotateY(var(--pr-ry,0deg)) translateY(var(--pr-lift));
+  animation:prProofPop .65s cubic-bezier(.2,1.7,.3,1)}
+.evidence-map.has-selection .evidence-project.is-proof::before{opacity:1;animation:prBeam 1.6s linear infinite}
+@keyframes prProofPop{0%{scale:.94}55%{scale:1.035}100%{scale:1}}
+@keyframes prBeam{to{background-position:-220% 0}}
+.evidence-project h3,.evidence-project p,.evidence-project a,
+.technology-card>*{position:relative;z-index:1;transform:translateZ(18px)}
+
+/* ---- Explorer: animated control frame, flip-in cards ---- */
+.technology-controls{position:relative}
+.technology-controls::before{position:absolute;inset:-1px;border-radius:10px;padding:1px;content:"";
+  background:linear-gradient(110deg,#34d399,#a78bfa,#fbbf24,#22d3ee,#34d399);background-size:240% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+  animation:prBeam 7s linear infinite;opacity:.75}
+.technology-card{transition:border-color .2s,box-shadow .3s}
+.technology-card:hover{--pr-lift:-3px;border-color:var(--accent);
+  box-shadow:0 20px 38px -22px color-mix(in srgb,var(--accent) 75%,transparent)}
+.technology-card h3{transition:transform .35s cubic-bezier(.2,1.6,.3,1)}
+.technology-card:hover h3{transform:translateZ(26px) translateX(3px)}
+.pr-flip{animation:prFlipIn .85s cubic-bezier(.2,1.35,.3,1) both;animation-delay:var(--pr-delay,0ms)}
+@keyframes prFlipIn{from{opacity:0;transform:perspective(900px) rotateX(-52deg) translateY(28px)}
+  to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}}
+.technology-note{position:relative;overflow:hidden}
+.technology-note::before{position:absolute;top:0;left:0;height:3px;width:100%;content:"";
+  background:linear-gradient(90deg,#34d399,#a78bfa,#fbbf24,#22d3ee,#34d399);background-size:220% 100%;
+  animation:prBeam 6s linear infinite}
+
+@media(max-width:900px){
+  .technology-intro.pr-intro{grid-template-columns:1fr}
+  .technology-intro.pr-intro .pr-reactor{grid-column:1;grid-row:auto;margin-top:26px;min-height:320px}
+  .pr-cube{width:126px;height:126px}
+  .pr-f1{transform:rotateY(0) translateZ(63px)}.pr-f2{transform:rotateY(90deg) translateZ(63px)}
+  .pr-f3{transform:rotateY(180deg) translateZ(63px)}.pr-f4{transform:rotateY(270deg) translateZ(63px)}
+  .pr-f5{transform:rotateX(90deg) translateZ(63px)}.pr-f6{transform:rotateX(-90deg) translateZ(63px)}
+  .pr-ring{width:252px;height:252px}.pr-r2{width:206px;height:206px}
+}
+@media(max-width:480px){
+  .pr-reactor{min-height:290px}
+  .pr-chip{font-size:9px;padding:6px 9px}
+  .pr-c1{left:3%}.pr-c2{right:3%}.pr-c3{left:4%}.pr-c4{right:4%}
+  .evidence-project:hover::after,.technology-card:hover::after{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .pr-cube{animation:none;transform:rotateX(-18deg) rotateY(-28deg)}
+  .pr-ring,.pr-chip,.pr-tag b,.technology-controls::before,.technology-note::before,
+  .evidence-skill[aria-pressed="true"],.evidence-map.has-selection .evidence-project.is-proof,
+  .evidence-map.has-selection .evidence-project.is-proof::before,.pr-flip{animation:none}
+  .evidence-skill,.technology-facts span,.technology-card h3{transition:none}
+  .evidence-skill:hover,.technology-facts span:hover{transform:none}
+  .evidence-project,.technology-card,
+  .evidence-map.has-selection .evidence-project.is-proof{transform:none}
+}
+@media(forced-colors:active){
+  .pr-reactor{border:1px solid CanvasText;box-shadow:none;background:Canvas}
+  .pr-face{border:1px solid CanvasText;background:Canvas;color:CanvasText;text-shadow:none}
+  .pr-ring,.pr-chip::before,.evidence-project::after,.technology-card::after,
+  .technology-controls::before{display:none}
+  .pr-chip{border:1px solid CanvasText;background:Canvas;color:CanvasText}
+  .evidence-project::before,.technology-note::before{background:CanvasText}
+}
+@media print{
+  .pr-reactor{display:none}
+  .technology-intro.pr-intro{display:block}
+  .pr-flip,.evidence-skill[aria-pressed="true"]{animation:none}
+  .evidence-project,.technology-card{transform:none;box-shadow:none}
+  .evidence-project::after,.technology-card::after{display:none}
+}
