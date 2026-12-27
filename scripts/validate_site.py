@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v106" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for projects cinematic aurora")
+check("jt-portfolio-shell-v107" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for labs nebula")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -997,7 +997,7 @@ check("labs.html" in shared_script and "'l','labs.html'" in shared_script,
 # The Orrery — labs 3D orbital motion (2026-12-27).
 orr_css = (ROOT / "labs-3d.css").read_text(encoding="utf-8")
 orr_js = (ROOT / "labs-3d.js").read_text(encoding="utf-8")
-check('href="labs-3d.css?v=20261227-1"' in labs_html and 'src="labs-3d.js?v=20261227-1"' in labs_html,
+check('href="labs-3d.css?v=20261228-1"' in labs_html and 'src="labs-3d.js?v=20261227-1"' in labs_html,
       "labs.html: orrery asset cache versions missing")
 check("orr-sat" in orr_css and "orr-flip" in orr_css and "orrShoot" in orr_css and "preserve-3d" in orr_css,
       "labs-3d.css: missing satellites, flip plates, shooting star or 3D dome")
@@ -1234,6 +1234,11 @@ check(".page-intro.intro-visible{filter:blur(0)" in (ROOT / "signature-motion.cs
       "signature-motion.css: mobile intro must un-blur when visible")
 check("proj-aurora" in projects_html and "proj-ring" in deck_css and "proj-beam" in deck_css,
       "projects: cinematic aurora layer missing")
+labs_html = (ROOT / "labs.html").read_text(encoding="utf-8")
+labs3d_css = (ROOT / "labs-3d.css").read_text(encoding="utf-8")
+check("obs-nebula" in labs_html and "obs-ring" in labs3d_css and "obs-beam" in labs3d_css
+      and "labs-3d.css?v=20261228-1" in labs_html,
+      "labs: gorgeous nebula layer missing")
 check(all(f'"./projects-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: coverflow deck assets must be cached offline")
 
@@ -1667,8 +1672,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v106" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v106 for projects cinematic aurora")
+check("jt-portfolio-shell-v107" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v107 for labs nebula")
 
 
 # One map everywhere, part 6: prev/next is one grand tour, not five loops.

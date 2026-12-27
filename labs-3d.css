@@ -72,3 +72,43 @@
  .obs-dome{transform:none;animation:none}
  .obs-dome .obs-rings,.obs-dome .obs-core,.obs-card::before{animation:none}
 }
+
+/* === Gorgeous nebula observatory (2026-12-28) ===
+   Bloom orbs, nebula beam and tilted glass rings behind the hero,
+   extruded headline, glowing serif line, deep glass dome with floor
+   glow, lab cards with wing-colour bloom. */
+.obs-nebula{position:absolute;inset:-80px -5% -40px;z-index:0;pointer-events:none}
+.obs-nebula .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.5;mix-blend-mode:multiply}
+html[data-theme="dark"] .obs-nebula .orb{mix-blend-mode:screen;opacity:.58}
+.obs-nebula .orb-sky{width:44vw;height:44vw;max-width:600px;max-height:600px;right:-9%;top:-48%;
+  background:radial-gradient(circle at 40% 38%,rgba(34,211,238,.85),rgba(56,189,248,.28) 55%,transparent 72%);animation:obs-drift 16s ease-in-out infinite alternate}
+.obs-nebula .orb-violet{width:38vw;height:38vw;max-width:540px;max-height:540px;left:-10%;top:-40%;
+  background:radial-gradient(circle at 42% 40%,rgba(139,92,246,.82),rgba(99,102,241,.3) 55%,transparent 72%);animation:obs-drift 20s ease-in-out infinite alternate-reverse}
+.obs-nebula .orb-mint{width:24vw;height:24vw;max-width:340px;max-height:340px;left:30%;bottom:-60%;
+  background:radial-gradient(circle at 45% 42%,rgba(23,232,162,.7),rgba(20,184,166,.24) 55%,transparent 72%);animation:obs-drift 18s ease-in-out infinite alternate}
+@keyframes obs-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-4.5%,7%,0) scale(1.1)}}
+.obs-beam{position:absolute;left:2%;right:4%;top:64%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(139,92,246,.6),rgba(34,211,238,.7),rgba(23,232,162,.55),transparent);
+  box-shadow:0 0 24px rgba(34,211,238,.55);transform:rotate(2.5deg)}
+.obs-ring{position:absolute;border-radius:50%;border:1px solid rgba(34,211,238,.42);
+  box-shadow:inset 0 0 36px rgba(34,211,238,.16),0 0 36px rgba(139,92,246,.18)}
+.obs-nebula .ring-a{width:520px;height:520px;right:-140px;top:-220px;transform:rotateX(66deg) rotateZ(14deg);animation:obs-spin 40s linear infinite}
+.obs-nebula .ring-b{width:340px;height:340px;left:-120px;bottom:-190px;border-style:dashed;border-color:rgba(139,92,246,.45);transform:rotateX(60deg) rotateZ(-10deg);animation:obs-spin 30s linear infinite reverse}
+@keyframes obs-spin{from{rotate:0deg}to{rotate:360deg}}
+.obs-hero h1{text-shadow:0 1px 0 var(--line-strong),0 2px 0 var(--line),0 3px 0 var(--line),
+  0 8px 0 rgba(0,0,0,.12),0 18px 46px rgba(8,120,160,.28),0 36px 88px rgba(99,102,241,.28)}
+html[data-theme="dark"] .obs-hero h1{text-shadow:0 1px 0 rgba(0,0,0,.6),0 3px 0 rgba(34,211,238,.10),
+  0 10px 28px rgba(34,211,238,.18),0 24px 58px rgba(139,92,246,.26)}
+.obs-hero .obs-serif .km-word{background:linear-gradient(100deg,#0d9488,#0284c7 48%,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+html[data-theme="dark"] .obs-hero .obs-serif .km-word{background:linear-gradient(100deg,#5eead4,#38bdf8 48%,#a78bfa);-webkit-background-clip:text;background-clip:text}
+.obs-hero .obs-serif{text-shadow:none;filter:drop-shadow(0 6px 22px rgba(34,211,238,.35)) drop-shadow(0 14px 44px rgba(139,92,246,.3))}
+.obs-dome{box-shadow:0 50px 100px -24px rgba(0,0,0,.45),0 100px 160px -60px rgba(34,211,238,.4),
+  inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 90px color-mix(in srgb,var(--obs-violet) 12%,transparent),
+  0 0 90px -18px rgba(34,211,238,.5)}
+.obs-card{box-shadow:0 34px 70px -20px rgba(0,0,0,.4),0 80px 130px -56px color-mix(in srgb,var(--wing) 55%,transparent),
+  inset 0 1px 0 rgba(255,255,255,.16),0 0 64px -24px color-mix(in srgb,var(--wing) 65%,transparent)}
+.obs-stats{filter:drop-shadow(0 10px 28px rgba(34,211,238,.22))}
+@media(max-width:760px){.obs-nebula .ring-a{width:320px;height:320px;right:-150px}.obs-nebula .ring-b{display:none}}
+@media(prefers-reduced-motion:reduce){.obs-nebula .orb,.obs-ring{animation:none}}
+@media(forced-colors:active){.obs-nebula{display:none}.obs-hero h1{text-shadow:none}.obs-hero .obs-serif{filter:none}}
+@media print{.obs-nebula{display:none!important}}
