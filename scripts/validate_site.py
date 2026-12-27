@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v88" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the proof reactor")
+check("jt-portfolio-shell-v89" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the briefing")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1311,6 +1311,32 @@ check(all(f'"./technologies-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="u
       "sw.js: proof reactor assets must be cached offline")
 check("31-page site" in technologies_html and "31-page site" in technologies_script,
       "technologies: portfolio page count must stay current")
+
+
+# The 60-Second Briefing — attractive-info dossier (2026-12-27).
+briefing_css = (ROOT / "briefing.css").read_text(encoding="utf-8")
+briefing_js = (ROOT / "briefing.js").read_text(encoding="utf-8")
+check('id="briefing"' in home_html and 'briefing.css?v=20261227-1' in home_html
+      and 'briefing.js?v=20261227-1' in home_html
+      and all(k in home_html for k in ("briefPanelRecruiter", "briefPanelFreelance",
+              "briefPanelResearch", "SKILL → PROOF MAP", "COPY THE BRIEFING",
+              "VERIFIED", "data-count=\"100\"")),
+      "index.html: 60-second briefing section or assets missing")
+check("<strong>12</strong><span>INTERACTIVE LABS</span>" in home_html
+      and "<strong>31</strong><span>PAGES, HAND-BUILT</span>" in home_html,
+      "index.html: evidence strip counts must stay current (12 labs, 31 pages)")
+check(all(k in briefing_css for k in ("briefing-board", "bfScan", "bfPanel",
+      "briefing-stamp", "bf-reveal", "prefers-reduced-motion",
+      "forced-colors", "@media print")),
+      "briefing.css: missing board, scan, tabs, reveal or accessibility rules")
+check(briefing_css.count("{") == briefing_css.count("}"), "briefing.css: unbalanced curly braces")
+check(all(k in briefing_js for k in ("summaryText", "countValue", "formatCount",
+      "tiltFor", "nextTabIndex", "IntersectionObserver", "clipboard")),
+      "briefing.js: missing briefing core, tabs, count-up or copy wiring")
+check("eval(" not in briefing_js and "new Function(" not in briefing_js and "innerHTML" not in briefing_js,
+      "briefing.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./briefing.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: briefing assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")

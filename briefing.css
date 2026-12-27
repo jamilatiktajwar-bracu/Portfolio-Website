@@ -1,0 +1,154 @@
+/* The 60-Second Briefing — attractive-info dossier board (2026-12-27).
+   A recruiter/client/research quick-scan: audience tabs, count-up proof
+   ledger, skill-to-proof map, FAQ and a copyable summary. Dossier
+   linework + 3D tilt plates + scan sweep; transform/opacity only.
+   Reduced-motion, forced-colours, print and no-JS stay readable. */
+
+.briefing{position:relative;margin-block:clamp(28px,5vw,56px);perspective:1400px}
+.briefing-board{position:relative;overflow:hidden;border:1px solid var(--line-strong);
+  border-radius:22px;padding:clamp(22px,4vw,44px);
+  background:
+    linear-gradient(color-mix(in srgb,var(--text) 3.5%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--text) 3.5%,transparent) 1px,transparent 1px),
+    radial-gradient(circle at 88% -10%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 52%),
+    radial-gradient(circle at -8% 108%,color-mix(in srgb,#a78bfa 14%,transparent),transparent 50%),
+    linear-gradient(155deg,var(--surface-raised),var(--surface) 58%,var(--bg-elevated));
+  background-size:44px 44px,44px 44px,100% 100%,100% 100%,100% 100%;
+  box-shadow:0 40px 80px -44px color-mix(in srgb,var(--text) 55%,transparent),
+    inset 0 1px 0 color-mix(in srgb,var(--text) 14%,transparent)}
+.briefing-board::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,color-mix(in srgb,var(--accent) 10%,transparent) 50%,transparent 58%);
+  transform:translateX(-120%);animation:bfScan 7s ease-in-out infinite}
+@keyframes bfScan{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.briefing-head{position:relative;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;
+  justify-content:space-between;margin-bottom:clamp(18px,3vw,30px)}
+.briefing-head h2{margin:6px 0 8px;font:700 clamp(30px,4.6vw,52px)/1.04 var(--display);letter-spacing:-.02em}
+.briefing-head h2 span{color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+.briefing-lede{max-width:56ch;margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+.briefing-stamp{flex:none;display:grid;place-items:center;width:104px;height:104px;border:2px dashed
+  color-mix(in srgb,var(--accent) 65%,transparent);border-radius:50%;text-align:center;
+  color:var(--accent);font:700 9px/1.7 var(--mono);letter-spacing:1.6px;transform:rotate(9deg);
+  animation:bfStamp 9s ease-in-out infinite alternate}
+@keyframes bfStamp{from{transform:rotate(6deg) translateY(0)}to{transform:rotate(12deg) translateY(-5px)}}
+
+/* Audience tabs */
+.briefing-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.briefing-tab{padding:11px 18px;border:1px solid var(--line-strong);border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--muted);cursor:pointer;
+  font:700 11px var(--mono);letter-spacing:1.4px;transition:transform .35s cubic-bezier(.2,1.8,.3,1),
+  background .2s,color .2s,border-color .2s}
+.briefing-tab:hover{transform:translateY(-2px);color:var(--text)}
+.briefing-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);
+  color:var(--bg);box-shadow:0 12px 26px -12px color-mix(in srgb,var(--accent) 75%,transparent)}
+.briefing-tab:focus-visible,.briefing-copy:focus-visible,.briefing-faq summary:focus-visible,
+.briefing-proof a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.briefing-panel{position:relative;border:1px solid var(--line);border-radius:16px;
+  padding:clamp(16px,2.6vw,26px);background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.briefing-panel:not([hidden]){animation:bfPanel .55s cubic-bezier(.22,1,.36,1)}
+@keyframes bfPanel{from{opacity:0;transform:rotateX(7deg) translateY(14px)}to{opacity:1;transform:none}}
+.briefing-panel h3{margin:0 0 12px;font:700 clamp(19px,2.4vw,25px)/1.2 var(--display)}
+.briefing-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.briefing-panel li{position:relative;padding-left:26px;color:var(--muted);line-height:1.55;font-size:15px}
+.briefing-panel li::before{content:"▸";position:absolute;left:4px;color:var(--accent);font-weight:700}
+.briefing-panel li b{color:var(--text)}
+.briefing-panel .briefing-cta{display:inline-block;margin-top:16px;color:var(--accent);
+  font:700 11px var(--mono);letter-spacing:1.4px;text-decoration:none}
+.briefing-panel .briefing-cta:hover{text-decoration:underline}
+
+/* Count-up proof ledger */
+.briefing-ledger{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;transform-style:preserve-3d}
+.briefing-stat{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--stat,var(--accent)) 12%,transparent),
+    color-mix(in srgb,var(--bg) 66%,transparent));
+  transition:border-color .2s;will-change:transform}
+.briefing-stat:hover{border-color:color-mix(in srgb,var(--stat,var(--accent)) 65%,transparent)}
+.briefing-stat strong{display:block;font:700 clamp(34px,4.4vw,52px)/1 var(--display);
+  color:var(--stat,var(--accent));letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.briefing-stat span{display:block;margin-top:7px;font:700 9.5px var(--mono);letter-spacing:1.7px;color:var(--text)}
+.briefing-stat p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.briefing-s1{--stat:#34d399}.briefing-s2{--stat:#a78bfa}
+.briefing-s3{--stat:#22d3ee}.briefing-s4{--stat:#fbbf24}
+html[data-theme="light"] .briefing-s1{--stat:#0d7a52}
+html[data-theme="light"] .briefing-s2{--stat:#6d4fc2}
+html[data-theme="light"] .briefing-s3{--stat:#0e7490}
+html[data-theme="light"] .briefing-s4{--stat:#b45309}
+
+/* Skill → proof map */
+.briefing-proof{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.briefing-proof h3{margin:0;padding:16px 18px 4px;font:700 11px var(--mono);letter-spacing:2px;color:var(--subtle)}
+.briefing-proof ul{margin:0;padding:8px 0 10px;list-style:none}
+.briefing-proof li{border-top:1px dashed var(--line)}
+.briefing-proof li:first-child{border-top:0}
+.briefing-proof a{display:grid;grid-template-columns:minmax(120px,.8fr) auto minmax(0,1.6fr) auto;
+  gap:12px;align-items:center;padding:11px 18px;color:var(--muted);text-decoration:none;
+  font-size:14.5px;transition:background .2s,transform .3s cubic-bezier(.22,1,.36,1)}
+.briefing-proof a:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);transform:translateX(4px)}
+.briefing-proof b{color:var(--text);font-family:var(--display)}
+.briefing-proof i{color:var(--accent);font-style:normal;font-weight:700}
+.briefing-proof em{font-style:normal}
+.briefing-proof small{font:700 10px var(--mono);letter-spacing:1.2px;color:var(--accent)}
+
+/* FAQ + copy summary */
+.briefing-bottom{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.briefing-faq{display:grid;gap:8px;align-content:start}
+.briefing-faq details{border:1px solid var(--line);border-radius:13px;
+  background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.briefing-faq summary{cursor:pointer;padding:13px 16px;font:600 14.5px var(--body);color:var(--text);
+  list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.briefing-faq summary::-webkit-details-marker{display:none}
+.briefing-faq summary::after{content:"+";color:var(--accent);font:700 18px var(--display);
+  transition:transform .35s cubic-bezier(.2,1.8,.3,1)}
+.briefing-faq details[open ] summary::after{transform:rotate(45deg)}
+.briefing-faq details p{margin:0;padding:0 16px 14px;color:var(--muted);font-size:14px;line-height:1.6}
+.briefing-share{border:1px solid var(--line);border-radius:16px;padding:18px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 13%,transparent),
+    color-mix(in srgb,var(--bg) 66%,transparent));display:grid;align-content:start;gap:10px}
+.briefing-share h3{margin:0;font:700 clamp(18px,2.2vw,22px)/1.2 var(--display)}
+.briefing-share p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.briefing-copy{justify-self:start;padding:12px 20px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--accent);color:var(--bg);font:700 11px var(--mono);letter-spacing:1.4px;
+  transition:transform .35s cubic-bezier(.2,1.8,.3,1),box-shadow .2s;
+  box-shadow:0 14px 28px -14px color-mix(in srgb,var(--accent) 80%,transparent)}
+.briefing-copy:hover{transform:translateY(-2px) scale(1.03)}
+.briefing-copy:active{transform:scale(.97)}
+.briefing-status{min-height:1.2em;color:var(--accent);font:600 11px var(--mono);letter-spacing:.6px}
+
+/* Flip-in reveal (JS adds .bf-in; no-JS stays visible) */
+.briefing .bf-reveal{opacity:0;transform:rotateX(16deg) translateY(26px);transform-origin:50% 100%}
+.briefing .bf-reveal.bf-in{opacity:1;transform:none;
+  transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.briefing-ledger .bf-reveal.bf-in{transition-delay:calc(var(--i,0)*90ms)}
+
+@media (max-width:860px){
+  .briefing-ledger{grid-template-columns:repeat(2,1fr)}
+  .briefing-bottom{grid-template-columns:1fr}
+  .briefing-proof a{grid-template-columns:minmax(96px,.8fr) auto minmax(0,1.4fr)}
+  .briefing-proof small{display:none}
+  .briefing-stamp{width:84px;height:84px;font-size:8px}
+}
+@media (max-width:460px){
+  .briefing-ledger{grid-template-columns:1fr 1fr;gap:9px}
+  .briefing-tab{padding:10px 13px;font-size:10px}
+  .briefing-proof a{gap:8px;padding:11px 13px;font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .briefing-board::before,.briefing-stamp{animation:none}
+  .briefing-panel:not([hidden]){animation:none}
+  .briefing .bf-reveal{opacity:1;transform:none;transition:none}
+  .briefing-tab,.briefing-copy,.briefing-proof a,.briefing-faq summary::after{transition:none}
+}
+@media (forced-colors:active){
+  .briefing-board,.briefing-panel,.briefing-stat,.briefing-proof,.briefing-faq details,
+  .briefing-share{border:1px solid CanvasText;background:Canvas}
+  .briefing-board::before{display:none}
+  .briefing-head h2 span{color:CanvasText;-webkit-text-stroke:0}
+  .briefing-tab[aria-selected="true"],.briefing-copy{background:Highlight;color:HighlightText}
+  .briefing-stat strong,.briefing-stamp{color:CanvasText}
+}
+@media print{
+  .briefing-board{box-shadow:none;break-inside:avoid}
+  .briefing-board::before,.briefing-tabs,.briefing-copy,.briefing-stamp{display:none}
+  .briefing-panel[hidden]{display:block}
+  .briefing .bf-reveal{opacity:1;transform:none}
+}

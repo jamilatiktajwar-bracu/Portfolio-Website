@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1216" id="themeColorMeta">
   <meta name="color-scheme" content="dark light">
   <script>(()=>{let theme="dark";try{const saved=localStorage.getItem("portfolio-theme");const preferred=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";theme=saved==="light"||saved==="dark"?saved:preferred}catch{}document.documentElement.dataset.theme=theme;const meta=document.getElementById("themeColorMeta");if(meta)meta.content=theme==="light"?"#f5f7f4":"#0b1216";})();</script>
-  <meta name="description" content="Jamil Atik Tajwar — AI/ML and systems designer in Dhaka. A C++20 virtual machine and OS-kernel simulator, a Spring Boot discovery platform, a Debian desktop experiment, and eight interactive labs you can run.">
+  <meta name="description" content="Jamil Atik Tajwar — AI/ML and systems designer in Dhaka. A C++20 virtual machine and OS-kernel simulator, a Spring Boot discovery platform, a Debian desktop experiment, and twelve interactive labs you can run.">
   <meta name="author" content="Jamil Atik Tajwar">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -26,10 +26,12 @@
   <link rel="stylesheet" href="style.css?v=20261227-2">
   <link rel="stylesheet" href="homepage.css?v=20261226-3">
   <link rel="stylesheet" href="home-depth.css?v=20261227-1">
+  <link rel="stylesheet" href="briefing.css?v=20261227-1">
   <script src="script.js?v=20261227-4" defer></script>
   <script src="cpu-core.js?v=20261225-1" defer></script>
   <script src="homepage.js?v=20261226-3" defer></script>
   <script src="home-depth.js?v=20261227-1" defer></script>
+  <script src="briefing.js?v=20261227-1" defer></script>
   <script src="pwa.js?v=20261227-1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jamil Atik Tajwar","url":"https://jamilatiktajwar-bracu.github.io/Portfolio-Website/","email":"mailto:jamiltajwar2007@gmail.com","description":"AI/ML and systems designer. CSE undergraduate at BRAC University, Dhaka. Builder of Nexa Machine, StorySpace and MAC.","jobTitle":"AI/ML & Systems Designer","affiliation":{"@type":"CollegeOrUniversity","name":"BRAC University"},"address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"sameAs":["https://github.com/jamilatiktajwar-bracu"]}</script>
   <meta name="mobile-web-app-capable" content="yes">
@@ -170,8 +172,92 @@ HALT</textarea>
 
     <section class="home-evidence wrap" aria-label="What you can explore">
       <div class="evidence-item" data-tilt><strong>03</strong><span>FLAGSHIP BUILDS</span><p>A VM, a platform, a desktop. Each 100+ commits deep.</p></div>
-      <div class="evidence-item" data-tilt><strong>08</strong><span>INTERACTIVE LABS</span><p>Algorithms, ML, neural nets, contrast — run them, don't read about them.</p></div>
-      <div class="evidence-item" data-tilt><strong>24</strong><span>PAGES, HAND-BUILT</span><p>This site is vanilla HTML/CSS/JS. No framework, no build step, works offline.</p></div>
+      <div class="evidence-item" data-tilt><strong>12</strong><span>INTERACTIVE LABS</span><p>Algorithms, ML, neural nets, contrast — run them, don't read about them.</p></div>
+      <div class="evidence-item" data-tilt><strong>31</strong><span>PAGES, HAND-BUILT</span><p>This site is vanilla HTML/CSS/JS. No framework, no build step, works offline.</p></div>
+    </section>
+
+<section class="briefing wrap" id="briefing" aria-labelledby="briefingTitle">
+      <div class="briefing-board">
+        <div class="briefing-head">
+          <div>
+            <p class="home-eyebrow">THE 60-SECOND BRIEFING</p>
+            <h2 id="briefingTitle">Everything that matters.<br><span>One scan.</span></h2>
+            <p class="briefing-lede">Recruiter, client or researcher — pick your lens. Every number below is real, researched and linked to the work that proves it. Nothing inflated, nothing invented.</p>
+          </div>
+          <div class="briefing-stamp" aria-hidden="true">VERIFIED<br>FACTS<br>ONLY</div>
+        </div>
+
+        <div class="briefing-tabs" role="tablist" aria-label="Briefing by audience">
+          <button type="button" class="briefing-tab" id="briefTabRecruiter" role="tab" aria-controls="briefPanelRecruiter" aria-selected="true">RECRUITER</button>
+          <button type="button" class="briefing-tab" id="briefTabFreelance" role="tab" aria-controls="briefPanelFreelance" aria-selected="false" tabindex="-1">FREELANCE CLIENT</button>
+          <button type="button" class="briefing-tab" id="briefTabResearch" role="tab" aria-controls="briefPanelResearch" aria-selected="false" tabindex="-1">RESEARCH</button>
+        </div>
+
+        <div class="briefing-panel" id="briefPanelRecruiter" role="tabpanel" aria-labelledby="briefTabRecruiter">
+          <h3>Systems depth you can verify in minutes.</h3>
+          <ul>
+            <li><b>Identity:</b> AI/ML &amp; systems designer. BRAC University CSE, class of 2030, based in Dhaka.</li>
+            <li><b>Deepest proof:</b> Nexa Machine — a C++20 VM + OS-kernel simulator with demand paging, IPC quotas and a C ABI, 100+ commits, CI across Linux, Windows, macOS, iOS and Android.</li>
+            <li><b>Full-stack proof:</b> StorySpace — Java 17 + Spring Boot, BCrypt auth, PostgreSQL migrations, Android APK built by CI.</li>
+            <li><b>Signal:</b> five substantial builds, honest limits stated on every case study, zero filler claims.</li>
+          </ul>
+          <a class="briefing-cta" href="resume.html">READ THE ONE-PAGE RESUME ↗</a>
+        </div>
+        <div class="briefing-panel" id="briefPanelFreelance" role="tabpanel" aria-labelledby="briefTabFreelance" hidden>
+          <h3>You bring the problem. I ship the system.</h3>
+          <ul>
+            <li><b>Builds I take on:</b> web apps, Spring Boot backends, ML features, systems and research-grade prototypes.</li>
+            <li><b>How I work:</b> discover → design → build → test → ship, with trade-offs written down, not hidden.</li>
+            <li><b>Evidence of delivery:</b> a CI-verified 1.8 GB Debian live ISO, a playable Three.js game with a live leaderboard, a 31-page site with 3,500+ automated checks.</li>
+            <li><b>Base:</b> Dhaka, working worldwide. Open to freelance now.</li>
+          </ul>
+          <a class="briefing-cta" href="contact.html">START A CONVERSATION ↗</a>
+        </div>
+        <div class="briefing-panel" id="briefPanelResearch" role="tabpanel" aria-labelledby="briefTabResearch" hidden>
+          <h3>Direction: intelligent systems, built from the metal up.</h3>
+          <ul>
+            <li><b>Research interest:</b> AI/ML on top of real systems — recommendations today, deeper ML next. Registered for CSE Research Day 2026 at BRAC University.</li>
+            <li><b>Systems foundation:</b> virtual machines, kernel simulation, memory management, IPC, schedulers — implemented, not just studied.</li>
+            <li><b>ML evidence so far:</b> diversity-aware recommendations in StorySpace; trainable perceptron and backpropagation labs you can run on this site.</li>
+            <li><b>Honest boundary:</b> no ML research publications yet — the labs and the direction are real, the papers are the goal.</li>
+          </ul>
+          <a class="briefing-cta" href="deep-dives.html">READ THE ENGINEERING DEEP-DIVES ↗</a>
+        </div>
+
+        <div class="briefing-ledger" aria-label="Proof ledger">
+          <div class="briefing-stat briefing-s1 bf-reveal" data-i="0"><strong data-count="5" data-pad="2">05</strong><span>PROOF BUILDS</span><p>Nexa, StorySpace, MAC, Metro Dash 3D and this portfolio — each with a case study.</p></div>
+          <div class="briefing-stat briefing-s2 bf-reveal" data-i="1"><strong data-count="100" data-suffix="+">100+</strong><span>COMMITS PER FLAGSHIP</span><p>Depth, not demos. Every flagship is a hundred-plus commits deep.</p></div>
+          <div class="briefing-stat briefing-s3 bf-reveal" data-i="2"><strong data-count="12" data-pad="2">12</strong><span>INTERACTIVE LABS</span><p>A tiny CPU, trainable ML, a neural net, sorting races — run them in your browser.</p></div>
+          <div class="briefing-stat briefing-s4 bf-reveal" data-i="3"><strong data-count="31" data-pad="2">31</strong><span>PAGES, HAND-BUILT</span><p>Vanilla HTML/CSS/JS, works offline, zero tracking scripts, 3,500+ validator checks.</p></div>
+        </div>
+
+        <div class="briefing-proof bf-reveal" data-i="0">
+          <h3>SKILL → PROOF MAP · NO SKILL BARS, ONLY EVIDENCE</h3>
+          <ul>
+            <li><a href="nexa-machine.html"><b>C++20 · System Design</b><i aria-hidden="true">→</i><em>Nexa Machine: VM, demand paging, IPC quotas, C ABI</em><small>CASE STUDY ↗</small></a></li>
+            <li><a href="storyspace.html"><b>Java · Spring Boot · SQL</b><i aria-hidden="true">→</i><em>StorySpace: BCrypt auth, PostgreSQL, recommendations, Android APK</em><small>CASE STUDY ↗</small></a></li>
+            <li><a href="mac-os.html"><b>Linux / Debian · Docker</b><i aria-hidden="true">→</i><em>MAC: Debian 13 + GNOME, CI-verified 1.8 GB live ISO, Orca accessibility</em><small>CASE STUDY ↗</small></a></li>
+            <li><a href="metro-dash.html"><b>JavaScript · Three.js</b><i aria-hidden="true">→</i><em>Metro Dash 3D: procedural Dhaka Metro runner, Node leaderboard</em><small>CASE STUDY ↗</small></a></li>
+            <li><a href="ml-lab.html"><b>Machine Learning</b><i aria-hidden="true">→</i><em>Trainable perceptron + backpropagation labs, StorySpace recommendations</em><small>RUN THE LAB ↗</small></a></li>
+            <li><a href="technologies.html"><b>Python · React · Git/GitHub</b><i aria-hidden="true">→</i><em>Confirmed stack, mapped to the builds that use it</em><small>EVIDENCE MAP ↗</small></a></li>
+          </ul>
+        </div>
+
+        <div class="briefing-bottom">
+          <div class="briefing-faq">
+            <details><summary>What is Jamil open to right now?</summary><p>Freelance builds and research collaboration, from Dhaka, working worldwide. Web apps, Spring Boot backends, ML features and systems prototypes are the sweet spot.</p></details>
+            <details><summary>Where is the strongest evidence?</summary><p>Nexa Machine. A C++20 virtual machine and OS-kernel simulator — demand paging, swap, IPC mailbox quotas, a portable C ABI — with CI on five platforms and a tiny computer you can run right on this homepage.</p></details>
+            <details><summary>What are the honest limits?</summary><p>AI/ML is the direction with real foundations (recommendations, trainable labs), not yet ML research publications. MAC is a desktop experiment, not a release-ready OS. StorySpace streams test content while the full platform is built. Every case study states its boundary plainly.</p></details>
+            <details><summary>Education and location?</summary><p>CSE undergraduate at BRAC University, class of 2030, based in Dhaka, Bangladesh. Also selected for the Theatre Round of THE STAGE, BRAC's Silver Jubilee cultural competition, singing solo — systems by day, stage by night.</p></details>
+          </div>
+          <div class="briefing-share bf-reveal" data-i="1">
+            <h3>Take the briefing with you.</h3>
+            <p>One click copies a clean plain-text summary — identity, proof builds, stack and links — ready to paste into an email, a shortlist or a chat.</p>
+            <button type="button" class="briefing-copy">COPY THE BRIEFING ⧉</button>
+            <span class="briefing-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="home-projects wrap" id="work" aria-labelledby="projectsTitle">
