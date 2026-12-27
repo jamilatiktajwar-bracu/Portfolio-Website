@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v85" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the kinetic loom")
+check("jt-portfolio-shell-v86" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the orrery")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -993,6 +993,23 @@ check('href="labs.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
 shared_script = (ROOT / "script.js").read_text(encoding="utf-8")
 check("labs.html" in shared_script and "'l','labs.html'" in shared_script,
       "script.js: labs observatory missing from command palette or g-l shortcut")
+
+# The Orrery — labs 3D orbital motion (2026-12-27).
+orr_css = (ROOT / "labs-3d.css").read_text(encoding="utf-8")
+orr_js = (ROOT / "labs-3d.js").read_text(encoding="utf-8")
+check('href="labs-3d.css?v=20261227-1"' in labs_html and 'src="labs-3d.js?v=20261227-1"' in labs_html,
+      "labs.html: orrery asset cache versions missing")
+check("orr-sat" in orr_css and "orr-flip" in orr_css and "orrShoot" in orr_css and "preserve-3d" in orr_css,
+      "labs-3d.css: missing satellites, flip plates, shooting star or 3D dome")
+check("prefers-reduced-motion" in orr_css and "forced-colors" in orr_css and "@media print" in orr_css,
+      "labs-3d.css: missing reduced-motion, forced-colours or print rules")
+check(orr_css.count("{") == orr_css.count("}"), "labs-3d.css: unbalanced curly braces")
+check("orbitPos" in orr_js and "trailDeg" in orr_js and "tiltFor" in orr_js and "IntersectionObserver" in orr_js,
+      "labs-3d.js: missing orbit core or visibility pausing")
+check("eval(" not in orr_js and "new Function(" not in orr_js and "innerHTML" not in orr_js,
+      "labs-3d.js: unsafe HTML or dynamic code execution is not allowed")
+check('"./labs-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./labs-3d.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: orrery assets must be cached offline")
 
 # Command palette 2.0 — the Switchboard (script-built on every page).
 palette_script = (ROOT / "script.js").read_text(encoding="utf-8")

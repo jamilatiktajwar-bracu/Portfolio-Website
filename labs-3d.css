@@ -1,0 +1,74 @@
+/* The Orrery — 3D orbital motion for the Observatory (2026-12-27)
+   Fresh animation language: the star chart becomes a tilting orrery,
+   satellites orbit it, rings draw themselves, cards flip in like
+   instrument plates. Transform/opacity only. */
+.obs-hero{perspective:1200px}
+.obs-dome{transform-style:preserve-3d;transform:rotateX(var(--orr-rx,0deg)) rotateY(var(--orr-ry,0deg));will-change:transform}
+.obs-dome .obs-rings{transform:translateZ(6px);animation:orrRingSpin 140s linear infinite}
+.obs-dome .obs-constellation{stroke-dasharray:2 5;animation:orrConstellation 26s linear infinite}
+@keyframes orrRingSpin{to{transform:translateZ(6px) rotate(360deg)}}
+@keyframes orrConstellation{to{stroke-dashoffset:-280}}
+.obs-dome .obs-star{transform:translate(-50%,-50%) translateZ(52px)}
+.obs-dome .obs-star-small{transform:translate(-50%,-50%) translateZ(30px)}
+.obs-dome .obs-core{transform:translate(-50%,-50%) translateZ(84px);animation:orrCoreBreath 4.6s ease-in-out infinite}
+@keyframes orrCoreBreath{0%,100%{box-shadow:0 0 44px color-mix(in srgb,var(--obs-mint) 22%,transparent)}50%{box-shadow:0 0 72px color-mix(in srgb,var(--obs-mint) 42%,transparent),0 0 0 10px color-mix(in srgb,var(--obs-mint) 8%,transparent)}}
+.obs-dome .obs-dome-label{transform:translateX(-50%) translateZ(40px)}
+/* Orbiting satellites (injected by labs-3d.js) */
+.orr-sat{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;pointer-events:none;transform:translateZ(66px);background:var(--sat,var(--obs-sky));box-shadow:0 0 14px var(--sat,var(--obs-sky)),0 0 0 4px color-mix(in srgb,var(--sat,var(--obs-sky)) 18%,transparent)}
+.orr-sat::after{content:"";position:absolute;right:100%;top:50%;width:44px;height:2px;transform:translateY(-50%) rotate(var(--trail,0deg));transform-origin:right center;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--sat,var(--obs-sky)) 65%,transparent));border-radius:2px}
+.orr-sat-2{--sat:var(--obs-coral);width:7px;height:7px;margin:-3.5px}
+.orr-sat-3{--sat:var(--obs-amber);width:6px;height:6px;margin:-3px}
+/* Shooting star across the hero */
+.orr-shoot{position:absolute;top:12%;left:-12%;width:150px;height:2px;border-radius:2px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,var(--obs-sky),#fff);transform:rotate(16deg);animation:orrShoot 11s ease-in 2.4s infinite}
+@keyframes orrShoot{0%,86%{opacity:0;transform:translate(0,0) rotate(16deg)}88%{opacity:1}96%,100%{opacity:0;transform:translate(72vw,20vh) rotate(16deg)}}
+/* Stats count-up shimmer */
+.obs-stats b{transition:color .3s}
+.obs-stats.orr-counted b{color:var(--obs-violet)}
+/* Instrument plates: scroll flip-in + pointer tilt + glare */
+.obs-grid{perspective:1400px}
+.obs-card.orr-flip{opacity:0;transform:rotateX(-52deg) translateY(44px);transform-origin:50% 100%}
+.obs-card.orr-flip.orr-in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms),transform .85s cubic-bezier(.22,1.4,.36,1) var(--d,0ms),border-color .25s,box-shadow .3s}
+.obs-card.orr-tilting{transition:border-color .25s,box-shadow .3s;transform:perspective(900px) rotateX(var(--orr-crx,0deg)) rotateY(var(--orr-cry,0deg)) translateY(-6px)}
+.obs-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--orr-mx,50%) var(--orr-my,50%),color-mix(in srgb,var(--wing) 17%,transparent),transparent 62%)}
+.obs-card:hover::after,.obs-card:focus-visible::after{opacity:1}
+.obs-card .obs-motif{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.obs-card:hover .obs-motif,.obs-card:focus-visible .obs-motif{transform:translateY(-4px) scale(1.025)}
+.obs-card::before{transform-origin:left;animation:orrRuleSweep 5.5s ease-in-out infinite}
+@keyframes orrRuleSweep{0%,100%{transform:scaleX(.55);opacity:.75}50%{transform:scaleX(1);opacity:1}}
+/* Wing filter elastic pop */
+.obs-wing{transition:transform .35s cubic-bezier(.34,1.8,.5,1),background .25s,color .25s,border-color .25s}
+.obs-wing:active{transform:scale(.92)}
+.obs-wing[aria-pressed="true"]{transform:translateY(-2px) scale(1.05)}
+/* Guided routes: plate flip + tracing line + staggered stops */
+.obs-route-grid{perspective:1400px}
+.obs-route.orr-flip{opacity:0;transform:rotateY(-38deg) translateY(36px);transform-origin:0 50%}
+.obs-route.orr-flip.orr-in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0ms),transform .9s cubic-bezier(.22,1.3,.36,1) var(--d,0ms)}
+.obs-route ol{position:relative}
+.obs-route ol::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;border-radius:2px;background:repeating-linear-gradient(180deg,var(--wing) 0 6px,transparent 6px 12px);opacity:.5;transform:scaleY(0);transform-origin:top;transition:transform 1.4s cubic-bezier(.22,1,.36,1) .25s}
+.obs-route.orr-in ol::before{transform:scaleY(1)}
+.obs-route.orr-flip li{opacity:0;transform:translateX(-18px)}
+.obs-route.orr-in li{opacity:1;transform:none;transition:opacity .55s ease calc(.35s + var(--i,0)*.16s),transform .65s cubic-bezier(.22,1.4,.36,1) calc(.35s + var(--i,0)*.16s)}
+@media (max-width:700px){
+ .obs-card.orr-flip{transform:rotateX(-30deg) translateY(28px)}
+ .obs-route.orr-flip{transform:rotateY(-20deg) translateY(24px)}
+ .orr-shoot{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ .obs-dome,.obs-dome .obs-rings,.obs-dome .obs-constellation,.obs-dome .obs-core,.obs-card::before{animation:none!important}
+ .obs-dome{transform:none}
+ .orr-shoot,.orr-sat{display:none}
+ .obs-card.orr-flip,.obs-route.orr-flip,.obs-route.orr-flip li{opacity:1;transform:none;transition:none}
+ .obs-route ol::before{transform:scaleY(1);transition:none}
+ .obs-wing,.obs-card .obs-motif{transition:none}
+}
+@media (forced-colors:active){
+ .orr-shoot,.orr-sat,.obs-card::after{display:none}
+ .obs-card.orr-flip,.obs-route.orr-flip,.obs-route.orr-flip li{opacity:1;transform:none}
+ .obs-dome{transform:none}
+}
+@media print{
+ .orr-shoot,.orr-sat,.obs-card::after{display:none}
+ .obs-card.orr-flip,.obs-route.orr-flip,.obs-route.orr-flip li{opacity:1;transform:none}
+ .obs-dome{transform:none;animation:none}
+ .obs-dome .obs-rings,.obs-dome .obs-core,.obs-card::before{animation:none}
+}
