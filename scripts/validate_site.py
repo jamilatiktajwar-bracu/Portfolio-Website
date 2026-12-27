@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v101" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for one-map dock and footer")
+check("jt-portfolio-shell-v102" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for one-map shortcuts and counts")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -913,7 +913,7 @@ try:
     command_palette = (ROOT / "script.js").read_text(encoding="utf-8")
     check("'workbench.html','Workbench'" in command_palette, "script.js: Workbench is missing from command-palette search")
     check("shortcutOverlay" in command_palette and "event.key==='?'" in command_palette, "script.js: keyboard shortcuts overlay (?) is missing")
-    check("shortcutDestinations" in command_palette and "'projects.html','Projects'" in command_palette, "script.js: vim-style g navigation destinations are missing")
+    check("shortcutDestinations" in command_palette and "'projects.html','All projects','Work'" in command_palette, "script.js: vim-style g navigation destinations are missing")
     check("isTypingTarget" in command_palette, "script.js: shortcuts must pause while typing in a field")
     shared_css = (ROOT / "style.css").read_text(encoding="utf-8")
     check(".shortcut-overlay" in shared_css and ".shortcut-pending" in shared_css, "style.css: keyboard shortcuts overlay styles are missing")
@@ -1024,7 +1024,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-4' in page_html and 'script.js?v=20261227-8' in page_html and 'site-nav.css?v=20261227-2' in page_html and 'site-nav.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261227-9' in page_html and 'site-nav.css?v=20261227-2' in page_html and 'site-nav.js?v=20261227-2' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1442,11 +1442,11 @@ mono_html = (ROOT / "resume.html").read_text(encoding="utf-8")
 mono_css = (ROOT / "resume-3d.css").read_text(encoding="utf-8")
 mono_js = (ROOT / "resume-3d.js").read_text(encoding="utf-8")
 check('id="monolith"' in mono_html and 'resume-3d.css?v=20261227-1' in mono_html
-      and 'resume-3d.js?v=20261227-1' in mono_html
+      and 'resume-3d.js?v=20261227-2' in mono_html
       and all(k in mono_html for k in ("mono-board", "mono-slab", "mono-card",
               "mono-meter-fill", "THE CREDENTIAL MONOLITH",
               "Copy the pitch line", 'data-lens="research"',
-              "31-page site", "3,600+ check")),
+              "31-page site", "6,900+ check")),
       "resume.html: credential monolith section or assets missing")
 check(mono_html.count('class="mono-lens"') + mono_html.count('class="mono-lens is-on"') == 3 and mono_html.count('class="mono-stat"') == 4
       and mono_html.count('class="mono-chip ') == 3,
@@ -1470,7 +1470,7 @@ folio_html = (ROOT / "notebook.html").read_text(encoding="utf-8")
 folio_css = (ROOT / "notebook-3d.css").read_text(encoding="utf-8")
 folio_js = (ROOT / "notebook-3d.js").read_text(encoding="utf-8")
 check('id="glass-folio"' in folio_html and 'notebook-3d.css?v=20261227-1' in folio_html
-      and 'notebook-3d.js?v=20261227-1' in folio_html
+      and 'notebook-3d.js?v=20261227-2' in folio_html
       and all(k in folio_html for k in ("folio-board", "folio-book", "folio-pages",
               "folio-meter-fill", "THE GLASS FOLIO",
               "Copy the house rule", 'data-build="portfolio"',
@@ -1527,7 +1527,7 @@ dome_html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
 dome_css = (ROOT / "dashboard-3d.css").read_text(encoding="utf-8")
 dome_js = (ROOT / "dashboard-3d.js").read_text(encoding="utf-8")
 check('id="telemetry-dome"' in dome_html and 'dashboard-3d.css?v=20261227-1' in dome_html
-      and 'dashboard-3d.js?v=20261227-1' in dome_html
+      and 'dashboard-3d.js?v=20261227-2' in dome_html
       and all(k in dome_html for k in ("dome-board", "dome-stage", "dome-core",
               "dome-meter-fill", "THE TELEMETRY DOME",
               "Copy the telemetry line", 'data-channel="portfolio"',
@@ -1622,6 +1622,22 @@ check("'focus.html','dashboard.html','analytics.html','workbench.html'" in palet
 contact_html = (ROOT / "contact.html").read_text(encoding="utf-8")
 check('aria-label="Next section: Work"' in contact_html and "Previous in Start" not in contact_html,
       "contact.html: breadcrumb prev/next must not loop Home to Home")
+
+
+# One map everywhere, part 4: shortcuts, PWA shortcuts and counts speak the same map.
+check(all(k in palette_script for k in ("['w','projects.html','All projects','Work']",
+      "['s','about.html','About Jamil','Story']","['p','technologies.html','Technologies','Proof']",
+      "h Home · w Work · l Labs · s Story · p Proof · c Contact","shortcutAliases")),
+      "script.js: keyboard shortcuts drifted from the canonical six-group map")
+check(".shortcut-dest" in nav_css, "style.css: shortcut group labels missing")
+manifest_text = (ROOT / "manifest.webmanifest").read_text(encoding="utf-8")
+check("twelve interactive labs" in manifest_text and "Eleven" not in manifest_text
+      and all(k in manifest_text for k in ("Work — Projects","Labs — Observatory","Proof — Resume")),
+      "manifest.webmanifest: PWA shortcuts/counts drifted from the canonical map")
+for stale in ("3,600+", "11 runnable labs", "31 pages · 11 labs"):
+    check(all(stale not in (ROOT / f).read_text(encoding="utf-8")
+              for f in ("dashboard.html","dashboard-3d.js","notebook-3d.js","resume.html","resume-3d.js","focus.html")),
+          f"stale count {stale!r} still published")
 
 
 if errors:

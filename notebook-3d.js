@@ -87,7 +87,7 @@
       stamp: 'IN THE REPOSITORY',
       evidence: [
         'HTML · style.css · script.js · validate_site.py',
-        '3,600+ automated checks across 31 pages',
+        '6,900+ automated checks across 31 pages',
         'Check the work, not the adjectives'
       ],
       notes: 1, href: '#portfolio-notes', link: 'Read the portfolio entry',

@@ -272,15 +272,17 @@ test('Homepage command palette has a visible navigation control', async ({ page 
   await expect(page.locator('#commandOverlay')).toBeHidden();
 });
 
-test('Keyboard shortcuts overlay opens with ? and g-then-p navigates to projects', async ({ page }) => {
+test('Keyboard shortcuts overlay opens with ? and g-then-w navigates to Work (projects)', async ({ page }) => {
   await page.goto('/index.html');
   await page.keyboard.press('?');
   await expect(page.locator('#shortcutOverlay')).toBeVisible();
   await expect(page.locator('#shortcutClose')).toBeFocused();
+  await expect(page.locator('#shortcutOverlay')).toContainText('Work');
+  await expect(page.locator('#shortcutOverlay')).toContainText('Proof');
   await page.keyboard.press('Escape');
   await expect(page.locator('#shortcutOverlay')).toBeHidden();
   await page.keyboard.press('g');
-  await page.keyboard.press('p');
+  await page.keyboard.press('w');
   await expect(page).toHaveURL(/projects\.html$/);
 });
 

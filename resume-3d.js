@@ -32,7 +32,7 @@
       evidence: [
         'Full-stack delivery — Spring Boot + PostgreSQL backends, accessible web clients',
         'ML features — adaptive recommendations with diversity, live ML labs to inspect',
-        'Proof of process — 3,600+ automated checks and browser tests guard this site'
+        'Proof of process — 6,900+ automated checks and browser tests guard this site'
       ],
       cited: 4, href: 'contact.html', link: 'Start a build',
       line: 'Freelance with Jamil Atik Tajwar (Dhaka, BRAC CSE 2030): web apps, Spring Boot backends, ML features and systems work — shipped with tests and honest limits, like his five public builds.'

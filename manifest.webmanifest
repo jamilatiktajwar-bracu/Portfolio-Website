@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Jamil Atik Tajwar \u2014 Engineering Portfolio",
   "short_name": "Jamil Portfolio",
-  "description": "AI/ML and systems design, built and proven in Dhaka \u2014 projects, eleven interactive labs and a tiny computer, online or off.",
+  "description": "AI/ML and systems design, built and proven in Dhaka \u2014 projects, twelve interactive labs and a tiny computer, online or off.",
   "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
@@ -34,9 +34,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Projects",
-      "short_name": "Projects",
-      "description": "Four builds with proof",
+      "name": "Work — Projects",
+      "short_name": "Work",
+      "description": "Four builds with proof, grouped under Work",
       "url": "./projects.html",
       "icons": [
         {
@@ -46,9 +46,9 @@
       ]
     },
     {
-      "name": "Labs observatory",
+      "name": "Labs — Observatory",
       "short_name": "Labs",
-      "description": "Eleven interactive instruments",
+      "description": "Twelve interactive instruments",
       "url": "./labs.html",
       "icons": [
         {
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "name": "Tiny computer",
+      "name": "Labs — Tiny computer",
       "short_name": "Tiny VM",
       "description": "Run a virtual machine in the browser",
       "url": "./playground.html",
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "name": "Resume",
+      "name": "Proof — Resume",
       "short_name": "Resume",
       "description": "Proof, not promises",
       "url": "./resume.html",

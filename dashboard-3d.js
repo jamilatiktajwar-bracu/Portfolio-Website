@@ -52,9 +52,9 @@
       ch: 'CH5', commits: 100, commitsLabel: '100+',
       kicker: 'CH5 · THIS SITE · SHIPPING DAILY',
       title: 'The portfolio — proof, published.',
-      copy: 'This site is a build too: 31 pages, 11 runnable labs, a tiny computer you can execute in the browser, and a validator with 3,600+ checks guarding every push. No tracking scripts. Honest limit: it proves craft, not credentials.',
+      copy: 'This site is a build too: 31 pages, 12 runnable labs, a tiny computer you can execute in the browser, and a validator with 6,900+ checks guarding every push. No tracking scripts. Honest limit: it proves craft, not credentials.',
       stamp: 'SIGNAL · VALIDATED EVERY PUSH',
-      evidence: ['100+ public commits · vanilla HTML, CSS and JS', '31 pages · 11 labs · 3,600+ validator checks', 'Offline-ready PWA · zero tracking scripts'],
+      evidence: ['100+ public commits · vanilla HTML, CSS and JS', '31 pages · 12 labs · 6,900+ validator checks', 'Offline-ready PWA · zero tracking scripts'],
       href: 'gallery.html', link: 'See the specimen cabinet ↗'
     }
   };

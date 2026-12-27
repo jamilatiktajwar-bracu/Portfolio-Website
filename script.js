@@ -585,11 +585,15 @@
  });
 
  // Keyboard shortcuts overlay (?) and vim-style navigation (g then a letter).
+ // Same six groups as the site-map menu, footer map and thumb dock:
+ // g then h/w/l/s/p/c = Home/Work/Labs/Story/Proof/Contact.
  const shortcutDestinations=[
-  ['h','index.html','Home'],['p','projects.html','Projects'],['a','about.html','About'],
-  ['l','labs.html','Labs — The Observatory'],['n','notebook.html','Notebook'],
-  ['r','resume.html','Resume'],['c','contact.html','Contact']
+  ['h','index.html','Home','Start'],['w','projects.html','All projects','Work'],
+  ['l','labs.html','Labs — The Observatory','Labs'],['s','about.html','About Jamil','Story'],
+  ['p','technologies.html','Technologies','Proof'],['c','contact.html','Contact','Start'],
+  ['n','notebook.html','Notebook','Story'],['r','resume.html','Resume','Proof']
  ];
+ const shortcutAliases={a:'about.html'};
  const shortcutOverlay=document.createElement('div');
  shortcutOverlay.className='shortcut-overlay';shortcutOverlay.id='shortcutOverlay';shortcutOverlay.hidden=true;
  shortcutOverlay.innerHTML=
@@ -598,7 +602,7 @@
   '<button type="button" class="shortcut-close" id="shortcutClose" aria-label="Close keyboard shortcuts">✕</button></div>'+
   '<div class="shortcut-groups">'+
   '<section aria-label="Navigation shortcuts"><h3>GO TO — PRESS G, THEN</h3><ul>'+
-  shortcutDestinations.map(([key,href,label])=>'<li><a href="'+href+'"><span>'+label+'</span><span class="shortcut-keys"><kbd>g</kbd><kbd>'+key+'</kbd></span></a></li>').join('')+
+  shortcutDestinations.map(([key,href,label,group])=>'<li><a href="'+href+'"><span class="shortcut-dest"><small>'+group+'</small>'+label+'</span><span class="shortcut-keys"><kbd>g</kbd><kbd>'+key+'</kbd></span></a></li>').join('')+
   '</ul></section>'+
   '<section aria-label="Interface shortcuts"><h3>INTERFACE</h3><ul>'+
   '<li><span>Command palette</span><span class="shortcut-keys"><kbd>Ctrl</kbd><i>/</i><kbd>⌘</kbd><i>+</i><kbd>K</kbd></span></li>'+
@@ -665,10 +669,11 @@
    if(key==='g'){event.preventDefault();window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});return}
    const destination=shortcutDestinations.find(([letter])=>letter===key);
    if(destination){event.preventDefault();window.location.href=destination[1]}
+   else if(shortcutAliases[key]){event.preventDefault();window.location.href=shortcutAliases[key]}
    return;
   }
   if(key==='g'&&!event.shiftKey){
-   pendingG=Date.now();pendingKey.textContent='g — then h · p · a · l · n · r · c, or g for top';
+   pendingG=Date.now();pendingKey.textContent='g — then h Home · w Work · l Labs · s Story · p Proof · c Contact, or g for top';
    pendingKey.hidden=false;
    pendingTimer=window.setTimeout(clearPendingG,1100);
    return;
