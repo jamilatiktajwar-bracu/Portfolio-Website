@@ -1,0 +1,96 @@
+/* The Coverflow Deck — projects page in full 3D (2026-12-27).
+   Coverflow stage, extruded hero type, tilt records, scroll-flip cards.
+   Pure CSS 3D + projects-3d.js. No external assets. */
+.page-intro{perspective:1100px}
+.page-intro h1{transform:rotateX(4deg);transform-origin:50% 100%;
+  text-shadow:0 1px 0 var(--line-strong),0 2px 0 var(--line),0 3px 0 var(--line),
+  0 6px 0 rgba(0,0,0,.14),0 14px 34px rgba(0,0,0,.28)}
+.deck3d{position:relative;margin:8px auto 6px;padding:26px 0 8px;overflow:clip}
+.deck3d-head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;justify-content:space-between}
+.deck3d-head h2{font-family:var(--display);font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.02em;margin:0}
+.deck3d-head h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--accent)}
+.deck3d-hint{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--subtle);text-transform:uppercase}
+.deck3d-stage{position:relative;height:400px;margin-top:18px;perspective:1400px;perspective-origin:50% 38%;
+  touch-action:pan-y;cursor:grab;outline-offset:6px}
+.deck3d-stage:active{cursor:grabbing}
+.deck3d-stage:focus-visible{outline:2px solid var(--accent);border-radius:18px}
+.deck3d-floor{position:absolute;left:-10%;right:-10%;bottom:-6%;height:46%;pointer-events:none;
+  background:
+    linear-gradient(transparent 0 92%,var(--line-strong) 92% 100%),
+    repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 72px);
+  transform:rotateX(72deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 30%,transparent);mask-image:linear-gradient(to top,#000 30%,transparent)}
+.deck3d-card{position:absolute;top:6px;left:50%;width:min(430px,84vw);min-height:330px;margin-left:calc(min(430px,84vw)/-2);
+  padding:26px 28px;border-radius:22px;border:1px solid var(--line-strong);color:var(--text);text-decoration:none;
+  background:linear-gradient(155deg,var(--surface-raised),var(--surface) 55%,var(--bg-elevated));
+  box-shadow:0 34px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14);
+  transform-style:preserve-3d;will-change:transform;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .65s,filter .65s;
+  -webkit-box-reflect:below 14px linear-gradient(transparent 62%,rgba(255,255,255,.13))}
+.deck3d-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(560px 300px at var(--gx,50%) var(--gy,0%),color-mix(in srgb,var(--deck-accent) 30%,transparent),transparent 62%)}
+.deck3d-card::after{content:"";position:absolute;inset:auto 0 0;height:6px;border-radius:0 0 22px 22px;
+  background:linear-gradient(90deg,transparent,var(--deck-accent),transparent)}
+.deck3d-num{position:absolute;right:16px;top:2px;font-family:var(--display);font-weight:700;font-size:5.4rem;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--deck-accent) 65%,transparent);transform:translateZ(46px)}
+.deck3d-kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--deck-accent);transform:translateZ(34px)}
+.deck3d-card h3{font-family:var(--display);font-size:2.15rem;letter-spacing:-.02em;margin:14px 0 10px;transform:translateZ(58px)}
+.deck3d-card p{color:var(--muted);line-height:1.55;margin:0 0 18px;transform:translateZ(30px)}
+.deck3d-stats{display:flex;gap:10px;flex-wrap:wrap;transform:translateZ(40px)}
+.deck3d-stats span{font-family:var(--mono);font-size:.72rem;padding:7px 11px;border:1px solid var(--line-strong);
+  border-radius:999px;background:color-mix(in srgb,var(--deck-accent) 12%,transparent)}
+.deck3d-open{position:absolute;left:28px;bottom:24px;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;
+  color:var(--deck-accent);transform:translateZ(52px)}
+.deck3d-card[data-accent="mint"]{--deck-accent:#57d9a3}
+.deck3d-card[data-accent="violet"]{--deck-accent:#b79cff}
+.deck3d-card[data-accent="cyan"]{--deck-accent:#63c7dd}
+.deck3d-card[data-accent="amber"]{--deck-accent:#f2b04e}
+html[data-theme="light"] .deck3d-card[data-accent="mint"]{--deck-accent:#177a52}
+html[data-theme="light"] .deck3d-card[data-accent="violet"]{--deck-accent:#6a45c9}
+html[data-theme="light"] .deck3d-card[data-accent="cyan"]{--deck-accent:#14708a}
+html[data-theme="light"] .deck3d-card[data-accent="amber"]{--deck-accent:#9a6206}
+.deck3d-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:64px}
+.deck3d-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);
+  color:var(--text);font-size:1.15rem;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.22);
+  transition:transform .25s,border-color .25s}
+.deck3d-btn:hover{transform:translateY(-3px) rotateX(14deg);border-color:var(--accent)}
+.deck3d-btn:focus-visible,.deck3d-dot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.deck3d-dots{display:flex;gap:10px}
+.deck3d-dot{width:12px;height:12px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;cursor:pointer;padding:0;
+  transition:transform .3s,background .3s}
+.deck3d-dot[aria-current="true"]{background:var(--accent);transform:scale(1.45)}
+.deck3d-status{text-align:center;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;color:var(--subtle);
+  text-transform:uppercase;margin-top:14px}
+/* Tilt depth for the records + comparison + status cards */
+.project-record,.project-compare-card,.build-detail{transform-style:preserve-3d;will-change:transform}
+.project-record.is-tilting,.project-compare-card.is-tilting,.build-detail.is-tilting{transition:none}
+.project-record .project-record-head h3{transform:translateZ(26px)}
+.project-record .project-record-status{transform:translateZ(38px)}
+.project-record .chips{transform:translateZ(20px)}
+.tilt-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(520px 320px at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 60%)}
+.is-tilting .tilt-glare{opacity:1}
+/* Scroll-driven 3D flip-in */
+.flip3d{opacity:0;transform:perspective(1200px) rotateX(16deg) translateY(46px);transform-origin:50% 0;
+  transition:opacity .8s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.flip3d.is-in{opacity:1;transform:perspective(1200px) rotateX(0) translateY(0)}
+@media (max-width:640px){.deck3d-stage{height:372px}.deck3d-card{min-height:308px;padding:22px}
+  .deck3d-num{font-size:4rem}.deck3d-controls{margin-top:44px}}
+@media (prefers-reduced-motion:reduce){
+  .page-intro h1{transform:none}
+  .deck3d-card,.deck3d-btn,.deck3d-dot{transition:none}
+  .flip3d{opacity:1;transform:none;transition:none}
+}
+@media (forced-colors:active){
+  .deck3d-card,.deck3d-btn{border:1px solid CanvasText;box-shadow:none;-webkit-box-reflect:none}
+  .deck3d-card::before,.deck3d-floor,.tilt-glare{display:none}
+  .deck3d-num{-webkit-text-stroke:1.5px CanvasText}
+  .flip3d{opacity:1;transform:none}
+}
+@media print{
+  .deck3d-controls,.deck3d-floor{display:none}
+  .deck3d-stage{height:auto;perspective:none}
+  .deck3d-card{position:static;width:auto;margin:0 0 14px;transform:none!important;opacity:1!important;
+    filter:none!important;-webkit-box-reflect:none;box-shadow:none}
+  .flip3d{opacity:1;transform:none}
+  .page-intro h1{transform:none;text-shadow:none}
+}

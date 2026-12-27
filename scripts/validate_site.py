@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v82" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the depth field")
+check("jt-portfolio-shell-v83" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the coverflow deck")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1191,6 +1191,28 @@ check(all(f'"./home-depth.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8"
 check("dimension.html" in palette_script and "3d dimension renderer hologram" in palette_script
       and "'workbench.html','dimension.html'" in palette_script,
       "script.js: dimension engine missing from command palette or thumb deck labs list")
+
+# The Coverflow Deck — projects page full 3D.
+projects_html = (ROOT / "projects.html").read_text(encoding="utf-8")
+check('id="deck3dStage"' in projects_html and projects_html.count("deck3d-card") >= 4
+      and 'projects-3d.css?v=20261227-1' in projects_html
+      and 'projects-3d.js?v=20261227-1' in projects_html,
+      "projects.html: coverflow deck stage, cards or assets missing")
+deck_js = (ROOT / "projects-3d.js").read_text(encoding="utf-8")
+deck_css = (ROOT / "projects-3d.css").read_text(encoding="utf-8")
+check("coverflowTransform" in deck_js and "clampIndex" in deck_js
+      and "prefers-reduced-motion" in deck_js and "IntersectionObserver" in deck_js
+      and "ArrowLeft" in deck_js,
+      "projects-3d.js: coverflow core, keyboard or motion guards missing")
+check("innerHTML" not in deck_js and "eval(" not in deck_js,
+      "projects-3d.js: unsafe code is not allowed")
+check("preserve-3d" in deck_css and "perspective" in deck_css
+      and "prefers-reduced-motion" in deck_css and "forced-colors" in deck_css
+      and "@media print" in deck_css,
+      "projects-3d.css: 3D layers or accessibility rules missing")
+check(deck_css.count("{") == deck_css.count("}"), "projects-3d.css: unbalanced curly braces")
+check(all(f'"./projects-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: coverflow deck assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
