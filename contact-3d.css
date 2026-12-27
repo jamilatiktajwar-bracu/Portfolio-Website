@@ -151,3 +151,42 @@ html[data-theme="light"] .tx-plate:nth-child(3){--plate-ink:#a8640a}
  .tx-plate{opacity:1;box-shadow:none}
  .tx-ring,.tx-float-chip{animation:none}
 }
+
+/* === Gorgeous signal nebula (2026-12-28) ===
+   The three channels light the sky above the chamber: mint, violet and
+   amber bloom orbs, a diagonal signal beam, rotating tilted glass
+   rings, deeper extruded headline, chamber/core/card bloom. */
+.signal-nebula{position:absolute;inset:-70px -4% -20px;z-index:0;pointer-events:none}
+.signal-nebula .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.5;mix-blend-mode:multiply}
+html[data-theme="dark"] .signal-nebula .orb{mix-blend-mode:screen;opacity:.56}
+.signal-nebula .orb-mint{width:40vw;height:40vw;max-width:560px;max-height:560px;right:-7%;top:-52%;
+  background:radial-gradient(circle at 42% 40%,rgba(126,226,184,.85),rgba(103,232,249,.28) 55%,transparent 72%);animation:signal-drift 17s ease-in-out infinite alternate}
+.signal-nebula .orb-violet{width:32vw;height:32vw;max-width:460px;max-height:460px;left:-8%;top:-42%;
+  background:radial-gradient(circle at 44% 42%,rgba(167,139,250,.8),rgba(139,92,246,.26) 55%,transparent 72%);animation:signal-drift 21s ease-in-out infinite alternate-reverse}
+.signal-nebula .orb-amber{width:24vw;height:24vw;max-width:340px;max-height:340px;left:38%;bottom:-64%;
+  background:radial-gradient(circle at 45% 42%,rgba(255,180,84,.72),rgba(255,138,122,.24) 55%,transparent 72%);animation:signal-drift 19s ease-in-out infinite alternate}
+@keyframes signal-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+.signal-beam{position:absolute;top:-16%;right:16%;width:150px;height:150%;border-radius:50%;
+  background:linear-gradient(180deg,rgba(126,226,184,.34),rgba(103,232,249,.12) 55%,transparent 82%);
+  filter:blur(16px);transform:rotate(-21deg);transform-origin:50% 0;animation:signal-sway 12s ease-in-out infinite alternate}
+@keyframes signal-sway{from{rotate:-2.2deg}to{rotate:2.2deg}}
+.signal-ring{position:absolute;border-radius:50%;border:1px solid rgba(126,226,184,.45);
+  box-shadow:inset 0 0 38px rgba(126,226,184,.16),0 0 38px rgba(103,232,249,.2)}
+.signal-nebula .ring-a{width:480px;height:480px;right:-110px;top:-200px;transform:rotateX(64deg) rotateZ(-14deg);animation:signal-spin 44s linear infinite}
+.signal-nebula .ring-b{width:300px;height:300px;left:-100px;bottom:-180px;border-style:dashed;border-color:rgba(167,139,250,.45);transform:rotateX(60deg) rotateZ(10deg);animation:signal-spin 34s linear infinite reverse}
+@keyframes signal-spin{from{rotate:0deg}to{rotate:360deg}}
+.page-intro>*:not(.signal-nebula){position:relative;z-index:1}
+.page-intro h1{text-shadow:0 1px 0 color-mix(in srgb,var(--text) 24%,transparent),0 2px 0 color-mix(in srgb,var(--text) 14%,transparent),
+  0 3px 0 color-mix(in srgb,var(--text) 8%,transparent),0 10px 0 rgba(0,0,0,.1),0 22px 52px rgba(29,122,82,.3),0 40px 96px rgba(139,92,246,.24)}
+html[data-theme="dark"] .page-intro h1{text-shadow:0 1px 0 rgba(0,0,0,.6),0 3px 0 rgba(126,226,184,.12),
+  0 12px 32px rgba(126,226,184,.2),0 28px 64px rgba(139,92,246,.26)}
+.page-intro h1 .gradient-text{text-shadow:none;filter:drop-shadow(0 8px 24px rgba(126,226,184,.38)) drop-shadow(0 16px 48px rgba(103,232,249,.28))}
+.page-intro h1 .gradient-text .km-word{background:linear-gradient(95deg,var(--accent),var(--cool));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.tx-board{box-shadow:0 54px 120px -24px rgba(0,0,0,.46),0 110px 180px -70px var(--tx-glow),0 0 130px var(--tx-glow),inset 0 1px 0 rgba(255,255,255,.18)}
+.tx-core{box-shadow:0 34px 68px rgba(0,0,0,.42),0 0 0 1px color-mix(in srgb,var(--tx-a) 40%,transparent),0 0 92px var(--tx-glow),inset 0 1px 0 rgba(255,255,255,.42)}
+.contact-card,.composer-panel{box-shadow:0 44px 96px -26px rgba(0,0,0,.42),0 90px 150px -64px rgba(126,226,184,.34),inset 0 1px 0 rgba(255,255,255,.16)}
+@media(max-width:760px){.signal-nebula .ring-a{width:300px;height:300px;right:-130px}.signal-nebula .ring-b{display:none}.signal-beam{width:84px}}
+@media(prefers-reduced-motion:reduce){.signal-nebula .orb,.signal-beam,.signal-ring{animation:none}}
+@media(forced-colors:active){.signal-nebula{display:none}.page-intro h1{text-shadow:none}.page-intro h1 .gradient-text{filter:none}}
+@media print{.signal-nebula{display:none!important}}
