@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v102" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for one-map shortcuts and counts")
+check("jt-portfolio-shell-v103" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for one-map position pill")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1024,7 +1024,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261227-9' in page_html and 'site-nav.css?v=20261227-2' in page_html and 'site-nav.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261227-9' in page_html and 'site-nav.css?v=20261227-3' in page_html and 'site-nav.js?v=20261227-2' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1638,6 +1638,33 @@ for stale in ("3,600+", "11 runnable labs", "31 pages · 11 labs"):
     check(all(stale not in (ROOT / f).read_text(encoding="utf-8")
               for f in ("dashboard.html","dashboard-3d.js","notebook-3d.js","resume.html","resume-3d.js","focus.html")),
           f"stale count {stale!r} still published")
+
+
+# One map everywhere, part 5: "You are here" position pill on every breadcrumb.
+IA_ORDER = {
+    "Start": ["index.html", "contact.html"],
+    "Work": ["projects.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html"],
+    "Labs": ["labs.html", "playground.html", "ml-lab.html", "neural-lab.html", "algorithms.html",
+             "data-structures.html", "architecture.html", "dimension.html", "contrast.html",
+             "focus.html", "dashboard.html", "analytics.html", "workbench.html"],
+    "Story": ["about.html", "journey.html", "timeline.html", "notebook.html"],
+    "Proof": ["technologies.html", "deep-dives.html", "gallery.html", "changelog.html", "resume.html"],
+}
+for group, pages in IA_ORDER.items():
+    for index, page in enumerate(pages, 1):
+        if page == "index.html":
+            continue
+        page_html = (ROOT / page).read_text(encoding="utf-8")
+        check(f'aria-label="You are in {group}, page {index} of {len(pages)}"' in page_html
+              and f"{group.upper()} · {index:02d}/{len(pages):02d}" in page_html,
+              f"{page}: You-are-here pill must read {group} {index}/{len(pages)}")
+for page in ("404.html", "offline.html"):
+    check('aria-label="Utility page"' in (ROOT / page).read_text(encoding="utf-8"),
+          f"{page}: utility position pill missing")
+check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
+      "site-nav.css: You-are-here pill styles missing")
+check("jt-portfolio-shell-v103" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v103 for the position pill")
 
 
 if errors:

@@ -78,3 +78,18 @@ html,body{overflow-x:clip}
  html.js-enabled .header .nav .nav-menu{max-height:calc(100svh - 104px)}
  .nav-group-labs a{display:inline-flex;width:calc(50% - 3px);vertical-align:top}
 }
+
+/* === One map everywhere, part 5: "You are here" position pill ===
+   Every breadcrumb carries its group + position (LABS · 03/13) with a
+   progress fill in the group hue, so a visitor always knows where they
+   are inside the map and how far the prev/next tour still goes. */
+.crumb-flow{align-items:center}
+.crumb-pos{--g:var(--accent);--p:0%;position:relative;display:inline-flex;align-items:center;gap:7px;
+ min-height:32px;padding:6px 12px;border-radius:999px;overflow:hidden;white-space:nowrap;
+ font:700 9.5px/1 var(--mono,monospace);letter-spacing:1.6px;color:var(--text);
+ background:linear-gradient(90deg,color-mix(in srgb,var(--g) 26%,transparent) var(--p),transparent var(--p)),var(--surface);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 55%,transparent),0 4px 14px color-mix(in srgb,var(--g) 18%,transparent)}
+.crumb-pos i{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 9px var(--g);flex:none}
+@media(max-width:560px){.crumb-flow{flex-wrap:wrap}.crumb-pos{order:-1;flex:1 1 100%;justify-content:center}}
+@media print{.crumb-pos{display:none!important}}
+@media(forced-colors:active){.crumb-pos{border:1px solid CanvasText;background:none;box-shadow:none}.crumb-pos i{background:CanvasText;box-shadow:none}}
