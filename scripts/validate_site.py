@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v95" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the glass folio")
+check("jt-portfolio-shell-v96" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the aurora summit")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1492,6 +1492,35 @@ check("eval(" not in folio_js and "new Function(" not in folio_js and "innerHTML
       "notebook-3d.js: unsafe HTML or dynamic code execution is not allowed")
 check(all(f'"./notebook-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: glass folio assets must be cached offline")
+
+# The Aurora Summit — gorgeous 3D focus page (2026-12-27).
+summit_html = (ROOT / "focus.html").read_text(encoding="utf-8")
+summit_css = (ROOT / "focus-3d.css").read_text(encoding="utf-8")
+summit_js = (ROOT / "focus-3d.js").read_text(encoding="utf-8")
+check('id="aurora-summit"' in summit_html and 'focus-3d.css?v=20261227-1' in summit_html
+      and 'focus-3d.js?v=20261227-1' in summit_html
+      and all(k in summit_html for k in ("summit-board", "summit-stage", "summit-needle",
+              "summit-meter-fill", "THE AURORA SUMMIT",
+              "Copy the bearing line", 'data-bearing="electrical"',
+              "Four peaks surveyed", "SURVEYED \u2260 CLAIMED")),
+      "focus.html: aurora summit section or assets missing")
+check(summit_html.count('class="summit-tab"') + summit_html.count('class="summit-tab is-on"') == 8
+      and summit_html.count('class="summit-stat"') == 4
+      and summit_html.count('class="summit-chip ') == 3,
+      "focus.html: summit must carry eight bearing tabs, four stats, three chips")
+check(all(k in summit_css for k in ("summitAurora", "summitBeacon", "summitShine",
+      "summitSwap", "preserve-3d", "backdrop-filter", "summit-meter-fill",
+      "prefers-reduced-motion", "forced-colors", "@media print")),
+      "focus-3d.css: missing summit, aurora or accessibility rules")
+check(summit_css.count("{") == summit_css.count("}"), "focus-3d.css: unbalanced curly braces")
+check(all(k in summit_js for k in ("bearingFor", "isValidBearing", "surveyedPercent",
+      "bearingLine", "nextKey", "tiltFor", "countValue", "formatCount",
+      "IntersectionObserver", "visibilitychange", "clipboard")),
+      "focus-3d.js: missing summit core, bearing switch or copy wiring")
+check("eval(" not in summit_js and "new Function(" not in summit_js and "innerHTML" not in summit_js,
+      "focus-3d.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./focus-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: aurora summit assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
