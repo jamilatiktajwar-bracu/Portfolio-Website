@@ -93,3 +93,19 @@ html,body{overflow-x:clip}
 @media(max-width:560px){.crumb-flow{flex-wrap:wrap}.crumb-pos{order:-1;flex:1 1 100%;justify-content:center}}
 @media print{.crumb-pos{display:none!important}}
 @media(forced-colors:active){.crumb-pos{border:1px solid CanvasText;background:none;box-shadow:none}.crumb-pos i{background:CanvasText;box-shadow:none}}
+
+/* === One map everywhere, part 6: the grand tour (2026-12-27) ===
+   Prev/next walks one canonical loop Start -> Work -> Labs -> Story ->
+   Proof -> Start. Links that cross into another section carry that
+   section's hue as a glowing edge dot, so the boundary is visible
+   before the click. Homepage joins with its own START 01/02 bar. */
+.crumb-flow a.crumb-boundary{--g:var(--accent);border-color:color-mix(in srgb,var(--g) 55%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--g) 14%,transparent),transparent 65%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 16px color-mix(in srgb,var(--g) 16%,transparent)}
+.crumb-flow a.crumb-boundary::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;
+ background:var(--g);box-shadow:0 0 9px var(--g)}
+.crumb-flow a.crumb-boundary:hover{border-color:var(--g);color:var(--text)}
+.home-page-main{padding-top:0}
+@media(forced-colors:active){.crumb-flow a.crumb-boundary{border:1px solid CanvasText;background:none;box-shadow:none}
+ .crumb-flow a.crumb-boundary::before{background:CanvasText;box-shadow:none}}
+@media print{.crumb-flow a.crumb-boundary{box-shadow:none}}

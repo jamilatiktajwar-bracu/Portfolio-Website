@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v103" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for one-map position pill")
+check("jt-portfolio-shell-v104" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for one-map position pill")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1024,7 +1024,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261227-9' in page_html and 'site-nav.css?v=20261227-3' in page_html and 'site-nav.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261227-9' in page_html and 'site-nav.css?v=20261227-4' in page_html and 'site-nav.js?v=20261227-2' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1652,8 +1652,6 @@ IA_ORDER = {
 }
 for group, pages in IA_ORDER.items():
     for index, page in enumerate(pages, 1):
-        if page == "index.html":
-            continue
         page_html = (ROOT / page).read_text(encoding="utf-8")
         check(f'aria-label="You are in {group}, page {index} of {len(pages)}"' in page_html
               and f"{group.upper()} · {index:02d}/{len(pages):02d}" in page_html,
@@ -1663,8 +1661,29 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v103" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v103 for the position pill")
+check("jt-portfolio-shell-v104" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v104 for the grand tour")
+
+
+# One map everywhere, part 6: prev/next is one grand tour, not five loops.
+TOUR = [page for pages in IA_ORDER.values() for page in pages]
+TOUR_GROUP = {page: group for group, pages in IA_ORDER.items() for page in pages}
+for i, page in enumerate(TOUR):
+    page_html = (ROOT / page).read_text(encoding="utf-8")
+    flow = page_html.split('class="crumb-flow"', 1)[1].split("</div>", 1)[0]
+    prev_page, next_page = TOUR[i - 1], TOUR[(i + 1) % len(TOUR)]
+    check(f'href="{prev_page}"' in flow and f'href="{next_page}"' in flow,
+          f"{page}: grand-tour prev/next must be {prev_page} / {next_page}")
+    for target in (prev_page, next_page):
+        if TOUR_GROUP[target] != TOUR_GROUP[page]:
+            check(f'class="crumb-boundary"' in flow and f'href="{target}"' in flow
+                  and "section:" in flow,
+                  f"{page}: cross-section link to {target} must be a labelled boundary link")
+check(".crumb-boundary" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
+      "site-nav.css: grand-tour boundary link styles missing")
+check(all("site-nav.css?v=20261227-4" in (ROOT / page).read_text(encoding="utf-8")
+          for page in ALL_PAGES),
+      "every page must load site-nav.css?v=20261227-4 for the grand tour")
 
 
 if errors:
