@@ -748,7 +748,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v92" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the transmission chamber")
+check("jt-portfolio-shell-v93" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for the ascent")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1410,6 +1410,32 @@ check("eval(" not in tx_js and "new Function(" not in tx_js and "innerHTML" not 
       "contact-3d.js: unsafe HTML or dynamic code execution is not allowed")
 check(all(f'"./contact-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: transmission chamber assets must be cached offline")
+
+# The Ascent — gorgeous 3D journey staircase (2026-12-27).
+asc_html = (ROOT / "journey.html").read_text(encoding="utf-8")
+asc_css = (ROOT / "journey-3d.css").read_text(encoding="utf-8")
+asc_js = (ROOT / "journey-3d.js").read_text(encoding="utf-8")
+check('id="ascent"' in asc_html and 'journey-3d.css?v=20261227-1' in asc_html
+      and 'journey-3d.js?v=20261227-1' in asc_html
+      and all(k in asc_html for k in ("asc-board", "asc-step", "asc-panel",
+              "asc-meter-fill", "THE ASCENT", "Copy the ascent line",
+              'data-build="metro"')),
+      "journey.html: ascent staircase section or assets missing")
+check(asc_html.count('class="asc-step ') == 4,
+      "journey.html: ascent must climb four build steps")
+check(all(k in asc_css for k in ("ascFloat", "ascBeam", "ascSwap", "preserve-3d",
+      "backdrop-filter", "asc-meter-fill", "prefers-reduced-motion",
+      "forced-colors", "@media print")),
+      "journey-3d.css: missing staircase, meter or accessibility rules")
+check(asc_css.count("{") == asc_css.count("}"), "journey-3d.css: unbalanced curly braces")
+check(all(k in asc_js for k in ("buildFor", "isValidBuild", "altitudeFor",
+      "ascentLine", "tiltFor", "countValue", "IntersectionObserver",
+      "visibilitychange", "clipboard")),
+      "journey-3d.js: missing ascent core, tilt or copy wiring")
+check("eval(" not in asc_js and "new Function(" not in asc_js and "innerHTML" not in asc_js,
+      "journey-3d.js: unsafe HTML or dynamic code execution is not allowed")
+check(all(f'"./journey-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
+      "sw.js: ascent assets must be cached offline")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
