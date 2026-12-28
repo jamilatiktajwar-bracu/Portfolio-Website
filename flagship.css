@@ -140,3 +140,17 @@
 .sys-step{margin:.45rem 0 0!important;color:#9fe8d2!important;font-size:.72rem!important;letter-spacing:.16em;min-height:1em}
 @media(max-width:760px){.sys-controls{width:100%}.sys-journey{width:100%;padding:.85rem .6rem;font-size:.6rem;letter-spacing:.14em;text-align:center}.sys-proof{font-size:.66rem!important}}
 @media(prefers-reduced-motion:reduce){.sys-shoot,.sys-route,.sys-windows path{animation:none}.sys-packet-ambient{display:none}}
+
+/* Audit fix: mobile city was tiny/dim inside huge dark box */
+@media(max-width:760px){
+ .sysblue{padding:1.4rem 1.1rem 1.2rem!important}
+ .sysblue h2{font-size:2.35rem!important;line-height:1.04!important}
+ .sys-scene,.sysblue svg{width:100%!important;height:auto!important;min-height:230px}
+ .sys-caption{font-size:.62rem!important;letter-spacing:.22em!important}
+}
+@media(max-width:760px){
+ .sys-scene{height:300px!important;overflow:hidden}
+ .sys-svg{width:155%!important;height:100%!important;margin-left:-27%!important}
+ .sys-caption{white-space:normal;line-height:1.8}
+}
+@media(max-width:760px){.sys-svg{width:100%!important;margin-left:0!important;height:300px!important}}

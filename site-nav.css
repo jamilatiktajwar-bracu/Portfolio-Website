@@ -109,3 +109,15 @@ html,body{overflow-x:clip}
 @media(forced-colors:active){.crumb-flow a.crumb-boundary{border:1px solid CanvasText;background:none;box-shadow:none}
  .crumb-flow a.crumb-boundary::before{background:CanvasText;box-shadow:none}}
 @media print{.crumb-flow a.crumb-boundary{box-shadow:none}}
+
+/* === Visual bug audit fix (2026-12-28, Jamil phone report) ===
+   Mobile: breadcrumb/position/prev-next took ~180px before content,
+   gradient headlines washed out, dock covered page bottoms. */
+@media(max-width:760px){
+ .crumb{padding-block:8px!important;gap:6px!important;font-size:10px!important}
+ .crumb ol{display:none!important}
+ .crumb-flow{flex-wrap:nowrap!important;gap:6px!important;width:100%}
+ .crumb-pos{order:0!important;flex:0 1 auto!important;min-height:30px;padding:5px 9px;font-size:8.5px;letter-spacing:1px}
+ .crumb-flow a{min-height:34px!important;padding:6px 10px!important;font-size:10px!important;flex:1 1 0;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body{padding-bottom:96px}
+}

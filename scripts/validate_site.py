@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v136" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for living city")
+check("jt-portfolio-shell-v137" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for audit fix")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1723,8 +1723,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v136" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v136 for living city")
+check("jt-portfolio-shell-v137" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v137 for audit fix")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
