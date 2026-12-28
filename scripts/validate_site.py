@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v128" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for die aurora")
+check("jt-portfolio-shell-v129" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for pegboard lamplight")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1707,8 +1707,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v128" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v128 for die aurora")
+check("jt-portfolio-shell-v129" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v129 for pegboard lamplight")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1820,6 +1820,16 @@ check("pg-aurora" in pg3d_html and "pg-chip" in pg3d_css and "pg-clock" in pg3d_
       and '"./playground-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "playground: die aurora layer, fallbacks or offline cache missing")
 check(pg3d_css.count("{") == pg3d_css.count("}"), "playground-3d.css: unbalanced curly braces")
+
+# Gorgeous pegboard lamplight — Workbench tool-wall layer.
+wb3d_css = (ROOT / "workbench-3d.css").read_text(encoding="utf-8")
+wb3d_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
+check("wb-aurora" in wb3d_html and "wb-peg3d" in wb3d_css and "wb-lamp" in wb3d_css
+      and "wb-spark" in wb3d_css and "workbench-3d.css?v=20261228-1" in wb3d_html
+      and all(k in wb3d_css for k in ("prefers-reduced-motion", "forced-colors", "@media print"))
+      and '"./workbench-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "workbench: pegboard lamplight layer, fallbacks or offline cache missing")
+check(wb3d_css.count("{") == wb3d_css.count("}"), "workbench-3d.css: unbalanced curly braces")
 
 # One map everywhere, part 6: prev/next is one grand tour, not five loops.
 TOUR = [page for pages in IA_ORDER.values() for page in pages]
