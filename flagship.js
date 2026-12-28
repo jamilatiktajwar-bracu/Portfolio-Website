@@ -4,10 +4,10 @@
   const deck = document.querySelector('.sysblue');
   if (!deck) return;
   const tiers = {
-    edge: ['The edge, <em>where latency dies.</em>', 'Clients meet the system at the edge: TLS, caching and abuse filtering before a request ever touches a service. StorySpace ships web, Android and TV shells against one backend — the edge is where that promise is kept fast.'],
-    api: ['The gateway, <em>one door, guarded.</em>', 'Every request passes one guarded door: authentication, rate limits, routing. StorySpace enforces BCrypt credentials, rotating refresh tokens and per-route limits here — fail closed, never fail open.'],
-    services: ['Services, <em>each with one job.</em>', 'Auth, catalog, recommendations and the media pipeline scale and fail independently. StorySpace runs them as one Spring Boot platform with clear boundaries: upload, transcode to HLS, signed playback, mood-aware discovery.'],
-    data: ['Data, <em>where truth lives.</em>', 'Queues absorb spikes, caches serve hot reads, Postgres holds the truth, object storage holds the media. Nexa Machine applies the same discipline one level down: paging, swap and quotas, accounted honestly.']
+    edge: ['The perimeter, <em>where threats are seen first.</em>', 'Threat intelligence watches the horizon and the firewall filters at the wall — TLS, WAF rules and abuse checks before anything touches a service. No single wall is trusted; this is only layer one.'],
+    api: ['Zero trust, <em>verify every request.</em>', 'Inside the wall nothing is trusted by default: every request proves identity, carries a scoped token and passes rate limits. StorySpace enforces BCrypt credentials, rotating refresh tokens with replay detection and per-route limits here — fail closed, never fail open.'],
+    services: ['Protect, <em>identity, encryption, eyes open.</em>', 'Identity and access decide who may act, encryption seals data in transit and at rest, SIEM monitoring watches logs for the anomaly, and incident response is rehearsed before it is needed: detect, contain, recover.'],
+    data: ['The vault, <em>where truth is sealed.</em>', 'Rate limits blunt abuse, the audit trail records who did what and when, secure data rests encrypted, and backups are snapshots you can actually restore. Nexa Machine applies the same discipline one level down: per-process limits and quotas, accounted honestly.']
   };
   const title = deck.querySelector('#sysDetailTitle');
   const body = deck.querySelector('#sysDetailBody');

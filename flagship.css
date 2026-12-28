@@ -54,3 +54,7 @@
 .sys-stage{position:relative}
 .sys-stage::after{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:44px;background:linear-gradient(180deg,rgba(201,164,92,.16),transparent);filter:blur(10px);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.sys-traffic{display:none}}
+
+.sys-shield path{fill:rgba(201,164,92,.07);stroke:var(--gold);stroke-width:1.6}.sys-legend text{fill:#7d8699;font-size:11px;letter-spacing:.24em}.sysblue{box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(240,217,160,.15)}.sys-layer:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}@media(max-width:640px){.sys-legend{display:none}}
+
+.sys-simple{transform:none}.sys-ring{fill:rgba(216,221,230,.03);stroke:rgba(216,221,230,.6);stroke-width:1.2}.sys-ring-main{stroke:var(--gold);fill:rgba(201,164,92,.07)}.sys-shield-line{fill:none;stroke:var(--gold);stroke-width:1.4;opacity:.85}.sysblue{padding:clamp(2.5rem,6vw,5rem)}
