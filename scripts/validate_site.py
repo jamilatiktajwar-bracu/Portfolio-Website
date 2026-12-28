@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v141" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for ink aurora")
+check("jt-portfolio-shell-v142" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for vault aurora")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1504,7 +1504,7 @@ check(all(f'"./journey-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8"
 mono_html = (ROOT / "resume.html").read_text(encoding="utf-8")
 mono_css = (ROOT / "resume-3d.css").read_text(encoding="utf-8")
 mono_js = (ROOT / "resume-3d.js").read_text(encoding="utf-8")
-check('id="monolith"' in mono_html and 'resume-3d.css?v=20261227-1' in mono_html
+check('id="monolith"' in mono_html and 'resume-3d.css?v=20261228-1' in mono_html
       and 'resume-3d.js?v=20261227-2' in mono_html
       and all(k in mono_html for k in ("mono-board", "mono-slab", "mono-card",
               "mono-meter-fill", "THE CREDENTIAL MONOLITH",
@@ -1624,6 +1624,11 @@ nb_css = (ROOT / "notebook-3d.css").read_text(encoding="utf-8")
 check(all(k in nb_html for k in ("nb-aurora","nb-orb-a","nb-beam","nb-halo","nb-chip-a","nb-spark s5","notebook-3d.css?v=20261228-1"))
       and all(k in nb_css for k in ("nbAuroraFloat","nbBeamSway","nbHaloSpin","nbChipFloat","nbSparkRise")),
       "notebook ink aurora second light layer missing")
+rs_html = (ROOT / "resume.html").read_text(encoding="utf-8")
+rs_css = (ROOT / "resume-3d.css").read_text(encoding="utf-8")
+check(all(k in rs_html for k in ("rs-aurora","rs-orb-a","rs-beam","rs-halo","rs-chip-a","rs-spark s5","resume-3d.css?v=20261228-1"))
+      and all(k in rs_css for k in ("rsAuroraFloat","rsBeamSway","rsHaloSpin","rsChipFloat","rsSparkRise")),
+      "resume vault aurora second light layer missing")
 
 
 # Integrated navigation (2026-12-27): one grouped map on every page, no orphans.
@@ -1732,8 +1737,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v141" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v141 for ink aurora")
+check("jt-portfolio-shell-v142" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v142 for vault aurora")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).

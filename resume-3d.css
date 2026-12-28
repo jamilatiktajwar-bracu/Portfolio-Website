@@ -88,3 +88,37 @@
 @media(prefers-reduced-motion:reduce){.mono-orb,.mono-glow,.mono-chip,.mono-card::before{animation:none}.mono-slab{transform:translateX(-50%)}.mono-reveal{opacity:1;transform:none;transition:none}.mono-panel.mono-swap{animation:none}.mono-lens,.mono-copy-btn,.resume-job{transition:none}.mono-lens:hover,.mono-copy-btn:hover,.resume-job:hover{transform:none}.mono-meter-fill{transition:none}}
 @media(forced-colors:active){.mono-board,.mono-card,.mono-panel,.mono-lens,.mono-chip,.mono-facts li{border:1px solid CanvasText;background:Canvas;color:CanvasText;box-shadow:none}.mono-orb,.mono-floor,.mono-glow,.mono-card::before,.resume-job::before,.resume-job::after{display:none}.mono-head h2 em,.mono-role em{background:none;color:CanvasText}.mono-copy-btn{border:1px solid ButtonText}.mono-meter-fill{background:Highlight}.mono-reveal{opacity:1;transform:none}}
 @media print{.mono-board{display:none!important}.mono-reveal{opacity:1!important;transform:none!important}.resume-job{transform:none!important;box-shadow:none!important}.resume-job::before,.resume-job::after{display:none!important}}
+
+/* Vault aurora second light layer (2026-12-28): gold/emerald/violet bloom,
+   swaying vault beam, rotating conic seal halo, floating proof chips,
+   rising gold sparks, extruded headline. Transform/opacity only;
+   reduced-motion, forced-colours, print safe (CV stays clean). */
+.resume-hero{isolation:isolate}
+.rs-aurora{position:absolute;inset:-30px -6% auto;height:520px;z-index:-1;overflow:hidden;pointer-events:none;border-radius:40px}
+.rs-aurora .rs-orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.5;animation:rsAuroraFloat 13s ease-in-out infinite alternate}
+.rs-orb-a{width:340px;height:340px;left:-90px;top:-140px;background:#f59e0b}
+.rs-orb-b{width:280px;height:280px;right:6%;top:-110px;background:#34d399;animation-delay:-5s}
+.rs-orb-c{width:240px;height:240px;right:-70px;top:180px;background:#a78bfa;animation-delay:-9s}
+@keyframes rsAuroraFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(38px,30px,0) scale(1.16)}}
+.rs-beam{position:absolute;left:58%;top:-160px;width:150px;height:620px;background:linear-gradient(180deg,rgba(245,158,11,.32),rgba(52,211,153,.10) 55%,transparent);filter:blur(14px);transform-origin:50% 0;animation:rsBeamSway 11s ease-in-out infinite alternate}
+@keyframes rsBeamSway{from{transform:translateX(-50%) rotate(-13deg)}to{transform:translateX(-50%) rotate(13deg)}}
+.rs-halo{position:absolute;right:4%;top:30px;width:300px;height:300px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18%,rgba(245,158,11,.55) 26%,transparent 40%,rgba(52,211,153,.5) 58%,transparent 72%,rgba(167,139,250,.55) 86%,transparent 96%);-webkit-mask:radial-gradient(closest-side,transparent 62%,#000 64%,#000 78%,transparent 80%);mask:radial-gradient(closest-side,transparent 62%,#000 64%,#000 78%,transparent 80%);animation:rsHaloSpin 26s linear infinite;opacity:.85}
+@keyframes rsHaloSpin{to{transform:rotate(360deg)}}
+.rs-chip{position:absolute;padding:7px 13px;border-radius:999px;font:500 11px/1 "DM Mono",monospace;letter-spacing:.14em;color:var(--text,#f5efe4);background:rgba(20,16,8,.55);border:1px solid rgba(245,158,11,.5);backdrop-filter:blur(8px);box-shadow:0 14px 34px -12px rgba(245,158,11,.6);animation:rsChipFloat 7s ease-in-out infinite alternate;white-space:nowrap}
+.rs-chip-a{right:9%;top:92px}
+.rs-chip-b{right:22%;top:205px;animation-delay:-2.4s;border-color:rgba(52,211,153,.55);box-shadow:0 14px 34px -12px rgba(52,211,153,.6)}
+.rs-chip-c{right:5%;top:295px;animation-delay:-4.6s;border-color:rgba(167,139,250,.55);box-shadow:0 14px 34px -12px rgba(167,139,250,.6)}
+@keyframes rsChipFloat{from{transform:translate3d(0,-7px,0) rotate(-1.6deg)}to{transform:translate3d(0,9px,0) rotate(1.6deg)}}
+.rs-spark{position:absolute;bottom:24px;width:5px;height:5px;border-radius:50%;background:#fbbf24;box-shadow:0 0 12px 3px rgba(251,191,36,.8);opacity:0;animation:rsSparkRise 6.5s ease-in infinite}
+.rs-spark.s1{left:12%}.rs-spark.s2{left:30%;animation-delay:-1.8s;background:#6ee7b7;box-shadow:0 0 12px 3px rgba(110,231,183,.8)}
+.rs-spark.s3{left:52%;animation-delay:-3.4s}.rs-spark.s4{left:71%;animation-delay:-2.6s;background:#c4b5fd;box-shadow:0 0 12px 3px rgba(196,181,253,.8)}
+.rs-spark.s5{left:86%;animation-delay:-4.9s}
+@keyframes rsSparkRise{0%{transform:translate3d(0,0,0);opacity:0}14%{opacity:.95}100%{transform:translate3d(18px,-360px,0);opacity:0}}
+.resume-hero h1{text-shadow:0 2px 0 rgba(245,158,11,.26),0 5px 0 rgba(52,211,153,.15),0 12px 34px rgba(245,158,11,.28)}
+.resume-hero h1 .gradient-text{filter:drop-shadow(0 0 16px rgba(52,211,153,.45))}
+[data-theme="light"] .rs-aurora .rs-orb{opacity:.32}
+[data-theme="light"] .rs-chip{background:rgba(255,255,255,.74);color:#1c1608}
+@media(max-width:760px){.rs-chip{display:none}.rs-halo{width:190px;height:190px;right:-40px;top:6px}.rs-aurora{height:420px;inset:-16px -4% auto}}
+@media(prefers-reduced-motion:reduce){.rs-aurora .rs-orb,.rs-beam,.rs-halo,.rs-chip,.rs-spark{animation:none}.rs-spark{display:none}}
+@media(forced-colors:active){.rs-aurora{display:none}.resume-hero h1{text-shadow:none}.resume-hero h1 .gradient-text{filter:none}}
+@media print{.rs-aurora{display:none!important}.resume-hero h1{text-shadow:none}}
