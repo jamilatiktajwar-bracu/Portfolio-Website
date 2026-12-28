@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v138" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for rush-hour city")
+check("jt-portfolio-shell-v139" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for telemetry aurora")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1589,7 +1589,7 @@ check(all(f'"./focus-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") 
 dome_html = (ROOT / "dashboard.html").read_text(encoding="utf-8")
 dome_css = (ROOT / "dashboard-3d.css").read_text(encoding="utf-8")
 dome_js = (ROOT / "dashboard-3d.js").read_text(encoding="utf-8")
-check('id="telemetry-dome"' in dome_html and 'dashboard-3d.css?v=20261227-1' in dome_html
+check('id="telemetry-dome"' in dome_html and 'dashboard-3d.css?v=20261228-1' in dome_html
       and 'dashboard-3d.js?v=20261227-2' in dome_html
       and all(k in dome_html for k in ("dome-board", "dome-stage", "dome-core",
               "dome-meter-fill", "THE TELEMETRY DOME",
@@ -1616,6 +1616,9 @@ check(all(f'"./dashboard-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-
       "sw.js: telemetry dome assets must be cached offline")
 check("DLSS" not in dome_html and "DLSS" not in dome_js,
       "telemetry dome must never feature DLSS")
+check(all(k in dome_html for k in ("db-aurora","db-orb-a","db-beam","db-halo","db-chip-a","db-spark s5"))
+      and all(k in dome_css for k in ("dbAuroraFloat","dbBeamSway","dbHaloSpin","dbChipFloat","dbSparkRise")),
+      "dashboard aurora second light layer missing")
 
 
 # Integrated navigation (2026-12-27): one grouped map on every page, no orphans.
@@ -1724,8 +1727,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v138" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v138 for rush-hour city")
+check("jt-portfolio-shell-v139" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v139 for telemetry aurora")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
