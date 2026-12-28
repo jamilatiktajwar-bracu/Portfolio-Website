@@ -46,3 +46,11 @@
 @media print{.sysblue{background:#fff;color:#000}.sys-layers,.sys-cta{display:none}}
 .sysblue *{min-width:0}.sys-svg{max-width:100%}
 .sys-city path{fill:none;stroke:rgba(201,164,92,.16);stroke-width:1.2}.sys-city .sys-bridge{stroke:rgba(240,217,160,.28)}.sys-city .sys-floor{stroke:rgba(201,164,92,.45);stroke-width:1.5}.sys-stage{background:linear-gradient(180deg,transparent 82%,rgba(201,164,92,.07));}
+.sysblue{background:radial-gradient(60% 34% at 22% 0%,rgba(23,232,162,.05),transparent 60%),radial-gradient(55% 32% at 78% 0%,rgba(139,92,246,.06),transparent 60%),radial-gradient(120% 90% at 50% 0%,#10141d 0%,#07090f 55%,#05060a 100%)}
+.sys-box{fill:rgba(190,215,255,.055);stroke:rgba(220,232,255,.65);filter:drop-shadow(0 0 3px rgba(160,200,255,.10))}
+.sys-box-main{filter:drop-shadow(0 0 6px rgba(201,164,92,.20))}
+.sys-city path{stroke:rgba(201,164,92,.3)}
+.sys-traffic circle{fill:#f0d9a0;filter:drop-shadow(0 0 6px #c9a45c)}
+.sys-stage{position:relative}
+.sys-stage::after{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:44px;background:linear-gradient(180deg,rgba(201,164,92,.16),transparent);filter:blur(10px);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.sys-traffic{display:none}}
