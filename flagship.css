@@ -218,3 +218,10 @@
 .sysblue[data-sky="blueprint"] .sys-copy h2 em{color:#a8d8ff}
 @media(max-width:760px){.sys-sky{flex:1;padding:.6rem .2rem;font-size:.58rem;letter-spacing:.14em}}
 @media(prefers-reduced-motion:reduce){.sysblue,.sys-stars,.sys-aurora,.sys-moon-disc{transition:none}}
+/* City Sky fix: paint the SVG sky rect itself (it covered the section bg),
+   taller desktop city so the taller dock never covers the copy pill. */
+.sys-skyrect{transition:opacity 1s ease}
+.sysblue[data-sky="dawn"] .sys-skyrect{fill:url(#sysSkyDawn)}
+.sysblue[data-sky="blueprint"] .sys-skyrect{fill:url(#sysSkyBlue)}
+.sysblue[data-sky="blueprint"] .sys-grid path{stroke:rgba(210,235,255,.3)}
+@media(min-width:761px){.sysblue{min-height:970px}}
