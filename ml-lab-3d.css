@@ -1,0 +1,81 @@
+/* Gorgeous decision nebula (2026-12-28) — ML lab 3D layer.
+   The classification lab under a living feature space: amber/mint/violet
+   bloom orbs, two glass scatter clusters, a query star whose k-neighbour
+   ring breathes outward along glowing distance beams, a sweeping
+   decision boundary, deeper extruded headline with a glowing gradient
+   word, and tag/panel/card bloom through both workbenches.
+   Transform/opacity only; reduced-motion, forced-colours and print
+   fallbacks keep every model fully readable. */
+.knn-lit{position:relative}
+.knn-aurora{position:absolute;inset:-70px -4% -30px;z-index:0;pointer-events:none;overflow:visible}
+.knn-lit>*:not(.knn-aurora){position:relative;z-index:1}
+.knn-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.46;mix-blend-mode:multiply}
+html[data-theme="dark"] .knn-aurora .orb{mix-blend-mode:screen;opacity:.54}
+.knn-aurora .orb-amber{width:36vw;height:36vw;max-width:520px;max-height:520px;left:-7%;top:-48%;
+  background:radial-gradient(circle at 42% 40%,rgba(245,158,11,.92),rgba(146,64,14,.28) 55%,transparent 72%);animation:knn-drift 17s ease-in-out infinite alternate}
+.knn-aurora .orb-mint{width:28vw;height:28vw;max-width:400px;max-height:400px;right:-6%;top:-36%;
+  background:radial-gradient(circle at 44% 42%,rgba(52,211,153,.86),rgba(6,95,70,.26) 55%,transparent 72%);animation:knn-drift 21s ease-in-out infinite alternate-reverse}
+.knn-aurora .orb-violet{width:22vw;height:22vw;max-width:320px;max-height:320px;left:42%;bottom:-74%;
+  background:radial-gradient(circle at 45% 42%,rgba(167,139,250,.8),rgba(76,29,149,.24) 55%,transparent 72%);animation:knn-drift 19s ease-in-out infinite alternate}
+@keyframes knn-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Feature space: two scatter clusters, query star, distance beams. */
+.knn-field{position:absolute;right:2%;bottom:4%;width:360px;height:210px}
+.knn-boundary{position:absolute;left:38px;top:96px;width:300px;height:2.5px;border-radius:3px;transform:rotate(-24deg);transform-origin:left center;
+  background:linear-gradient(90deg,transparent,rgba(167,139,250,.95) 30%,rgba(139,92,246,.95) 70%,transparent);
+  box-shadow:0 0 18px rgba(139,92,246,.75);animation:knn-sweep 9s ease-in-out infinite alternate}
+@keyframes knn-sweep{from{transform:rotate(-27deg) translateY(-6px)}to{transform:rotate(-21deg) translateY(8px)}}
+.knn-dot{position:absolute;width:17px;height:17px;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,rgba(254,243,199,.98),rgba(251,191,36,.85) 55%,rgba(217,119,6,.75));
+  border:1.5px solid rgba(180,83,9,.85);
+  box-shadow:0 12px 26px -10px rgba(146,64,14,.55),0 0 22px rgba(245,158,11,.45),inset 0 0 8px rgba(255,255,255,.5);
+  animation:knn-bob 5s ease-in-out infinite}
+.knn-dot.a1{left:36px;top:30px}.knn-dot.a2{left:92px;top:14px;animation-delay:-1s}
+.knn-dot.a3{left:64px;top:70px;animation-delay:-2s}.knn-dot.a4{left:126px;top:52px;animation-delay:-3s}
+.knn-dot.a5{left:20px;top:96px;animation-delay:-4s}
+.knn-dot.b1,.knn-dot.b2,.knn-dot.b3,.knn-dot.b4,.knn-dot.b5{
+  background:radial-gradient(circle at 36% 32%,rgba(209,250,229,.98),rgba(110,231,183,.85) 55%,rgba(5,150,105,.75));
+  border-color:rgba(4,120,87,.85);
+  box-shadow:0 12px 26px -10px rgba(6,95,70,.55),0 0 22px rgba(16,185,129,.45),inset 0 0 8px rgba(255,255,255,.5)}
+.knn-dot.b1{left:262px;top:118px;animation-delay:-.6s}.knn-dot.b2{left:318px;top:96px;animation-delay:-1.6s}
+.knn-dot.b3{left:292px;top:162px;animation-delay:-2.6s}.knn-dot.b4{left:232px;top:166px;animation-delay:-3.6s}
+.knn-dot.b5{left:330px;top:150px;animation-delay:-4.6s}
+@keyframes knn-bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.08)}}
+.knn-beam{position:absolute;height:2px;border-radius:2px;transform-origin:left center;
+  background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(167,139,250,.55),transparent);
+  box-shadow:0 0 12px rgba(139,92,246,.7);animation:knn-beam-pulse 3.2s ease-in-out infinite}
+.knn-beam.d1{left:186px;top:102px;width:66px;transform:rotate(178deg)}
+.knn-beam.d2{left:186px;top:104px;width:84px;transform:rotate(24deg);animation-delay:-1.1s}
+.knn-beam.d3{left:186px;top:100px;width:96px;transform:rotate(-38deg);animation-delay:-2.2s}
+@keyframes knn-beam-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.knn-query{position:absolute;left:172px;top:88px;width:28px;height:28px;border-radius:50%;
+  background:radial-gradient(circle at 40% 36%,#fff,rgba(221,214,254,.95) 45%,rgba(124,58,237,.9));
+  border:2px solid rgba(109,40,217,.9);
+  box-shadow:0 0 26px 6px rgba(139,92,246,.65),0 18px 36px -12px rgba(76,29,149,.6),inset 0 0 10px rgba(255,255,255,.7);
+  animation:knn-star 3.2s ease-in-out infinite}
+@keyframes knn-star{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.knn-kring{position:absolute;left:126px;top:42px;width:120px;height:120px;border-radius:50%;
+  border:1.5px dashed rgba(167,139,250,.75);
+  box-shadow:0 0 44px rgba(139,92,246,.3),inset 0 0 44px rgba(245,158,11,.16);
+  animation:knn-breathe 6.4s ease-in-out infinite}
+@keyframes knn-breathe{0%,100%{transform:scale(.82) rotate(0deg);opacity:.65}50%{transform:scale(1.12) rotate(24deg);opacity:1}}
+/* Deeper extruded headline; gradient word glows. */
+.knn-lit h1{text-shadow:0 1px 0 rgba(245,158,11,.26),0 2px 0 rgba(16,185,129,.17),
+  0 3px 0 rgba(139,92,246,.13),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(245,158,11,.32),0 42px 98px rgba(16,185,129,.2)}
+html[data-theme="light"] .knn-lit h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(245,158,11,.2),
+  0 14px 34px rgba(245,158,11,.32),0 30px 66px rgba(16,185,129,.24)}
+.knn-lit h1 .gradient-text{text-shadow:none;color:#d97706;-webkit-text-fill-color:#d97706;background:none;
+  filter:drop-shadow(0 8px 24px rgba(245,158,11,.45)) drop-shadow(0 18px 48px rgba(6,95,70,.3))}
+.knn-lit h1 .gradient-text .km-word{background:linear-gradient(100deg,#d97706,#059669 52%,#7c3aed);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* Tags, panels and cards bloom. */
+.ml-intro-tags span{transition:transform .5s cubic-bezier(.2,1.4,.3,1),box-shadow .35s}
+.ml-intro-tags span:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 30px 64px -28px rgba(0,0,0,.5),0 48px 96px -48px rgba(245,158,11,.45)}
+.ml-plot-panel{box-shadow:0 40px 88px -34px rgba(0,0,0,.44),0 84px 150px -66px rgba(16,185,129,.28),0 0 100px rgba(245,158,11,.1)}
+.ml-control-card{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s}
+.ml-control-card:hover{transform:translateY(-3px);box-shadow:0 26px 52px -24px rgba(0,0,0,.45),0 40px 80px -36px rgba(139,92,246,.5)}
+.ml-method-grid article{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s}
+.ml-method-grid article:hover{transform:translateY(-4px);box-shadow:0 30px 64px -28px rgba(0,0,0,.48),0 48px 96px -48px rgba(16,185,129,.45)}
+@media(max-width:760px){.knn-field{right:-265px;bottom:-10px;opacity:.5}.ml-intro-tags span:hover,.ml-control-card:hover,.ml-method-grid article:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.knn-aurora .orb,.knn-boundary,.knn-dot,.knn-beam,.knn-query,.knn-kring{animation:none}.ml-intro-tags span,.ml-control-card,.ml-method-grid article{transition:none}.ml-intro-tags span:hover,.ml-control-card:hover,.ml-method-grid article:hover{transform:none}}
+@media(forced-colors:active){.knn-aurora{display:none}.knn-lit h1{text-shadow:none}.knn-lit h1 .gradient-text{filter:none}.ml-plot-panel,.ml-control-card,.ml-method-grid article{box-shadow:none}}
+@media print{.knn-aurora{display:none!important}.ml-plot-panel{box-shadow:none}}

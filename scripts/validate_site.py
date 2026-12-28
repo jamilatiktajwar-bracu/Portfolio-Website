@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v122" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for pointer constellation")
+check("jt-portfolio-shell-v123" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for decision nebula")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1707,8 +1707,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v122" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v122 for pointer constellation")
+check("jt-portfolio-shell-v123" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v123 for decision nebula")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1760,6 +1760,16 @@ check("ds-aurora" in ds_html and "ds-chain" in ds3d_css and "ds-ring" in ds3d_cs
       and '"./data-structures-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "data-structures: gorgeous pointer constellation layer missing")
 check(ds3d_css.count("{") == ds3d_css.count("}"), "data-structures-3d.css: unbalanced curly braces")
+
+# Gorgeous decision nebula - ML lab aurora layer (2026-12-28).
+knn3d_css = (ROOT / "ml-lab-3d.css").read_text(encoding="utf-8")
+knn_html = (ROOT / "ml-lab.html").read_text(encoding="utf-8")
+check("knn-aurora" in knn_html and "knn-field" in knn3d_css and "knn-kring" in knn3d_css
+      and "knn-boundary" in knn3d_css and "ml-lab-3d.css?v=20261228-1" in knn_html
+      and all(k in knn3d_css for k in ("prefers-reduced-motion", "forced-colors", "@media print"))
+      and '"./ml-lab-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "ml-lab: gorgeous decision nebula layer missing")
+check(knn3d_css.count("{") == knn3d_css.count("}"), "ml-lab-3d.css: unbalanced curly braces")
 
 # One map everywhere, part 6: prev/next is one grand tour, not five loops.
 TOUR = [page for pages in IA_ORDER.values() for page in pages]
