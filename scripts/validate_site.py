@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v135" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for architecture city mobile fix")
+check("jt-portfolio-shell-v135" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for broadcast total-info")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1352,9 +1352,13 @@ check(all(k in reactor_css for k in ("pr-reactor", "pr-cube", "prSpin", "prOrbit
       "forced-colors", "@media print")),
       "technologies-3d.css: missing reactor, cube, orbits or accessibility rules")
 check(reactor_css.count("{") == reactor_css.count("}"), "technologies-3d.css: unbalanced curly braces")
-check("pr-aurora" in technologies_html and "pr-prism" in reactor_css and "pr-halo" in reactor_css and "pr-spark" in reactor_css,"technologies: prismatic proof aurora missing")
-check("C++20 · NEXA" in technologies_html and "SPRING · STORYSPACE" in technologies_html and "THREE.JS · METRO DASH" in technologies_html,"technologies: prism proof chips missing")
-
+check("pr-aurora" in technologies_html and "pr-prism" in reactor_css and "pr-halo" in reactor_css
+      and "pr-spark" in reactor_css and "technologies-3d.css?v=20261228-1" in technologies_html
+      and all(k in reactor_css for k in ("prefers-reduced-motion", "forced-colors", "@media print")),
+      "technologies: prismatic proof aurora layer or fallbacks missing")
+check("C++20 · NEXA" in technologies_html and "SPRING · STORYSPACE" in technologies_html
+      and "THREE.JS · METRO DASH" in technologies_html,
+      "technologies: prism proof chips missing")
 check(all(k in reactor_js for k in ("tiltFor", "staggerDelay", "countValue",
       "parseFact", "formatFact", "IntersectionObserver", "MutationObserver",
       "visibilitychange")),
@@ -1719,7 +1723,7 @@ for page in ("404.html", "offline.html"):
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
 check("jt-portfolio-shell-v135" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v135 for live broadcast")
+      "sw.js: shell cache must be v135 for broadcast total-info")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1883,14 +1887,15 @@ check(all("site-nav.css?v=20261227-4" in (ROOT / page).read_text(encoding="utf-8
       "every page must load site-nav.css?v=20261227-4 for the grand tour")
 
 
-# Live GitHub Broadcast hub + per-project live pages.
+# Live GitHub Broadcast hub + per-project live pages + total-info dashboard.
 live_html=(ROOT/"live.html").read_text(encoding="utf-8"); live_js=(ROOT/"live.js").read_text(encoding="utf-8"); live_css=(ROOT/"live.css").read_text(encoding="utf-8")
 repo_html=(ROOT/"repo.html").read_text(encoding="utf-8"); repo_js=(ROOT/"repo.js").read_text(encoding="utf-8")
-check(all(k in live_html for k in ('id="liveFeed"','id="liveRepos"','id="totRepos"','LIVE FROM')) and 'live-strip' in (ROOT/"index.html").read_text(encoding="utf-8"),"live: hub or homepage strip missing")
-check(all(k in live_js for k in ("api.github.com/users/","events/public","EXCLUDE","DLSS","gh-live-snapshot","setInterval(load,60000)")) and "innerHTML" not in live_js,"live.js: API/cache/exclude/refresh missing or unsafe")
-check(all(k in repo_js for k in ("/commits?per_page=15","/pulls?state=all","/releases","/languages","/branches","/contributors")) and "innerHTML" not in repo_js and 'id="repoCommits"' in repo_html,"repo: per-project live detail missing")
-check(live_css.count("{")==live_css.count("}") and all(k in live_css for k in ("prefers-reduced-motion","forced-colors","@media print","@media(max-width:640px)")),"live.css: braces/fallbacks/mobile missing")
-check(all(f'"./{f}"' in (ROOT/"sw.js").read_text(encoding="utf-8") for f in ("live.html","live.css","live.js","repo.html","repo.js")),"sw.js: live assets missing from shell")
+check(all(k in live_html for k in ('id="liveFeed"','id="liveRepos"','id="totRepos"','id="totIssues"','id="langSpectrum"','id="rateBudget"','LIVE FROM')) and 'live-strip' in (ROOT/"index.html").read_text(encoding="utf-8"),"live: hub, total-info or homepage strip missing")
+check(all(k in live_js for k in ("api.github.com/users/","events/public","EXCLUDE","DLSS","gh-live-snapshot","300000","x-ratelimit-remaining","visibilitychange")) and "innerHTML" not in live_js,"live.js: API/cache/exclude/rate-aware refresh missing or unsafe")
+check(all(k in repo_js for k in ("/commits?per_page=15","/pulls?state=all","/releases","/languages","/issues?state=open")) and "innerHTML" not in repo_js and 'id="repoCommits"' in repo_html and 'id="repoIssues"' in repo_html,"repo: per-project live detail missing")
+check(live_css.count("{")==live_css.count("}") and all(k in live_css for k in ("prefers-reduced-motion","forced-colors","@media print","@media(max-width:640px)","lang-bar")),"live.css: braces/fallbacks/mobile missing")
+check(all(f'"./{f}"' in (ROOT/"sw.js").read_text(encoding="utf-8") for f in ("live.html","live.css","live.js","repo.html","repo.js","data/github-snapshot.json")),"sw.js: live assets missing from shell")
+check("Live Broadcast" in live_html.split("<title>")[1].split("</title>")[0] and "Live Project" in repo_html.split("<title>")[1].split("</title>")[0],"live/repo: page titles must name the broadcast, not the changelog")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")

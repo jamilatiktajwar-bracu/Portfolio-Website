@@ -9,7 +9,7 @@ async function load(){
  if(name==='DLSS'){$('repoName').textContent='Not featured';$('repoDesc').textContent='This repository is not Jamil\u2019s work and is not featured here.';$('repoStatus').textContent='EXCLUDED';return}
  try{
   const base='https://api.github.com/repos/'+USER+'/'+encodeURIComponent(name);
-  const[repo,commits,langs,prs,rels,branches,contribs]=await Promise.allSettled([get(base),get(base+'/commits?per_page=15'),get(base+'/languages'),get(base+'/pulls?state=all&per_page=10'),get(base+'/releases?per_page=5'),get(base+'/branches?per_page=30'),get(base+'/contributors?per_page=10')]);
+  const[repo,commits,langs,prs,rels,issues]=await Promise.allSettled([get(base),get(base+'/commits?per_page=15'),get(base+'/languages'),get(base+'/pulls?state=all&per_page=10'),get(base+'/releases?per_page=5'),get(base+'/issues?state=open&per_page=10')]);
   if(repo.status!=='fulfilled')throw new Error('repo');
   const r=repo.value;
   document.title=r.name+' — Live Project Page';
@@ -19,11 +19,6 @@ async function load(){
   $('rStars').textContent=r.stargazers_count;$('rForks').textContent=r.forks_count;
   $('rIssues').textContent=r.open_issues_count;$('rSize').textContent=r.size.toLocaleString();
   $('rPushed').textContent=ago(r.pushed_at);$('repoGh').href=r.html_url;
-  const facts=$('repoFacts');facts.replaceChildren();
-  [['default branch',r.default_branch],['created',new Date(r.created_at).toLocaleDateString()],['updated',ago(r.updated_at)],['watchers',r.watchers_count],['topics',(r.topics||[]).join(', ')||'—'],['license',r.license?r.license.spdx_id:'—']].forEach(([k,v])=>facts.append(el('span',null,k+': '+v)));
-  const br=$('repoBranches');br.replaceChildren();
-  if(branches.status==='fulfilled')branches.value.forEach(b=>br.append(el('span',null,'⎇ '+b.name)));
-  if(contribs.status==='fulfilled')contribs.value.forEach(c=>br.append(el('span',null,'@'+c.login+' · '+c.contributions+' commits')));
   const lg=$('repoLangs');lg.replaceChildren();
   if(langs.status==='fulfilled'){const tot=Object.values(langs.value).reduce((a,b)=>a+b,0)||1;
    Object.entries(langs.value).forEach(([k,v])=>lg.append(el('span',null,k+' '+(v/tot*100).toFixed(1)+'%')));}
@@ -36,7 +31,15 @@ async function load(){
   const rf=$('repoReleases');rf.replaceChildren();
   if(rels.status==='fulfilled')rels.value.forEach(x=>rf.append(item('RELEASE','rel',x.tag_name+' — '+(x.name||''),x.html_url,ago(x.published_at))));
   if(!rf.children.length)rf.append(el('li','live-empty','No releases yet.'));
+  const isf=$('repoIssues');if(isf){isf.replaceChildren();
+   if(issues.status==='fulfilled')issues.value.filter(x=>!x.pull_request).forEach(x=>isf.append(item('ISSUE #'+x.number,'',x.title,x.html_url,ago(x.created_at)+' · '+(x.labels||[]).map(l=>l.name).join(', '))));
+   if(!isf.children.length)isf.append(el('li','live-empty','No open issues — clean board.'));}
+  const det=$('repoDetails');if(det){det.replaceChildren();
+   const rows=[['DEFAULT BRANCH',r.default_branch],['LICENSE',r.license?r.license.spdx_id||r.license.name:'—'],['TOPICS',(r.topics||[]).join(' · ')||'—'],['CREATED',new Date(r.created_at).toLocaleDateString()],['LAST UPDATED',ago(r.updated_at)],['WATCHERS',r.watchers_count],['FORK',r.fork?'yes':'no — original'],['ARCHIVED',r.archived?'yes':'no']];
+   if(r.homepage)rows.push(['HOMEPAGE',r.homepage]);
+   rows.forEach(([k,v])=>{const d=el('div','live-detail');d.append(el('span',null,k));d.append(el('strong',null,String(v)));det.append(d)});}
  }catch{$('repoStatus').textContent='GITHUB UNREACHABLE / RATE LIMIT — TRY REFRESH';$('repoName').textContent=name}
 }
-load();setInterval(load,60000);
+load();setInterval(()=>{if(!document.hidden)load()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 })();

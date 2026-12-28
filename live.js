@@ -3,7 +3,8 @@ const $=id=>document.getElementById(id);
 const ago=d=>{const s=(Date.now()-new Date(d))/1e3;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const link=(href,x)=>{const a=el('a',null,x);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a};
-async function get(u){const r=await fetch(u,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);return r.json()}
+let rateLeft=null;
+async function get(u){const r=await fetch(u,{headers:{Accept:'application/vnd.github+json'}});const rl=r.headers.get('x-ratelimit-remaining');if(rl!=null)rateLeft=rl;if(!r.ok)throw new Error(r.status);return r.json()}
 function render(data,cached){
  const{user,repos,events}=data;
  const mine=repos.filter(r=>!EXCLUDE.has(r.name));
@@ -12,11 +13,23 @@ function render(data,cached){
  if($('totForks'))$('totForks').textContent=mine.reduce((a,r)=>a+r.forks_count,0);
  if($('totFollowers'))$('totFollowers').textContent=user.followers;
  if($('totEvents'))$('totEvents').textContent=events.length;
+ if($('totIssues'))$('totIssues').textContent=mine.reduce((a,r)=>a+r.open_issues_count,0);
+ if($('totWatchers'))$('totWatchers').textContent=mine.reduce((a,r)=>a+(r.watchers_count||0),0);
+ if($('totFollowing'))$('totFollowing').textContent=user.following??'—';
+ if($('totGists'))$('totGists').textContent=user.public_gists??'—';
+ if($('totSince'))$('totSince').textContent=user.created_at?new Date(user.created_at).getFullYear():'—';
+ if($('rateBudget'))$('rateBudget').textContent=rateLeft!=null?('API BUDGET '+rateLeft+'/60 THIS HOUR'):'API BUDGET —';
+ const spec=$('langSpectrum');
+ if(spec){spec.replaceChildren();const by={};let tot=0;
+  mine.forEach(r=>{if(r.language&&r.size){by[r.language]=(by[r.language]||0)+r.size;tot+=r.size}});
+  const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  if(!rows.length||!tot)spec.append(el('p','live-empty','No language data yet.'));
+  rows.forEach(([k,v],i)=>{const pct=v/tot*100;const row=el('div','lang-row');
+   row.append(el('span','lang-name',k));
+   const bar=el('span','lang-bar');const fill=el('i','lang-fill f'+(i%4));fill.style.width=Math.max(2,pct).toFixed(1)+'%';bar.append(fill);row.append(bar);
+   row.append(el('span','lang-pct',pct.toFixed(1)+'%'));spec.append(row)});}
  if($('liveStatus'))$('liveStatus').textContent=cached?'SHOWING LAST SAVED BROADCAST (GITHUB UNREACHABLE / RATE LIMIT)':'ON AIR — LIVE FROM GITHUB';
  if($('liveClock'))$('liveClock').textContent='UPDATED '+new Date(data.at).toLocaleTimeString();
- const lg=$('liveLangs');
- if(lg){lg.replaceChildren();const counts={};mine.forEach(r=>{if(r.language)counts[r.language]=(counts[r.language]||0)+1});
-  Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>lg.append(el('span','live-badge rel',k+' · '+v+' repo'+(v===1?'':'s'))));}
  const feed=$('liveFeed');
  if(feed){feed.replaceChildren();
   events.filter(e=>!EXCLUDE.has((e.repo.name||'').split('/')[1])).slice(0,30).forEach(e=>{
@@ -67,6 +80,7 @@ async function load(){
   const f=$('liveFeed');if(f)f.replaceChildren(el('li','live-empty','Could not reach GitHub right now.'));
  }
 }
-load();setInterval(load,60000);
+load();setInterval(()=>{if(!document.hidden)load()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 const b=$('liveRefresh');if(b)b.addEventListener('click',load);
 })();
