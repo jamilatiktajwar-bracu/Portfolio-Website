@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v137" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for audit fix")
+check("jt-portfolio-shell-v137" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for uplink aurora")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1724,7 +1724,7 @@ for page in ("404.html", "offline.html"):
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
 check("jt-portfolio-shell-v137" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v137 for audit fix")
+      "sw.js: shell cache must be v137 for uplink aurora")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1897,6 +1897,15 @@ check(all(k in repo_js for k in ("/commits?per_page=15","/pulls?state=all","/rel
 check(live_css.count("{")==live_css.count("}") and all(k in live_css for k in ("prefers-reduced-motion","forced-colors","@media print","@media(max-width:640px)","lang-bar")),"live.css: braces/fallbacks/mobile missing")
 check(all(f'"./{f}"' in (ROOT/"sw.js").read_text(encoding="utf-8") for f in ("live.html","live.css","live.js","repo.html","repo.js","data/github-snapshot.json")),"sw.js: live assets missing from shell")
 check("Live Broadcast" in live_html.split("<title>")[1].split("</title>")[0] and "Live Project" in repo_html.split("<title>")[1].split("</title>")[0],"live/repo: page titles must name the broadcast, not the changelog")
+
+# Gorgeous uplink aurora - live broadcast aurora layer (2026-12-28).
+bc3d_css = (ROOT / "live-3d.css").read_text(encoding="utf-8")
+check("bc-aurora" in live_html and "bc-aurora" in repo_html and "bc-wave" in bc3d_css and "bc-chip" in bc3d_css
+      and "live-3d.css?v=20261228-1" in live_html and "live-3d.css?v=20261228-1" in repo_html
+      and all(k in bc3d_css for k in ("prefers-reduced-motion", "forced-colors", "@media print"))
+      and '"./live-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "live: gorgeous uplink aurora layer missing")
+check(bc3d_css.count("{") == bc3d_css.count("}"), "live-3d.css: unbalanced curly braces")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
