@@ -245,3 +245,20 @@
   });
   deck.dataset.cam = 'overview';
 })();
+
+/* City Weather (2026-12-29): Clear / Dhaka Monsoon / River Mist. */
+(() => {
+  'use strict';
+  const deck = document.querySelector('.sysblue');
+  if (!deck) return;
+  const buttons = [...deck.querySelectorAll('.sys-weather')];
+  buttons.forEach(b => b.addEventListener('click', () => {
+    deck.dataset.weather = b.dataset.weather;
+    buttons.forEach(x => {
+      const on = x === b;
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+  }));
+  deck.dataset.weather = 'clear';
+})();

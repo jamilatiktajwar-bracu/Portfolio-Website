@@ -242,3 +242,41 @@
 .sysblue[data-sky="blueprint"] .sys-skyrect{fill:url(#sysSkyBlue)}
 .sysblue[data-sky="blueprint"] .sys-grid path{stroke:rgba(210,235,255,.3)}
 @media(min-width:761px){.sysblue{min-height:970px}}
+
+/* City Weather (2026-12-29): Dhaka monsoon rain + river mist over Architecture City. */
+.sys-weather{background:transparent;border:1px solid transparent;border-radius:999px;color:var(--plat);letter-spacing:.22em;font-size:.62rem;padding:.55rem .95rem;cursor:pointer;transition:all .3s}
+.sys-weather:hover,.sys-weather:focus-visible{border-color:#9fe8d2;color:#9fe8d2;outline:none}
+.sys-weather.is-active{background:linear-gradient(120deg,#1d7a68,#9fe8d2);color:#04150f;font-weight:800}
+.sys-weather-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sys-rain,.sys-mist,.sys-flash{position:absolute;inset:-12% -6%;opacity:0;transition:opacity 1.1s ease}
+.sys-rain{background-image:repeating-linear-gradient(102deg,transparent 0 46px,rgba(190,225,255,.5) 46px 47.5px,transparent 47.5px 92px),repeating-linear-gradient(102deg,transparent 0 71px,rgba(159,232,210,.34) 71px 72px,transparent 72px 143px);background-size:340px 340px,520px 520px}
+.sys-rain-b{background-image:repeating-linear-gradient(99deg,transparent 0 58px,rgba(220,240,255,.36) 58px 59px,transparent 59px 117px);background-size:430px 430px}
+.sys-mist{background:radial-gradient(60% 34% at 30% 72%,rgba(220,235,255,.34),transparent 70%),radial-gradient(55% 30% at 74% 62%,rgba(200,225,255,.28),transparent 70%),linear-gradient(180deg,transparent 46%,rgba(210,230,255,.2) 78%,rgba(210,230,255,.34))}
+.sys-mist-b{background:radial-gradient(48% 26% at 55% 84%,rgba(235,245,255,.3),transparent 70%),radial-gradient(40% 22% at 16% 56%,rgba(220,235,255,.22),transparent 70%)}
+.sys-flash{background:radial-gradient(70% 55% at 72% 8%,rgba(230,242,255,.95),rgba(190,220,255,.35) 45%,transparent 72%)}
+.sysblue[data-weather="monsoon"] .sys-rain{opacity:1;animation:sysRain .55s linear infinite}
+.sysblue[data-weather="monsoon"] .sys-rain-b{opacity:.85;animation:sysRainB .8s linear infinite}
+.sysblue[data-weather="monsoon"] .sys-flash{animation:sysLightning 7s ease-in-out infinite}
+.sysblue[data-weather="monsoon"] .sys-stars{opacity:.08}
+.sysblue[data-weather="monsoon"] .sys-moon-disc{opacity:.45}
+.sysblue[data-weather="monsoon"] .sys-reflect{opacity:.72}
+.sysblue[data-weather="monsoon"] .sys-ripples ellipse{stroke:rgba(190,230,255,.75);stroke-width:1.6}
+.sysblue[data-weather="monsoon"] .sys-windows path{stroke:rgba(255,226,170,1);filter:drop-shadow(0 0 6px rgba(240,200,120,.9))}
+.sysblue[data-weather="mist"] .sys-mist{opacity:1;animation:sysMist 16s ease-in-out infinite alternate}
+.sysblue[data-weather="mist"] .sys-mist-b{opacity:.9;animation:sysMistB 22s ease-in-out infinite alternate}
+.sysblue[data-weather="mist"] .sys-stars{opacity:.18}
+.sysblue[data-weather="mist"] .sys-aurora{opacity:.45}
+.sysblue[data-weather="mist"] .sys-beacon{filter:drop-shadow(0 0 16px rgba(255,233,176,1))}
+@keyframes sysRain{from{background-position:0 -340px,0 -520px}to{background-position:-74px 0,-113px 0}}
+@keyframes sysRainB{from{background-position:0 -430px}to{background-position:-68px 0}}
+@keyframes sysLightning{0%,86%,100%{opacity:0}88%{opacity:.85}89.5%{opacity:.12}91%{opacity:.6}93%{opacity:0}}
+@keyframes sysMist{from{transform:translateX(-3.5%)}to{transform:translateX(3.5%)}}
+@keyframes sysMistB{from{transform:translateX(3%) translateY(1%)}to{transform:translateX(-3%) translateY(-1%)}}
+@media(max-width:760px){.sys-weather{flex:1;padding:.6rem .2rem;font-size:.58rem;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.sysblue[data-weather] .sys-rain,.sysblue[data-weather] .sys-mist,.sysblue[data-weather] .sys-flash{animation:none}.sys-rain,.sys-mist,.sys-flash{transition:none}}
+@media print{.sys-weather-fx{display:none}}
+/* Weather dock is one bar taller: keep controls clear of the copy, denser phone rain. */
+@media(min-width:761px){.sysblue{min-height:935px}}
+@media(max-width:760px){.sys-rain{background-size:185px 185px,285px 285px}.sys-rain-b{background-size:235px 235px}}
+@media(min-width:761px){.sysblue{min-height:1020px}}
+@media(max-width:760px){.sys-rain{background-image:repeating-linear-gradient(102deg,transparent 0 22px,rgba(190,225,255,.55) 22px 23px,transparent 23px 45px),repeating-linear-gradient(102deg,transparent 0 34px,rgba(159,232,210,.36) 34px 35px,transparent 35px 68px);background-size:170px 170px,260px 260px}.sys-rain-b{background-image:repeating-linear-gradient(99deg,transparent 0 28px,rgba(220,240,255,.4) 28px 29px,transparent 29px 57px);background-size:210px 210px}}
