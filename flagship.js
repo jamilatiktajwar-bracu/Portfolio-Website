@@ -1,13 +1,13 @@
-/* System-design blueprint tier deck. Real tiers, real shipped facts. */
+/* Architecture city tier deck — edge, api, services, data. */
 (() => {
   'use strict';
   const deck = document.querySelector('.sysblue');
   if (!deck) return;
   const tiers = {
-    edge: ['The perimeter, <em>where threats are seen first.</em>', 'Threat intelligence watches the horizon and the firewall filters at the wall — TLS, WAF rules and abuse checks before anything touches a service. No single wall is trusted; this is only layer one.'],
-    api: ['Zero trust, <em>verify every request.</em>', 'Inside the wall nothing is trusted by default: every request proves identity, carries a scoped token and passes rate limits. StorySpace enforces BCrypt credentials, rotating refresh tokens with replay detection and per-route limits here — fail closed, never fail open.'],
-    services: ['Protect, <em>identity, encryption, eyes open.</em>', 'Identity and access decide who may act, encryption seals data in transit and at rest, SIEM monitoring watches logs for the anomaly, and incident response is rehearsed before it is needed: detect, contain, recover.'],
-    data: ['The vault, <em>where truth is sealed.</em>', 'Rate limits blunt abuse, the audit trail records who did what and when, secure data rests encrypted, and backups are snapshots you can actually restore. Nexa Machine applies the same discipline one level down: per-process limits and quotas, accounted honestly.']
+    edge: ['The edge, <em>where the world arrives.</em>', 'CDN spires serve the world close to home — cached, compressed and fast before a request ever travels inland.'],
+    api: ['The gateway, <em>one door, guarded well.</em>', 'Every request enters through the API gateway: authentication, rate limits and routing decided once, at the door. StorySpace enforces BCrypt credentials, rotating refresh tokens and per-route limits here — fail closed, never fail open.'],
+    services: ['Services, <em>independent modules.</em>', 'Microservice towers each own one job; the message-queue bridge carries work between them asynchronously, so a slow module never blocks the city.'],
+    data: ['Data, <em>durable state.</em>', 'The cache dome answers in microseconds, the database vault keeps the truth. Nexa Machine applies the same discipline one level down: per-process memory limits and quotas, accounted honestly.']
   };
   const title = deck.querySelector('#sysDetailTitle');
   const body = deck.querySelector('#sysDetailBody');
@@ -36,6 +36,14 @@
       activate(next.dataset.tier, true);
     });
   });
+  if (!reduced && matchMedia('(pointer:fine)').matches) {
+    deck.addEventListener('mousemove', e => {
+      const r = deck.getBoundingClientRect();
+      deck.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      deck.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    deck.addEventListener('mouseleave', () => { deck.style.setProperty('--px', 0); deck.style.setProperty('--py', 0); });
+  }
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { deck.classList.add('is-in'); io.disconnect(); }
