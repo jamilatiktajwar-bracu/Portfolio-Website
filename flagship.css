@@ -235,3 +235,10 @@
 @media(max-width:760px){.sys-cam{flex:1;padding:.6rem .2rem;font-size:.58rem;letter-spacing:.12em}.sys-camframe{inset:8px 8px auto;height:214px}.sys-cam-readout{font-size:.52rem;letter-spacing:.18em;padding:.34rem .7rem}}
 @media(prefers-reduced-motion:reduce){.sys-camframe,.sys-copy{transition:none}}
 @media print{.sys-camframe{display:none}}
+/* City Sky fix: paint the SVG sky rect itself (it covered the section bg),
+   taller desktop city so the taller dock never covers the copy pill. */
+.sys-skyrect{transition:opacity 1s ease}
+.sysblue[data-sky="dawn"] .sys-skyrect{fill:url(#sysSkyDawn)}
+.sysblue[data-sky="blueprint"] .sys-skyrect{fill:url(#sysSkyBlue)}
+.sysblue[data-sky="blueprint"] .sys-grid path{stroke:rgba(210,235,255,.3)}
+@media(min-width:761px){.sysblue{min-height:970px}}
