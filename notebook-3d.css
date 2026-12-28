@@ -95,3 +95,38 @@
 @media(prefers-reduced-motion:reduce){.folio-orb,.folio-beam,.folio-glow,.folio-chip,.folio-pages::before{animation:none}.folio-book{transform:none}.folio-book.is-turning .folio-turn{animation:none}.folio-reveal{opacity:1;transform:none;transition:none}.folio-panel.folio-swap{animation:none}.folio-tab,.folio-copy-btn,.nb-entry{transition:none}.folio-tab:hover,.folio-copy-btn:hover,.nb-entry:hover{transform:none}.folio-meter-fill{transition:none}}
 @media(forced-colors:active){.folio-board,.folio-pages,.folio-panel,.folio-tab,.folio-chip{border:1px solid CanvasText;background:Canvas;color:CanvasText;box-shadow:none}.folio-orb,.folio-beam,.folio-glow,.folio-turn,.folio-pages::before,.folio-book::before,.folio-book::after,.nb-entry::after{display:none}.folio-head h2 em{background:none;color:CanvasText}.folio-page p,.folio-margin{color:CanvasText!important}.folio-copy-btn{border:1px solid ButtonText}.folio-meter-fill{background:Highlight}.folio-reveal{opacity:1;transform:none}}
 @media print{.folio-board{display:none!important}.folio-reveal{opacity:1!important;transform:none!important}.nb-entry{transform:none!important;box-shadow:none!important}.nb-entry::after{display:none!important}}
+
+/* Ink aurora second light layer (2026-12-28): amber/rose/violet bloom,
+   swaying ink beam, rotating conic quill halo, floating margin chips,
+   rising ink sparks, extruded headline, annotation bloom.
+   Transform/opacity only; reduced-motion, forced-colours, print safe. */
+.nb-hero{isolation:isolate}
+.nb-aurora{position:absolute;inset:-30px -6% auto;height:560px;z-index:-1;overflow:hidden;pointer-events:none;border-radius:40px}
+.nb-aurora .nb-orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.5;animation:nbAuroraFloat 13s ease-in-out infinite alternate}
+.nb-orb-a{width:340px;height:340px;left:-90px;top:-140px;background:#f59e0b}
+.nb-orb-b{width:280px;height:280px;right:6%;top:-110px;background:#fb7185;animation-delay:-5s}
+.nb-orb-c{width:240px;height:240px;right:-70px;top:190px;background:#a78bfa;animation-delay:-9s}
+@keyframes nbAuroraFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(38px,30px,0) scale(1.16)}}
+.nb-beam{position:absolute;left:58%;top:-160px;width:150px;height:640px;background:linear-gradient(180deg,rgba(245,158,11,.32),rgba(251,113,133,.10) 55%,transparent);filter:blur(14px);transform-origin:50% 0;animation:nbBeamSway 11s ease-in-out infinite alternate}
+@keyframes nbBeamSway{from{transform:translateX(-50%) rotate(-13deg)}to{transform:translateX(-50%) rotate(13deg)}}
+.nb-halo{position:absolute;right:4%;top:36px;width:300px;height:300px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18%,rgba(245,158,11,.55) 26%,transparent 40%,rgba(251,113,133,.5) 58%,transparent 72%,rgba(167,139,250,.55) 86%,transparent 96%);-webkit-mask:radial-gradient(closest-side,transparent 62%,#000 64%,#000 78%,transparent 80%);mask:radial-gradient(closest-side,transparent 62%,#000 64%,#000 78%,transparent 80%);animation:nbHaloSpin 26s linear infinite;opacity:.85}
+@keyframes nbHaloSpin{to{transform:rotate(360deg)}}
+.nb-chip{position:absolute;padding:7px 13px;border-radius:999px;font:500 11px/1 "DM Mono",monospace;letter-spacing:.14em;color:var(--text,#f5efe4);background:rgba(24,16,10,.55);border:1px solid rgba(245,158,11,.5);backdrop-filter:blur(8px);box-shadow:0 14px 34px -12px rgba(245,158,11,.6);animation:nbChipFloat 7s ease-in-out infinite alternate;white-space:nowrap}
+.nb-chip-a{right:9%;top:96px}
+.nb-chip-b{right:22%;top:210px;animation-delay:-2.4s;border-color:rgba(251,113,133,.55);box-shadow:0 14px 34px -12px rgba(251,113,133,.6)}
+.nb-chip-c{right:5%;top:300px;animation-delay:-4.6s;border-color:rgba(167,139,250,.55);box-shadow:0 14px 34px -12px rgba(167,139,250,.6)}
+@keyframes nbChipFloat{from{transform:translate3d(0,-7px,0) rotate(-1.6deg)}to{transform:translate3d(0,9px,0) rotate(1.6deg)}}
+.nb-spark{position:absolute;bottom:24px;width:5px;height:5px;border-radius:50%;background:#fbbf24;box-shadow:0 0 12px 3px rgba(251,191,36,.8);opacity:0;animation:nbSparkRise 6.5s ease-in infinite}
+.nb-spark.s1{left:12%}.nb-spark.s2{left:30%;animation-delay:-1.8s;background:#fb7185;box-shadow:0 0 12px 3px rgba(251,113,133,.8)}
+.nb-spark.s3{left:52%;animation-delay:-3.4s}.nb-spark.s4{left:71%;animation-delay:-2.6s;background:#c4b5fd;box-shadow:0 0 12px 3px rgba(196,181,253,.8)}
+.nb-spark.s5{left:86%;animation-delay:-4.9s}
+@keyframes nbSparkRise{0%{transform:translate3d(0,0,0);opacity:0}14%{opacity:.95}100%{transform:translate3d(18px,-380px,0);opacity:0}}
+.nb-hero h1{text-shadow:0 2px 0 rgba(245,158,11,.26),0 5px 0 rgba(251,113,133,.15),0 12px 34px rgba(245,158,11,.28)}
+.nb-hero h1 .nb-ink{filter:drop-shadow(0 0 16px rgba(251,113,133,.45))}
+.nb-annotation{box-shadow:-18px 22px 44px -26px rgba(245,158,11,.65)}
+[data-theme="light"] .nb-aurora .nb-orb{opacity:.32}
+[data-theme="light"] .nb-chip{background:rgba(255,255,255,.74);color:#241a10}
+@media(max-width:760px){.nb-chip{display:none}.nb-halo{width:190px;height:190px;right:-40px;top:10px}.nb-aurora{height:440px;inset:-16px -4% auto}}
+@media(prefers-reduced-motion:reduce){.nb-aurora .nb-orb,.nb-beam,.nb-halo,.nb-chip,.nb-spark{animation:none}.nb-spark{display:none}}
+@media(forced-colors:active){.nb-aurora{display:none}.nb-hero h1{text-shadow:none}.nb-hero h1 .nb-ink{filter:none}}
+@media print{.nb-aurora{display:none}}
