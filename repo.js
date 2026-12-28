@@ -9,7 +9,7 @@ async function load(){
  if(name==='DLSS'){$('repoName').textContent='Not featured';$('repoDesc').textContent='This repository is not Jamil\u2019s work and is not featured here.';$('repoStatus').textContent='EXCLUDED';return}
  try{
   const base='https://api.github.com/repos/'+USER+'/'+encodeURIComponent(name);
-  const[repo,commits,langs,prs,rels]=await Promise.allSettled([get(base),get(base+'/commits?per_page=15'),get(base+'/languages'),get(base+'/pulls?state=all&per_page=10'),get(base+'/releases?per_page=5')]);
+  const[repo,commits,langs,prs,rels,branches,contribs]=await Promise.allSettled([get(base),get(base+'/commits?per_page=15'),get(base+'/languages'),get(base+'/pulls?state=all&per_page=10'),get(base+'/releases?per_page=5'),get(base+'/branches?per_page=30'),get(base+'/contributors?per_page=10')]);
   if(repo.status!=='fulfilled')throw new Error('repo');
   const r=repo.value;
   document.title=r.name+' — Live Project Page';
@@ -19,6 +19,11 @@ async function load(){
   $('rStars').textContent=r.stargazers_count;$('rForks').textContent=r.forks_count;
   $('rIssues').textContent=r.open_issues_count;$('rSize').textContent=r.size.toLocaleString();
   $('rPushed').textContent=ago(r.pushed_at);$('repoGh').href=r.html_url;
+  const facts=$('repoFacts');facts.replaceChildren();
+  [['default branch',r.default_branch],['created',new Date(r.created_at).toLocaleDateString()],['updated',ago(r.updated_at)],['watchers',r.watchers_count],['topics',(r.topics||[]).join(', ')||'—'],['license',r.license?r.license.spdx_id:'—']].forEach(([k,v])=>facts.append(el('span',null,k+': '+v)));
+  const br=$('repoBranches');br.replaceChildren();
+  if(branches.status==='fulfilled')branches.value.forEach(b=>br.append(el('span',null,'⎇ '+b.name)));
+  if(contribs.status==='fulfilled')contribs.value.forEach(c=>br.append(el('span',null,'@'+c.login+' · '+c.contributions+' commits')));
   const lg=$('repoLangs');lg.replaceChildren();
   if(langs.status==='fulfilled'){const tot=Object.values(langs.value).reduce((a,b)=>a+b,0)||1;
    Object.entries(langs.value).forEach(([k,v])=>lg.append(el('span',null,k+' '+(v/tot*100).toFixed(1)+'%')));}

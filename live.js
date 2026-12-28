@@ -14,6 +14,9 @@ function render(data,cached){
  if($('totEvents'))$('totEvents').textContent=events.length;
  if($('liveStatus'))$('liveStatus').textContent=cached?'SHOWING LAST SAVED BROADCAST (GITHUB UNREACHABLE / RATE LIMIT)':'ON AIR — LIVE FROM GITHUB';
  if($('liveClock'))$('liveClock').textContent='UPDATED '+new Date(data.at).toLocaleTimeString();
+ const lg=$('liveLangs');
+ if(lg){lg.replaceChildren();const counts={};mine.forEach(r=>{if(r.language)counts[r.language]=(counts[r.language]||0)+1});
+  Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>lg.append(el('span','live-badge rel',k+' · '+v+' repo'+(v===1?'':'s'))));}
  const feed=$('liveFeed');
  if(feed){feed.replaceChildren();
   events.filter(e=>!EXCLUDE.has((e.repo.name||'').split('/')[1])).slice(0,30).forEach(e=>{
