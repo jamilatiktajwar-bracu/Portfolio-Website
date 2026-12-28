@@ -61,8 +61,26 @@ function render(data,cached){
    links.append(link(r.html_url,'GitHub ↗'));card.append(links);grid.append(card);
   });
  }
+ const pulse=$('pulseWeek');
+ if(pulse){pulse.replaceChildren();const days=[];const now=new Date();now.setHours(0,0,0,0);
+  for(let k=6;k>=0;k--){const d=new Date(now);d.setDate(d.getDate()-k);days.push({d,pushes:0,commits:0,events:0})}
+  events.filter(e=>!EXCLUDE.has((e.repo.name||'').split('/')[1])).forEach(e=>{const t=new Date(e.created_at);t.setHours(0,0,0,0);const slot=days.find(x=>x.d.getTime()===t.getTime());if(!slot)return;slot.events++;if(e.type==='PushEvent'){slot.pushes++;slot.commits+=(e.payload.commits?e.payload.commits.length:e.payload.size||0)}});
+  const max=Math.max(1,...days.map(x=>x.events));
+  days.forEach((x,idx)=>{const col=el('div','pulse-col'+(idx===6?' today':''));const bar=el('i','pulse-bar');bar.style.height=Math.max(6,x.events/max*100)+'%';bar.title=x.d.toDateString()+': '+x.pushes+' pushes'+(x.commits?', '+x.commits+' commits':'')+', '+x.events+' events';const track=el('span','pulse-track');track.append(bar);col.append(track);
+   col.append(el('strong',null,String(x.events)));col.append(el('small',null,idx===6?'TODAY':x.d.toLocaleDateString(undefined,{weekday:'short'}).toUpperCase()));pulse.append(col)});
+  const tot=days.reduce((a,x)=>({p:a.p+x.pushes,c:a.c+x.commits}),{p:0,c:0});
+  if($('pulseNote'))$('pulseNote').textContent='Last 7 days on air: '+tot.p+' pushes'+(tot.c?' · '+tot.c+' commits':'')+' in the public stream (GitHub caps the feed, so this is a floor, not a ceiling).';}
+ const ticker=$('liveTicker');
+ if(ticker){ticker.replaceChildren();const items=[];
+  events.filter(e=>!EXCLUDE.has((e.repo.name||'').split('/')[1])).slice(0,14).forEach(e=>{const repo=e.repo.name.split('/')[1];
+   if(e.type==='PushEvent'){const c=e.payload.commits&&e.payload.commits[e.payload.commits.length-1];items.push('PUSH '+repo+(c?' — '+c.message.split('\n')[0]:''))}
+   else if(e.type==='PullRequestEvent')items.push('PR #'+e.payload.pull_request.number+' '+repo+' — '+e.payload.pull_request.title);
+   else if(e.type==='ReleaseEvent')items.push('RELEASE '+e.payload.release.tag_name+' '+repo);
+   else if(e.type==='CreateEvent')items.push('CREATED '+e.payload.ref_type+' '+(e.payload.ref||'')+' '+repo);});
+  if(!items.length)items.push('Broadcast is live from GitHub');
+  [...items,...items].forEach(x=>ticker.append(el('span','ticker-item',x)));}
  const home=$('homeLiveText');
- if(home){const e=events.find(x=>x.type==='PushEvent');home.textContent=e?('Latest push: '+e.repo.name.split('/')[1]+' · '+ago(e.created_at)):'Broadcast is live';}
+ if(home){const e=events.find(x=>x.type==='PushEvent');const today=new Date();today.setHours(0,0,0,0);const tp=events.filter(x=>x.type==='PushEvent'&&new Date(x.created_at)>=today).length;home.textContent=e?('Latest push: '+e.repo.name.split('/')[1]+' · '+ago(e.created_at)+(tp?' · '+tp+' push'+(tp===1?'':'es')+' today':'')):'Broadcast is live';}
 }
 async function load(){
  try{
