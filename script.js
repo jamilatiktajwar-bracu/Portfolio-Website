@@ -60,7 +60,7 @@
   if(['projects.html','nexa-machine.html','storyspace.html','mac-os.html','metro-dash.html'].includes(p))return 'work';
   if(['labs.html','playground.html','ml-lab.html','neural-lab.html','algorithms.html','data-structures.html','architecture.html','dimension.html','contrast.html','focus.html','dashboard.html','analytics.html','workbench.html'].includes(p))return 'labs';
   if(['about.html','journey.html','timeline.html','notebook.html'].includes(p))return 'story';
-  if(['technologies.html','deep-dives.html','gallery.html','changelog.html','resume.html'].includes(p))return 'proof';
+  if(['technologies.html','deep-dives.html','gallery.html','changelog.html','resume.html','live.html'].includes(p))return 'proof';
   if(p==='contact.html')return 'contact';
   return null;
  };
@@ -444,6 +444,7 @@
   ['gallery.html','Specimen Cabinet','Real code, pinned and labelled — eight verbatim specimens','Proof','code gallery specimens source verbatim','❦'],
   ['changelog.html','Dispatch Tape','Shipped, not promised — 41 dispatches from the real git log','Proof','changelog shipped dispatch releases history','№'],
   ['resume.html','Resume','Proof, not promises — print-ready','Proof','resume cv hire print pdf','▤'],
+  ['live.html','Live Broadcast','Every repo, commit, push and PR — live from GitHub','Proof','live github broadcast commits push pull requests repos','●'],
   ['action:theme','Toggle theme','Switch dark / light, remembered','Actions','theme dark light mode toggle','☾'],
   ['action:shortcuts','Keyboard shortcuts','Vim navigation and every key','Actions','keyboard shortcuts vim keys help','⌨'],
   ['action:email','Copy email address','jamiltajwar2007@gmail.com','Actions','copy email address contact','⧉'],
@@ -460,7 +461,7 @@
  };
  commandOverlay.innerHTML=
   '<div class="command-dialog switchboard" role="dialog" aria-modal="true" aria-labelledby="commandTitle">'+
-  '<div class="switchboard-mast"><div><p class="switchboard-kicker">SWITCHBOARD · 29 DESTINATIONS · START WORK LABS STORY PROOF · 5 ACTIONS</p>'+
+  '<div class="switchboard-mast"><div><p class="switchboard-kicker">SWITCHBOARD · 30 DESTINATIONS · START WORK LABS STORY PROOF · 5 ACTIONS</p>'+
   '<h2 id="commandTitle">Where to <em>next?</em></h2></div>'+
   '<div class="switchboard-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'+
   '<label class="command-search"><span aria-hidden="true">⌕</span>'+
