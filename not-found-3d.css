@@ -1,0 +1,85 @@
+/* Gorgeous lost-signal aurora (2026-12-28) — 404 3D layer.
+   The dead route under a searching sky: coral/cyan/violet bloom orbs, a
+   preserve-3D broken orbit ring with a lost packet still circling it,
+   floating glass station chips, rising signal sparks, glowing extruded
+   numerals and headline, and ticket/route-map bloom.
+   Transform/opacity only; reduced-motion, forced-colours and print
+   fallbacks keep the sheet fully readable. */
+.nf-lit{position:relative}
+.nf-lit .lost-sheet{position:relative;z-index:1}
+.nf-aurora{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.nf-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.42;mix-blend-mode:multiply}
+html[data-theme="dark"] .nf-aurora .orb{mix-blend-mode:screen;opacity:.5}
+.nf-aurora .orb-coral{width:34vw;height:34vw;max-width:500px;max-height:500px;right:-6%;top:-34%;
+  background:radial-gradient(circle at 42% 40%,rgba(255,122,89,.94),rgba(140,44,18,.28) 55%,transparent 72%);animation:nf-drift 16s ease-in-out infinite alternate}
+.nf-aurora .orb-cyan{width:27vw;height:27vw;max-width:390px;max-height:390px;left:-7%;top:-22%;
+  background:radial-gradient(circle at 44% 42%,rgba(56,189,248,.88),rgba(14,80,120,.26) 55%,transparent 72%);animation:nf-drift 20s ease-in-out infinite alternate-reverse}
+.nf-aurora .orb-violet{width:23vw;height:23vw;max-width:330px;max-height:330px;left:42%;bottom:-64%;
+  background:radial-gradient(circle at 45% 42%,rgba(167,139,250,.85),rgba(60,40,120,.24) 55%,transparent 72%);animation:nf-drift 18s ease-in-out infinite alternate}
+@keyframes nf-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Broken orbit: tilted dashed ring, circling packet, pulsing core. */
+.nf-field{position:absolute;right:3%;top:26px;width:380px;height:380px;perspective:900px}
+.nf-orbit3d{position:absolute;inset:0;transform-style:preserve-3d;animation:nf-tilt 12s ease-in-out infinite}
+@keyframes nf-tilt{0%,100%{transform:rotateX(58deg) rotateZ(-14deg)}50%{transform:rotateX(48deg) rotateZ(-6deg)}}
+.nf-ring{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;border-radius:50%;
+  border:2.5px dashed rgba(255,122,89,.75);
+  box-shadow:0 0 44px rgba(255,122,89,.35),inset 0 0 44px rgba(255,122,89,.18);
+  -webkit-mask:conic-gradient(from 24deg,#000 0 68%,transparent 74% 88%,#000 94% 100%);
+  mask:conic-gradient(from 24deg,#000 0 68%,transparent 74% 88%,#000 94% 100%)}
+.nf-ring2{position:absolute;left:50%;top:50%;width:212px;height:212px;margin:-106px;border-radius:50%;
+  border:1.5px solid rgba(56,189,248,.55);box-shadow:0 0 30px rgba(56,189,248,.3)}
+.nf-core{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(255,122,89,.98) 55%,transparent 80%);
+  box-shadow:0 0 52px 18px rgba(255,122,89,.55);animation:nf-pulse 3s ease-in-out infinite;transform:translateZ(46px)}
+@keyframes nf-pulse{0%,100%{opacity:.85;scale:.94}50%{opacity:1;scale:1.08}}
+.nf-sat{position:absolute;inset:0;animation:nf-circle 9s linear infinite;transform-style:preserve-3d}
+@keyframes nf-circle{to{transform:rotate(360deg)}}
+.nf-packet{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-160px 0 0 -10px;border-radius:50%;
+  border:2.5px solid rgba(255,255,255,.92);
+  background:radial-gradient(circle at 38% 36%,#fff,rgba(56,189,248,.95) 62%,rgba(14,90,140,.95));
+  box-shadow:0 0 26px 6px rgba(56,189,248,.6);transform:translateZ(30px)}
+.nf-chip{position:absolute;padding:6px 11px;border-radius:99px;border:1.5px solid rgba(255,122,89,.65);
+  background:linear-gradient(140deg,rgba(255,255,255,.34),rgba(255,122,89,.16) 55%,rgba(167,139,250,.2));
+  color:var(--text);font:600 9px var(--mono);letter-spacing:1.4px;white-space:nowrap;
+  box-shadow:0 22px 40px -16px rgba(0,0,0,.45),0 0 22px rgba(255,122,89,.35);
+  animation:nf-bob 7s ease-in-out infinite alternate}
+.nf-chip.c-home{left:2%;top:16%;transform:translateZ(64px)}
+.nf-chip.c-work{right:0;top:38%;border-color:rgba(56,189,248,.65);animation-delay:-2.4s;transform:translateZ(84px)}
+.nf-chip.c-labs{left:12%;bottom:8%;border-color:rgba(167,139,250,.7);animation-delay:-4.6s;transform:translateZ(54px)}
+@keyframes nf-bob{from{translate:0 -6px}to{translate:0 8px}}
+/* Rising signal sparks off the dead line. */
+.nf-spark{position:absolute;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(255,122,89,.9) 60%,transparent 78%);
+  box-shadow:0 0 14px 3px rgba(255,122,89,.5);animation:nf-rise 9s ease-in infinite}
+.nf-spark.s1{left:8%;bottom:4%}.nf-spark.s2{left:26%;bottom:0;animation-delay:-3s;background:radial-gradient(circle,#fff,rgba(56,189,248,.9) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(56,189,248,.5)}
+.nf-spark.s3{left:48%;bottom:6%;animation-delay:-5.5s}.nf-spark.s4{left:70%;bottom:2%;animation-delay:-1.8s;background:radial-gradient(circle,#fff,rgba(167,139,250,.92) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(167,139,250,.52)}
+.nf-spark.s5{left:90%;bottom:8%;animation-delay:-7s}
+@keyframes nf-rise{0%{transform:translateY(0) scale(1);opacity:0}14%{opacity:1}86%{opacity:.9}100%{transform:translateY(-340px) scale(.4);opacity:0}}
+/* Glowing numerals; the zero breathes signal coral. */
+.nf-lit .lost-numerals{filter:drop-shadow(0 18px 44px rgba(255,122,89,.34)) drop-shadow(0 44px 90px rgba(56,189,248,.22))}
+.nf-lit .lost-zero{animation:nf-zero 3.4s ease-in-out infinite}
+@keyframes nf-zero{0%,100%{opacity:.78}50%{opacity:1}}
+/* Deeper extruded headline; the exist word glows coral to violet. */
+.nf-lit .lost-copy h1{text-shadow:0 1px 0 rgba(255,122,89,.3),0 2px 0 rgba(56,189,248,.2),
+  0 3px 0 rgba(167,139,250,.16),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(255,122,89,.34),0 42px 98px rgba(56,189,248,.2)}
+html[data-theme="light"] .nf-lit .lost-copy h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(255,122,89,.24),
+  0 14px 34px rgba(180,70,30,.3),0 30px 66px rgba(56,150,220,.24)}
+.nf-lit .lost-copy h1 em{color:#c2410c;-webkit-text-fill-color:#c2410c;background:none;text-shadow:none}
+.nf-lit .lost-copy h1 em .km-word{background:linear-gradient(100deg,#c2410c,#e85a38 52%,#6d28d9);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* Ticket, route map and stations bloom. */
+.nf-lit .ticket{box-shadow:8px 8px 0 color-mix(in srgb,var(--signal) 72%,transparent),
+  0 44px 96px -38px rgba(0,0,0,.46),0 90px 160px -70px rgba(255,122,89,.42)}
+.nf-lit .reroute-packet{box-shadow:0 0 20px 4px rgba(255,122,89,.62)}
+.nf-lit .route-map{box-shadow:0 40px 88px -34px rgba(0,0,0,.42),0 84px 150px -66px rgba(56,189,248,.34)}
+.nf-lit .route-line a{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s}
+.nf-lit .route-line a:hover{transform:translateY(-3px);box-shadow:0 24px 48px -22px rgba(0,0,0,.45),0 38px 76px -34px rgba(255,122,89,.5)}
+.nf-lit .route-dot{box-shadow:0 0 16px 3px rgba(255,122,89,.5)}
+@media(max-width:900px){.nf-field{right:-190px;top:-10px;opacity:.62}}
+@media(max-width:760px){.nf-field{right:-270px;top:-60px;opacity:.5}
+  .nf-lit .route-line a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.nf-aurora .orb,.nf-orbit3d,.nf-core,.nf-sat,.nf-chip,.nf-spark,.nf-lit .lost-zero{animation:none}
+  .nf-lit .route-line a{transition:none}.nf-lit .route-line a:hover{transform:none}}
+@media(forced-colors:active){.nf-aurora{display:none}.nf-lit .lost-numerals{filter:none}
+  .nf-lit .lost-copy h1{text-shadow:none}.nf-lit .ticket,.nf-lit .route-map{box-shadow:none}}
+@media print{.nf-aurora{display:none!important}.nf-lit .ticket,.nf-lit .route-map{box-shadow:none}}
