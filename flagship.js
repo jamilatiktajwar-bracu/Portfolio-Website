@@ -174,3 +174,74 @@
   }));
   deck.dataset.sky = 'midnight';
 })();
+
+/* City Camera (2026-12-28): fly the viewBox camera into each district.
+   Tier click flies there; DISTRICT TOUR auto-flies Edge->API->Services->Data;
+   the request journey camera follows the packet, then returns to overview. */
+(() => {
+  'use strict';
+  const deck = document.querySelector('.sysblue');
+  if (!deck) return;
+  const svg = deck.querySelector('.sys-svg');
+  const readout = deck.querySelector('#sysCamReadout');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const views = {
+    overview: [0, 0, 1600, 900], edge: [800, 170, 800, 450],
+    api: [240, 160, 800, 450], services: [490, 250, 800, 450], data: [800, 290, 800, 450]
+  };
+  const labels = { overview: '● CAM 01 · OVERVIEW', edge: '● CAM 02 · EDGE — CDN SPIRES', api: '● CAM 03 · API GATEWAY', services: '● CAM 04 · MICROSERVICES', data: '● CAM 05 · CACHE + DATABASE' };
+  let cur = [...views.overview], raf = null, tourTimers = [], touring = false;
+  const camBtns = [...deck.querySelectorAll('.sys-cam')];
+  function setCamUI(name) {
+    deck.dataset.cam = name;
+    if (readout) readout.textContent = labels[name] || labels.overview;
+    camBtns.forEach(b => {
+      const on = b.dataset.cam === (touring ? 'tour' : 'overview') && (touring || name === 'overview');
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  function flyTo(name) {
+    const target = views[name]; if (!target || !svg) return;
+    if (raf) cancelAnimationFrame(raf);
+    setCamUI(name);
+    if (reduced) { cur = [...target]; svg.setAttribute('viewBox', cur.join(' ')); return; }
+    const from = [...cur], t0 = performance.now(), dur = 1500;
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      cur = from.map((v, i) => v + (target[i] - v) * e);
+      svg.setAttribute('viewBox', cur.map(v => v.toFixed(1)).join(' '));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  function stopTour() {
+    tourTimers.forEach(clearTimeout); tourTimers = []; touring = false;
+    const t = camBtns.find(b => b.dataset.cam === 'tour');
+    if (t) t.textContent = '▶ DISTRICT TOUR';
+  }
+  deck.querySelectorAll('.sys-layer').forEach(b =>
+    b.addEventListener('click', () => { if (!touring) flyTo(b.dataset.tier); }));
+  camBtns.forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.cam === 'overview') { stopTour(); flyTo('overview'); return; }
+    if (touring) { stopTour(); flyTo('overview'); return; }
+    touring = true; b.textContent = '■ STOP TOUR'; setCamUI('edge');
+    ['edge', 'api', 'services', 'data'].forEach((name, i) => {
+      tourTimers.push(setTimeout(() => {
+        const layer = deck.querySelector('.sys-layer[data-tier="' + name + '"]');
+        if (layer) layer.click();
+        flyTo(name);
+        if (i === 3) tourTimers.push(setTimeout(() => { stopTour(); flyTo('overview'); }, 2600));
+      }, reduced ? i * 120 : i * 2400));
+    });
+  }));
+  const journeyBtn = deck.querySelector('#sysJourney');
+  if (journeyBtn && !reduced) journeyBtn.addEventListener('click', () => {
+    stopTour();
+    ['edge', 'api', 'services', 'data'].forEach((name, i) =>
+      setTimeout(() => flyTo(name), i * 1600));
+    setTimeout(() => flyTo('overview'), 4 * 1600 + 1400);
+  });
+  deck.dataset.cam = 'overview';
+})();
