@@ -1,0 +1,55 @@
+/* Gorgeous telegraph signal (2026-12-28) — changelog 3D layer.
+   The Dispatch Tape on the wire: red/amber/blue bloom orbs, concentric
+   broadcast ripples expanding off the stamp, rising Morse dot-dash
+   sparks, deeper extruded headline with a glowing outline word,
+   wire-bar, ledger, stamp and strip bloom.
+   Transform/opacity only; reduced-motion, forced-colours and print
+   fallbacks keep the tape fully readable. */
+.tape-lit{position:relative}
+.tape-aurora{position:absolute;inset:-70px -4% -30px;z-index:0;pointer-events:none;overflow:visible}
+.tape-lit>*:not(.tape-aurora){position:relative;z-index:1}
+.tape-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.46;mix-blend-mode:multiply}
+html[data-theme="dark"] .tape-aurora .orb{mix-blend-mode:screen;opacity:.54}
+.tape-aurora .orb-red{width:36vw;height:36vw;max-width:520px;max-height:520px;left:-7%;top:-46%;
+  background:radial-gradient(circle at 42% 40%,rgba(255,122,102,.9),rgba(179,39,30,.28) 55%,transparent 72%);animation:tape-drift 17s ease-in-out infinite alternate}
+.tape-aurora .orb-amber{width:28vw;height:28vw;max-width:400px;max-height:400px;right:-6%;top:-34%;
+  background:radial-gradient(circle at 44% 42%,rgba(240,180,41,.88),rgba(214,120,30,.26) 55%,transparent 72%);animation:tape-drift 21s ease-in-out infinite alternate-reverse}
+.tape-aurora .orb-blue{width:22vw;height:22vw;max-width:320px;max-height:320px;left:44%;bottom:-72%;
+  background:radial-gradient(circle at 45% 42%,rgba(141,180,255,.8),rgba(29,78,158,.24) 55%,transparent 72%);animation:tape-drift 19s ease-in-out infinite alternate}
+@keyframes tape-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Concentric broadcast ripples expanding off the wire. */
+.tape-ripple{position:absolute;right:6%;top:16%;width:120px;height:120px;border-radius:50%;
+  border:1.5px solid rgba(255,122,102,.55);box-shadow:0 0 34px rgba(255,122,102,.28),inset 0 0 34px rgba(240,180,41,.18);
+  animation:tape-ripple 7s cubic-bezier(.2,.6,.3,1) infinite}
+.tape-ripple.r2{animation-delay:-2.3s;border-color:rgba(240,180,41,.5)}
+.tape-ripple.r3{animation-delay:-4.6s;border-color:rgba(141,180,255,.5)}
+@keyframes tape-ripple{0%{transform:scale(.35);opacity:.95}70%{opacity:.35}100%{transform:scale(3.4);opacity:0}}
+/* Morse dot-dash sparks rising off the tape. */
+.tape-morse{position:absolute;height:5px;border-radius:3px;
+  background:linear-gradient(90deg,rgba(255,236,190,.95),rgba(240,180,41,.15));
+  box-shadow:0 0 14px rgba(240,180,41,.65);opacity:0;animation:tape-morse 11s linear infinite}
+.tape-morse.m1{left:12%;bottom:4%;width:5px}.tape-morse.m2{left:28%;bottom:-2%;width:22px;animation-delay:-3s}
+.tape-morse.m3{left:46%;bottom:8%;width:5px;animation-delay:-6s}.tape-morse.m4{left:62%;bottom:0;width:18px;animation-delay:-2s}
+.tape-morse.m5{left:78%;bottom:10%;width:5px;animation-delay:-8s}.tape-morse.m6{left:38%;bottom:-5%;width:14px;animation-delay:-5s}
+@keyframes tape-morse{0%{transform:translate3d(0,0,0);opacity:0}18%{opacity:.95}70%{opacity:.55}100%{transform:translate3d(34px,-42vh,0);opacity:0}}
+/* Deeper extruded headline; outline word and red full stop glow. */
+.tape-lit h1{text-shadow:0 1px 0 rgba(255,122,102,.24),0 2px 0 rgba(240,180,41,.16),
+  0 3px 0 rgba(141,180,255,.12),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(255,122,102,.3),0 42px 98px rgba(240,180,41,.2)}
+html[data-theme="light"] .tape-lit h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(255,122,102,.2),
+  0 14px 34px rgba(255,122,102,.32),0 30px 66px rgba(240,180,41,.24)}
+.tape-lit h1 .tape-outline{text-shadow:none;filter:drop-shadow(0 8px 24px rgba(255,122,102,.45)) drop-shadow(0 18px 48px rgba(179,39,30,.3))}
+.tape-lit h1 .tape-stop{text-shadow:0 0 22px rgba(255,122,102,.8),0 8px 34px rgba(255,122,102,.55)}
+/* Wire bar, stamp, ledger, pills and dispatch strips bloom. */
+.tape-lit .tape-wire{box-shadow:0 26px 60px -24px rgba(0,0,0,.5),0 44px 96px -44px rgba(255,122,102,.42)}
+.tape-lit .tape-wire-red{text-shadow:0 0 16px currentColor}
+.tape-lit .tape-bigstamp{box-shadow:0 30px 66px -26px rgba(0,0,0,.46),0 56px 110px -52px rgba(240,180,41,.45);text-shadow:0 0 18px rgba(240,180,41,.5)}
+.tape-lit .tape-ledger{box-shadow:0 40px 88px -30px rgba(0,0,0,.46),0 84px 150px -62px rgba(141,180,255,.38),0 0 100px rgba(255,122,102,.12)}
+.tape-lit .tape-ledger-grid strong{text-shadow:0 0 20px rgba(240,180,41,.55)}
+.tape-page .tape-pill{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s}
+.tape-page .tape-pill:hover,.tape-page .tape-pill:focus-visible{transform:translateY(-3px);box-shadow:0 16px 36px -14px rgba(255,122,102,.55)}
+.tape-page .tape-strip{transition:transform .5s cubic-bezier(.2,1.4,.3,1),box-shadow .35s}
+.tape-page .tape-strip:hover{transform:translateY(-4px) rotate(-.25deg);box-shadow:0 34px 72px -30px rgba(0,0,0,.52),0 54px 110px -54px rgba(240,180,41,.42)}
+@media(max-width:760px){.tape-ripple{right:-30px;width:84px;height:84px}.tape-page .tape-strip:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.tape-aurora .orb,.tape-ripple,.tape-morse{animation:none}.tape-morse,.tape-ripple{display:none}.tape-page .tape-pill,.tape-page .tape-strip{transition:none}.tape-page .tape-pill:hover,.tape-page .tape-strip:hover{transform:none}}
+@media(forced-colors:active){.tape-aurora{display:none}.tape-lit h1,.tape-lit h1 .tape-stop,.tape-lit .tape-wire-red,.tape-lit .tape-bigstamp,.tape-lit .tape-ledger-grid strong{text-shadow:none}.tape-lit h1 .tape-outline{filter:none}.tape-lit .tape-wire,.tape-lit .tape-bigstamp,.tape-lit .tape-ledger{box-shadow:none}}
+@media print{.tape-aurora{display:none!important}.tape-lit .tape-wire,.tape-lit .tape-bigstamp,.tape-lit .tape-ledger{box-shadow:none}}
