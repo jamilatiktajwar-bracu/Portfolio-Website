@@ -28,11 +28,11 @@
   <link rel="stylesheet" href="home-depth.css?v=20261228-1">
   <link rel="stylesheet" href="briefing.css?v=20261227-1">
   <link rel="stylesheet" href="offer.css?v=20261227-1">
-  <link rel="stylesheet" href="flagship.css?v=20261228-6">
+  <link rel="stylesheet" href="flagship.css?v=20261228-7">
   <script src="script.js?v=20261227-9" defer></script>
     <script src="homepage.js?v=20261226-3" defer></script>
   <script src="home-depth.js?v=20261228-1" defer></script>
-  <script src="flagship.js?v=20261228-6" defer></script>
+  <script src="flagship.js?v=20261228-7" defer></script>
   <script src="briefing.js?v=20261227-1" defer></script>
   <script src="offer.js?v=20261227-1" defer></script>
   <script src="pwa.js?v=20261227-1" defer></script>
@@ -100,6 +100,8 @@
           <path class="sys-aurora sys-aurora-mint" filter="url(#sysBlur)" d="M820 90 C980 210 1040 330 1180 430 C1300 515 1420 500 1600 400 L1600 560 C1400 640 1240 610 1100 500 C960 390 900 250 820 90Z"/>
           <path class="sys-aurora sys-aurora-violet" filter="url(#sysBlur)" d="M1080 60 C1200 220 1240 360 1380 450 C1470 505 1540 500 1600 470 L1600 620 C1450 660 1320 610 1210 490 C1100 370 1080 200 1080 60Z"/>
           <g class="sys-arcs"><path d="M180 360 C520 90 980 60 1420 300"/><path d="M240 430 C600 170 1080 140 1540 430"/><path d="M420 690 C760 300 1240 260 1580 560"/></g>
+          <g class="sys-moon"><circle cx="452" cy="128" r="46" class="sys-moon-halo"/><circle cx="452" cy="128" r="27" class="sys-moon-disc"/><circle cx="442" cy="118" r="5" class="sys-moon-crater"/><circle cx="462" cy="140" r="3.6" class="sys-moon-crater"/></g>
+          <path class="sys-shoot" d="M1180 96 L1030 190"/>
           <rect y="692" width="1600" height="208" fill="url(#sysWater)"/>
           <path class="sys-horizon" d="M0 692H1600"/>
           <g id="sysCity">
@@ -140,6 +142,11 @@
             </g>
             <path class="sys-trail" d="M470 716 C760 690 1120 700 1560 724"/>
             <path class="sys-trail sys-trail2" d="M560 736 C900 716 1260 726 1520 748"/>
+            <path class="sys-route" id="sysRoute" d="M1522 452 C1300 322 952 318 706 452 C806 542 862 524 925 505 C1022 560 1082 602 1130 628 C1242 642 1302 622 1336 600 C1392 642 1422 672 1438 700"/>
+            <g class="sys-stations"><circle class="sys-station" data-tier="edge" cx="1522" cy="452" r="13"/><circle class="sys-station" data-tier="api" cx="706" cy="452" r="13"/><circle class="sys-station" data-tier="services" cx="925" cy="505" r="13"/><circle class="sys-station" data-tier="data" cx="1336" cy="600" r="13"/></g>
+            <circle class="sys-packet sys-packet-ambient" r="3.6"><animateMotion dur="16s" repeatCount="indefinite"><mpath href="#sysRoute"/></animateMotion></circle>
+            <circle class="sys-packet sys-packet-ambient sys-packet-b" r="2.8"><animateMotion dur="16s" begin="-8s" repeatCount="indefinite"><mpath href="#sysRoute"/></animateMotion></circle>
+            <circle class="sys-packet sys-packet-hero" id="sysPacket" r="7" opacity="0"><animateMotion id="sysPacketMotion" dur="6.4s" begin="indefinite" fill="freeze"><mpath href="#sysRoute"/></animateMotion></circle>
           </g>
           <use href="#sysCity" class="sys-reflect" transform="translate(0 1426) scale(1 -1)"/>
           <g class="sys-ripples"><ellipse cx="760" cy="786" rx="330" ry="26"/><ellipse cx="1180" cy="826" rx="420" ry="30"/><ellipse cx="1438" cy="800" rx="150" ry="18"/></g>
@@ -155,15 +162,19 @@
         </div>
         <p class="sys-overview" aria-hidden="true">01 — OVERVIEW</p>
         <div class="sys-dock">
-          <div class="sys-layers" role="group" aria-label="System tiers">
+          <div class="sys-controls"><div class="sys-layers" role="group" aria-label="System tiers">
             <button type="button" class="sys-layer is-active" data-tier="edge" aria-pressed="true">EDGE</button>
             <button type="button" class="sys-layer" data-tier="api" aria-pressed="false" tabindex="-1">API</button>
             <button type="button" class="sys-layer" data-tier="services" aria-pressed="false" tabindex="-1">SERVICES</button>
             <button type="button" class="sys-layer" data-tier="data" aria-pressed="false" tabindex="-1">DATA</button>
           </div>
+          <button type="button" class="sys-journey" id="sysJourney">▶ SEND A REQUEST THROUGH THE CITY</button>
+          </div>
           <div class="sys-detail" aria-live="polite">
             <h3 id="sysDetailTitle">The edge, <em>where the world arrives.</em></h3>
             <p id="sysDetailBody">CDN spires serve the world close to home — cached, compressed and fast before a request ever travels inland.</p>
+            <p class="sys-proof" id="sysProof">PROOF — this page itself: static, cached, offline-ready.</p>
+            <p class="sys-step" id="sysStep" aria-live="polite"></p>
           </div>
         </div>
       </section>

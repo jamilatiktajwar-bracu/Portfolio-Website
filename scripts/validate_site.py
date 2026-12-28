@@ -370,7 +370,7 @@ check("Open to freelance" in home_html or "open to freelance" in home_html, "ind
 check('class="sysblue"' in home_html and 'id="system-design"' in home_html and "flag-reactor" not in home_html
       and "home-cpu-console" not in home_html and "Run a tiny computer" not in home_html,
       "index.html: system-design blueprint missing or retired tiny computer still present")
-check('flagship.css?v=20261228-6' in home_html and 'flagship.js?v=20261228-6' in home_html
+check('flagship.css?v=20261228-7' in home_html and 'flagship.js?v=20261228-7' in home_html
       and "cpu-core.js" not in home_html,
       "index.html: flagship assets missing or CPU engine still loaded on homepage")
 flag_js = (ROOT / "flagship.js").read_text(encoding="utf-8")
@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v135" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for broadcast total-info")
+check("jt-portfolio-shell-v136" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for living city")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -798,6 +798,7 @@ check(technologies_html.count('class="evidence-project ') == 5, "technologies.ht
 check("evidenceStatus" in technologies_html and "aria-pressed" in technologies_html, "technologies.html: evidence map needs live status and pressed state")
 check(technologies_script.count('"],["') + 1 == 26, "technologies.js: expected 26 proof-tied technologies")
 homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
+check('id="sysJourney"' in homepage_html and 'id="sysRoute"' in homepage_html and 'id="sysProof"' in homepage_html and 'sys-station' in homepage_html, "index.html: living-city request journey missing")
 check('id="system-design"' in homepage_html and 'class="sys-layer' in homepage_html and 'id="sysDetailTitle"' in homepage_html, "index.html: missing system-design blueprint")
 check('id="projectPanelNexa"' in homepage_html and 'data-project="storyspace"' in homepage_html and 'data-project="mac"' in homepage_html, "index.html: missing selectable flagship project spotlights")
 check('data-discipline="systems"' in homepage_html and 'data-discipline="interface"' in homepage_html, "index.html: missing interactive engineering disciplines")
@@ -1722,8 +1723,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v135" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v135 for broadcast total-info")
+check("jt-portfolio-shell-v136" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v136 for living city")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).

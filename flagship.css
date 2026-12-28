@@ -115,3 +115,28 @@
 .sys-dock{order:3}
 }
 @media(max-width:760px){.sys-svg{width:108%;margin-left:-8%}}
+
+/* Living City (2026-12-28): moon, shooting star, glowing request route,
+   station rings, travelling packets, journey controls. */
+.sys-moon-halo{fill:rgba(240,217,160,.14);filter:blur(6px)}
+.sys-moon-disc{fill:#f6ecd2;filter:drop-shadow(0 0 22px rgba(240,217,160,.75))}
+.sys-moon-crater{fill:rgba(201,164,92,.35)}
+.sys-shoot{stroke:url(#sysGold);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:150 600;opacity:0;animation:sysshoot 9s ease-in-out infinite}
+@keyframes sysshoot{0%,72%{stroke-dashoffset:750;opacity:0}78%{opacity:.95}88%,100%{stroke-dashoffset:0;opacity:0}}
+.sys-route{fill:none;stroke:rgba(240,217,160,.5);stroke-width:1.8;stroke-dasharray:3 9;stroke-linecap:round;animation:systrail 2.6s linear infinite;filter:drop-shadow(0 0 5px rgba(201,164,92,.5))}
+.sys-station{fill:rgba(4,6,15,.25);stroke:rgba(240,217,160,.55);stroke-width:1.6;transition:all .45s ease}
+.sysblue[data-active="edge"] .sys-station[data-tier="edge"],.sysblue[data-active="api"] .sys-station[data-tier="api"],.sysblue[data-active="services"] .sys-station[data-tier="services"],.sysblue[data-active="data"] .sys-station[data-tier="data"]{stroke:#ffe9b0;stroke-width:2.6;fill:rgba(240,217,160,.22);filter:drop-shadow(0 0 12px rgba(240,217,160,.9))}
+.sys-packet{fill:#ffe9b0;filter:drop-shadow(0 0 10px #f0d9a0)}
+.sys-packet-ambient{opacity:.75}
+.sys-packet-b{fill:#9fe8d2;filter:drop-shadow(0 0 9px rgba(64,224,178,.9))}
+.sys-packet-hero{stroke:#fff7e0;stroke-width:2}
+.sys-windows path{animation:syswindows 4.5s ease-in-out infinite alternate}
+@keyframes syswindows{from{opacity:.55}to{opacity:1}}
+.sys-controls{display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
+.sys-journey{background:linear-gradient(120deg,#c9a45c,#f0d9a0 55%,#c9a45c);color:#171106;border:0;border-radius:999px;letter-spacing:.2em;font-size:.66rem;font-weight:800;padding:.85rem 1.5rem;cursor:pointer;box-shadow:0 12px 34px rgba(201,164,92,.4);transition:transform .25s,box-shadow .25s,opacity .25s}
+.sys-journey:hover:not(:disabled),.sys-journey:focus-visible{transform:translateY(-2px);box-shadow:0 18px 44px rgba(201,164,92,.55);outline:none}
+.sys-journey:disabled{opacity:.65;cursor:wait}
+.sys-proof{margin:.8rem 0 0!important;padding-top:.7rem;border-top:1px solid rgba(240,217,160,.25);color:var(--gold2)!important;font-size:.72rem!important;letter-spacing:.14em;line-height:1.6!important}
+.sys-step{margin:.45rem 0 0!important;color:#9fe8d2!important;font-size:.72rem!important;letter-spacing:.16em;min-height:1em}
+@media(max-width:760px){.sys-controls{width:100%}.sys-journey{width:100%;padding:.85rem .6rem;font-size:.6rem;letter-spacing:.14em;text-align:center}.sys-proof{font-size:.66rem!important}}
+@media(prefers-reduced-motion:reduce){.sys-shoot,.sys-route,.sys-windows path{animation:none}.sys-packet-ambient{display:none}}
