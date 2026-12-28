@@ -1,0 +1,67 @@
+/* Gorgeous spectrum aurora (2026-12-28) — Contrast Studio 3D layer.
+   The optical bench under living light: violet/amber/cyan bloom orbs,
+   a slowly rotating conic hue ring behind the prism with six glass
+   swatch chips orbiting it, a white beam sweeping across the bench,
+   deeper extruded headline with the spectrum word glowing, and tag/
+   preset/panel/check bloom through the workbench. Transform/opacity
+   only; reduced-motion, forced-colours and print fallbacks keep the
+   checker fully readable. */
+.cs-lit{position:relative}
+.cs-aurora{position:absolute;inset:-70px -4% -30px;z-index:0;pointer-events:none;overflow:visible}
+.cs-lit>*:not(.cs-aurora):not(.cs-prism){position:relative;z-index:1}
+.cs-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.44;mix-blend-mode:multiply}
+html[data-theme="dark"] .cs-aurora .orb{mix-blend-mode:screen;opacity:.52}
+.cs-aurora .orb-violet{width:36vw;height:36vw;max-width:520px;max-height:520px;left:-7%;top:-48%;
+  background:radial-gradient(circle at 42% 40%,rgba(139,92,246,.92),rgba(76,29,149,.28) 55%,transparent 72%);animation:cs-drift 17s ease-in-out infinite alternate}
+.cs-aurora .orb-amber{width:28vw;height:28vw;max-width:400px;max-height:400px;right:-6%;top:-36%;
+  background:radial-gradient(circle at 44% 42%,rgba(251,191,36,.86),rgba(120,53,15,.26) 55%,transparent 72%);animation:cs-drift 21s ease-in-out infinite alternate-reverse}
+.cs-aurora .orb-cyan{width:22vw;height:22vw;max-width:320px;max-height:320px;left:42%;bottom:-74%;
+  background:radial-gradient(circle at 45% 42%,rgba(34,211,238,.8),rgba(22,78,99,.24) 55%,transparent 72%);animation:cs-drift 19s ease-in-out infinite alternate}
+@keyframes cs-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Living hue ring: conic spectrum, orbiting glass swatches, beam sweep. */
+.cs-field{position:absolute;right:6px;top:30px;width:420px;height:420px}
+.cs-ring{position:absolute;inset:60px;border-radius:50%;
+  background:conic-gradient(from 0deg,#ff5a4e,#ff9a3d,#ffd23d,#57d977,#3db6ff,#7a5cff,#c65cff,#ff5a4e);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));
+  opacity:.62;filter:drop-shadow(0 0 26px rgba(122,92,255,.45));
+  animation:cs-spin 44s linear infinite}
+.cs-ring::after{content:"";position:absolute;inset:26px;border-radius:50%;
+  border:1.5px dashed rgba(255,210,61,.5);box-shadow:inset 0 0 44px rgba(61,182,255,.14)}
+@keyframes cs-spin{to{transform:rotate(360deg)}}
+.cs-orbit{position:absolute;inset:0;animation:cs-spin 30s linear infinite}
+.cs-chip{position:absolute;left:50%;top:50%;width:44px;height:30px;margin:-15px 0 0 -22px;border-radius:8px;
+  border:1.5px solid rgba(255,255,255,.6);
+  box-shadow:0 22px 38px -14px rgba(0,0,0,.55),inset 0 0 12px rgba(255,255,255,.45)}
+.cs-chip.c1{background:linear-gradient(115deg,rgba(255,154,141,.94),rgba(255,90,78,.84));transform:rotate(0deg) translateY(-196px) rotate(0deg)}
+.cs-chip.c2{background:linear-gradient(115deg,rgba(255,210,61,.94),rgba(255,154,61,.84));transform:rotate(60deg) translateY(-196px) rotate(-60deg)}
+.cs-chip.c3{background:linear-gradient(115deg,rgba(140,240,170,.94),rgba(87,217,119,.84));transform:rotate(120deg) translateY(-196px) rotate(-120deg)}
+.cs-chip.c4{background:linear-gradient(115deg,rgba(125,211,252,.94),rgba(61,182,255,.84));transform:rotate(180deg) translateY(-196px) rotate(-180deg)}
+.cs-chip.c5{background:linear-gradient(115deg,rgba(167,139,250,.94),rgba(122,92,255,.84));transform:rotate(240deg) translateY(-196px) rotate(-240deg)}
+.cs-chip.c6{background:linear-gradient(115deg,rgba(240,171,252,.94),rgba(198,92,255,.84));transform:rotate(300deg) translateY(-196px) rotate(-300deg)}
+.cs-sweep{position:absolute;left:-8%;top:16%;width:46%;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),rgba(255,210,61,.8),transparent);
+  box-shadow:0 0 22px 4px rgba(255,210,61,.4);transform:rotate(-13deg);
+  animation:cs-sweep 6.4s ease-in-out infinite}
+@keyframes cs-sweep{0%{translate:-30% 0;opacity:0}22%{opacity:1}58%{translate:190% 90px;opacity:1}82%,100%{translate:260% 130px;opacity:0}}
+/* Deeper extruded headline; spectrum word glows. */
+.cs-lit h1{text-shadow:0 1px 0 rgba(122,92,255,.26),0 2px 0 rgba(61,182,255,.17),
+  0 3px 0 rgba(255,154,61,.13),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(122,92,255,.32),0 42px 98px rgba(61,182,255,.2)}
+html[data-theme="light"] .cs-lit h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(122,92,255,.2),
+  0 14px 34px rgba(122,92,255,.32),0 30px 66px rgba(255,154,61,.24)}
+.cs-lit h1 .cs-spectrum-text{text-shadow:none;background:none;color:#7a5cff;-webkit-text-fill-color:#7a5cff;
+  filter:drop-shadow(0 8px 24px rgba(198,92,255,.45)) drop-shadow(0 18px 48px rgba(61,182,255,.3))}
+.cs-lit h1 .cs-spectrum-text .km-word{background:linear-gradient(100deg,#ff5a4e,#ff9a3d 22%,#57d977 48%,#3db6ff 72%,#c65cff);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* Tags, presets, panels and checks bloom. */
+.contrast-intro-tags span{transition:transform .5s cubic-bezier(.2,1.4,.3,1),box-shadow .35s}
+.contrast-intro-tags span:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 30px 64px -28px rgba(0,0,0,.5),0 48px 96px -48px rgba(122,92,255,.45)}
+.contrast-workbench .panel-surface{box-shadow:7px 7px 0 color-mix(in srgb,var(--text) 7%,transparent),0 40px 88px -34px rgba(0,0,0,.44),0 84px 150px -66px rgba(61,182,255,.26),0 0 100px rgba(198,92,255,.1)}
+.contrast-preset-grid button{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s,border-color .18s,color .18s}
+.contrast-preset-grid button:hover{transform:translateY(-3px);box-shadow:0 26px 52px -24px rgba(0,0,0,.45),0 40px 80px -36px rgba(122,92,255,.5)}
+.contrast-check{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s}
+.contrast-check:hover{transform:translateY(-3px);box-shadow:0 24px 48px -22px rgba(0,0,0,.45),0 38px 76px -34px rgba(87,217,119,.5)}
+@media(max-width:760px){.cs-field{right:-330px;top:-90px;opacity:.5}.contrast-intro-tags span:hover,.contrast-preset-grid button:hover,.contrast-check:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.cs-aurora .orb,.cs-ring,.cs-orbit,.cs-sweep{animation:none}.contrast-intro-tags span,.contrast-preset-grid button,.contrast-check{transition:none}.contrast-intro-tags span:hover,.contrast-preset-grid button:hover,.contrast-check:hover{transform:none}}
+@media(forced-colors:active){.cs-aurora{display:none}.cs-lit h1{text-shadow:none}.cs-lit h1 .cs-spectrum-text{text-shadow:none;filter:none}.contrast-workbench .panel-surface{box-shadow:none}}
+@media print{.cs-aurora{display:none!important}.contrast-workbench .panel-surface{box-shadow:none}}
