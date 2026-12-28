@@ -1,0 +1,81 @@
+/* Gorgeous hologram aurora (2026-12-28) — Dimension Engine 3D layer.
+   The drafting table under living projection light: cyan/coral/violet
+   bloom orbs, a true CSS-3D wireframe cube tumbling behind the stage
+   (preserve-3d faces, the same trick the renderer does in arithmetic),
+   a perspective floor grid rolling toward the viewer, converging
+   projection beams, rising vertex sparks, deeper extruded headline
+   with the computed word glowing, and stage/panel/chip bloom through
+   the console. Transform/opacity only; reduced-motion, forced-colours
+   and print fallbacks keep the hologram fully readable. */
+.dim-lit{position:relative}
+.dim-aurora{position:absolute;inset:-70px -4% -30px;z-index:0;pointer-events:none;overflow:visible}
+.dim-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.44;mix-blend-mode:multiply}
+html[data-theme="dark"] .dim-aurora .orb{mix-blend-mode:screen;opacity:.52}
+.dim-aurora .orb-cyan{width:36vw;height:36vw;max-width:520px;max-height:520px;right:-6%;top:-44%;
+  background:radial-gradient(circle at 42% 40%,rgba(87,215,232,.92),rgba(14,90,110,.28) 55%,transparent 72%);animation:dim-drift 17s ease-in-out infinite alternate}
+.dim-aurora .orb-coral{width:27vw;height:27vw;max-width:390px;max-height:390px;left:-7%;top:-30%;
+  background:radial-gradient(circle at 44% 42%,rgba(255,122,89,.88),rgba(130,40,18,.26) 55%,transparent 72%);animation:dim-drift 21s ease-in-out infinite alternate-reverse}
+.dim-aurora .orb-violet{width:23vw;height:23vw;max-width:330px;max-height:330px;left:40%;bottom:-78%;
+  background:radial-gradient(circle at 45% 42%,rgba(150,110,255,.82),rgba(70,40,150,.24) 55%,transparent 72%);animation:dim-drift 19s ease-in-out infinite alternate}
+@keyframes dim-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Tumbling wireframe cube: six glass faces in real preserve-3d space. */
+.dim-field{position:absolute;right:2%;top:-64px;width:440px;height:440px;perspective:900px}
+.dim-cube{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;
+  transform-style:preserve-3d;animation:dim-tumble 34s linear infinite}
+@keyframes dim-tumble{from{transform:rotateX(-22deg) rotateY(0deg)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.dim-face{position:absolute;inset:0;border:1.5px solid rgba(87,215,232,.55);border-radius:6px;
+  background:linear-gradient(135deg,rgba(87,215,232,.13),rgba(150,110,255,.07) 55%,rgba(255,122,89,.1));
+  box-shadow:inset 0 0 44px rgba(87,215,232,.16)}
+.dim-face.f1{transform:rotateY(0deg) translateZ(125px)}
+.dim-face.f2{transform:rotateY(90deg) translateZ(125px);border-color:rgba(150,110,255,.55)}
+.dim-face.f3{transform:rotateY(180deg) translateZ(125px)}
+.dim-face.f4{transform:rotateY(270deg) translateZ(125px);border-color:rgba(255,122,89,.55)}
+.dim-face.f5{transform:rotateX(90deg) translateZ(125px);border-color:rgba(255,210,120,.5)}
+.dim-face.f6{transform:rotateX(-90deg) translateZ(125px)}
+.dim-core{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(87,215,232,.9) 55%,transparent 75%);
+  box-shadow:0 0 34px 10px rgba(87,215,232,.5);animation:dim-pulse 3.6s ease-in-out infinite}
+@keyframes dim-pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.5);opacity:1}}
+/* Perspective floor grid rolling under the hero. */
+.dim-floor{position:absolute;left:-6%;right:-6%;bottom:-46px;height:240px;
+  background:repeating-linear-gradient(90deg,rgba(87,215,232,.34) 0 1.5px,transparent 1.5px 54px),
+    repeating-linear-gradient(0deg,rgba(150,110,255,.3) 0 1.5px,transparent 1.5px 40px);
+  transform:perspective(520px) rotateX(63deg);transform-origin:50% 100%;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 34%,#000 78%,transparent);
+  mask:linear-gradient(180deg,transparent,#000 34%,#000 78%,transparent);
+  animation:dim-roll 7s linear infinite;opacity:.55}
+@keyframes dim-roll{from{background-position:0 0,0 0}to{background-position:0 0,0 40px}}
+/* Converging projection beams + rising vertex sparks. */
+.dim-beam{position:absolute;left:-4%;width:56%;height:3px;border-radius:3px;transform-origin:0 50%;
+  background:linear-gradient(90deg,transparent,rgba(87,215,232,.9),rgba(255,255,255,.95),transparent);
+  box-shadow:0 0 20px 3px rgba(87,215,232,.4)}
+.dim-beam.b1{top:20%;transform:rotate(9deg);animation:dim-beam 5.8s ease-in-out infinite}
+.dim-beam.b2{top:56%;transform:rotate(-7deg);background:linear-gradient(90deg,transparent,rgba(255,122,89,.9),rgba(255,255,255,.95),transparent);
+  box-shadow:0 0 20px 3px rgba(255,122,89,.4);animation:dim-beam 7.1s ease-in-out infinite reverse}
+@keyframes dim-beam{0%,100%{opacity:.25}50%{opacity:1}}
+.dim-spark{position:absolute;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(87,215,232,.85) 60%,transparent 78%);
+  box-shadow:0 0 14px 3px rgba(87,215,232,.45);animation:dim-rise 9s ease-in infinite}
+.dim-spark.s1{left:12%;bottom:6%}.dim-spark.s2{left:30%;bottom:2%;animation-delay:-3s;background:radial-gradient(circle,#fff,rgba(255,122,89,.85) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(255,122,89,.45)}
+.dim-spark.s3{left:52%;bottom:8%;animation-delay:-5.5s}.dim-spark.s4{left:74%;bottom:3%;animation-delay:-1.8s;background:radial-gradient(circle,#fff,rgba(180,150,255,.9) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(150,110,255,.5)}
+.dim-spark.s5{left:90%;bottom:10%;animation-delay:-7s}
+@keyframes dim-rise{0%{transform:translateY(0) scale(1);opacity:0}14%{opacity:1}86%{opacity:.9}100%{transform:translateY(-300px) scale(.4);opacity:0}}
+/* Deeper extruded headline; computed word glows, outline word blooms. */
+.dim-lit h1{text-shadow:0 1px 0 rgba(87,215,232,.28),0 2px 0 rgba(150,110,255,.18),
+  0 3px 0 rgba(255,122,89,.14),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(87,215,232,.32),0 42px 98px rgba(150,110,255,.2)}
+html[data-theme="light"] .dim-lit h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(87,215,232,.22),
+  0 14px 34px rgba(14,125,146,.3),0 30px 66px rgba(255,122,89,.22)}
+.dim-lit h1 em{color:var(--dim-cyan);filter:drop-shadow(0 8px 24px rgba(87,215,232,.5)) drop-shadow(0 18px 48px rgba(150,110,255,.32))}
+.dim-lit h1 .dim-outline{filter:drop-shadow(0 10px 26px rgba(255,122,89,.35))}
+/* Stage, ledger, panels and chips bloom. */
+.dim-lit .dim-stage{box-shadow:0 44px 110px -24px rgba(0,0,0,.5),0 0 90px -18px rgba(87,215,232,.5),0 70px 140px -60px rgba(150,110,255,.45),inset 0 0 0 1px rgba(255,255,255,.05)}
+.dim-ledger li{transition:transform .5s cubic-bezier(.2,1.4,.3,1)}
+.dim-ledger li:hover{transform:translateY(-4px)}
+.dim-ledger strong{text-shadow:0 6px 22px rgba(87,215,232,.45)}
+.dim-panel{box-shadow:7px 7px 0 color-mix(in srgb,var(--text) 7%,transparent),0 40px 88px -34px rgba(0,0,0,.44),0 84px 150px -66px rgba(87,215,232,.26),0 0 100px rgba(255,122,89,.08)}
+.dim-chips button,.dim-actions button{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s,border-color .18s,background .18s,color .18s}
+.dim-chips button:hover,.dim-actions button:hover{transform:translateY(-3px);box-shadow:0 24px 48px -22px rgba(0,0,0,.45),0 38px 76px -34px rgba(87,215,232,.5)}
+@media(max-width:760px){.dim-field{right:-320px;top:-110px;opacity:.55}.dim-floor{height:160px}.dim-ledger li:hover,.dim-chips button:hover,.dim-actions button:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.dim-aurora .orb,.dim-cube,.dim-core,.dim-floor,.dim-beam,.dim-spark{animation:none}.dim-ledger li,.dim-chips button,.dim-actions button{transition:none}.dim-ledger li:hover,.dim-chips button:hover,.dim-actions button:hover{transform:none}}
+@media(forced-colors:active){.dim-aurora{display:none}.dim-lit h1{text-shadow:none}.dim-lit h1 em,.dim-lit h1 .dim-outline{filter:none}.dim-panel,.dim-lit .dim-stage{box-shadow:none}}
+@media print{.dim-aurora{display:none!important}.dim-panel,.dim-lit .dim-stage{box-shadow:none}}
