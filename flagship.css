@@ -154,3 +154,37 @@
  .sys-caption{white-space:normal;line-height:1.8}
 }
 @media(max-width:760px){.sys-svg{width:100%!important;margin-left:0!important;height:300px!important}}
+
+/* Rush Hour city (2026-12-28): load simulation — traffic segmented control,
+   model meter, extra lit windows, packet flow, aurora/beacon intensity. */
+.sys-traffic{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;background:rgba(4,6,15,.55);border:1px solid rgba(216,221,230,.28);border-radius:999px;padding:.4rem .5rem .4rem 1rem;backdrop-filter:blur(6px)}
+.sys-traffic-label{letter-spacing:.3em;font-size:.58rem;color:#9aa6bd;margin-right:.2rem}
+.sys-load{background:transparent;border:1px solid transparent;border-radius:999px;color:var(--plat);letter-spacing:.22em;font-size:.62rem;padding:.55rem .95rem;cursor:pointer;transition:all .3s}
+.sys-load:hover,.sys-load:focus-visible{border-color:var(--gold2);color:var(--gold2);outline:none}
+.sys-load.is-active{background:linear-gradient(120deg,#c9a45c,#f0d9a0);color:#171106;font-weight:800}
+.sys-meter{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:0;background:rgba(4,6,15,.55);border:1px solid rgba(240,217,160,.3);border-radius:999px;padding:.6rem 1.1rem;backdrop-filter:blur(6px);font-size:.72rem;color:#aeb9cf}
+.sys-meter span{letter-spacing:.3em;font-size:.55rem;color:var(--gold2);border:1px solid rgba(240,217,160,.5);border-radius:999px;padding:.18rem .55rem}
+.sys-meter b{color:#f4f1e8;font-weight:600;font-variant-numeric:tabular-nums}
+.sys-meter i{color:#5f6c86;font-style:normal}
+.sys-windows-extra path{stroke:rgba(255,233,176,.95);stroke-width:3;stroke-linecap:round}
+.sys-windows-extra{opacity:.12;transition:opacity .8s ease}
+.sysblue[data-load="rush"] .sys-windows-extra{opacity:.55}
+.sysblue[data-load="peak"] .sys-windows-extra{opacity:1;filter:drop-shadow(0 0 6px rgba(240,217,160,.8))}
+.sysblue[data-load="rush"] .sys-aurora{animation-duration:6s}
+.sysblue[data-load="peak"] .sys-aurora{animation-duration:3.6s}
+.sysblue[data-load="peak"] .sys-aurora-mint{fill:rgba(64,224,178,.5)}
+.sysblue[data-load="peak"] .sys-aurora-violet{fill:rgba(147,97,255,.52)}
+.sysblue[data-load="rush"] .sys-beacon{animation-duration:1.6s}
+.sysblue[data-load="peak"] .sys-beacon{animation-duration:.8s}
+.sysblue[data-load="rush"] .sys-traffic-dot{animation-duration:1.2s}
+.sysblue[data-load="peak"] .sys-traffic-dot{animation-duration:.55s}
+.sysblue[data-load="rush"] .sys-route{animation-duration:1.5s}
+.sysblue[data-load="peak"] .sys-route{animation-duration:.8s;stroke:rgba(255,233,176,.85)}
+.sysblue[data-load="peak"] .sys-spire,.sysblue[data-load="peak"] .sys-towers rect,.sysblue[data-load="peak"] .sys-dome,.sysblue[data-load="peak"] .sys-cdn{filter:drop-shadow(0 0 14px rgba(240,217,160,.55))}
+.sys-flow-packet{fill:#ffe9b0;filter:drop-shadow(0 0 9px #f0d9a0)}
+.sys-flow-packet.alt{fill:#9fe8d2;filter:drop-shadow(0 0 9px rgba(64,224,178,.9))}
+.sys-flow-packet.violet{fill:#cdb4ff;filter:drop-shadow(0 0 9px rgba(147,97,255,.9))}
+@media(max-width:760px){.sys-traffic{width:100%;box-sizing:border-box;justify-content:center;padding:.45rem}.sys-traffic-label{width:100%;text-align:center;margin:0}.sys-load{flex:1;padding:.6rem .2rem;font-size:.58rem;letter-spacing:.14em}.sys-meter{width:100%;box-sizing:border-box;justify-content:center;font-size:.66rem;padding:.6rem .5rem}}
+@media(prefers-reduced-motion:reduce){.sys-windows-extra{transition:none}}
+/* Rush Hour dock is taller: give the city room so controls never overlap the copy. */
+@media(min-width:761px){.sysblue{min-height:845px}.sys-copy{padding-top:clamp(2rem,4.5vw,4rem)}}

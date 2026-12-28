@@ -88,3 +88,72 @@
     io.observe(deck);
   }
 })();
+
+/* Rush Hour: city load simulation (labelled MODEL — illustrative, not live infra). */
+(() => {
+  'use strict';
+  const deck = document.querySelector('.sysblue');
+  if (!deck) return;
+  const loads = {
+    calm: { packets: 0, dur: 16, req: 120, cache: 94, p95: 38 },
+    rush: { packets: 8, dur: 9, req: 850, cache: 91, p95: 64 },
+    peak: { packets: 18, dur: 5.5, req: 2400, cache: 87, p95: 112 }
+  };
+  const buttons = [...deck.querySelectorAll('.sys-load')];
+  const flow = deck.querySelector('#sysFlow');
+  const reqEl = deck.querySelector('#sysMeterReq');
+  const cacheEl = deck.querySelector('#sysMeterCache');
+  const p95El = deck.querySelector('#sysMeterP95');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  let shown = { req: 120, cache: 94, p95: 38 };
+  let raf = null;
+  function renderMeter(v) {
+    if (reqEl) reqEl.textContent = Math.round(v.req).toLocaleString('en-US') + ' req/s';
+    if (cacheEl) cacheEl.textContent = Math.round(v.cache) + '% cache hit';
+    if (p95El) p95El.textContent = 'p95 ' + Math.round(v.p95) + ' ms';
+  }
+  function tweenMeter(target) {
+    if (raf) cancelAnimationFrame(raf);
+    if (reduced) { shown = { ...target }; renderMeter(shown); return; }
+    const from = { ...shown }; const t0 = performance.now();
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / 900);
+      const e = 1 - Math.pow(1 - k, 3);
+      shown = { req: from.req + (target.req - from.req) * e, cache: from.cache + (target.cache - from.cache) * e, p95: from.p95 + (target.p95 - from.p95) * e };
+      renderMeter(shown);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  function buildFlow(cfg) {
+    if (!flow) return;
+    flow.textContent = '';
+    if (reduced) return;
+    for (let i = 0; i < cfg.packets; i++) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', (2.4 + (i % 3) * .7).toFixed(1));
+      c.setAttribute('class', 'sys-flow-packet' + (i % 3 === 1 ? ' alt' : i % 3 === 2 ? ' violet' : ''));
+      const m = document.createElementNS(NS, 'animateMotion');
+      m.setAttribute('dur', (cfg.dur + (i % 4) * 1.3).toFixed(1) + 's');
+      m.setAttribute('begin', (-(i * cfg.dur) / Math.max(1, cfg.packets)).toFixed(2) + 's');
+      m.setAttribute('repeatCount', 'indefinite');
+      const mp = document.createElementNS(NS, 'mpath');
+      mp.setAttribute('href', '#sysRoute');
+      m.appendChild(mp); c.appendChild(m); flow.appendChild(c);
+    }
+  }
+  function setLoad(name) {
+    const cfg = loads[name]; if (!cfg) return;
+    deck.dataset.load = name;
+    buttons.forEach(b => {
+      const on = b.dataset.load === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    buildFlow(cfg);
+    tweenMeter(cfg);
+  }
+  buttons.forEach(b => b.addEventListener('click', () => setLoad(b.dataset.load)));
+  deck.dataset.load = 'calm';
+})();

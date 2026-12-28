@@ -28,11 +28,11 @@
   <link rel="stylesheet" href="home-depth.css?v=20261228-1">
   <link rel="stylesheet" href="briefing.css?v=20261227-1">
   <link rel="stylesheet" href="offer.css?v=20261227-1">
-  <link rel="stylesheet" href="flagship.css?v=20261228-7">
+  <link rel="stylesheet" href="flagship.css?v=20261228-8">
   <script src="script.js?v=20261227-9" defer></script>
     <script src="homepage.js?v=20261226-3" defer></script>
   <script src="home-depth.js?v=20261228-1" defer></script>
-  <script src="flagship.js?v=20261228-7" defer></script>
+  <script src="flagship.js?v=20261228-8" defer></script>
   <script src="briefing.js?v=20261227-1" defer></script>
   <script src="offer.js?v=20261227-1" defer></script>
   <script src="pwa.js?v=20261227-1" defer></script>
@@ -117,7 +117,7 @@
             </g>
             <g class="sys-tier" data-tier="services">
               <g class="sys-towers"><rect x="786" y="500" width="42" height="192"/><rect x="836" y="548" width="52" height="144"/><rect x="896" y="462" width="58" height="230"/><rect x="960" y="520" width="44" height="172"/><rect x="760" y="580" width="30" height="112"/></g>
-              <g class="sys-windows"><path d="M800 530h14M800 570h14M850 580h24M850 620h24M912 500h26M912 545h26M912 590h26M912 635h26M972 560h20M972 605h20"/></g>
+              <g class="sys-windows"><path d="M800 530h14M800 570h14M850 580h24M850 620h24M912 500h26M912 545h26M912 590h26M912 635h26M972 560h20M972 605h20"/></g><g class="sys-windows-extra" aria-hidden="true"><path d="M800 610h14M800 650h14M850 660h24M912 672h26M972 645h20M774 615h16M774 652h16M692 560h24M692 610h24M692 655h24M1252 640h30M1372 640h30M1310 608h44"/></g>
               <path class="sys-leader" d="M900 440V462"/>
               <text class="sys-t" x="884" y="414">MICROSERVICES</text><text class="sys-s" x="884" y="436">INDEPENDENT MODULES</text>
             </g>
@@ -146,7 +146,7 @@
             <g class="sys-stations"><circle class="sys-station" data-tier="edge" cx="1522" cy="452" r="13"/><circle class="sys-station" data-tier="api" cx="706" cy="452" r="13"/><circle class="sys-station" data-tier="services" cx="925" cy="505" r="13"/><circle class="sys-station" data-tier="data" cx="1336" cy="600" r="13"/></g>
             <circle class="sys-packet sys-packet-ambient" r="3.6"><animateMotion dur="16s" repeatCount="indefinite"><mpath href="#sysRoute"/></animateMotion></circle>
             <circle class="sys-packet sys-packet-ambient sys-packet-b" r="2.8"><animateMotion dur="16s" begin="-8s" repeatCount="indefinite"><mpath href="#sysRoute"/></animateMotion></circle>
-            <circle class="sys-packet sys-packet-hero" id="sysPacket" r="7" opacity="0"><animateMotion id="sysPacketMotion" dur="6.4s" begin="indefinite" fill="freeze"><mpath href="#sysRoute"/></animateMotion></circle>
+            <g id="sysFlow" aria-hidden="true"></g><circle class="sys-packet sys-packet-hero" id="sysPacket" r="7" opacity="0"><animateMotion id="sysPacketMotion" dur="6.4s" begin="indefinite" fill="freeze"><mpath href="#sysRoute"/></animateMotion></circle>
           </g>
           <use href="#sysCity" class="sys-reflect" transform="translate(0 1426) scale(1 -1)"/>
           <g class="sys-ripples"><ellipse cx="760" cy="786" rx="330" ry="26"/><ellipse cx="1180" cy="826" rx="420" ry="30"/><ellipse cx="1438" cy="800" rx="150" ry="18"/></g>
@@ -169,6 +169,8 @@
             <button type="button" class="sys-layer" data-tier="data" aria-pressed="false" tabindex="-1">DATA</button>
           </div>
           <button type="button" class="sys-journey" id="sysJourney">▶ SEND A REQUEST THROUGH THE CITY</button>
+          <div class="sys-traffic" role="group" aria-label="City traffic load (simulation model)"><span class="sys-traffic-label">CITY LOAD</span><button type="button" class="sys-load is-active" data-load="calm" aria-pressed="true">CALM</button><button type="button" class="sys-load" data-load="rush" aria-pressed="false">RUSH HOUR</button><button type="button" class="sys-load" data-load="peak" aria-pressed="false">PEAK</button></div>
+          <p class="sys-meter" id="sysMeter" aria-live="polite"><span>MODEL</span><b id="sysMeterReq">120 req/s</b><i>·</i><b id="sysMeterCache">94% cache hit</b><i>·</i><b id="sysMeterP95">p95 38 ms</b></p>
           </div>
           <div class="sys-detail" aria-live="polite">
             <h3 id="sysDetailTitle">The edge, <em>where the world arrives.</em></h3>
