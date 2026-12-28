@@ -188,3 +188,33 @@
 @media(prefers-reduced-motion:reduce){.sys-windows-extra{transition:none}}
 /* Rush Hour dock is taller: give the city room so controls never overlap the copy. */
 @media(min-width:761px){.sysblue{min-height:845px}.sys-copy{padding-top:clamp(2rem,4.5vw,4rem)}}
+
+/* City Sky (2026-12-28): Midnight / Dawn / Blueprint skies over Architecture City. */
+.sysblue{transition:background 1.1s ease}
+.sys-sky{background:transparent;border:1px solid transparent;border-radius:999px;color:var(--plat);letter-spacing:.22em;font-size:.62rem;padding:.55rem .95rem;cursor:pointer;transition:all .3s}
+.sys-sky:hover,.sys-sky:focus-visible{border-color:var(--gold2);color:var(--gold2);outline:none}
+.sys-sky.is-active{background:linear-gradient(120deg,#c9a45c,#f0d9a0);color:#171106;font-weight:800}
+.sys-stars,.sys-aurora,.sys-moon-disc,.sys-moon-halo,.sys-grid path,.sys-windows path{transition:opacity 1s ease,fill 1s ease,stroke 1s ease}
+/* Dawn: peach-rose horizon, sun instead of moon, stars fade, amber aurora. */
+.sysblue[data-sky="dawn"]{background:linear-gradient(180deg,#1a1030 0%,#3d1a3a 34%,#7a2e4a 58%,#c96a4a 78%,#2a1428 100%)}
+.sysblue[data-sky="dawn"] .sys-stars{opacity:.12}
+.sysblue[data-sky="dawn"] .sys-aurora-mint{fill:rgba(255,150,110,.4)}
+.sysblue[data-sky="dawn"] .sys-aurora-violet{fill:rgba(255,110,160,.38)}
+.sysblue[data-sky="dawn"] .sys-moon-disc{fill:#ffd9a0;filter:drop-shadow(0 0 44px rgba(255,170,90,.95))}
+.sysblue[data-sky="dawn"] .sys-moon-halo{fill:rgba(255,170,90,.3)}
+.sysblue[data-sky="dawn"] .sys-moon-crater{opacity:0}
+.sysblue[data-sky="dawn"] .sys-reflect{opacity:.5}
+.sysblue[data-sky="dawn"] .sys-windows path{stroke:rgba(255,220,170,.95)}
+.sysblue[data-sky="dawn"] .sys-copy h2 em{color:#ffc98a}
+/* Blueprint: drafting-table blue, strong grid, white line work, no aurora. */
+.sysblue[data-sky="blueprint"]{background:linear-gradient(180deg,#062a63 0%,#083a82 55%,#05224f 100%)}
+.sysblue[data-sky="blueprint"] .sys-grid path{stroke:rgba(200,225,255,.22)}
+.sysblue[data-sky="blueprint"] .sys-aurora{opacity:0}
+.sysblue[data-sky="blueprint"] .sys-stars{opacity:.35}
+.sysblue[data-sky="blueprint"] .sys-moon-disc{fill:none;stroke:rgba(220,238,255,.9);stroke-width:1.6;filter:none}
+.sysblue[data-sky="blueprint"] .sys-moon-halo{opacity:0}
+.sysblue[data-sky="blueprint"] .sys-windows path{stroke:rgba(170,225,255,.9)}
+.sysblue[data-sky="blueprint"] .sys-island{fill:rgba(10,50,110,.55)}
+.sysblue[data-sky="blueprint"] .sys-copy h2 em{color:#a8d8ff}
+@media(max-width:760px){.sys-sky{flex:1;padding:.6rem .2rem;font-size:.58rem;letter-spacing:.14em}}
+@media(prefers-reduced-motion:reduce){.sysblue,.sys-stars,.sys-aurora,.sys-moon-disc{transition:none}}

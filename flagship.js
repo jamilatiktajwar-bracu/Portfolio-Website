@@ -157,3 +157,20 @@
   buttons.forEach(b => b.addEventListener('click', () => setLoad(b.dataset.load)));
   deck.dataset.load = 'calm';
 })();
+
+/* City Sky: Midnight / Dawn / Blueprint over Architecture City. */
+(() => {
+  'use strict';
+  const deck = document.querySelector('.sysblue');
+  if (!deck) return;
+  const buttons = [...deck.querySelectorAll('.sys-sky')];
+  buttons.forEach(b => b.addEventListener('click', () => {
+    deck.dataset.sky = b.dataset.sky;
+    buttons.forEach(x => {
+      const on = x === b;
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+  }));
+  deck.dataset.sky = 'midnight';
+})();
