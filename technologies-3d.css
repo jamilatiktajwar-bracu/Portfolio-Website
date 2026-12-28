@@ -163,3 +163,76 @@
   .evidence-project,.technology-card{transform:none;box-shadow:none}
   .evidence-project::after,.technology-card::after{display:none}
 }
+
+/* Gorgeous prismatic proof aurora (2026-12-28) — second light layer.
+   Mint/violet/amber bloom orbs behind the intro, a rotating conic
+   prism halo with a breathing core and floating glass proof chips
+   naming the real builds behind the stack, rising proof sparks, a
+   deeper extruded headline with a glowing gradient line, and fact /
+   evidence bloom. Transform/opacity only; reduced-motion, forced-
+   colours and print fallbacks keep the page fully readable. */
+.pr-lit{position:relative;isolation:isolate}
+.pr-lit>*:not(.pr-aurora){position:relative;z-index:1}
+.pr-aurora{position:absolute;inset:-30px -10px;z-index:0;pointer-events:none;overflow:hidden;border-radius:28px}
+.pr-aurora .orb{position:absolute;border-radius:50%;filter:blur(54px);opacity:.4;mix-blend-mode:multiply}
+html[data-theme="dark"] .pr-aurora .orb{mix-blend-mode:screen;opacity:.5}
+.pr-aurora .orb-mint{width:32vw;height:32vw;max-width:470px;max-height:470px;left:-8%;top:-42%;
+  background:radial-gradient(circle at 42% 40%,rgba(52,211,153,.95),rgba(6,95,70,.28) 55%,transparent 72%);
+  animation:pr-drift 17s ease-in-out infinite alternate}
+.pr-aurora .orb-violet{width:27vw;height:27vw;max-width:400px;max-height:400px;right:-6%;top:-34%;
+  background:radial-gradient(circle at 44% 42%,rgba(167,139,250,.9),rgba(76,29,149,.26) 55%,transparent 72%);
+  animation:pr-drift 21s ease-in-out infinite alternate-reverse}
+.pr-aurora .orb-amber{width:22vw;height:22vw;max-width:320px;max-height:320px;left:38%;bottom:-70%;
+  background:radial-gradient(circle at 45% 42%,rgba(251,191,36,.85),rgba(146,64,14,.24) 55%,transparent 72%);
+  animation:pr-drift 19s ease-in-out infinite alternate}
+@keyframes pr-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,8%,0) scale(1.12)}}
+/* Prism halo: rotating conic ring, breathing core, glass proof chips. */
+.pr-prism{position:absolute;right:2%;top:4%;width:340px;height:340px;perspective:900px;transform-style:preserve-3d}
+.pr-halo{position:absolute;inset:38px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(52,211,153,.0),rgba(52,211,153,.85),rgba(167,139,250,.85),rgba(251,191,36,.85),rgba(52,211,153,0));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+  filter:drop-shadow(0 0 18px rgba(167,139,250,.55));animation:pr-halo-spin 14s linear infinite}
+@keyframes pr-halo-spin{to{transform:rotate(360deg)}}
+.pr-core{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(52,211,153,.95) 55%,transparent 80%);
+  box-shadow:0 0 54px 18px rgba(52,211,153,.5),0 0 90px 34px rgba(167,139,250,.3);
+  animation:pr-core-pulse 3.2s ease-in-out infinite}
+@keyframes pr-core-pulse{0%,100%{opacity:.85;scale:.92}50%{opacity:1;scale:1.12}}
+.pr-tagchip{position:absolute;padding:6px 11px;border-radius:99px;border:1.5px solid rgba(52,211,153,.7);
+  background:linear-gradient(140deg,rgba(255,255,255,.36),rgba(52,211,153,.16) 55%,rgba(167,139,250,.2));
+  color:var(--text);font:600 9px var(--mono);letter-spacing:1.4px;white-space:nowrap;
+  box-shadow:0 22px 40px -16px rgba(0,0,0,.45),0 0 22px rgba(52,211,153,.35);
+  animation:pr-chip-bob 7s ease-in-out infinite alternate}
+.pr-tagchip.t1{left:-4%;top:16%}
+.pr-tagchip.t2{right:6%;top:-3%;border-color:rgba(167,139,250,.75);animation-delay:-2.4s;
+  box-shadow:0 22px 40px -16px rgba(0,0,0,.45),0 0 22px rgba(167,139,250,.4)}
+.pr-tagchip.t3{left:-16%;bottom:14%;border-color:rgba(251,191,36,.75);animation-delay:-4.6s;
+  box-shadow:0 22px 40px -16px rgba(0,0,0,.45),0 0 22px rgba(251,191,36,.38)}
+@keyframes pr-chip-bob{from{translate:0 -6px}to{translate:0 8px}}
+/* Rising proof sparks off the intro deck. */
+.pr-spark{position:absolute;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(52,211,153,.92) 60%,transparent 78%);
+  box-shadow:0 0 14px 3px rgba(52,211,153,.5);animation:pr-rise 9s ease-in infinite}
+.pr-spark.s1{left:7%;bottom:4%}.pr-spark.s2{left:25%;bottom:0;animation-delay:-3s;
+  background:radial-gradient(circle,#fff,rgba(167,139,250,.92) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(167,139,250,.5)}
+.pr-spark.s3{left:47%;bottom:6%;animation-delay:-5.5s}.pr-spark.s4{left:69%;bottom:2%;animation-delay:-1.8s;
+  background:radial-gradient(circle,#fff,rgba(251,191,36,.92) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(251,191,36,.52)}
+.pr-spark.s5{left:90%;bottom:8%;animation-delay:-7s}
+@keyframes pr-rise{0%{transform:translateY(0) scale(1);opacity:0}14%{opacity:1}86%{opacity:.9}100%{transform:translateY(-360px) scale(.4);opacity:0}}
+/* Deeper extruded headline; gradient proof line glows. */
+.pr-lit h1{text-shadow:0 1px 0 rgba(52,211,153,.3),0 2px 0 rgba(167,139,250,.2),
+  0 3px 0 rgba(251,191,36,.16),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(52,211,153,.34),0 42px 98px rgba(167,139,250,.2)}
+.pr-lit h1 .gradient-text{filter:drop-shadow(0 0 22px rgba(167,139,250,.55)) drop-shadow(0 6px 26px rgba(52,211,153,.4))}
+/* Fact + evidence bloom. */
+.pr-lit .technology-facts span{box-shadow:0 18px 38px -18px rgba(0,0,0,.5),0 0 24px rgba(52,211,153,.22)}
+.pr-lit .pr-reactor{box-shadow:0 44px 110px -34px rgba(0,0,0,.5),
+  0 100px 180px -70px rgba(52,211,153,.4),0 130px 200px -90px rgba(167,139,250,.32)}
+.evidence-project{box-shadow:0 26px 56px -30px rgba(0,0,0,.55),0 0 30px rgba(167,139,250,.14)}
+@media(max-width:900px){.pr-prism{width:250px;height:250px;right:0;top:0;opacity:.85}}
+@media(max-width:560px){.pr-prism{display:none}.pr-aurora .orb{opacity:.3}}
+@media(prefers-reduced-motion:reduce){
+  .pr-aurora .orb,.pr-halo,.pr-core,.pr-tagchip,.pr-spark{animation:none}
+  .pr-spark{display:none}}
+@media(forced-colors:active){.pr-aurora{display:none}}
+@media print{.pr-aurora{display:none}.pr-lit h1{text-shadow:none}}

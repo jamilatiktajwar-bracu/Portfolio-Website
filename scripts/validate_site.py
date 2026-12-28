@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 from build_homepage_css import SOURCES as HOMEPAGE_CSS_SOURCES, build_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "deep-dives.html", "changelog.html", "gallery.html", "dimension.html", "contact.html", "resume.html", "live.html"]
+PUBLIC_PAGES = ["index.html", "about.html", "projects.html", "labs.html", "dashboard.html", "analytics.html", "architecture.html", "technologies.html", "playground.html", "algorithms.html", "data-structures.html", "timeline.html", "contrast.html", "ml-lab.html", "neural-lab.html", "workbench.html", "nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html", "journey.html", "focus.html", "notebook.html", "deep-dives.html", "changelog.html", "gallery.html", "dimension.html", "contact.html", "resume.html"]
 ALL_PAGES = PUBLIC_PAGES + ["404.html", "offline.html"]
 errors: list[str] = []
 passed = 0
@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v134" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for architecture city mobile fix")
+check("jt-portfolio-shell-v134" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for prismatic proof aurora")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1344,7 +1344,7 @@ check(all(f'"./timeline-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8
 # The Proof Reactor — technologies 3D/animation layer (2026-12-27).
 reactor_css = (ROOT / "technologies-3d.css").read_text(encoding="utf-8")
 reactor_js = (ROOT / "technologies-3d.js").read_text(encoding="utf-8")
-check('href="technologies-3d.css?v=20261227-1"' in technologies_html and 'src="technologies-3d.js?v=20261227-1"' in technologies_html
+check('href="technologies-3d.css?v=20261228-1"' in technologies_html and 'src="technologies-3d.js?v=20261227-1"' in technologies_html
       and 'src="technologies.js?v=20261227-1"' in technologies_html,
       "technologies.html: proof reactor asset cache versions missing")
 check(all(k in reactor_css for k in ("pr-reactor", "pr-cube", "prSpin", "prOrbitA",
@@ -1352,6 +1352,13 @@ check(all(k in reactor_css for k in ("pr-reactor", "pr-cube", "prSpin", "prOrbit
       "forced-colors", "@media print")),
       "technologies-3d.css: missing reactor, cube, orbits or accessibility rules")
 check(reactor_css.count("{") == reactor_css.count("}"), "technologies-3d.css: unbalanced curly braces")
+check("pr-aurora" in technologies_html and "pr-prism" in reactor_css and "pr-halo" in reactor_css
+      and "pr-spark" in reactor_css and "technologies-3d.css?v=20261228-1" in technologies_html
+      and all(k in reactor_css for k in ("prefers-reduced-motion", "forced-colors", "@media print")),
+      "technologies: prismatic proof aurora layer or fallbacks missing")
+check("C++20 · NEXA" in technologies_html and "SPRING · STORYSPACE" in technologies_html
+      and "THREE.JS · METRO DASH" in technologies_html,
+      "technologies: prism proof chips missing")
 check(all(k in reactor_js for k in ("tiltFor", "staggerDelay", "countValue",
       "parseFact", "formatFact", "IntersectionObserver", "MutationObserver",
       "visibilitychange")),
@@ -1360,7 +1367,7 @@ check("eval(" not in reactor_js and "new Function(" not in reactor_js and "inner
       "technologies-3d.js: unsafe HTML or dynamic code execution is not allowed")
 check(all(f'"./technologies-3d.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: proof reactor assets must be cached offline")
-check("32-page site" in technologies_html and "31-page site" in technologies_script,
+check("31-page site" in technologies_html and "31-page site" in technologies_script,
       "technologies: portfolio page count must stay current")
 
 
@@ -1374,7 +1381,7 @@ check('id="briefing"' in home_html and 'briefing.css?v=20261227-1' in home_html
               "VERIFIED", "data-count=\"100\"")),
       "index.html: 60-second briefing section or assets missing")
 check("<strong>12</strong><span>INTERACTIVE LABS</span>" in home_html
-      and "<strong>32</strong><span>PAGES, HAND-BUILT</span>" in home_html,
+      and "<strong>31</strong><span>PAGES, HAND-BUILT</span>" in home_html,
       "index.html: evidence strip counts must stay current (12 labs, 31 pages)")
 check(all(k in briefing_css for k in ("briefing-board", "bfScan", "bfPanel",
       "briefing-stamp", "bf-reveal", "prefers-reduced-motion",
@@ -1396,7 +1403,7 @@ check('offer-deck' in home_html and 'offer.css?v=20261227-1' in home_html
       and 'offer.js?v=20261227-1' in home_html
       and all(k in home_html for k in ("PICK YOUR PROBLEM", "offer-chip",
               "offer-deliverables", "offer-why", "COPY THE BRIEF STARTER",
-              'data-offer="systems"', "32 pages, offline support",
+              'data-offer="systems"', "31 pages, offline support",
               "validator with 3,500+ checks")),
       "index.html: offer deck section or assets missing / stale counts")
 check(all(k in offer_css for k in ("offer-orb", "ofFloat", "preserve-3d",
@@ -1500,7 +1507,7 @@ check('id="monolith"' in mono_html and 'resume-3d.css?v=20261227-1' in mono_html
       and all(k in mono_html for k in ("mono-board", "mono-slab", "mono-card",
               "mono-meter-fill", "THE CREDENTIAL MONOLITH",
               "Copy the pitch line", 'data-lens="research"',
-              "32-page site", "6,900+ check")),
+              "31-page site", "6,900+ check")),
       "resume.html: credential monolith section or assets missing")
 check(mono_html.count('class="mono-lens"') + mono_html.count('class="mono-lens is-on"') == 3 and mono_html.count('class="mono-stat"') == 4
       and mono_html.count('class="mono-chip ') == 3,
@@ -1616,7 +1623,7 @@ IA_GROUPS = {
              "data-structures.html","architecture.html","dimension.html","contrast.html",
              "focus.html","dashboard.html","analytics.html","workbench.html"],
     "Story": ["about.html","journey.html","timeline.html","notebook.html"],
-    "Proof": ["technologies.html","deep-dives.html","gallery.html","changelog.html","resume.html","live.html"],
+    "Proof": ["technologies.html","deep-dives.html","gallery.html","changelog.html","resume.html"],
 }
 IA_PAGES = ["index.html","contact.html"] + [p for items in IA_GROUPS.values() for p in items]
 check(sorted(IA_PAGES + ["404.html","offline.html"]) == sorted(ALL_PAGES),
@@ -1661,14 +1668,14 @@ for page in ALL_PAGES:
     check('<h3>LABS</h3><a href="labs.html">All 12 labs</a>' in page_html
           and '<a href="focus.html">Focus Map</a><a href="dashboard.html">Dashboard</a><a href="analytics.html">Analytics</a><a href="workbench.html">Workbench</a>' in page_html
           and '<h3>STORY</h3><a href="about.html">About Jamil</a><a href="journey.html">Journey</a><a href="timeline.html">Timeline</a><a href="notebook.html">Notebook</a></div>' in page_html
-          and '<h3>PROOF</h3><a href="technologies.html">Technologies</a><a href="deep-dives.html">Deep Dives</a><a href="gallery.html">Code Gallery</a><a href="changelog.html">Changelog</a><a href="resume.html">Resume</a><a href="live.html">Live Broadcast</a></div>' in page_html,
+          and '<h3>PROOF</h3><a href="technologies.html">Technologies</a><a href="deep-dives.html">Deep Dives</a><a href="gallery.html">Code Gallery</a><a href="changelog.html">Changelog</a><a href="resume.html">Resume</a></div>' in page_html,
           f"{page}: footer map groups drifted from the canonical Work/Labs/Story/Proof map")
 for page in ("technologies.html", "workbench.html"):
     check('class="wrap footer-main"' in (ROOT / page).read_text(encoding="utf-8"),
           f"{page}: standard footer brand row missing")
 
 # One map everywhere, part 3: command palette speaks the same groups.
-check("30 DESTINATIONS" in palette_script and "'Pages':" not in palette_script and "'Projects':" not in palette_script
+check("29 DESTINATIONS" in palette_script and "'Pages':" not in palette_script and "'Projects':" not in palette_script
       and all(f"'{g}'" in palette_script for g in ("Start","Work","Labs","Story","Proof","Actions")),
       "script.js: command palette groups drifted from the canonical Start/Work/Labs/Story/Proof map")
 check("'focus.html','dashboard.html','analytics.html','workbench.html'" in palette_script,
@@ -1702,7 +1709,7 @@ IA_ORDER = {
              "data-structures.html", "architecture.html", "dimension.html", "contrast.html",
              "focus.html", "dashboard.html", "analytics.html", "workbench.html"],
     "Story": ["about.html", "journey.html", "timeline.html", "notebook.html"],
-    "Proof": ["technologies.html", "deep-dives.html", "gallery.html", "changelog.html", "resume.html", "live.html"],
+    "Proof": ["technologies.html", "deep-dives.html", "gallery.html", "changelog.html", "resume.html"],
 }
 for group, pages in IA_ORDER.items():
     for index, page in enumerate(pages, 1):
@@ -1716,7 +1723,7 @@ for page in ("404.html", "offline.html"):
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
 check("jt-portfolio-shell-v134" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v134 for live broadcast")
+      "sw.js: shell cache must be v134 for prismatic proof aurora")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1879,15 +1886,6 @@ check(all("site-nav.css?v=20261227-4" in (ROOT / page).read_text(encoding="utf-8
           for page in ALL_PAGES),
       "every page must load site-nav.css?v=20261227-4 for the grand tour")
 
-
-# Live GitHub Broadcast hub + per-project live pages.
-live_html=(ROOT/"live.html").read_text(encoding="utf-8"); live_js=(ROOT/"live.js").read_text(encoding="utf-8"); live_css=(ROOT/"live.css").read_text(encoding="utf-8")
-repo_html=(ROOT/"repo.html").read_text(encoding="utf-8"); repo_js=(ROOT/"repo.js").read_text(encoding="utf-8")
-check(all(k in live_html for k in ('id="liveFeed"','id="liveRepos"','id="totRepos"','LIVE FROM')) and 'live-strip' in (ROOT/"index.html").read_text(encoding="utf-8"),"live: hub or homepage strip missing")
-check(all(k in live_js for k in ("api.github.com/users/","events/public","EXCLUDE","DLSS","gh-live-snapshot","setInterval(load,60000)")) and "innerHTML" not in live_js,"live.js: API/cache/exclude/refresh missing or unsafe")
-check(all(k in repo_js for k in ("/commits?per_page=15","/pulls?state=all","/releases","/languages")) and "innerHTML" not in repo_js and 'id="repoCommits"' in repo_html,"repo: per-project live detail missing")
-check(live_css.count("{")==live_css.count("}") and all(k in live_css for k in ("prefers-reduced-motion","forced-colors","@media print","@media(max-width:640px)")),"live.css: braces/fallbacks/mobile missing")
-check(all(f'"./{f}"' in (ROOT/"sw.js").read_text(encoding="utf-8") for f in ("live.html","live.css","live.js","repo.html","repo.js")),"sw.js: live assets missing from shell")
 
 if errors:
     print(f"Site quality checks failed: {len(errors)} issue(s), {passed} passed.")
