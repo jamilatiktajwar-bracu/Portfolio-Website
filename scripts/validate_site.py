@@ -752,7 +752,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v112" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for signal nebula")
+check("jt-portfolio-shell-v113" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for signal nebula")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1303,12 +1303,15 @@ check(all(f'"./motion.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") fo
 # The Signal Trace — timeline oscilloscope 3D/animation layer (2026-12-27).
 trace_css = (ROOT / "timeline-3d.css").read_text(encoding="utf-8")
 trace_js = (ROOT / "timeline-3d.js").read_text(encoding="utf-8")
-check('href="timeline-3d.css?v=20261227-1"' in timeline_html and 'src="timeline-3d.js?v=20261227-1"' in timeline_html,
+check('href="timeline-3d.css?v=20261228-1"' in timeline_html and 'src="timeline-3d.js?v=20261227-1"' in timeline_html,
       "timeline.html: signal trace asset cache versions missing")
 check(all(k in trace_css for k in ("st-scope", "st-pulse", "stScan", "stFlipIn",
       "stStation", "preserve-3d", "prefers-reduced-motion", "forced-colors", "@media print")),
       "timeline-3d.css: missing scope, pulses, flip plates or accessibility rules")
 check(trace_css.count("{") == trace_css.count("}"), "timeline-3d.css: unbalanced curly braces")
+check("tl-aurora" in timeline_html and "tl-stream" in trace_css and "tl-ring" in trace_css
+      and "tl-ember" in trace_css and "timeline-3d.css?v=20261228-1" in timeline_html,
+      "timeline: gorgeous chronicle aurora layer missing")
 check(all(k in trace_js for k in ("pulseFrac", "tiltFor", "staggerDelay", "countValue",
       "IntersectionObserver", "MutationObserver", "visibilitychange")),
       "timeline-3d.js: missing trace core, feed watching or visibility pausing")
@@ -1691,7 +1694,7 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v112" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v113" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v108 for stage aurora")
 
 

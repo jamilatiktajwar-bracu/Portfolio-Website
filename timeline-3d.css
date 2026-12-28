@@ -133,3 +133,61 @@
   .st-scope{box-shadow:none;transform:none!important}
   .st-flip,.st-plate,.tl-legend li{animation:none}
 }
+
+/* === Gorgeous chronicle aurora (2026-12-28) ===
+   The commit record as a river of time: amber/cyan/violet bloom orbs,
+   three horizontal light streams flowing left-to-right like the five
+   repository lines, rotating chronometer rings, rising ember sparks,
+   deeper extruded headline, legend and metric bloom. Transform/opacity
+   only; reduced-motion, forced-colours and print fallbacks intact. */
+.tl-lit{position:relative}
+.tl-aurora{position:absolute;inset:-90px -4% -40px;z-index:0;pointer-events:none}
+.tl-lit>*:not(.tl-aurora){position:relative;z-index:1}
+.tl-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.5;mix-blend-mode:multiply}
+html[data-theme="dark"] .tl-aurora .orb{mix-blend-mode:screen;opacity:.58}
+.tl-aurora .orb-amber{width:38vw;height:38vw;max-width:540px;max-height:540px;right:-6%;top:-54%;
+  background:radial-gradient(circle at 42% 40%,rgba(255,176,66,.9),rgba(242,140,40,.3) 55%,transparent 72%);animation:tl-drift 17s ease-in-out infinite alternate}
+.tl-aurora .orb-cyan{width:30vw;height:30vw;max-width:430px;max-height:430px;left:-8%;top:-40%;
+  background:radial-gradient(circle at 44% 42%,rgba(94,209,230,.82),rgba(40,160,200,.26) 55%,transparent 72%);animation:tl-drift 21s ease-in-out infinite alternate-reverse}
+.tl-aurora .orb-violet{width:22vw;height:22vw;max-width:320px;max-height:320px;left:40%;bottom:-72%;
+  background:radial-gradient(circle at 45% 42%,rgba(196,166,255,.72),rgba(150,110,240,.22) 55%,transparent 72%);animation:tl-drift 19s ease-in-out infinite alternate}
+@keyframes tl-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Horizontal time-streams flowing with the repository lines. */
+.tl-stream{position:absolute;left:-6%;width:112%;height:64px;border-radius:50%;filter:blur(16px);
+  animation:tl-flow 15s ease-in-out infinite alternate}
+.tl-stream-a{top:16%;background:linear-gradient(90deg,transparent,rgba(255,176,66,.38) 38%,rgba(94,209,230,.2) 68%,transparent)}
+.tl-stream-b{top:46%;height:48px;animation-delay:-6s;
+  background:linear-gradient(90deg,transparent,rgba(94,209,230,.34) 34%,rgba(196,166,255,.18) 70%,transparent)}
+.tl-stream-c{top:74%;height:40px;animation-delay:-11s;
+  background:linear-gradient(90deg,transparent,rgba(196,166,255,.3) 40%,rgba(255,176,66,.16) 72%,transparent)}
+@keyframes tl-flow{from{transform:translate3d(-2.4%,0,0) skewX(-4deg);opacity:.75}to{transform:translate3d(2.4%,10px,0) skewX(3deg);opacity:1}}
+/* Rotating chronometer rings behind the legend. */
+.tl-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,176,66,.5);
+  box-shadow:inset 0 0 40px rgba(255,176,66,.16),0 0 42px rgba(255,176,66,.22)}
+.tl-aurora .ring-a{width:460px;height:460px;right:-90px;top:-170px;transform:rotateX(64deg) rotateZ(-14deg);animation:tl-spin 46s linear infinite}
+.tl-aurora .ring-b{width:290px;height:290px;left:-110px;bottom:-190px;border-style:dashed;border-color:rgba(94,209,230,.45);transform:rotateX(60deg) rotateZ(10deg);animation:tl-spin 36s linear infinite reverse}
+@keyframes tl-spin{from{rotate:0deg}to{rotate:360deg}}
+/* Ember sparks rising through the chronicle light. */
+.tl-ember{position:absolute;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,226,170,.95),rgba(255,176,66,0) 70%);
+  opacity:0;animation:tl-ember 11s linear infinite}
+.tl-ember.e1{left:16%;bottom:6%}.tl-ember.e2{left:32%;bottom:0;animation-delay:-3s;width:4px;height:4px}
+.tl-ember.e3{left:50%;bottom:10%;animation-delay:-6s}.tl-ember.e4{left:66%;bottom:2%;animation-delay:-2s;width:4px;height:4px}
+.tl-ember.e5{left:82%;bottom:12%;animation-delay:-8s}.tl-ember.e6{left:44%;bottom:-4%;animation-delay:-5s;width:3px;height:3px}
+@keyframes tl-ember{0%{transform:translate3d(0,0,0);opacity:0}18%{opacity:.9}70%{opacity:.55}100%{transform:translate3d(34px,-44vh,0);opacity:0}}
+/* Deeper extruded headline; outline word and gradient word glow. */
+.tl-lit h1{text-shadow:0 1px 0 rgba(255,176,66,.22),0 2px 0 rgba(255,176,66,.13),
+  0 3px 0 rgba(94,209,230,.08),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(255,176,66,.3),0 42px 98px rgba(94,209,230,.2)}
+html[data-theme="light"] .tl-lit h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(255,176,66,.18),
+  0 14px 34px rgba(255,176,66,.3),0 30px 66px rgba(94,209,230,.22)}
+.tl-lit h1 .tl-outline{text-shadow:none;filter:drop-shadow(0 8px 24px rgba(255,176,66,.45)) drop-shadow(0 18px 48px rgba(255,140,40,.3))}
+.tl-lit h1 .gradient-text{background:none;-webkit-text-fill-color:var(--cool);color:var(--cool);
+  text-shadow:0 8px 28px rgba(94,209,230,.45),0 20px 56px rgba(94,209,230,.28)}/* solid glow: background-clip:text blanks under the aurora in some renderers */
+/* Legend, graph and metric bloom under the aurora. */
+.tl-lit .tl-legend{box-shadow:0 36px 80px -28px rgba(0,0,0,.42),0 70px 130px -56px rgba(255,176,66,.4)}
+.tl-lit .tl-graph{filter:drop-shadow(0 14px 34px rgba(255,176,66,.28)) drop-shadow(0 30px 70px rgba(94,209,230,.2))}
+.timeline-metrics{box-shadow:0 40px 88px -30px rgba(0,0,0,.45),0 84px 150px -62px rgba(255,176,66,.42),0 0 100px rgba(94,209,230,.14)}
+@media(max-width:760px){.tl-aurora .ring-a{width:290px;height:290px;right:-120px}.tl-aurora .ring-b{display:none}.tl-stream{height:42px}.tl-stream-c{display:none}}
+@media(prefers-reduced-motion:reduce){.tl-aurora .orb,.tl-stream,.tl-ring,.tl-ember{animation:none}.tl-ember{display:none}}
+@media(forced-colors:active){.tl-aurora{display:none}.tl-lit h1{text-shadow:none}.tl-lit h1 .tl-outline,.tl-lit .tl-graph{filter:none}}
+@media print{.tl-aurora{display:none!important}}
