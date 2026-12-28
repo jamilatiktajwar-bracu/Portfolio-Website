@@ -1,0 +1,59 @@
+/* Gorgeous workshop lamplight (2026-12-28) — deep-dives 3D layer.
+   The Service Manual under the bench lamp: amber/red/cyan bloom orbs,
+   two diagonal blueprint beams crossing the cover, rotating tilted
+   torque rings, rising metal-filing sparks, deeper extruded headline
+   with a glowing outline word, hazard-stripe and chapter bloom.
+   Transform/opacity only; reduced-motion, forced-colours and print
+   fallbacks keep the manual fully readable. */
+.man-lit{position:relative}
+.man-aurora{position:absolute;inset:-70px -4% -30px;z-index:0;pointer-events:none;overflow:visible}
+.man-lit>*:not(.man-aurora){position:relative;z-index:1}
+.man-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.48;mix-blend-mode:multiply}
+html[data-theme="dark"] .man-aurora .orb{mix-blend-mode:screen;opacity:.56}
+.man-aurora .orb-amber{width:38vw;height:38vw;max-width:540px;max-height:540px;left:-7%;top:-48%;
+  background:radial-gradient(circle at 42% 40%,rgba(240,180,41,.92),rgba(214,120,30,.3) 55%,transparent 72%);animation:man-drift 17s ease-in-out infinite alternate}
+.man-aurora .orb-red{width:28vw;height:28vw;max-width:400px;max-height:400px;right:-6%;top:-36%;
+  background:radial-gradient(circle at 44% 42%,rgba(255,107,74,.85),rgba(200,60,35,.26) 55%,transparent 72%);animation:man-drift 21s ease-in-out infinite alternate-reverse}
+.man-aurora .orb-cyan{width:22vw;height:22vw;max-width:320px;max-height:320px;left:42%;bottom:-70%;
+  background:radial-gradient(circle at 45% 42%,rgba(127,208,224,.78),rgba(60,150,180,.24) 55%,transparent 72%);animation:man-drift 19s ease-in-out infinite alternate}
+@keyframes man-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Diagonal blueprint beams raking across the bench. */
+.man-beam{position:absolute;top:-24%;height:150%;width:150px;filter:blur(18px);
+  transform:rotate(24deg);animation:man-rake 14s ease-in-out infinite alternate}
+.man-beam-a{left:14%;background:linear-gradient(180deg,transparent,rgba(240,180,41,.34) 34%,rgba(255,107,74,.16) 66%,transparent)}
+.man-beam-b{right:16%;width:110px;animation-delay:-7s;transform:rotate(-19deg);
+  background:linear-gradient(180deg,transparent,rgba(127,208,224,.3) 36%,rgba(240,180,41,.14) 68%,transparent)}
+@keyframes man-rake{from{translate:-26px 0;opacity:.72}to{translate:30px 0;opacity:1}}
+/* Rotating torque rings, tilted like a gauge bezel. */
+.man-ring{position:absolute;border-radius:50%;border:1px solid rgba(240,180,41,.5);
+  box-shadow:inset 0 0 40px rgba(240,180,41,.16),0 0 42px rgba(240,180,41,.22)}
+.man-aurora .ring-a{width:440px;height:440px;right:-100px;top:-180px;transform:rotateX(63deg) rotateZ(16deg);animation:man-spin 44s linear infinite}
+.man-aurora .ring-b{width:280px;height:280px;left:-120px;bottom:-180px;border-style:dashed;border-color:rgba(255,107,74,.45);transform:rotateX(59deg) rotateZ(-12deg);animation:man-spin 34s linear infinite reverse}
+@keyframes man-spin{from{rotate:0deg}to{rotate:360deg}}
+/* Metal-filing sparks rising off the bench. */
+.man-spark{position:absolute;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,236,190,.95),rgba(240,180,41,0) 70%);
+  opacity:0;animation:man-spark 10s linear infinite}
+.man-spark.s1{left:14%;bottom:4%}.man-spark.s2{left:30%;bottom:-2%;animation-delay:-3s;width:4px;height:4px}
+.man-spark.s3{left:48%;bottom:8%;animation-delay:-6s}.man-spark.s4{left:64%;bottom:0;animation-delay:-2s;width:4px;height:4px}
+.man-spark.s5{left:80%;bottom:10%;animation-delay:-8s}.man-spark.s6{left:40%;bottom:-5%;animation-delay:-5s;width:3px;height:3px}
+@keyframes man-spark{0%{transform:translate3d(0,0,0);opacity:0}18%{opacity:.95}70%{opacity:.55}100%{transform:translate3d(-30px,-42vh,0);opacity:0}}
+/* Deeper extruded headline; outline word and red full stop glow. */
+.man-lit h1{text-shadow:0 1px 0 rgba(240,180,41,.24),0 2px 0 rgba(240,180,41,.14),
+  0 3px 0 rgba(255,107,74,.1),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(240,180,41,.3),0 42px 98px rgba(255,107,74,.2)}
+html[data-theme="light"] .man-lit h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(240,180,41,.2),
+  0 14px 34px rgba(240,180,41,.32),0 30px 66px rgba(255,107,74,.22)}
+.man-lit h1 .man-outline{text-shadow:none;filter:drop-shadow(0 8px 24px rgba(240,180,41,.45)) drop-shadow(0 18px 48px rgba(214,120,30,.3))}
+.man-lit h1 .man-red{text-shadow:0 0 22px rgba(255,107,74,.75),0 8px 34px rgba(255,107,74,.5)}
+/* Cover frame, hazard stripe, contents and warning panel bloom. */
+.man-lit .man-cover-frame{box-shadow:0 40px 88px -30px rgba(0,0,0,.46),0 84px 150px -62px rgba(240,180,41,.42),0 0 100px rgba(255,107,74,.13)}
+.man-lit .man-hazard{box-shadow:0 -6px 34px rgba(240,180,41,.45),0 10px 30px rgba(0,0,0,.3)}
+.man-lit .man-toc a{transition:transform .45s cubic-bezier(.2,1.5,.3,1),background .25s}
+.man-lit .man-toc a:hover,.man-lit .man-toc a:focus-visible{transform:translateX(7px)}
+.man-lit .man-toc .man-ch{text-shadow:0 0 16px currentColor}
+.man-lit .man-cover-side{box-shadow:0 30px 66px -26px rgba(0,0,0,.44),0 56px 110px -52px rgba(255,107,74,.4)}
+.man-lit .man-cover-side h2{text-shadow:0 0 18px rgba(255,107,74,.55)}
+@media(max-width:760px){.man-aurora .ring-a{width:280px;height:280px;right:-130px}.man-aurora .ring-b{display:none}.man-beam{width:90px}.man-beam-b{display:none}.man-lit .man-toc a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.man-aurora .orb,.man-beam,.man-ring,.man-spark{animation:none}.man-spark{display:none}.man-lit .man-toc a{transition:none}.man-lit .man-toc a:hover{transform:none}}
+@media(forced-colors:active){.man-aurora{display:none}.man-lit h1,.man-lit h1 .man-red,.man-lit .man-toc .man-ch,.man-lit .man-cover-side h2{text-shadow:none}.man-lit h1 .man-outline{filter:none}.man-lit .man-cover-frame,.man-lit .man-hazard,.man-lit .man-cover-side{box-shadow:none}}
+@media print{.man-aurora{display:none!important}.man-lit .man-cover-frame,.man-lit .man-hazard,.man-lit .man-cover-side{box-shadow:none}}
