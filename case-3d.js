@@ -40,6 +40,13 @@
     var shadow = document.createElement("div"); shadow.className = "dio-cube-shadow";
     scene.appendChild(cube); scene.appendChild(shadow);
     intro.appendChild(scene);
+    /* Silicon aurora: accent bloom orbs, swaying beam, glass rings. */
+    var aurora = document.createElement("div");
+    aurora.className = "dio-aurora"; aurora.setAttribute("aria-hidden", "true");
+    ["orb orb-accent","orb orb-violet","orb orb-amber","dio-beam","dio-ring ring-a","dio-ring ring-b"].forEach(function (cls) {
+      var span = document.createElement("span"); span.className = cls; aurora.appendChild(span);
+    });
+    intro.insertBefore(aurora, intro.firstChild);
     /* Pause the cube offscreen / when the tab hides. */
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
