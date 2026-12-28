@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v130" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for lost-signal aurora")
+check("jt-portfolio-shell-v131" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for shortwave aurora")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1707,8 +1707,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v130" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v130 for lost-signal aurora")
+check("jt-portfolio-shell-v131" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v131 for shortwave aurora")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1840,6 +1840,16 @@ check("nf-aurora" in nf3d_html and "nf-orbit3d" in nf3d_css and "nf-packet" in n
       and '"./not-found-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "404: lost-signal aurora layer, fallbacks or offline cache missing")
 check(nf3d_css.count("{") == nf3d_css.count("}"), "not-found-3d.css: unbalanced curly braces")
+
+# Gorgeous shortwave aurora — offline transmitter-mast layer.
+sw3d_css = (ROOT / "offline-3d.css").read_text(encoding="utf-8")
+sw3d_html = (ROOT / "offline.html").read_text(encoding="utf-8")
+check("sw-aurora" in sw3d_html and "sw-mast3d" in sw3d_css and "sw-wave" in sw3d_css
+      and "sw-spark" in sw3d_css and "offline-3d.css?v=20261228-1" in sw3d_html
+      and all(k in sw3d_css for k in ("prefers-reduced-motion", "forced-colors", "@media print"))
+      and '"./offline-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "offline: shortwave aurora layer, fallbacks or offline cache missing")
+check(sw3d_css.count("{") == sw3d_css.count("}"), "offline-3d.css: unbalanced curly braces")
 
 # One map everywhere, part 6: prev/next is one grand tour, not five loops.
 TOUR = [page for pages in IA_ORDER.values() for page in pages]

@@ -1,0 +1,96 @@
+/* Gorgeous shortwave aurora (2026-12-28) — offline receiver 3D layer.
+   The cached station still broadcasting: amber/teal/violet bloom orbs,
+   a preserve-3D transmitter mast sending expanding broadcast waves,
+   floating glass frequency chips, rising static sparks, a deeper
+   extruded headline with a glowing outline line, and dial/status/
+   preset bloom. Transform/opacity only; reduced-motion, forced-colours
+   and print fallbacks keep the deck fully readable. */
+.sw-lit .station-deck{box-shadow:0 44px 110px -34px rgba(0,0,0,.5),
+  0 100px 180px -70px rgba(240,179,94,.42),0 130px 200px -90px rgba(45,212,191,.3)}
+.sw-lit .station-deck>*:not(.sw-aurora){position:relative;z-index:1}
+.sw-aurora{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sw-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.42;mix-blend-mode:multiply}
+html[data-theme="dark"] .sw-aurora .orb{mix-blend-mode:screen;opacity:.5}
+.sw-aurora .orb-amber{width:34vw;height:34vw;max-width:500px;max-height:500px;right:-6%;top:-38%;
+  background:radial-gradient(circle at 42% 40%,rgba(240,179,94,.95),rgba(150,84,16,.28) 55%,transparent 72%);animation:sw-drift 16s ease-in-out infinite alternate}
+.sw-aurora .orb-teal{width:27vw;height:27vw;max-width:390px;max-height:390px;left:-7%;top:-24%;
+  background:radial-gradient(circle at 44% 42%,rgba(45,212,191,.88),rgba(10,92,84,.26) 55%,transparent 72%);animation:sw-drift 20s ease-in-out infinite alternate-reverse}
+.sw-aurora .orb-violet{width:23vw;height:23vw;max-width:330px;max-height:330px;left:40%;bottom:-66%;
+  background:radial-gradient(circle at 45% 42%,rgba(167,139,250,.85),rgba(60,40,120,.24) 55%,transparent 72%);animation:sw-drift 18s ease-in-out infinite alternate}
+@keyframes sw-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Transmitter mast: swaying preserve-3D pole, cross arms, broadcast waves. */
+.sw-field{position:absolute;right:1%;top:6px;width:370px;height:370px;perspective:900px}
+.sw-mast3d{position:absolute;inset:0;transform-style:preserve-3d;animation:sw-sway 11s ease-in-out infinite}
+@keyframes sw-sway{0%,100%{transform:rotateY(-14deg) rotateX(4deg)}50%{transform:rotateY(10deg) rotateX(-2deg)}}
+.sw-pole{position:absolute;left:50%;top:64px;width:7px;height:252px;margin-left:-3.5px;border-radius:4px;
+  background:linear-gradient(180deg,#ffe3b3,#f0b35e 45%,rgba(150,84,16,.85));
+  box-shadow:0 0 26px rgba(240,179,94,.55);transform:translateZ(30px)}
+.sw-arm{position:absolute;left:50%;height:5px;border-radius:3px;transform:translateZ(30px);
+  background:linear-gradient(90deg,rgba(45,212,191,.15),rgba(255,227,179,.95),rgba(167,139,250,.15));
+  box-shadow:0 0 18px rgba(240,179,94,.45)}
+.sw-arm.a1{top:104px;width:150px;margin-left:-75px}
+.sw-arm.a2{top:152px;width:112px;margin-left:-56px}
+.sw-arm.a3{top:200px;width:76px;margin-left:-38px}
+.sw-tip{position:absolute;left:50%;top:46px;width:26px;height:26px;margin-left:-13px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(240,179,94,.98) 55%,transparent 80%);
+  box-shadow:0 0 48px 16px rgba(240,179,94,.6);animation:sw-pulse 2.8s ease-in-out infinite;transform:translateZ(46px)}
+@keyframes sw-pulse{0%,100%{opacity:.85;scale:.94}50%{opacity:1;scale:1.1}}
+.sw-wave{position:absolute;left:50%;top:59px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;
+  border:2.5px solid rgba(240,179,94,.8);box-shadow:0 0 34px rgba(240,179,94,.3),inset 0 0 34px rgba(240,179,94,.16);
+  animation:sw-broadcast 4.2s ease-out infinite;transform:translateZ(10px)}
+.sw-wave.w2{border-color:rgba(45,212,191,.75);box-shadow:0 0 34px rgba(45,212,191,.3),inset 0 0 34px rgba(45,212,191,.14);animation-delay:-1.4s}
+.sw-wave.w3{border-color:rgba(167,139,250,.75);box-shadow:0 0 34px rgba(167,139,250,.3),inset 0 0 34px rgba(167,139,250,.14);animation-delay:-2.8s}
+@keyframes sw-broadcast{0%{transform:translateZ(10px) scale(.14);opacity:0}16%{opacity:.95}100%{transform:translateZ(10px) scale(1);opacity:0}}
+.sw-ground{position:absolute;left:50%;top:306px;width:210px;height:34px;margin-left:-105px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(240,179,94,.5),rgba(45,212,191,.18) 55%,transparent 75%);filter:blur(6px)}
+.sw-chip{position:absolute;padding:6px 11px;border-radius:99px;border:1.5px solid rgba(240,179,94,.7);
+  background:linear-gradient(140deg,rgba(255,255,255,.36),rgba(240,179,94,.16) 55%,rgba(45,212,191,.2));
+  color:var(--text);font:600 9px var(--mono);letter-spacing:1.4px;white-space:nowrap;
+  box-shadow:0 22px 40px -16px rgba(0,0,0,.45),0 0 22px rgba(240,179,94,.35);
+  animation:sw-bob 7s ease-in-out infinite alternate}
+.sw-chip.c-home{left:0;top:24%;transform:translateZ(70px)}
+.sw-chip.c-labs{right:7%;top:44%;border-color:rgba(45,212,191,.7);animation-delay:-2.4s;transform:translateZ(90px)}
+.sw-chip.c-contact{left:8%;bottom:6%;border-color:rgba(167,139,250,.75);animation-delay:-4.6s;transform:translateZ(56px)}
+@keyframes sw-bob{from{translate:0 -6px}to{translate:0 8px}}
+/* Rising static sparks off the cached deck. */
+.sw-spark{position:absolute;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(240,179,94,.92) 60%,transparent 78%);
+  box-shadow:0 0 14px 3px rgba(240,179,94,.5);animation:sw-rise 9s ease-in infinite}
+.sw-spark.s1{left:8%;bottom:4%}.sw-spark.s2{left:26%;bottom:0;animation-delay:-3s;background:radial-gradient(circle,#fff,rgba(45,212,191,.92) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(45,212,191,.5)}
+.sw-spark.s3{left:48%;bottom:6%;animation-delay:-5.5s}.sw-spark.s4{left:70%;bottom:2%;animation-delay:-1.8s;background:radial-gradient(circle,#fff,rgba(167,139,250,.92) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(167,139,250,.52)}
+.sw-spark.s5{left:90%;bottom:8%;animation-delay:-7s}
+@keyframes sw-rise{0%{transform:translateY(0) scale(1);opacity:0}14%{opacity:1}86%{opacity:.9}100%{transform:translateY(-340px) scale(.4);opacity:0}}
+/* motion.js wraps headline words in .km-word spans, which the deck's
+   h1 span outline rule would blank out; restore solid first line. */
+.sw-lit .station-deck h1 .km-word{display:inline-block;color:var(--text);-webkit-text-stroke:0}
+.sw-lit .station-deck h1>span{display:block;color:transparent;-webkit-text-stroke:1.5px #f0b35e}
+.sw-lit .station-deck h1>span .km-word{color:transparent;-webkit-text-stroke:1.5px #f0b35e}
+/* Deeper extruded headline; the outline line glows amber. */
+.sw-lit .station-deck h1{text-shadow:0 1px 0 rgba(240,179,94,.32),0 2px 0 rgba(45,212,191,.2),
+  0 3px 0 rgba(167,139,250,.16),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(240,179,94,.36),0 42px 98px rgba(45,212,191,.2)}
+html[data-theme="light"] .sw-lit .station-deck h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(240,179,94,.26),
+  0 14px 34px rgba(160,96,20,.3),0 30px 66px rgba(20,140,128,.24)}
+.sw-lit .station-deck h1>span{filter:drop-shadow(0 0 18px rgba(240,179,94,.55)) drop-shadow(0 16px 34px rgba(240,179,94,.35));
+  animation:sw-onair 3.4s ease-in-out infinite}
+@keyframes sw-onair{0%,100%{opacity:.82}50%{opacity:1}}
+/* Meter, dial, status and presets bloom. */
+.sw-lit .station-meter{box-shadow:0 30px 60px -24px rgba(0,0,0,.45),0 44px 90px -40px rgba(240,179,94,.5);
+  background:linear-gradient(160deg,rgba(255,255,255,.14),color-mix(in srgb,var(--bg) 55%,transparent) 60%)}
+.sw-lit .station-dial{box-shadow:0 40px 88px -34px rgba(0,0,0,.42),0 84px 150px -66px rgba(240,179,94,.36)}
+.sw-lit .dial-needle{box-shadow:0 0 18px 3px rgba(240,179,94,.65)}
+.sw-lit .station-status{box-shadow:0 36px 80px -32px rgba(0,0,0,.4),0 70px 130px -60px rgba(45,212,191,.34)}
+.sw-lit .status-lamp{box-shadow:0 0 0 6px rgba(240,179,94,.16),0 0 22px rgba(240,179,94,.8)}
+.sw-lit .station-preset{transition:transform .45s cubic-bezier(.2,1.5,.3,1),border-color .3s,box-shadow .3s}
+.sw-lit .station-preset:hover{transform:translateY(-5px) scale(1.015);
+  box-shadow:0 30px 56px -24px rgba(0,0,0,.48),0 44px 90px -38px color-mix(in srgb,var(--band) 72%,transparent)}
+@media(max-width:900px){.sw-field{right:-180px;top:-16px;opacity:.62}}
+@media(max-width:760px){.sw-field{right:-280px;top:-64px;opacity:.5}.sw-chip{display:none}
+  .sw-lit .station-preset:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.sw-aurora .orb,.sw-mast3d,.sw-tip,.sw-wave,.sw-chip,.sw-spark,
+  .sw-lit .station-deck h1>span{animation:none}
+  .sw-lit .station-preset{transition:none}.sw-lit .station-preset:hover{transform:none}}
+@media(forced-colors:active){.sw-aurora{display:none}.sw-lit .station-deck,.sw-lit .station-meter,
+  .sw-lit .station-dial,.sw-lit .station-status{box-shadow:none}
+  .sw-lit .station-deck h1{text-shadow:none}.sw-lit .station-deck h1>span{filter:none}}
+@media print{.sw-aurora{display:none!important}.sw-lit .station-deck,.sw-lit .station-dial,
+  .sw-lit .station-status{box-shadow:none}}
