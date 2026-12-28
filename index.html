@@ -12,11 +12,11 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Jamil Atik Tajwar — Portfolio">
   <meta property="og:title" content="Jamil Atik Tajwar — AI/ML & Systems Designer">
-  <meta property="og:description" content="I design intelligent systems, then build them to prove it. Nexa Machine, StorySpace, MAC, Metro Dash 3D — and a tiny computer you can run right on the homepage.">
+  <meta property="og:description" content="I design intelligent systems, then build them to prove it. Nexa Machine, StorySpace, MAC, Metro Dash 3D — and twelve interactive labs you can run in your browser.">
   <meta property="og:url" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/">
   <meta name="twitter:card" content="summary"><meta property="og:image" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/icon-512.png"><meta name="twitter:image" content="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/icon-512.png">
   <meta name="twitter:title" content="Jamil Atik Tajwar — AI/ML & Systems Designer">
-  <meta name="twitter:description" content="Systems depth, AI direction, shipped work. Run the tiny computer, then read the case studies.">
+  <meta name="twitter:description" content="Systems depth, AI direction, shipped work. Read the case studies, then run the labs.">
   <title>Jamil Atik Tajwar — AI/ML & Systems Designer</title>
   <link rel="canonical" href="https://jamilatiktajwar-bracu.github.io/Portfolio-Website/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,10 +28,11 @@
   <link rel="stylesheet" href="home-depth.css?v=20261228-1">
   <link rel="stylesheet" href="briefing.css?v=20261227-1">
   <link rel="stylesheet" href="offer.css?v=20261227-1">
+  <link rel="stylesheet" href="flagship.css?v=20261228-1">
   <script src="script.js?v=20261227-9" defer></script>
-  <script src="cpu-core.js?v=20261225-1" defer></script>
-  <script src="homepage.js?v=20261226-3" defer></script>
+    <script src="homepage.js?v=20261226-3" defer></script>
   <script src="home-depth.js?v=20261228-1" defer></script>
+  <script src="flagship.js?v=20261228-1" defer></script>
   <script src="briefing.js?v=20261227-1" defer></script>
   <script src="offer.js?v=20261227-1" defer></script>
   <script src="pwa.js?v=20261227-1" defer></script>
@@ -82,65 +83,41 @@
         </div>
       </div>
 
-      <section class="home-cpu-console" id="cpu-demo" aria-labelledby="cpuDemoTitle">
-        <span class="cpu-orbit" aria-hidden="true"></span>
-        <span class="cpu-float-chip cpu-float-chip-engine" aria-hidden="true"><i></i>C++20 ENGINE</span>
-        <span class="cpu-float-chip cpu-float-chip-step" aria-hidden="true">STEP · RUN · BREAK IT</span>
-        <div class="cpu-console-top">
-          <span class="cpu-brand"><i></i> NEXA MACHINE <b>/</b> LIVE DEMO</span>
-          <span class="cpu-local">LOCAL EXECUTION</span>
+      <section class="flagship" id="nexa-core" aria-labelledby="flagshipTitle">
+        <div class="flag-top"><span>NEXA MACHINE · FLAGSHIP</span><span class="flag-live"><i aria-hidden="true"></i>SHIPPED · OPEN SOURCE</span></div>
+        <div class="flag-head">
+          <p class="flag-eyebrow">THE FLAGSHIP — NOT A DEMO, A MACHINE</p>
+          <h2 id="flagshipTitle">The Nexa <em>Core.</em></h2>
+          <p class="flag-lede">A C++20 virtual machine with an OS-kernel simulator inside it. Demand paging, swap, IPC quotas, a portable C ABI — engineered like the real thing, because it is.</p>
         </div>
-        <div class="cpu-console-heading">
-          <div><p class="home-eyebrow">NOT A SCREENSHOT — A REAL MACHINE</p><h2 id="cpuDemoTitle">Run a tiny computer.</h2></div>
-          <span class="cpu-chip">8-BIT CPU</span>
+        <div class="flag-stage" aria-hidden="true">
+          <div class="flag-floor"></div>
+          <div class="flag-reactor"><span class="flag-ring r4"></span><span class="flag-ring"></span><span class="flag-ring r2"></span><span class="flag-ring r3"></span><span class="flag-sat s1"></span><span class="flag-sat s2"></span><span class="flag-sat s3"></span></div>
+          <div class="flag-core">N.</div>
+          <span class="flag-chip c1"><b>VM</b> · C++20 ENGINE</span>
+          <span class="flag-chip c2"><b>KERNEL</b> · SIMULATED</span>
+          <span class="flag-chip c3"><b>PAGING</b> · DEMAND + SWAP</span>
+          <span class="flag-chip c4"><b>ABI</b> · C · QT · SWIFTUI</span>
         </div>
-        <p class="cpu-console-intro">This is Nexa Machine's little sibling, running live in your browser. Edit the assembly, step through it, watch the registers move.</p>
-        <div class="cpu-console-grid">
-          <div class="cpu-source">
-            <div class="cpu-panel-head"><span>PROGRAM.S</span><span>EDITABLE ASSEMBLY</span></div>
-            <label for="homeProgramEditor" class="visually-hidden">Assembly program source</label>
-            <textarea id="homeProgramEditor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="homeEditorHelp">LOAD A, 10
-LOAD B, 5
-ADD A, B
-OUT A
-HALT</textarea>
-            <p class="cpu-editor-help" id="homeEditorHelp">Edit the instructions, then run the program or execute it one step at a time. Ctrl/⌘ + Enter runs it.</p>
-            <div class="cpu-tools">
-              <label for="homeProgramExample">START WITH AN EXAMPLE
-                <select id="homeProgramExample">
-                  <option value="sum">Add two numbers</option>
-                  <option value="countdown">Countdown loop</option>
-                  <option value="memory">Write and read memory</option>
-                </select>
-              </label>
-              <button type="button" class="cpu-action cpu-share-action" id="homeShareProgram">Copy share link ↗</button>
-            </div>
-            <div class="cpu-controls">
-              <button type="button" class="cpu-action cpu-action-primary" id="homeRunProgram"><span aria-hidden="true">▶</span> Run</button>
-              <button type="button" class="cpu-action" id="homeStepProgram"><span aria-hidden="true">▷|</span> Step</button>
-              <button type="button" class="cpu-action cpu-action-reset" id="homeResetProgram"><span aria-hidden="true">↺</span> Reset</button>
-            </div>
-          </div>
-          <div class="cpu-monitor" aria-label="Live CPU state">
-            <div class="cpu-panel-head"><span>REGISTERS</span><span>HEX</span></div>
-            <div class="cpu-registers">
-              <div class="cpu-register"><span>REGISTER A</span><strong id="homeRegisterA">00</strong></div>
-              <div class="cpu-register"><span>REGISTER B</span><strong id="homeRegisterB">00</strong></div>
-            </div>
-            <div class="cpu-monitor-meta">
-              <div><span>PROGRAM COUNTER</span><strong id="homeProgramCounter">00</strong></div>
-              <div><span>INSTRUCTIONS</span><strong id="homeStepCount">0</strong></div>
-              <div><span>CPU STATE</span><strong id="homeCpuState">READY</strong></div>
-            </div>
-            <div class="cpu-output-block">
-              <div class="cpu-panel-head"><span>OUTPUT</span><span>STDOUT</span></div>
-              <pre id="homeConsoleOutput" aria-live="polite">No output yet.</pre>
-            </div>
-          </div>
+        <div class="flag-layers" role="group" aria-label="Nexa Machine system layers">
+          <button type="button" class="flag-layer is-active" data-layer="kernel" aria-pressed="true">KERNEL</button>
+          <button type="button" class="flag-layer" data-layer="memory" aria-pressed="false" tabindex="-1">MEMORY</button>
+          <button type="button" class="flag-layer" data-layer="scheduler" aria-pressed="false" tabindex="-1">SCHEDULER · IPC</button>
+          <button type="button" class="flag-layer" data-layer="abi" aria-pressed="false" tabindex="-1">C ABI · FRONTENDS</button>
         </div>
-        <div class="cpu-console-foot">
-          <span id="homeSourceLine">No instruction executed</span>
-          <span id="homeCpuStatus" role="status" aria-live="polite">Ready. Run the program or step through each instruction.</span>
+        <div class="flag-detail" aria-live="polite">
+          <h3 id="flagDetailTitle">The kernel, <em>simulated honestly.</em></h3>
+          <p id="flagDetailBody">Nexa Machine is a C++20 virtual machine with an OS-kernel simulator at its heart — processes, protection and accounting modelled the way real kernels enforce them, not the way slides describe them.</p>
+        </div>
+        <div class="flag-telemetry" aria-label="Nexa Machine facts">
+          <div><strong>C++20</strong><span>ENGINE LANGUAGE</span></div>
+          <div><strong>100+</strong><span>COMMITS DEEP</span></div>
+          <div><strong>3</strong><span>NATIVE FRONTENDS</span></div>
+          <div><strong>CI</strong><span>CROSS-PLATFORM · CTEST</span></div>
+        </div>
+        <div class="flag-foot">
+          <a class="flag-cta" href="nexa-machine.html">Enter the case study <span aria-hidden="true">↗</span></a>
+          <span class="flag-note">DEEP DIVE · ARCHITECTURE · TRADE-OFFS</span>
         </div>
       </section>
     </section>
@@ -170,7 +147,7 @@ HALT</textarea>
 <article class="route-card"><span class="route-tag">RECRUITER</span><h3>Judge the engineer.</h3><ol><li><a href="resume.html">Resume</a></li><li><a href="projects.html">All projects</a></li><li><a href="technologies.html">Technologies</a></li></ol><a class="route-go" href="resume.html">Start with the resume →</a></article>
 <article class="route-card"><span class="route-tag">FREELANCE</span><h3>Hire a build.</h3><ol><li><a href="projects.html">All projects</a></li><li><a href="#services">Services</a></li><li><a href="contact.html">Contact</a></li></ol><a class="route-go" href="projects.html">See the work first →</a></article>
 <article class="route-card"><span class="route-tag">RESEARCH</span><h3>Read the thinking.</h3><ol><li><a href="deep-dives.html">Deep Dives</a></li><li><a href="notebook.html">Notebook</a></li><li><a href="ml-lab.html">ML Lab</a></li></ol><a class="route-go" href="deep-dives.html">Open the deep dives →</a></article>
-<article class="route-card"><span class="route-tag">EXPLORE</span><h3>Run something.</h3><ol><li><a href="playground.html">Tiny Computer</a></li><li><a href="labs.html">Labs hub</a></li><li><a href="gallery.html">Code Gallery</a></li></ol><a class="route-go" href="playground.html">Run the tiny computer →</a></article>
+<article class="route-card"><span class="route-tag">EXPLORE</span><h3>Run something.</h3><ol><li><a href="dimension.html">Dimension 3D</a></li><li><a href="labs.html">Labs hub</a></li><li><a href="gallery.html">Code Gallery</a></li></ol><a class="route-go" href="dimension.html">Enter the 3D renderer →</a></article>
 </div></section>
 <section class="briefing wrap" id="briefing" aria-labelledby="briefingTitle">
       <div class="briefing-board">
@@ -223,7 +200,7 @@ HALT</textarea>
         <div class="briefing-ledger" aria-label="Proof ledger">
           <div class="briefing-stat briefing-s1 bf-reveal" data-i="0"><strong data-count="5" data-pad="2">05</strong><span>PROOF BUILDS</span><p>Nexa, StorySpace, MAC, Metro Dash 3D and this portfolio — each with a case study.</p></div>
           <div class="briefing-stat briefing-s2 bf-reveal" data-i="1"><strong data-count="100" data-suffix="+">100+</strong><span>COMMITS PER FLAGSHIP</span><p>Depth, not demos. Every flagship is a hundred-plus commits deep.</p></div>
-          <div class="briefing-stat briefing-s3 bf-reveal" data-i="2"><strong data-count="12" data-pad="2">12</strong><span>INTERACTIVE LABS</span><p>A tiny CPU, trainable ML, a neural net, sorting races — run them in your browser.</p></div>
+          <div class="briefing-stat briefing-s3 bf-reveal" data-i="2"><strong data-count="12" data-pad="2">12</strong><span>INTERACTIVE LABS</span><p>Trainable ML, a neural net, sorting races, a 3D renderer — run them in your browser.</p></div>
           <div class="briefing-stat briefing-s4 bf-reveal" data-i="3"><strong data-count="31" data-pad="2">31</strong><span>PAGES, HAND-BUILT</span><p>Vanilla HTML/CSS/JS, works offline, zero tracking scripts, 6,900+ validator checks.</p></div>
         </div>
 
@@ -242,7 +219,7 @@ HALT</textarea>
         <div class="briefing-bottom">
           <div class="briefing-faq">
             <details><summary>What is Jamil open to right now?</summary><p>Freelance builds and research collaboration, from Dhaka, working worldwide. Web apps, Spring Boot backends, ML features and systems prototypes are the sweet spot.</p></details>
-            <details><summary>Where is the strongest evidence?</summary><p>Nexa Machine. A C++20 virtual machine and OS-kernel simulator — demand paging, swap, IPC mailbox quotas, a portable C ABI — with CI on five platforms and a tiny computer you can run right on this homepage.</p></details>
+            <details><summary>Where is the strongest evidence?</summary><p>Nexa Machine. A C++20 virtual machine and OS-kernel simulator — demand paging, swap, IPC mailbox quotas, a portable C ABI — with cross-platform CI — the flagship deck on this homepage walks its layers.</p></details>
             <details><summary>What are the honest limits?</summary><p>AI/ML is the direction with real foundations (recommendations, trainable labs), not yet ML research publications. MAC is a desktop experiment, not a release-ready OS. StorySpace streams test content while the full platform is built. Every case study states its boundary plainly.</p></details>
             <details><summary>Education and location?</summary><p>CSE undergraduate at BRAC University, class of 2030, based in Dhaka, Bangladesh. Also selected for the Theatre Round of THE STAGE, BRAC's Silver Jubilee cultural competition, singing solo — systems by day, stage by night.</p></details>
           </div>
@@ -448,7 +425,7 @@ HALT</textarea>
         <article class="now-card now-card-mint">
           <p class="now-tag">SHIPPING</p>
           <h3>This portfolio, rebuilt in the open.</h3>
-          <p>Every page redesigned, every claim tied to evidence, a runnable tiny computer in the hero, and a validator with 3,500+ checks standing guard. Commits land on main the same day they pass.</p>
+          <p>Every page redesigned, every claim tied to evidence, a flagship command deck in the hero, and a validator with 3,500+ checks standing guard. Commits land on main the same day they pass.</p>
           <a class="home-text-link" href="projects.html">See the builds <b aria-hidden="true">↗</b></a>
         </article>
         <article class="now-card now-card-cyan">
