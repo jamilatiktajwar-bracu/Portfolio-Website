@@ -1,0 +1,91 @@
+/* Gorgeous die aurora (2026-12-28) — CPU Playground 3D layer.
+   The tiny computer under living silicon light: emerald/gold/sky bloom
+   orbs, a floating preserve-3D chip package behind the intro (glass die,
+   gold pins on all four edges, pulsing core, rotating clock ring),
+   circuit traces carrying light pulses into the machine, rising binary
+   sparks, deeper extruded headline with the thinking word glowing, and
+   fact/panel/register/memory/instruction bloom through the workbench.
+   Transform/opacity only; reduced-motion, forced-colours and print
+   fallbacks keep the machine fully readable. */
+.pg-lit{position:relative}
+.pg-aurora{position:absolute;inset:-70px -4% -30px;z-index:0;pointer-events:none;overflow:visible}
+.pg-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.44;mix-blend-mode:multiply}
+html[data-theme="dark"] .pg-aurora .orb{mix-blend-mode:screen;opacity:.52}
+.pg-aurora .orb-emerald{width:36vw;height:36vw;max-width:520px;max-height:520px;right:-6%;top:-44%;
+  background:radial-gradient(circle at 42% 40%,rgba(52,211,153,.92),rgba(6,78,59,.28) 55%,transparent 72%);animation:pg-drift 17s ease-in-out infinite alternate}
+.pg-aurora .orb-gold{width:27vw;height:27vw;max-width:390px;max-height:390px;left:-7%;top:-30%;
+  background:radial-gradient(circle at 44% 42%,rgba(245,197,66,.88),rgba(120,80,10,.26) 55%,transparent 72%);animation:pg-drift 21s ease-in-out infinite alternate-reverse}
+.pg-aurora .orb-sky{width:23vw;height:23vw;max-width:330px;max-height:330px;left:40%;bottom:-78%;
+  background:radial-gradient(circle at 45% 42%,rgba(56,189,248,.82),rgba(12,74,110,.24) 55%,transparent 72%);animation:pg-drift 19s ease-in-out infinite alternate}
+@keyframes pg-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Floating chip package: substrate, glass die, gold pins, clock ring. */
+.pg-field{position:absolute;right:3%;top:-58px;width:420px;height:420px;perspective:900px}
+.pg-chip{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;
+  transform-style:preserve-3d;animation:pg-float 9s ease-in-out infinite}
+@keyframes pg-float{0%,100%{transform:rotateX(52deg) rotateZ(-24deg) translateZ(0)}
+  50%{transform:rotateX(48deg) rotateZ(-19deg) translateZ(26px)}}
+.pg-substrate{position:absolute;inset:0;border-radius:18px;border:1.5px solid rgba(52,211,153,.55);
+  background:linear-gradient(135deg,rgba(6,40,32,.32),rgba(52,211,153,.13) 52%,rgba(245,197,66,.12));
+  box-shadow:inset 0 0 54px rgba(52,211,153,.2),0 60px 90px -30px rgba(0,0,0,.45);transform:translateZ(0)}
+.pg-die{position:absolute;inset:52px;border-radius:10px;border:1.5px solid rgba(245,197,66,.7);
+  background:repeating-linear-gradient(90deg,rgba(56,189,248,.16) 0 1px,transparent 1px 14px),
+    repeating-linear-gradient(0deg,rgba(52,211,153,.16) 0 1px,transparent 1px 14px),
+    linear-gradient(140deg,rgba(245,197,66,.22),rgba(52,211,153,.14) 58%,rgba(56,189,248,.16));
+  box-shadow:inset 0 0 40px rgba(245,197,66,.28);transform:translateZ(34px)}
+.pg-core{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(245,197,66,.95) 55%,transparent 76%);
+  box-shadow:0 0 40px 12px rgba(245,197,66,.55);transform:translateZ(52px);animation:pg-pulse 2.8s ease-in-out infinite}
+@keyframes pg-pulse{0%,100%{opacity:.85}50%{opacity:1}}
+.pg-pins{position:absolute;inset:-26px;transform:translateZ(-6px);
+  background:repeating-linear-gradient(90deg,rgba(245,197,66,.85) 0 7px,transparent 7px 26px) top/100% 26px no-repeat,
+    repeating-linear-gradient(90deg,rgba(245,197,66,.85) 0 7px,transparent 7px 26px) bottom/100% 26px no-repeat,
+    repeating-linear-gradient(0deg,rgba(245,197,66,.85) 0 7px,transparent 7px 26px) left/26px 100% no-repeat,
+    repeating-linear-gradient(0deg,rgba(245,197,66,.85) 0 7px,transparent 7px 26px) right/26px 100% no-repeat;
+  filter:drop-shadow(0 6px 14px rgba(245,197,66,.4))}
+.pg-clock{position:absolute;left:50%;top:50%;width:360px;height:360px;margin:-180px;border-radius:50%;
+  border:1.5px dashed rgba(56,189,248,.5);
+  background:conic-gradient(from 0deg,transparent 0 78%,rgba(56,189,248,.5) 92%,transparent 100%);
+  -webkit-mask:radial-gradient(circle,transparent 66%,#000 67%,#000 72%,transparent 73%);
+  mask:radial-gradient(circle,transparent 66%,#000 67%,#000 72%,transparent 73%);
+  animation:pg-tick 14s linear infinite}
+@keyframes pg-tick{to{transform:rotate(360deg)}}
+/* Circuit traces feeding pulses into the machine + rising sparks. */
+.pg-trace{position:absolute;left:-4%;width:58%;height:3px;border-radius:3px;transform-origin:0 50%;
+  background:linear-gradient(90deg,transparent,rgba(52,211,153,.9),rgba(255,255,255,.95),transparent);
+  box-shadow:0 0 20px 3px rgba(52,211,153,.4)}
+.pg-trace.t1{top:22%;transform:rotate(8deg);animation:pg-beam 5.4s ease-in-out infinite}
+.pg-trace.t2{top:58%;transform:rotate(-6deg);background:linear-gradient(90deg,transparent,rgba(245,197,66,.9),rgba(255,255,255,.95),transparent);
+  box-shadow:0 0 20px 3px rgba(245,197,66,.4);animation:pg-beam 6.8s ease-in-out infinite reverse}
+@keyframes pg-beam{0%,100%{opacity:.25}50%{opacity:1}}
+.pg-spark{position:absolute;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#fff,rgba(52,211,153,.85) 60%,transparent 78%);
+  box-shadow:0 0 14px 3px rgba(52,211,153,.45);animation:pg-rise 9s ease-in infinite}
+.pg-spark.s1{left:12%;bottom:6%}.pg-spark.s2{left:30%;bottom:2%;animation-delay:-3s;background:radial-gradient(circle,#fff,rgba(245,197,66,.85) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(245,197,66,.45)}
+.pg-spark.s3{left:52%;bottom:8%;animation-delay:-5.5s}.pg-spark.s4{left:74%;bottom:3%;animation-delay:-1.8s;background:radial-gradient(circle,#fff,rgba(125,211,252,.9) 60%,transparent 78%);box-shadow:0 0 14px 3px rgba(56,189,248,.5)}
+.pg-spark.s5{left:90%;bottom:10%;animation-delay:-7s}
+@keyframes pg-rise{0%{transform:translateY(0) scale(1);opacity:0}14%{opacity:1}86%{opacity:.9}100%{transform:translateY(-300px) scale(.4);opacity:0}}
+/* Deeper extruded headline; the thinking word glows emerald to gold. */
+.pg-lit h1{text-shadow:0 1px 0 rgba(52,211,153,.28),0 2px 0 rgba(245,197,66,.18),
+  0 3px 0 rgba(56,189,248,.14),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(52,211,153,.32),0 42px 98px rgba(245,197,66,.2)}
+html[data-theme="light"] .pg-lit h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(52,211,153,.22),
+  0 14px 34px rgba(5,120,87,.3),0 30px 66px rgba(245,197,66,.24)}
+.pg-lit h1 .gradient-text{text-shadow:none;color:#059669;-webkit-text-fill-color:#059669;background:none;
+  filter:drop-shadow(0 8px 24px rgba(52,211,153,.45)) drop-shadow(0 18px 48px rgba(245,197,66,.3))}
+.pg-lit h1 .gradient-text .km-word{background:linear-gradient(100deg,#059669,#0ea5e9 52%,#d97706);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* Facts, panels, registers, memory and instructions bloom. */
+.playground-facts span{transition:transform .5s cubic-bezier(.2,1.4,.3,1),box-shadow .35s}
+.playground-facts span:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 30px 64px -28px rgba(0,0,0,.5),0 48px 96px -48px rgba(52,211,153,.45)}
+.playground-facts b{text-shadow:0 0 20px rgba(52,211,153,.5)}
+.lab-panel{box-shadow:0 40px 88px -34px rgba(0,0,0,.44),0 84px 150px -66px rgba(52,211,153,.3),0 0 100px rgba(245,197,66,.09)}
+.lab-register strong{text-shadow:0 6px 22px rgba(52,211,153,.45)}
+.lab-memory-byte{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s}
+.lab-memory-byte:hover{transform:translateY(-3px);box-shadow:0 18px 36px -16px rgba(0,0,0,.45),0 30px 60px -28px rgba(52,211,153,.5)}
+.lab-example{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s,border-color .18s,background .18s,color .18s}
+.lab-example:hover{transform:translateY(-3px);box-shadow:0 24px 48px -22px rgba(0,0,0,.45),0 38px 76px -34px rgba(52,211,153,.5)}
+.lab-instruction-list>div{transition:transform .5s cubic-bezier(.2,1.4,.3,1),box-shadow .35s}
+.lab-instruction-list>div:hover{transform:translateY(-4px);box-shadow:0 30px 64px -28px rgba(0,0,0,.5),0 48px 96px -48px rgba(245,197,66,.4)}
+@media(max-width:760px){.pg-field{right:-300px;top:-110px;opacity:.55}.playground-facts span:hover,.lab-memory-byte:hover,.lab-example:hover,.lab-instruction-list>div:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.pg-aurora .orb,.pg-chip,.pg-core,.pg-clock,.pg-trace,.pg-spark{animation:none}.playground-facts span,.lab-memory-byte,.lab-example,.lab-instruction-list>div{transition:none}.playground-facts span:hover,.lab-memory-byte:hover,.lab-example:hover,.lab-instruction-list>div:hover{transform:none}}
+@media(forced-colors:active){.pg-aurora{display:none}.pg-lit h1{text-shadow:none}.pg-lit h1 .gradient-text{filter:none}.lab-panel{box-shadow:none}}
+@media print{.pg-aurora{display:none!important}.lab-panel{box-shadow:none}}
