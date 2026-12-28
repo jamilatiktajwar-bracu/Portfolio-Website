@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v124" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for synapse aurora")
+check("jt-portfolio-shell-v125" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for blueprint strata aurora")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1707,8 +1707,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v124" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v124 for synapse aurora")
+check("jt-portfolio-shell-v125" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v125 for blueprint strata aurora")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1780,6 +1780,16 @@ check("syn-aurora" in syn_html and "syn-field" in syn3d_css and "syn-link" in sy
       and '"./neural-lab-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "neural-lab: gorgeous synapse aurora layer missing")
 check(syn3d_css.count("{") == syn3d_css.count("}"), "neural-lab-3d.css: unbalanced curly braces")
+
+# Gorgeous blueprint strata aurora - architecture aurora layer (2026-12-28).
+arch3d_css = (ROOT / "architecture-3d.css").read_text(encoding="utf-8")
+arch_html = (ROOT / "architecture.html").read_text(encoding="utf-8")
+check("arch-aurora" in arch_html and "arch-field" in arch3d_css and "arch-slab" in arch3d_css
+      and "arch-pulse" in arch3d_css and "architecture-3d.css?v=20261228-1" in arch_html
+      and all(k in arch3d_css for k in ("prefers-reduced-motion", "forced-colors", "@media print"))
+      and '"./architecture-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "architecture: gorgeous blueprint strata aurora layer missing")
+check(arch3d_css.count("{") == arch3d_css.count("}"), "architecture-3d.css: unbalanced curly braces")
 
 # One map everywhere, part 6: prev/next is one grand tour, not five loops.
 TOUR = [page for pages in IA_ORDER.values() for page in pages]

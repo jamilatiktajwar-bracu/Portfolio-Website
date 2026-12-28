@@ -1,0 +1,78 @@
+/* Gorgeous blueprint strata aurora (2026-12-28) — Architecture 3D layer.
+   The three system maps under a living layer stack: indigo/teal/coral
+   bloom orbs, four floating glass strata (entry, boundary, runtime,
+   evidence) linked by light columns with a pulse travelling down the
+   stack, a slowly rotating dashed compass ring behind them, deeper
+   extruded headline with a glowing gradient word, and fact/tab/panel/
+   node bloom through the explorer. Transform/opacity only;
+   reduced-motion, forced-colours and print fallbacks keep every map
+   fully readable. */
+.arch-lit{position:relative}
+.arch-aurora{position:absolute;inset:-70px -4% -30px;z-index:0;pointer-events:none;overflow:visible}
+.arch-lit>*:not(.arch-aurora){position:relative;z-index:1}
+.arch-aurora .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.46;mix-blend-mode:multiply}
+html[data-theme="dark"] .arch-aurora .orb{mix-blend-mode:screen;opacity:.54}
+.arch-aurora .orb-indigo{width:36vw;height:36vw;max-width:520px;max-height:520px;left:-7%;top:-48%;
+  background:radial-gradient(circle at 42% 40%,rgba(99,102,241,.92),rgba(49,46,129,.28) 55%,transparent 72%);animation:arch-drift 17s ease-in-out infinite alternate}
+.arch-aurora .orb-teal{width:28vw;height:28vw;max-width:400px;max-height:400px;right:-6%;top:-36%;
+  background:radial-gradient(circle at 44% 42%,rgba(45,212,191,.86),rgba(19,78,74,.26) 55%,transparent 72%);animation:arch-drift 21s ease-in-out infinite alternate-reverse}
+.arch-aurora .orb-coral{width:22vw;height:22vw;max-width:320px;max-height:320px;left:42%;bottom:-74%;
+  background:radial-gradient(circle at 45% 42%,rgba(251,113,133,.8),rgba(136,19,55,.24) 55%,transparent 72%);animation:arch-drift 19s ease-in-out infinite alternate}
+@keyframes arch-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4%,7%,0) scale(1.1)}}
+/* Living strata: four glass layers, light columns, travelling pulse. */
+.arch-field{position:absolute;right:0;bottom:-4%;width:400px;height:250px}
+.arch-compass{position:absolute;right:38px;top:-26px;width:300px;height:300px;border-radius:50%;
+  border:1.5px dashed rgba(99,102,241,.55);box-shadow:0 0 44px rgba(99,102,241,.22),inset 0 0 44px rgba(45,212,191,.14);
+  animation:arch-spin 46s linear infinite}
+.arch-compass::after{content:"";position:absolute;inset:34px;border-radius:50%;
+  border:1px solid rgba(45,212,191,.4)}
+@keyframes arch-spin{to{transform:rotate(360deg)}}
+.arch-beam{position:absolute;top:26px;width:2px;height:196px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(129,140,248,.12),rgba(45,212,191,.75),rgba(251,113,133,.12));
+  background-size:100% 200%;box-shadow:0 0 10px rgba(45,212,191,.45);
+  animation:arch-flow 3.2s linear infinite}
+.arch-beam.b1{left:96px}.arch-beam.b2{left:196px;animation-delay:-1.1s}.arch-beam.b3{left:296px;animation-delay:-2.2s}
+@keyframes arch-flow{from{background-position:0 200%;opacity:.55}50%{opacity:1}to{background-position:0 0;opacity:.55}}
+.arch-slab{position:absolute;left:56px;width:288px;height:34px;border-radius:10px;
+  transform:perspective(700px) rotateX(52deg) rotateZ(-14deg);
+  border:1.5px solid rgba(255,255,255,.55);
+  animation:arch-hover 5.6s ease-in-out infinite}
+.arch-slab.s1{top:8px;background:linear-gradient(115deg,rgba(199,210,254,.92),rgba(99,102,241,.82));
+  box-shadow:0 26px 44px -16px rgba(49,46,129,.65),0 0 30px rgba(99,102,241,.45),inset 0 0 16px rgba(255,255,255,.5)}
+.arch-slab.s2{top:62px;background:linear-gradient(115deg,rgba(153,246,228,.92),rgba(20,184,166,.82));
+  box-shadow:0 26px 44px -16px rgba(19,78,74,.65),0 0 30px rgba(45,212,191,.45),inset 0 0 16px rgba(255,255,255,.5);animation-delay:-1.4s}
+.arch-slab.s3{top:116px;background:linear-gradient(115deg,rgba(253,230,138,.92),rgba(245,158,11,.82));
+  box-shadow:0 26px 44px -16px rgba(120,53,15,.65),0 0 30px rgba(251,191,36,.45),inset 0 0 16px rgba(255,255,255,.5);animation-delay:-2.8s}
+.arch-slab.s4{top:170px;background:linear-gradient(115deg,rgba(254,205,211,.92),rgba(244,63,94,.82));
+  box-shadow:0 26px 44px -16px rgba(136,19,55,.65),0 0 30px rgba(251,113,133,.45),inset 0 0 16px rgba(255,255,255,.5);animation-delay:-4.2s}
+@keyframes arch-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.arch-pulse{position:absolute;left:189px;top:14px;width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle at 40% 36%,#fff,rgba(204,251,241,.96) 45%,rgba(13,148,136,.92));
+  border:2px solid rgba(19,78,74,.9);
+  box-shadow:0 0 26px 6px rgba(45,212,191,.65),inset 0 0 8px rgba(255,255,255,.7);
+  animation:arch-descend 3.2s ease-in-out infinite}
+@keyframes arch-descend{0%{transform:translateY(0) scale(1);opacity:0}
+  14%{opacity:1}50%{transform:translateY(104px) scale(1.22)}
+  86%{opacity:1}100%{transform:translateY(196px) scale(1);opacity:0}}
+/* Deeper extruded headline; gradient word glows. */
+.arch-lit h1{text-shadow:0 1px 0 rgba(99,102,241,.26),0 2px 0 rgba(45,212,191,.17),
+  0 3px 0 rgba(251,113,133,.13),0 10px 0 rgba(0,0,0,.12),0 24px 54px rgba(99,102,241,.32),0 42px 98px rgba(45,212,191,.2)}
+html[data-theme="light"] .arch-lit h1{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 0 rgba(99,102,241,.2),
+  0 14px 34px rgba(99,102,241,.32),0 30px 66px rgba(45,212,191,.24)}
+.arch-lit h1 .gradient-text{text-shadow:none;color:#4f46e5;-webkit-text-fill-color:#4f46e5;background:none;
+  filter:drop-shadow(0 8px 24px rgba(99,102,241,.45)) drop-shadow(0 18px 48px rgba(19,78,74,.3))}
+.arch-lit h1 .gradient-text .km-word{background:linear-gradient(100deg,#4f46e5,#0d9488 55%,#e11d48);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* Facts, tabs, panel and nodes bloom. */
+.architecture-facts span{transition:transform .5s cubic-bezier(.2,1.4,.3,1),box-shadow .35s}
+.architecture-facts span:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 30px 64px -28px rgba(0,0,0,.5),0 48px 96px -48px rgba(99,102,241,.45)}
+.architecture-panel{box-shadow:0 40px 88px -34px rgba(0,0,0,.44),0 84px 150px -66px rgba(45,212,191,.26),0 0 100px rgba(99,102,241,.1)}
+.architecture-tab{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s}
+.architecture-tab:hover{transform:translateY(-3px);box-shadow:0 26px 52px -24px rgba(0,0,0,.45),0 40px 80px -36px rgba(99,102,241,.5)}
+.architecture-node{transition:transform .45s cubic-bezier(.2,1.5,.3,1),box-shadow .3s}
+.architecture-node:hover{transform:translateY(-3px);box-shadow:0 24px 48px -22px rgba(0,0,0,.45),0 38px 76px -34px rgba(45,212,191,.5)}
+.architecture-inspector{box-shadow:0 34px 72px -30px rgba(0,0,0,.42),0 64px 120px -54px rgba(251,113,133,.24)}
+@media(max-width:760px){.arch-field{right:-325px;bottom:-8px;opacity:.5}.architecture-facts span:hover,.architecture-tab:hover,.architecture-node:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.arch-aurora .orb,.arch-compass,.arch-beam,.arch-slab,.arch-pulse{animation:none}.architecture-facts span,.architecture-tab,.architecture-node{transition:none}.architecture-facts span:hover,.architecture-tab:hover,.architecture-node:hover{transform:none}}
+@media(forced-colors:active){.arch-aurora{display:none}.arch-lit h1{text-shadow:none}.arch-lit h1 .gradient-text{filter:none}.architecture-panel,.architecture-tab,.architecture-node,.architecture-inspector{box-shadow:none}}
+@media print{.arch-aurora{display:none!important}.architecture-panel{box-shadow:none}}
