@@ -47,6 +47,36 @@
       var span = document.createElement("span"); span.className = cls; aurora.appendChild(span);
     });
     intro.insertBefore(aurora, intro.firstChild);
+    /* Signature scene: per-case glass evidence chips, cube halo
+       with orbiting satellite, rising accent sparks. */
+    var CHIPS = {
+      "case-nexa": ["DEMAND PAGING", "IPC QUOTAS", "C ABI"],
+      "case-storyspace": ["BCRYPT AUTH", "DIVERSITY RANKING", "ANDROID APK"],
+      "case-mac": ["DEBIAN 13", "ORCA A11Y", "SHA-256 ISO"],
+      "case-metro": ["DHAKA METRO", "THREE.JS", "LEADERBOARD"]
+    };
+    (CHIPS[key] || []).forEach(function (label, i) {
+      var chip = document.createElement("span");
+      chip.className = "dio-chip c" + (i + 1);
+      chip.setAttribute("aria-hidden", "true");
+      chip.textContent = label;
+      intro.appendChild(chip);
+    });
+    var halo = document.createElement("span");
+    halo.className = "dio-halo"; halo.setAttribute("aria-hidden", "true");
+    scene.appendChild(halo);
+    if (!reduced) {
+      for (var s = 0; s < 14; s++) {
+        var spark = document.createElement("span");
+        spark.className = "dio-spark"; spark.setAttribute("aria-hidden", "true");
+        var size = 3 + (s % 4) * 2;
+        spark.style.width = size + "px"; spark.style.height = size + "px";
+        spark.style.left = (4 + (s * 67) % 92) + "%";
+        spark.style.animationDuration = (6 + (s % 5) * 1.7) + "s";
+        spark.style.animationDelay = (-(s * 1.31) % 8) + "s";
+        aurora.appendChild(spark);
+      }
+    }
     /* Pause the cube offscreen / when the tab hides. */
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
