@@ -367,21 +367,21 @@ check('href="homepage.css?v=20261226-3"' in home_html, "index.html: missing bund
 check('id="now"' in home_html and 'datetime="2026-12-26"' in home_html, "index.html: Now section must exist and be dated")
 check('id="services"' in home_html and "Spring Boot backends" in home_html and "process-strip" in home_html, "index.html: services section with process strip is missing")
 check("Open to freelance" in home_html or "open to freelance" in home_html, "index.html: freelance/research availability must be stated")
-check('class="flagship"' in home_html and 'id="nexa-core"' in home_html
+check('class="sysblue"' in home_html and 'id="system-design"' in home_html and "flag-reactor" not in home_html
       and "home-cpu-console" not in home_html and "Run a tiny computer" not in home_html,
-      "index.html: flagship Nexa Core deck missing or retired tiny computer still present")
-check('flagship.css?v=20261228-1' in home_html and 'flagship.js?v=20261228-1' in home_html
+      "index.html: system-design blueprint missing or retired tiny computer still present")
+check('flagship.css?v=20261228-2' in home_html and 'flagship.js?v=20261228-2' in home_html
       and "cpu-core.js" not in home_html,
       "index.html: flagship assets missing or CPU engine still loaded on homepage")
 flag_js = (ROOT / "flagship.js").read_text(encoding="utf-8")
 flag_css = (ROOT / "flagship.css").read_text(encoding="utf-8")
-check("data-layer" in home_html and "activate" in flag_js and "prefers-reduced-motion" in flag_js
+check("data-tier" in home_html and "activate" in flag_js and "prefers-reduced-motion" in flag_js
       and "IntersectionObserver" in flag_js and "eval(" not in flag_js,
-      "flagship.js: layer deck core or motion guards missing")
+      "flagship.js: blueprint tier core or motion guards missing")
 check("preserve-3d" in flag_css and "prefers-reduced-motion" in flag_css
       and "forced-colors" in flag_css and "@media print" in flag_css
       and flag_css.count("{") == flag_css.count("}"),
-      "flagship.css: 3D reactor or accessibility rules missing")
+      "flagship.css: blueprint or accessibility rules missing")
 check(all(f'"./flagship.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: flagship assets must be cached offline")
 legacy_home_links = any(
@@ -765,7 +765,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v116" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for flagship core")
+check("jt-portfolio-shell-v117" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for blueprint")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -798,10 +798,10 @@ check(technologies_html.count('class="evidence-project ') == 5, "technologies.ht
 check("evidenceStatus" in technologies_html and "aria-pressed" in technologies_html, "technologies.html: evidence map needs live status and pressed state")
 check(technologies_script.count('"],["') + 1 == 26, "technologies.js: expected 26 proof-tied technologies")
 homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
-check('id="nexa-core"' in homepage_html and 'class="flag-layer' in homepage_html and 'id="flagDetailTitle"' in homepage_html, "index.html: missing flagship Nexa Core deck")
+check('id="system-design"' in homepage_html and 'class="sys-layer' in homepage_html and 'id="sysDetailTitle"' in homepage_html, "index.html: missing system-design blueprint")
 check('id="projectPanelNexa"' in homepage_html and 'data-project="storyspace"' in homepage_html and 'data-project="mac"' in homepage_html, "index.html: missing selectable flagship project spotlights")
 check('data-discipline="systems"' in homepage_html and 'data-discipline="interface"' in homepage_html, "index.html: missing interactive engineering disciplines")
-check('id="flagDetailBody"' in homepage_html and 'id="disciplineDescription"' in homepage_html, "index.html: missing flagship detail or discipline inspector")
+check('id="sysDetailBody"' in homepage_html and 'id="disciplineDescription"' in homepage_html, "index.html: missing blueprint detail or discipline inspector")
 check("INTERACTIVE EXPERIENCES / 01—08" in homepage_html, "index.html: expected seven featured interactive experiences")
 for home_destination in ("architecture.html", "playground.html", "algorithms.html", "data-structures.html", "neural-lab.html", "contrast.html", "timeline.html"):
     check(f'href="{home_destination}"' in homepage_html, f"index.html: missing homepage learning-studio link to {home_destination}")
@@ -1707,8 +1707,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v116" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v116 for flagship core")
+check("jt-portfolio-shell-v117" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v117 for blueprint")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).

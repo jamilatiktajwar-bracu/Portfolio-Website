@@ -28,11 +28,11 @@
   <link rel="stylesheet" href="home-depth.css?v=20261228-1">
   <link rel="stylesheet" href="briefing.css?v=20261227-1">
   <link rel="stylesheet" href="offer.css?v=20261227-1">
-  <link rel="stylesheet" href="flagship.css?v=20261228-1">
+  <link rel="stylesheet" href="flagship.css?v=20261228-2">
   <script src="script.js?v=20261227-9" defer></script>
     <script src="homepage.js?v=20261226-3" defer></script>
   <script src="home-depth.js?v=20261228-1" defer></script>
-  <script src="flagship.js?v=20261228-1" defer></script>
+  <script src="flagship.js?v=20261228-2" defer></script>
   <script src="briefing.js?v=20261227-1" defer></script>
   <script src="offer.js?v=20261227-1" defer></script>
   <script src="pwa.js?v=20261227-1" defer></script>
@@ -83,41 +83,67 @@
         </div>
       </div>
 
-      <section class="flagship" id="nexa-core" aria-labelledby="flagshipTitle">
-        <div class="flag-top"><span>NEXA MACHINE · FLAGSHIP</span><span class="flag-live"><i aria-hidden="true"></i>SHIPPED · OPEN SOURCE</span></div>
-        <div class="flag-head">
-          <p class="flag-eyebrow">THE FLAGSHIP — NOT A DEMO, A MACHINE</p>
-          <h2 id="flagshipTitle">The Nexa <em>Core.</em></h2>
-          <p class="flag-lede">A C++20 virtual machine with an OS-kernel simulator inside it. Demand paging, swap, IPC quotas, a portable C ABI — engineered like the real thing, because it is.</p>
+      <section class="sysblue" id="system-design" aria-labelledby="sysblueTitle">
+        <div class="sys-top"><span>SYSTEM DESIGN · THE BLUEPRINT</span><span class="sys-live"><i aria-hidden="true"></i>DRAWN FROM SHIPPED SYSTEMS</span></div>
+        <div class="sys-head">
+          <p class="sys-eyebrow">ONE BIRAT SYSTEM — CLIENT TO STORAGE</p>
+          <h2 id="sysblueTitle">Systems, built like <em>architecture.</em></h2>
+          <p class="sys-lede">Every serious product is a drawing before it is code: where requests enter, where they queue, where state lives, what fails first. This is that drawing — the full system, at full scale.</p>
         </div>
-        <div class="flag-stage" aria-hidden="true">
-          <div class="flag-floor"></div>
-          <div class="flag-reactor"><span class="flag-ring r4"></span><span class="flag-ring"></span><span class="flag-ring r2"></span><span class="flag-ring r3"></span><span class="flag-sat s1"></span><span class="flag-sat s2"></span><span class="flag-sat s3"></span></div>
-          <div class="flag-core">N.</div>
-          <span class="flag-chip c1"><b>VM</b> · C++20 ENGINE</span>
-          <span class="flag-chip c2"><b>KERNEL</b> · SIMULATED</span>
-          <span class="flag-chip c3"><b>PAGING</b> · DEMAND + SWAP</span>
-          <span class="flag-chip c4"><b>ABI</b> · C · QT · SWIFTUI</span>
+        <div class="sys-stage">
+          <svg class="sys-svg" viewBox="0 0 1200 620" role="img" aria-label="Architectural blueprint of a full system: clients, edge, API gateway, services, queue, cache, database and storage">
+            <defs><linearGradient id="sysGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a45c"/><stop offset=".5" stop-color="#f0d9a0"/><stop offset="1" stop-color="#c9a45c"/></linearGradient></defs>
+            <g class="sys-grid" aria-hidden="true"><path d="M0 103H1200M0 206H1200M0 309H1200M0 412H1200M0 515H1200M150 0V620M300 0V620M450 0V620M600 0V620M750 0V620M900 0V620M1050 0V620"/></g>
+            <g class="sys-city" aria-hidden="true"><path d="M60 560V380h50v180M85 380V320M240 560V300h70v260M275 300V230M440 560V180h90v380M485 180V90M485 90l-14 40h28zM660 560V260h60v300M740 560V330h55v230M900 560V240h80v320M940 240a40 40 0 0 1 80 0M1080 560V350h60v210M1110 350V280"/><path class="sys-bridge" d="M310 470Q600 400 900 470M310 470v90M600 438v122M900 470v90"/><path class="sys-floor" d="M0 560H1200"/></g>
+            <g class="sys-tier" data-tier="edge">
+              <rect class="sys-box" x="30" y="230" width="150" height="160" rx="4"/><text class="sys-t" x="105" y="300">CLIENTS</text><text class="sys-s" x="105" y="326">WEB · ANDROID · TV</text>
+              <rect class="sys-box" x="225" y="230" width="150" height="160" rx="4"/><text class="sys-t" x="300" y="300">EDGE / CDN</text><text class="sys-s" x="300" y="326">CACHE · TLS · WAF</text>
+              <path class="sys-line" d="M180 310H225"/><circle class="sys-node" cx="202" cy="310" r="4"/>
+            </g>
+            <g class="sys-tier" data-tier="api">
+              <rect class="sys-box sys-box-main" x="420" y="210" width="170" height="200" rx="4"/><text class="sys-t" x="505" y="300">API GATEWAY</text><text class="sys-s" x="505" y="326">AUTH · RATE LIMIT</text><text class="sys-s" x="505" y="348">ROUTING · TOKENS</text>
+              <path class="sys-line" d="M375 310H420"/><circle class="sys-node" cx="397" cy="310" r="4"/>
+            </g>
+            <g class="sys-tier" data-tier="services">
+              <rect class="sys-box" x="640" y="70" width="190" height="96" rx="4"/><text class="sys-t" x="735" y="116">AUTH SERVICE</text><text class="sys-s" x="735" y="140">BCRYPT · REFRESH</text>
+              <rect class="sys-box" x="640" y="196" width="190" height="96" rx="4"/><text class="sys-t" x="735" y="242">CATALOG</text><text class="sys-s" x="735" y="266">SEARCH · RANKING</text>
+              <rect class="sys-box" x="640" y="322" width="190" height="96" rx="4"/><text class="sys-t" x="735" y="368">RECOMMEND</text><text class="sys-s" x="735" y="392">MOOD · AFFINITY</text>
+              <rect class="sys-box" x="640" y="448" width="190" height="96" rx="4"/><text class="sys-t" x="735" y="494">MEDIA PIPELINE</text><text class="sys-s" x="735" y="518">UPLOAD · HLS</text>
+              <path class="sys-line" d="M590 310H615V118H640M615 244H640M615 370H640M615 496H640"/>
+              <circle class="sys-node" cx="615" cy="310" r="4"/>
+            </g>
+            <g class="sys-tier" data-tier="data">
+              <rect class="sys-box" x="880" y="70" width="170" height="96" rx="4"/><text class="sys-t" x="965" y="116">QUEUE</text><text class="sys-s" x="965" y="140">JOBS · RETRY</text>
+              <rect class="sys-box" x="880" y="196" width="170" height="96" rx="4"/><text class="sys-t" x="965" y="242">CACHE</text><text class="sys-s" x="965" y="266">HOT READS · TTL</text>
+              <rect class="sys-box sys-box-main" x="880" y="322" width="170" height="96" rx="4"/><text class="sys-t" x="965" y="368">DATABASE</text><text class="sys-s" x="965" y="392">POSTGRES · INDEX</text>
+              <rect class="sys-box" x="880" y="448" width="170" height="96" rx="4"/><text class="sys-t" x="965" y="494">OBJECT STORAGE</text><text class="sys-s" x="965" y="518">MEDIA · BACKUP</text>
+              <path class="sys-line" d="M830 118H880M830 244H880M830 370H880M830 496H880M965 166V196M965 292V322M965 418V448"/>
+              <circle class="sys-node" cx="855" cy="244" r="4"/><circle class="sys-node" cx="855" cy="496" r="4"/>
+            </g>
+            <path class="sys-flow" d="M105 310H505V244H735V370H965"/>
+            <path class="sys-flow sys-flow2" d="M105 340H505V496H965"/>
+            <text class="sys-dim" x="600" y="600">FIG. 01 — FULL SYSTEM · REQUEST PATH · STATE · FAILURE BOUNDARIES</text>
+          </svg>
         </div>
-        <div class="flag-layers" role="group" aria-label="Nexa Machine system layers">
-          <button type="button" class="flag-layer is-active" data-layer="kernel" aria-pressed="true">KERNEL</button>
-          <button type="button" class="flag-layer" data-layer="memory" aria-pressed="false" tabindex="-1">MEMORY</button>
-          <button type="button" class="flag-layer" data-layer="scheduler" aria-pressed="false" tabindex="-1">SCHEDULER · IPC</button>
-          <button type="button" class="flag-layer" data-layer="abi" aria-pressed="false" tabindex="-1">C ABI · FRONTENDS</button>
+        <div class="sys-layers" role="group" aria-label="System design tiers">
+          <button type="button" class="sys-layer is-active" data-tier="edge" aria-pressed="true">EDGE</button>
+          <button type="button" class="sys-layer" data-tier="api" aria-pressed="false" tabindex="-1">API</button>
+          <button type="button" class="sys-layer" data-tier="services" aria-pressed="false" tabindex="-1">SERVICES</button>
+          <button type="button" class="sys-layer" data-tier="data" aria-pressed="false" tabindex="-1">DATA</button>
         </div>
-        <div class="flag-detail" aria-live="polite">
-          <h3 id="flagDetailTitle">The kernel, <em>simulated honestly.</em></h3>
-          <p id="flagDetailBody">Nexa Machine is a C++20 virtual machine with an OS-kernel simulator at its heart — processes, protection and accounting modelled the way real kernels enforce them, not the way slides describe them.</p>
+        <div class="sys-detail" aria-live="polite">
+          <h3 id="sysDetailTitle">The edge, <em>where latency dies.</em></h3>
+          <p id="sysDetailBody">Clients meet the system at the edge: TLS, caching and abuse filtering before a request ever touches a service. StorySpace ships web, Android and TV shells against one backend — the edge is where that promise is kept fast.</p>
         </div>
-        <div class="flag-telemetry" aria-label="Nexa Machine facts">
-          <div><strong>C++20</strong><span>ENGINE LANGUAGE</span></div>
-          <div><strong>100+</strong><span>COMMITS DEEP</span></div>
-          <div><strong>3</strong><span>NATIVE FRONTENDS</span></div>
-          <div><strong>CI</strong><span>CROSS-PLATFORM · CTEST</span></div>
+        <div class="sys-telemetry" aria-label="System design facts">
+          <div><strong>4</strong><span>TIERS, DRAWN</span></div>
+          <div><strong>146</strong><span>TESTS GREEN</span></div>
+          <div><strong>HLS</strong><span>MEDIA PIPELINE</span></div>
+          <div><strong>CI</strong><span>CROSS-PLATFORM</span></div>
         </div>
-        <div class="flag-foot">
-          <a class="flag-cta" href="nexa-machine.html">Enter the case study <span aria-hidden="true">↗</span></a>
-          <span class="flag-note">DEEP DIVE · ARCHITECTURE · TRADE-OFFS</span>
+        <div class="sys-foot">
+          <a class="sys-cta" href="architecture.html">Open the architecture explorer <span aria-hidden="true">↗</span></a>
+          <span class="sys-note">MODULES · BOUNDARIES · DATA FLOW</span>
         </div>
       </section>
     </section>
@@ -219,7 +245,7 @@
         <div class="briefing-bottom">
           <div class="briefing-faq">
             <details><summary>What is Jamil open to right now?</summary><p>Freelance builds and research collaboration, from Dhaka, working worldwide. Web apps, Spring Boot backends, ML features and systems prototypes are the sweet spot.</p></details>
-            <details><summary>Where is the strongest evidence?</summary><p>Nexa Machine. A C++20 virtual machine and OS-kernel simulator — demand paging, swap, IPC mailbox quotas, a portable C ABI — with cross-platform CI — the flagship deck on this homepage walks its layers.</p></details>
+            <details><summary>Where is the strongest evidence?</summary><p>Nexa Machine. A C++20 virtual machine and OS-kernel simulator — demand paging, swap, IPC mailbox quotas, a portable C ABI — with cross-platform CI — the system-design blueprint on this homepage draws the full architecture.</p></details>
             <details><summary>What are the honest limits?</summary><p>AI/ML is the direction with real foundations (recommendations, trainable labs), not yet ML research publications. MAC is a desktop experiment, not a release-ready OS. StorySpace streams test content while the full platform is built. Every case study states its boundary plainly.</p></details>
             <details><summary>Education and location?</summary><p>CSE undergraduate at BRAC University, class of 2030, based in Dhaka, Bangladesh. Also selected for the Theatre Round of THE STAGE, BRAC's Silver Jubilee cultural competition, singing solo — systems by day, stage by night.</p></details>
           </div>
@@ -425,7 +451,7 @@
         <article class="now-card now-card-mint">
           <p class="now-tag">SHIPPING</p>
           <h3>This portfolio, rebuilt in the open.</h3>
-          <p>Every page redesigned, every claim tied to evidence, a flagship command deck in the hero, and a validator with 3,500+ checks standing guard. Commits land on main the same day they pass.</p>
+          <p>Every page redesigned, every claim tied to evidence, a full system-design blueprint in the hero, and a validator with 3,500+ checks standing guard. Commits land on main the same day they pass.</p>
           <a class="home-text-link" href="projects.html">See the builds <b aria-hidden="true">↗</b></a>
         </article>
         <article class="now-card now-card-cyan">

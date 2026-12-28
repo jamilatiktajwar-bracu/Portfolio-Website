@@ -1,79 +1,48 @@
-/* THE NEXA CORE — flagship command deck. Obsidian monolith, champagne hairlines,
-   a tilted 3D reactor of system layers. Deliberately not aurora-glass. */
-.flagship{--gold:#d8b36a;--gold-soft:rgba(216,179,106,.55);--mint:#17e8a2;--ink:#e9e4d8;--ink-dim:#a79f8d;
-  position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:clamp(22px,3vw,34px);
-  background:linear-gradient(160deg,#141310 0%,#0b0b0a 55%,#101009 100%);
-  border:1px solid rgba(216,179,106,.28);
-  box-shadow:0 50px 110px -30px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(233,228,216,.08),inset 0 -60px 90px -50px rgba(216,179,106,.22);
-  color:var(--ink);transform:perspective(1400px) rotateX(var(--fx,0deg)) rotateY(var(--fy,0deg));transition:transform .35s ease-out}
-.flagship::before{content:"";position:absolute;inset:10px;border:1px solid rgba(216,179,106,.16);border-radius:20px;pointer-events:none}
-.flagship::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(560px 300px at 78% 8%,rgba(216,179,106,.16),transparent 65%),radial-gradient(420px 320px at 8% 96%,rgba(23,232,162,.07),transparent 65%)}
-.flagship>*{position:relative;z-index:1}
-.flag-top{display:flex;justify-content:space-between;gap:14px;align-items:center;font:500 10px/1.4 "DM Mono",monospace;letter-spacing:.32em;color:var(--gold)}
-.flag-top .flag-live{display:inline-flex;align-items:center;gap:8px;color:var(--ink-dim)}
-.flag-top .flag-live i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:flagPulse 2.4s ease-in-out infinite}
-@keyframes flagPulse{50%{opacity:.35}}
-.flag-head{margin-top:18px}
-.flag-eyebrow{font:500 10px/1.4 "DM Mono",monospace;letter-spacing:.34em;color:var(--ink-dim);margin:0 0 8px}
-.flag-head h2{margin:0;font:600 clamp(38px,4.6vw,58px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--ink)}
-.flag-head h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--gold);text-shadow:0 0 34px rgba(216,179,106,.45)}
-.flag-lede{margin:12px 0 0;max-width:46ch;color:var(--ink-dim);font-size:15px;line-height:1.65}
-.flag-stage{position:relative;height:clamp(250px,32vw,320px);margin-top:6px;perspective:1100px}
-.flag-reactor{position:absolute;left:50%;top:52%;width:230px;height:230px;transform-style:preserve-3d;
-  transform:translate(-50%,-50%) rotateX(62deg) rotateZ(var(--spin,0deg))}
-.flag-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold-soft);
-  box-shadow:0 0 24px rgba(216,179,106,.18),inset 0 0 24px rgba(216,179,106,.1)}
-.flag-ring.r2{inset:34px;border-color:rgba(23,232,162,.4);border-style:dashed}
-.flag-ring.r3{inset:68px;border-color:rgba(233,228,216,.35)}
-.flag-ring.r4{inset:-38px;border-color:rgba(216,179,106,.18)}
-.flag-sat{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
-.flag-sat.s1{left:50%;top:-5px}.flag-sat.s2{right:12%;bottom:8%;background:var(--mint);box-shadow:0 0 16px var(--mint)}
-.flag-sat.s3{left:6%;bottom:22%;background:var(--ink);box-shadow:0 0 12px rgba(233,228,216,.8)}
-.flag-core{position:absolute;left:50%;top:52%;width:96px;height:96px;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle at 34% 30%,#fff6df 0%,#e9c987 26%,#9a7434 58%,#241a08 100%);
-  box-shadow:0 0 70px rgba(216,179,106,.55),0 26px 50px -12px rgba(0,0,0,.8),inset 0 -14px 28px rgba(0,0,0,.55);
-  display:grid;place-items:center;font:600 26px/1 "Instrument Serif",serif;font-style:italic;color:#241a08}
-.flag-core::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(216,179,106,.35);animation:flagHalo 3.6s ease-in-out infinite}
-@keyframes flagHalo{50%{transform:scale(1.09);opacity:.45}}
-.flag-floor{position:absolute;left:50%;bottom:6px;width:min(430px,86%);height:64px;transform:translateX(-50%);
-  background:radial-gradient(50% 50% at 50% 50%,rgba(216,179,106,.3),transparent 70%);filter:blur(6px)}
-.flag-chip{position:absolute;padding:7px 12px;border-radius:999px;border:1px solid rgba(216,179,106,.35);
-  background:rgba(16,15,12,.82);backdrop-filter:blur(6px);font:500 9.5px/1 "DM Mono",monospace;letter-spacing:.22em;color:var(--ink);
-  box-shadow:0 14px 30px -12px rgba(0,0,0,.8);animation:flagFloat 6s ease-in-out infinite}
-.flag-chip b{color:var(--gold);font-weight:500}
-.flag-chip.c1{left:2%;top:16%}.flag-chip.c2{right:1%;top:10%;animation-delay:-2s}
-.flag-chip.c3{left:5%;bottom:12%;animation-delay:-4s}.flag-chip.c4{right:4%;bottom:18%;animation-delay:-1s}
-@keyframes flagFloat{50%{transform:translateY(-9px)}}
-.flag-layers{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.flag-layer{appearance:none;cursor:pointer;border-radius:999px;padding:10px 16px;min-height:40px;
-  border:1px solid rgba(216,179,106,.3);background:rgba(233,228,216,.04);color:var(--ink-dim);
-  font:500 10.5px/1 "DM Mono",monospace;letter-spacing:.18em;transition:all .25s ease}
-.flag-layer:hover{color:var(--ink);border-color:var(--gold-soft);transform:translateY(-1px)}
-.flag-layer.is-active{background:linear-gradient(180deg,#e9c987,#c49a4e);color:#1c1406;border-color:#e9c987;
-  box-shadow:0 12px 28px -10px rgba(216,179,106,.65)}
-.flag-layer:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.flag-detail{margin-top:14px;border-top:1px solid rgba(216,179,106,.22);padding-top:16px;display:grid;gap:6px}
-.flag-detail h3{margin:0;font:600 21px/1.25 "Space Grotesk",sans-serif;color:var(--ink)}
-.flag-detail h3 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--gold)}
-.flag-detail p{margin:0;color:var(--ink-dim);font-size:14.5px;line-height:1.65;max-width:58ch}
-.flag-telemetry{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:18px;
-  background:rgba(216,179,106,.22);border:1px solid rgba(216,179,106,.22);border-radius:14px;overflow:hidden}
-.flag-telemetry div{background:#100f0c;padding:13px 14px}
-.flag-telemetry strong{display:block;font:600 19px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
-.flag-telemetry span{display:block;margin-top:4px;font:500 8.5px/1.5 "DM Mono",monospace;letter-spacing:.2em;color:var(--ink-dim)}
-.flag-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
-.flag-cta{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;text-decoration:none;
-  background:linear-gradient(180deg,#f0d49a,#c49a4e);color:#1c1406;font:600 13px/1 "DM Sans",sans-serif;letter-spacing:.04em;
-  box-shadow:0 16px 34px -12px rgba(216,179,106,.7);transition:transform .25s ease,box-shadow .25s ease}
-.flag-cta:hover{transform:translateY(-2px);box-shadow:0 22px 40px -12px rgba(216,179,106,.85)}
-.flag-cta:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-.flag-note{font:500 9.5px/1.6 "DM Mono",monospace;letter-spacing:.2em;color:var(--ink-dim)}
-[data-theme="light"] .flagship{box-shadow:0 50px 100px -34px rgba(60,44,10,.55),inset 0 1px 0 rgba(233,228,216,.1)}
-@media (max-width:640px){.flag-telemetry{grid-template-columns:repeat(2,1fr)}
-  .flag-chip.c1{left:0}.flag-chip.c2{right:0}.flag-stage{height:270px}.flag-reactor{width:190px;height:190px}}
-@media (prefers-reduced-motion:reduce){.flagship{transition:none;transform:none}
-  .flag-chip,.flag-core::after,.flag-top .flag-live i{animation:none}}
-@media (forced-colors:active){.flagship,.flag-layer,.flag-cta,.flag-chip{border:1px solid CanvasText}
-  .flag-core,.flag-floor,.flag-reactor{display:none}}
-@media print{.flagship{box-shadow:none;transform:none}.flag-stage{display:none}}
+/* System-design architectural blueprint — homepage showpiece. */
+.sysblue{grid-column:1/-1;width:100%;max-width:100%;box-sizing:border-box;min-width:0;--gold:#c9a45c;--gold2:#f0d9a0;--plat:#d8dde6;position:relative;margin:clamp(3rem,7vw,6rem) auto;max-width:1240px;padding:clamp(2rem,5vw,4.5rem);background:radial-gradient(120% 90% at 50% 0%,#10141d 0%,#07090f 55%,#05060a 100%);border:1px solid rgba(201,164,92,.35);color:#e8eaf0;overflow:hidden}
+.sysblue::before{content:"";position:absolute;inset:14px;border:1px solid rgba(216,221,230,.14);pointer-events:none}
+.sys-top{display:flex;justify-content:space-between;gap:1rem;font-size:.68rem;letter-spacing:.32em;color:var(--gold2)}
+.sys-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:.5rem;box-shadow:0 0 12px var(--gold)}
+.sys-head{text-align:center;margin:clamp(2rem,5vw,4rem) auto;max-width:820px}
+.sys-eyebrow{letter-spacing:.4em;font-size:.7rem;color:var(--gold)}
+.sys-head h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05;margin:.6rem 0}
+.sys-head h2 em{color:var(--gold2)}
+.sys-lede{color:#aab2c4;line-height:1.75;font-size:1.02rem}
+.sys-stage{perspective:1400px}
+.sys-svg{width:100%;height:auto;display:block;transform:rotateX(4deg);transform-origin:50% 100%;transform-style:preserve-3d}
+.sys-grid path{stroke:rgba(216,221,230,.07);fill:none}
+.sys-box{fill:rgba(216,221,230,.03);stroke:rgba(216,221,230,.55);stroke-width:1.2}
+.sys-box-main{stroke:var(--gold);stroke-width:1.6;fill:rgba(201,164,92,.06)}
+.sys-t{fill:#eef1f7;font-size:19px;letter-spacing:.18em;text-anchor:middle}
+.sys-s{fill:#98a2b8;font-size:12.5px;letter-spacing:.22em;text-anchor:middle}
+.sys-line{stroke:rgba(216,221,230,.5);fill:none;stroke-width:1.2}
+.sys-node{fill:var(--gold)}
+.sys-flow{fill:none;stroke:url(#sysGold);stroke-width:2;stroke-dasharray:6 14;animation:sysflow 2.6s linear infinite;opacity:.9}
+.sys-flow2{animation-duration:3.8s;opacity:.55}
+@keyframes sysflow{to{stroke-dashoffset:-40}}
+.sys-dim{fill:#7d8699;font-size:12px;letter-spacing:.3em;text-anchor:middle}
+.sys-tier{transition:opacity .45s ease}
+.sysblue[data-active] .sys-tier{opacity:.22}
+.sysblue[data-active="edge"] .sys-tier[data-tier="edge"],.sysblue[data-active="api"] .sys-tier[data-tier="api"],.sysblue[data-active="services"] .sys-tier[data-tier="services"],.sysblue[data-active="data"] .sys-tier[data-tier="data"]{opacity:1}
+.sys-layers{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:2rem 0 1.2rem}
+.sys-layer{background:transparent;border:1px solid rgba(216,221,230,.35);color:var(--plat);letter-spacing:.28em;font-size:.72rem;padding:.8rem 1.4rem;cursor:pointer;transition:all .3s}
+.sys-layer:hover,.sys-layer:focus-visible{border-color:var(--gold);color:var(--gold2);outline:none}
+.sys-layer.is-active{background:var(--gold);color:#14100a;border-color:var(--gold);font-weight:700}
+.sys-detail{text-align:center;max-width:760px;margin:0 auto;min-height:7.5rem}
+.sys-detail h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);margin:.4rem 0}
+.sys-detail h3 em{color:var(--gold2)}
+.sys-detail p{color:#aab2c4;line-height:1.75}
+.sys-telemetry{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(216,221,230,.15);border:1px solid rgba(216,221,230,.15);margin:2.2rem 0}
+.sys-telemetry div{background:#090b11;padding:1.2rem;text-align:center}
+.sys-telemetry strong{display:block;font-family:Georgia,serif;font-size:1.7rem;color:var(--gold2);font-weight:400}
+.sys-telemetry span{font-size:.62rem;letter-spacing:.28em;color:#98a2b8}
+.sys-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.sys-cta{color:#14100a;background:var(--gold);padding:.9rem 1.6rem;letter-spacing:.14em;font-size:.8rem;font-weight:700;text-decoration:none}
+.sys-cta:hover{background:var(--gold2)}
+.sys-note{font-size:.65rem;letter-spacing:.3em;color:#7d8699}
+@media(max-width:640px){.sys-telemetry{grid-template-columns:repeat(2,1fr)}.sys-top{flex-direction:column}.sys-svg{transform:none}}
+@media(prefers-reduced-motion:reduce){.sys-flow{animation:none}.sys-tier{transition:none}}
+@media(forced-colors:active){.sysblue{border:1px solid CanvasText}.sys-layer.is-active{forced-color-adjust:none}}
+@media print{.sysblue{background:#fff;color:#000}.sys-layers,.sys-cta{display:none}}
+.sysblue *{min-width:0}.sys-svg{max-width:100%}
+.sys-city path{fill:none;stroke:rgba(201,164,92,.16);stroke-width:1.2}.sys-city .sys-bridge{stroke:rgba(240,217,160,.28)}.sys-city .sys-floor{stroke:rgba(201,164,92,.45);stroke-width:1.5}.sys-stage{background:linear-gradient(180deg,transparent 82%,rgba(201,164,92,.07));}
