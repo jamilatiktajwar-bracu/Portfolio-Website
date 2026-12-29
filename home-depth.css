@@ -757,3 +757,60 @@ html[data-theme="light"] .home-page-main .live-strip a{color:#047857;border-colo
 }
 @media(forced-colors:active){.home-page-main .live-strip::before,.home-page-main .live-strip::after{display:none}}
 @media print{.home-page-main .live-strip::before,.home-page-main .live-strip::after{display:none}}
+
+/* Proof Triptych — evidence strip: three hue glass plates (mint/gold/
+   violet) with count-up numerals, pointer spotlight, tap pulse and a
+   sheen sweep. Plates are real links; no extra control bars. */
+.home-page-main .home-evidence{position:relative;isolation:isolate}
+.home-page-main .home-evidence::before{content:"";position:absolute;inset:-30px -6vw;z-index:-1;pointer-events:none;
+ background:radial-gradient(420px 180px at 12% 0%,rgba(23,232,162,.13),transparent 70%),
+ radial-gradient(420px 180px at 50% 110%,rgba(251,191,36,.11),transparent 70%),
+ radial-gradient(420px 180px at 88% 0%,rgba(167,139,250,.13),transparent 70%)}
+.home-page-main .evidence-item{--tmx:50%;--tmy:50%;--tri:#17e8a2;--tri2:#22d3ee;
+ text-decoration:none;color:inherit;border-radius:20px;
+ border:1px solid color-mix(in srgb,var(--tri) 38%,transparent);
+ background:radial-gradient(300px 170px at var(--tmx) var(--tmy),color-mix(in srgb,var(--tri) 17%,transparent),transparent 72%),
+ linear-gradient(150deg,color-mix(in srgb,var(--tri) 9%,var(--surface)),var(--surface) 58%);
+ box-shadow:0 24px 46px -26px color-mix(in srgb,var(--tri) 65%,transparent),inset 0 1px 0 rgba(255,255,255,.12);
+ transition:border-color .3s,box-shadow .35s}
+.home-page-main .evidence-item:nth-child(2){--tri:#fbbf24;--tri2:#fb7185}
+.home-page-main .evidence-item:nth-child(3){--tri:#a78bfa;--tri2:#22d3ee}
+.home-page-main .evidence-item::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);
+ background-size:240% 100%;animation:signal-sheen 6.5s ease-in-out infinite}
+.home-page-main .evidence-item::after{left:23px;right:auto;bottom:16px;width:52px;height:3px;
+ background:linear-gradient(90deg,var(--tri),var(--tri2),transparent);opacity:.95}
+.home-page-main .evidence-item:hover,.home-page-main .evidence-item:focus-visible{
+ border-color:color-mix(in srgb,var(--tri) 72%,transparent);
+ box-shadow:0 30px 56px -24px color-mix(in srgb,var(--tri) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.16)}
+.home-page-main .evidence-item:focus-visible{outline:2px solid var(--tri);outline-offset:3px}
+.home-page-main .evidence-item.is-pulsed{animation:triptych-pulse .55s ease-out}
+@keyframes triptych-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tri) 55%,transparent)}100%{box-shadow:0 0 0 20px transparent}}
+.home-page-main .evidence-item strong{background:linear-gradient(100deg,var(--tri),var(--tri2) 70%,var(--tri));
+ background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:finale-flow 7s ease-in-out infinite;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--tri) 45%,transparent))}
+.home-page-main .evidence-item span{display:inline-flex;align-items:center;gap:7px;letter-spacing:.16em}
+.home-page-main .evidence-item span::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;
+ background:var(--tri);box-shadow:0 0 0 0 color-mix(in srgb,var(--tri) 60%,transparent),0 0 10px var(--tri);
+ animation:atlas-ping 2.1s ease-out infinite}
+.home-page-main .evidence-item:nth-child(2) span::before{animation-delay:.7s}
+.home-page-main .evidence-item:nth-child(3) span::before{animation-delay:1.4s}
+.home-page-main .evidence-item p{font-size:12.5px}
+@media(max-width:640px){
+ .home-page-main .home-evidence{gap:11px}
+ .home-page-main .evidence-item,.home-page-main .evidence-item:first-child,
+ .home-page-main .evidence-item:last-child{min-height:0;padding:18px 19px;border-radius:18px;column-gap:16px}
+ .home-page-main .evidence-item strong{font-size:42px}
+ .home-page-main .evidence-item::after{left:19px;bottom:12px}
+}
+html[data-theme="light"] .home-page-main .evidence-item:nth-child(1){--tri:#047857;--tri2:#0369a1}
+html[data-theme="light"] .home-page-main .evidence-item:nth-child(2){--tri:#b45309;--tri2:#be123c}
+html[data-theme="light"] .home-page-main .evidence-item:nth-child(3){--tri:#6d28d9;--tri2:#0369a1}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .evidence-item{transition:none}
+ .home-page-main .evidence-item::before,.home-page-main .evidence-item strong,
+ .home-page-main .evidence-item span::before,.home-page-main .evidence-item.is-pulsed{animation:none}
+}
+@media(forced-colors:active){.home-page-main .home-evidence::before,.home-page-main .evidence-item::before{display:none}
+ .home-page-main .evidence-item strong{color:CanvasText;background:none}}
+@media print{.home-page-main .home-evidence::before,.home-page-main .evidence-item::before{display:none}}

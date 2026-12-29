@@ -71,6 +71,7 @@
     initMethod(reduced);
     initAtlas(reduced);
     initSignal(reduced);
+    initTriptych(reduced);
   }
 
   function initField(reduced, fine) {
@@ -558,6 +559,50 @@
       rail.style.setProperty("--srx", "0deg");
       rail.style.setProperty("--sry", "0deg");
     }, { passive: true });
+  }
+
+  /* Proof Triptych: evidence plates spotlight the pointer, pulse on
+     tap, and count their numerals up once when scrolled into view. */
+  function initTriptych(reduced) {
+    var plates = document.querySelectorAll(".home-evidence .evidence-item");
+    if (!plates.length) return;
+    plates.forEach(function (plate) {
+      plate.addEventListener("pointerdown", function () {
+        plate.classList.remove("is-pulsed");
+        void plate.offsetWidth;
+        plate.classList.add("is-pulsed");
+      }, { passive: true });
+      if (reduced.matches) return;
+      plate.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = plate.getBoundingClientRect();
+        plate.style.setProperty("--tmx", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
+        plate.style.setProperty("--tmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
+      }, { passive: true });
+    });
+    if (reduced.matches || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || entry.target.dataset.counted) return;
+        entry.target.dataset.counted = "1";
+        io.unobserve(entry.target);
+        var num = entry.target.querySelector("strong");
+        if (!num) return;
+        var target = parseInt(num.textContent, 10);
+        if (!target) return;
+        var start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var t = Math.min((ts - start) / 1100, 1);
+          var eased = 1 - Math.pow(1 - t, 3);
+          num.textContent = String(Math.round(target * eased)).padStart(2, "0");
+          if (t < 1) requestAnimationFrame(step);
+          else num.textContent = String(target).padStart(2, "0");
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: .45 });
+    plates.forEach(function (plate) { io.observe(plate); });
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
