@@ -79,6 +79,7 @@
     initMasthead(reduced);
     initNow(reduced);
     initDock(reduced);
+    initFlagshipTabs(reduced);
   }
 
   function initField(reduced, fine) {
@@ -837,6 +838,29 @@
         var r = pill.getBoundingClientRect();
         pill.style.setProperty("--dmx", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
         pill.style.setProperty("--dmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
+      }, { passive: true });
+    });
+  }
+
+  /* Flagship Beacon Tabs: pointer spotlight + tap pulse on the three
+     flagship tabs. Tab switching itself is never touched. */
+  function initFlagshipTabs(reduced) {
+    var tabs = document.querySelectorAll(".project-tab");
+    if (!tabs.length) return;
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.addEventListener("click", function () {
+        if (reduced.matches) return;
+        tab.classList.remove("is-pulsed");
+        void tab.offsetWidth;
+        tab.classList.add("is-pulsed");
+        setTimeout(function () { tab.classList.remove("is-pulsed"); }, 600);
+      });
+      if (reduced.matches) return;
+      tab.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = tab.getBoundingClientRect();
+        tab.style.setProperty("--tmx", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
+        tab.style.setProperty("--tmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
       }, { passive: true });
     });
   }
