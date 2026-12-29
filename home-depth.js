@@ -444,7 +444,16 @@
      note-hued spotlight; touch keeps the clean flat plate. */
   function initNotes(reduced) {
     var cards = Array.prototype.slice.call(document.querySelectorAll(".notebook-item"));
-    if (!cards.length || reduced.matches) return;
+    if (!cards.length) return;
+    /* Aurora Ink Notebook: tap pulse on any note plate. */
+    if (!reduced.matches) cards.forEach(function (card) {
+      card.addEventListener("pointerdown", function () {
+        card.classList.remove("is-pulsed"); void card.offsetWidth;
+        card.classList.add("is-pulsed");
+        setTimeout(function () { card.classList.remove("is-pulsed"); }, 600);
+      }, { passive: true });
+    });
+    if (reduced.matches) return;
     cards.forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         if (e.pointerType === "touch") return;

@@ -1544,3 +1544,72 @@ html[data-theme="light"] .home-page-main .route-card .route-go{
  .home-page-main .start-here .start-here-eyebrow::before{display:none}
  .home-page-main #startHereTitle span{color:CanvasText;background:none;
   -webkit-text-fill-color:CanvasText;animation:none}}
+
+/* Aurora Ink Notebook — Engineering Notebook polish: flowing aurora
+   "written down." headline, pulsing eyebrow beacon, header link and
+   per-note read links as hue-glass sheen pills (44px desktop, 48px
+   phone), tap pulse on the plate. Phone stays one clean column. */
+.home-page-main .home-notebook .home-eyebrow{display:flex;align-items:center;gap:9px}
+.home-page-main .home-notebook .home-eyebrow::before{content:"";width:7px;height:7px;flex:none;
+ border-radius:50%;background:#a78bfa;
+ box-shadow:0 0 0 0 rgba(167,139,250,.55);animation:ink-eyebrow-beacon 2.2s ease-out infinite}
+@keyframes ink-eyebrow-beacon{0%{box-shadow:0 0 0 0 rgba(167,139,250,.55)}
+ 70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.home-page-main #notebookTitle span{
+ background:linear-gradient(95deg,#a78bfa,#f472b6 28%,#fbbf24 52%,#5eead4 78%,#67e8f9);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ animation:ink-title-flow 7s ease-in-out infinite alternate}
+@keyframes ink-title-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.home-page-main .home-notebook .home-section-heading .home-text-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+ padding:10px 18px;border-radius:999px;position:relative;overflow:hidden;
+ font-weight:700;text-decoration:none;
+ border:1px solid color-mix(in srgb,#a78bfa 45%,var(--line));
+ background:linear-gradient(120deg,rgba(167,139,250,.18),rgba(103,232,249,.06) 65%);
+ transition:transform .18s,box-shadow .25s,border-color .25s}
+.home-page-main .home-notebook .home-section-heading .home-text-link:hover{
+ transform:translateY(-2px);text-decoration:none;
+ border-color:color-mix(in srgb,#a78bfa 70%,var(--line));
+ box-shadow:0 14px 30px -14px rgba(167,139,250,.75)}
+.home-page-main .home-notebook .home-section-heading .home-text-link:active{transform:scale(.97)}
+.home-page-main .home-notebook .home-section-heading .home-text-link:focus-visible{
+ outline:2px solid #a78bfa;outline-offset:2px}
+.home-page-main .notebook-item b{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+ margin-top:auto;padding:10px 18px;border-radius:999px;position:relative;overflow:hidden;
+ font-weight:700;
+ border:1px solid color-mix(in srgb,var(--note) 50%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--note) 22%,transparent),
+  color-mix(in srgb,var(--note) 7%,transparent) 60%);
+ transition:transform .18s,box-shadow .25s,letter-spacing .25s,text-shadow .25s}
+.home-page-main .notebook-item b::after{content:"";position:absolute;top:0;bottom:0;
+ width:45%;left:-60%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+ transform:skewX(-16deg);transition:left .55s ease-out}
+.home-page-main .notebook-item:hover b{
+ box-shadow:0 14px 30px -14px color-mix(in srgb,var(--note) 75%,transparent)}
+.home-page-main .notebook-item:hover b::after{left:125%}
+.home-page-main .notebook-item:active b{transform:translateZ(28px) scale(.97)}
+.home-page-main .notebook-item:focus-visible{outline:2px solid var(--note);outline-offset:3px}
+.home-page-main .notebook-item.is-pulsed{animation:ink-pulse .55s ease-out}
+@keyframes ink-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--note) 50%,transparent)}
+ 100%{box-shadow:0 0 0 22px transparent}}
+@media(max-width:760px){
+ .home-page-main .home-notebook .home-section-heading .home-text-link{min-height:48px;width:100%}
+ .home-page-main .notebook-item b{display:flex;min-height:48px;width:100%}
+ .home-page-main .home-notebook .home-section-heading .home-text-link:hover{transform:none}}
+html[data-theme="light"] .home-page-main .home-notebook .home-section-heading .home-text-link,
+html[data-theme="light"] .home-page-main .notebook-item b{
+ box-shadow:0 8px 20px rgba(15,40,60,.07)}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main #notebookTitle span,
+ .home-page-main .home-notebook .home-eyebrow::before,
+ .home-page-main .notebook-item.is-pulsed{animation:none}
+ .home-page-main .home-notebook .home-section-heading .home-text-link,
+ .home-page-main .notebook-item b,.home-page-main .notebook-item b::after{transition:none}
+ .home-page-main .home-notebook .home-section-heading .home-text-link:hover{transform:none}}
+@media(forced-colors:active){
+ .home-page-main .home-notebook .home-eyebrow::before{display:none}
+ .home-page-main #notebookTitle span{color:CanvasText;background:none;
+  -webkit-text-fill-color:CanvasText;animation:none}}
