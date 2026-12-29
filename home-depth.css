@@ -908,3 +908,70 @@ html[data-theme="light"] body.home-page .colophon-clock b{color:#047857}
    column clipped at the viewport edge — align it with the plates. */
 body.home-page .footer.colophon .footer-map{width:min(var(--max-width),calc(100% - 64px));margin-inline:auto}
 @media(max-width:820px){body.home-page .footer.colophon .footer-map{width:calc(100% - 40px)}}
+
+/* Beacon Deck — hero proof chips + featured builds as hue glass beacons:
+   each flagship owns the hue of its orbit chip, a pulsing beacon dot,
+   pointer spotlight and tap pulse. Phone gets a clean 2x2 grid of
+   48px targets (was 24px). No new controls, no clutter. */
+.home-page-main .home-proof{gap:10px}
+.home-page-main .home-proof span{--beacon:#17e8a2;padding:9px 14px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--beacon) 38%,transparent);
+ background:linear-gradient(140deg,color-mix(in srgb,var(--beacon) 10%,var(--surface)),color-mix(in srgb,var(--surface) 82%,transparent));
+ box-shadow:0 14px 28px -20px color-mix(in srgb,var(--beacon) 65%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
+.home-page-main .home-proof span:nth-child(2){--beacon:#fbbf24}
+.home-page-main .home-proof span:nth-child(3){--beacon:#a78bfa}
+.home-page-main .home-proof span i{display:none}
+.home-page-main .home-proof span::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;
+ background:var(--beacon);box-shadow:0 0 0 0 color-mix(in srgb,var(--beacon) 60%,transparent),0 0 10px var(--beacon);
+ animation:atlas-ping 2.2s ease-out infinite}
+.home-page-main .home-proof span:nth-child(2)::before{animation-delay:.7s}
+.home-page-main .home-proof span:nth-child(3)::before{animation-delay:1.4s}
+.home-page-main .showcase-projects{align-items:center;gap:10px}
+.home-page-main .showcase-projects .home-art-label{letter-spacing:.22em;white-space:nowrap;width:auto;min-height:0}
+.home-page-main .showcase-projects a{--beacon:#17e8a2;position:relative;overflow:hidden;
+ display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 16px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--beacon) 42%,transparent);
+ background:linear-gradient(140deg,color-mix(in srgb,var(--beacon) 13%,var(--surface)),color-mix(in srgb,var(--surface) 85%,transparent) 65%);
+ box-shadow:0 18px 34px -22px color-mix(in srgb,var(--beacon) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.14);
+ font-size:10.5px;letter-spacing:.06em;
+ transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .35s}
+.home-page-main .showcase-projects a:nth-of-type(2){--beacon:#38bdf8}
+.home-page-main .showcase-projects a:nth-of-type(3){--beacon:#fbbf24}
+.home-page-main .showcase-projects a:nth-of-type(4){--beacon:#f472b6}
+.home-page-main .showcase-projects a::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;
+ background:var(--beacon);box-shadow:0 0 0 0 color-mix(in srgb,var(--beacon) 60%,transparent),0 0 10px var(--beacon);
+ animation:atlas-ping 2.4s ease-out infinite}
+.home-page-main .showcase-projects a:nth-of-type(2)::before{animation-delay:.6s}
+.home-page-main .showcase-projects a:nth-of-type(3)::before{animation-delay:1.2s}
+.home-page-main .showcase-projects a:nth-of-type(4)::before{animation-delay:1.8s}
+.home-page-main .showcase-projects a::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(180px circle at var(--bmx,50%) var(--bmy,50%),color-mix(in srgb,var(--beacon) 22%,transparent),transparent 65%);
+ opacity:0;transition:opacity .3s}
+.home-page-main .showcase-projects a:hover,.home-page-main .showcase-projects a:focus-visible{
+ transform:translateY(-3px);border-color:color-mix(in srgb,var(--beacon) 75%,transparent);
+ box-shadow:0 24px 42px -20px color-mix(in srgb,var(--beacon) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+.home-page-main .showcase-projects a:hover::after,.home-page-main .showcase-projects a:focus-visible::after{opacity:1}
+.home-page-main .showcase-projects a:focus-visible{outline:2px solid var(--beacon);outline-offset:3px}
+.home-page-main .showcase-projects a.is-pulsed{animation:beacon-pulse .55s ease-out}
+@keyframes beacon-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--beacon) 55%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+@media(max-width:760px){
+ .home-page-main .home-proof{gap:8px}
+ .home-page-main .home-proof span{padding:8px 12px;font-size:8px}
+ .home-page-main .showcase-projects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .home-page-main .showcase-projects .home-art-label{grid-column:1/-1}
+ .home-page-main .showcase-projects a{justify-content:center;min-height:48px;padding:10px 8px;font-size:10px;text-align:center}
+}
+html[data-theme="light"] .home-page-main .home-proof span:nth-child(1){--beacon:#047857}
+html[data-theme="light"] .home-page-main .home-proof span:nth-child(2){--beacon:#b45309}
+html[data-theme="light"] .home-page-main .home-proof span:nth-child(3){--beacon:#6d28d9}
+html[data-theme="light"] .home-page-main .showcase-projects a:nth-of-type(1){--beacon:#047857}
+html[data-theme="light"] .home-page-main .showcase-projects a:nth-of-type(2){--beacon:#0369a1}
+html[data-theme="light"] .home-page-main .showcase-projects a:nth-of-type(3){--beacon:#b45309}
+html[data-theme="light"] .home-page-main .showcase-projects a:nth-of-type(4){--beacon:#be185d}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .home-proof span::before,.home-page-main .showcase-projects a::before,
+ .home-page-main .showcase-projects a.is-pulsed{animation:none}
+ .home-page-main .showcase-projects a{transition:none}
+}
+@media(forced-colors:active){.home-page-main .showcase-projects a::after{display:none}}
+@media print{.home-page-main .home-proof span::before,.home-page-main .showcase-projects a::before{display:none}}

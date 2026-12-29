@@ -73,6 +73,7 @@
     initSignal(reduced);
     initTriptych(reduced);
     initColophon(reduced);
+    initBeacon(reduced);
   }
 
   function initField(reduced, fine) {
@@ -641,6 +642,27 @@
       footer.style.setProperty("--cmx", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
       footer.style.setProperty("--cmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
     }, { passive: true });
+  }
+
+  /* Beacon Deck: featured-build pills spotlight under the pointer and
+     pulse on tap, matching their orbit-chip hues. */
+  function initBeacon(reduced) {
+    var pills = document.querySelectorAll(".showcase-projects a");
+    if (!pills.length) return;
+    pills.forEach(function (pill) {
+      pill.addEventListener("pointerdown", function () {
+        pill.classList.remove("is-pulsed");
+        void pill.offsetWidth;
+        pill.classList.add("is-pulsed");
+      }, { passive: true });
+      if (reduced.matches) return;
+      pill.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = pill.getBoundingClientRect();
+        pill.style.setProperty("--bmx", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
+        pill.style.setProperty("--bmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
+      }, { passive: true });
+    });
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
