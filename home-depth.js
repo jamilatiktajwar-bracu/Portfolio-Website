@@ -74,6 +74,7 @@
     initTriptych(reduced);
     initColophon(reduced);
     initBeacon(reduced);
+    initSwipeDeck(reduced);
   }
 
   function initField(reduced, fine) {
@@ -663,6 +664,84 @@
         pill.style.setProperty("--bmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
       }, { passive: true });
     });
+  }
+
+  /* Flagship Swipe Deck: drag/swipe the flagship panel sideways to
+     cycle Nexa / StorySpace / MAC through the real tabs (URL + aria
+     stay correct). Horizontal-dominant only, so vertical phone
+     scrolling and link taps are never hijacked. */
+  function initSwipeDeck(reduced) {
+    var stage = document.querySelector(".project-stage");
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".project-tab"));
+    if (!stage || tabs.length < 2) return;
+    var hint = document.createElement("div");
+    hint.className = "deck-hint";
+    hint.setAttribute("aria-hidden", "true");
+    function span(cls, text) {
+      var s = document.createElement("span");
+      if (cls) s.className = cls;
+      if (text) s.textContent = text;
+      return s;
+    }
+    var dotWrap = span("deck-dots");
+    tabs.forEach(function () { dotWrap.appendChild(document.createElement("i")); });
+    hint.appendChild(span("deck-arrow", "\u2190"));
+    hint.appendChild(span("", "Drag or swipe the flagship"));
+    hint.appendChild(dotWrap);
+    hint.appendChild(span("deck-arrow", "\u2192"));
+    stage.parentNode.insertBefore(hint, stage.nextSibling);
+    var dots = hint.querySelectorAll(".deck-dots i");
+    function syncDots() {
+      tabs.forEach(function (tab, i) {
+        dots[i].classList.toggle("is-on", tab.getAttribute("aria-selected") === "true");
+      });
+    }
+    syncDots();
+    tabs.forEach(function (tab) { tab.addEventListener("click", function () { setTimeout(syncDots, 0); }); });
+    var sx = 0, sy = 0, dx = 0, dragging = false, swiped = false, panel = null;
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("a,button")) return;
+      panel = stage.querySelector(".project-panel:not([hidden])");
+      if (!panel) return;
+      sx = e.clientX; sy = e.clientY; dx = 0; dragging = true; swiped = false;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    }, { passive: true });
+    stage.addEventListener("pointermove", function (e) {
+      if (!dragging || !panel) return;
+      dx = e.clientX - sx;
+      var dy = e.clientY - sy;
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      e.preventDefault();
+      if (window.getSelection) window.getSelection().removeAllRanges();
+      stage.classList.add("is-dragging");
+      if (!reduced.matches) panel.style.translate = (clamp(dx * 0.55, -96, 96)) + "px 0";
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove("is-dragging");
+      if (panel) panel.style.translate = "";
+      if (Math.abs(dx) < 64) { panel = null; return; }
+      swiped = true;
+      var current = tabs.findIndex(function (tab) { return tab.getAttribute("aria-selected") === "true"; });
+      var next = (current + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].click();
+      syncDots();
+      var incoming = stage.querySelector(".project-panel:not([hidden])");
+      if (incoming && !reduced.matches) {
+        var cls = dx < 0 ? "deck-in-next" : "deck-in-prev";
+        incoming.classList.remove("deck-in-next", "deck-in-prev");
+        void incoming.offsetWidth;
+        incoming.classList.add(cls);
+        setTimeout(function () { incoming.classList.remove(cls); }, 600);
+      }
+      panel = null;
+    }
+    stage.addEventListener("pointerup", endDrag, { passive: true });
+    stage.addEventListener("pointercancel", endDrag, { passive: true });
+    stage.addEventListener("click", function (e) {
+      if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; }
+    }, true);
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };

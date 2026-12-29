@@ -975,3 +975,39 @@ html[data-theme="light"] .home-page-main .showcase-projects a:nth-of-type(4){--b
 }
 @media(forced-colors:active){.home-page-main .showcase-projects a::after{display:none}}
 @media print{.home-page-main .home-proof span::before,.home-page-main .showcase-projects a::before{display:none}}
+
+/* Flagship Swipe Deck — drag/swipe the flagship panel to cycle
+   Nexa / StorySpace / MAC. Panel follows the finger (translate, so the
+   pointer tilt transform is untouched), then the next flagship slides
+   in with a 3D settle. One slim hint row with position dots; no new
+   control bars, vertical scroll untouched (touch-action:pan-y). */
+.home-page-main .project-stage{touch-action:pan-y;cursor:grab}
+.home-page-main .project-stage.is-dragging{cursor:grabbing}
+.home-page-main .project-stage.is-dragging .project-panel{transition:none;user-select:none}
+.home-page-main .project-panel{transition:translate .45s cubic-bezier(.22,1,.36,1)}
+.home-page-main .project-panel.deck-in-next{animation:deck-in-next .55s cubic-bezier(.22,1,.36,1)}
+.home-page-main .project-panel.deck-in-prev{animation:deck-in-prev .55s cubic-bezier(.22,1,.36,1)}
+@keyframes deck-in-next{0%{translate:64px 0;rotate:0 1 0 -7deg;opacity:.25}100%{translate:0 0;rotate:0 1 0 0deg;opacity:1}}
+@keyframes deck-in-prev{0%{translate:-64px 0;rotate:0 1 0 7deg;opacity:.25}100%{translate:0 0;rotate:0 1 0 0deg;opacity:1}}
+.home-page-main .deck-hint{display:flex;align-items:center;justify-content:center;gap:14px;
+ margin-top:16px;font-size:9.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.home-page-main .deck-hint .deck-arrow{color:#f472b6;font-size:13px;letter-spacing:0;
+ animation:deck-nudge 2.6s ease-in-out infinite}
+@keyframes deck-nudge{0%,100%{translate:-3px 0;opacity:.55}50%{translate:3px 0;opacity:1}}
+.home-page-main .deck-dots{display:inline-flex;gap:8px}
+.home-page-main .deck-dots i{width:22px;height:4px;border-radius:99px;background:color-mix(in srgb,var(--muted) 35%,transparent);
+ transition:background .35s,box-shadow .35s}
+.home-page-main .deck-dots i.is-on{background:linear-gradient(90deg,#fbbf24,#f472b6,#22d3ee);
+ box-shadow:0 0 12px rgba(244,114,182,.65)}
+@media(max-width:760px){
+ .home-page-main .deck-hint{margin-top:12px;font-size:9px;gap:10px}
+ @keyframes deck-in-next{0%{translate:40px 0;opacity:.25}100%{translate:0 0;opacity:1}}
+ @keyframes deck-in-prev{0%{translate:-40px 0;opacity:.25}100%{translate:0 0;opacity:1}}
+}
+html[data-theme="light"] .home-page-main .deck-hint .deck-arrow{color:#be185d}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .project-panel{transition:none}
+ .home-page-main .project-panel.deck-in-next,.home-page-main .project-panel.deck-in-prev,
+ .home-page-main .deck-hint .deck-arrow{animation:none}
+}
+@media print{.home-page-main .deck-hint{display:none}}
