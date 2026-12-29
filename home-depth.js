@@ -61,6 +61,7 @@
     initField(reduced, fine);
     initTilt(reduced, fine);
     initParallax(reduced);
+    initGestures(reduced);
   }
 
   function initField(reduced, fine) {
@@ -223,6 +224,67 @@
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
     update();
+  }
+
+
+  /* Gesture Orbit: drag/swipe spins the halo rings with inertia,
+     double-tap pulses the core, city parallaxes with pointer/swipe.
+     Chips stay links: a real drag suppresses the click. */
+  function initGestures(reduced) {
+    var orbit = document.querySelector(".aurora-orbit");
+    var city = document.querySelector(".sysblue");
+    if (city && !reduced.matches) {
+      city.addEventListener("pointermove", function (e) {
+        var r = city.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        city.style.setProperty("--city-x", (nx * -10).toFixed(1) + "px");
+        city.style.setProperty("--city-y", (ny * -6).toFixed(1) + "px");
+      }, { passive: true });
+      city.addEventListener("pointerleave", function () {
+        city.style.setProperty("--city-x", "0px");
+        city.style.setProperty("--city-y", "0px");
+      });
+    }
+    if (!orbit || reduced.matches) return;
+    var spin = 0, vel = 0, dragging = false, startX = 0, lastX = 0, moved = 0, raf = 0, lastTap = 0;
+    function apply() {
+      orbit.style.setProperty("--spin", spin.toFixed(2) + "deg");
+      orbit.style.setProperty("--tilt", clamp(vel * 1.6, -14, 14).toFixed(2) + "deg");
+      orbit.style.setProperty("--glow", clamp(0.55 + Math.abs(vel) * 0.05, 0.55, 1).toFixed(2));
+    }
+    function inertia() {
+      if (dragging) { raf = 0; return; }
+      vel *= 0.94; spin += vel; apply();
+      raf = Math.abs(vel) > 0.02 ? requestAnimationFrame(inertia) : 0;
+    }
+    orbit.addEventListener("pointerdown", function (e) {
+      dragging = true; moved = 0; startX = lastX = e.clientX; vel = 0;
+      orbit.classList.add("is-dragging");
+      if (orbit.setPointerCapture) { try { orbit.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    orbit.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX; lastX = e.clientX;
+      moved += Math.abs(dx); vel = dx * 0.35; spin += vel; apply();
+    }, { passive: true });
+    function end(e) {
+      if (!dragging) return;
+      dragging = false; orbit.classList.remove("is-dragging");
+      var now = Date.now();
+      if (moved < 6 && now - lastTap < 350) {
+        orbit.classList.remove("is-pulsing"); void orbit.offsetWidth;
+        orbit.classList.add("is-pulsing");
+      }
+      if (moved < 6) lastTap = now;
+      if (!raf) raf = requestAnimationFrame(inertia);
+    }
+    orbit.addEventListener("pointerup", end);
+    orbit.addEventListener("pointercancel", end);
+    orbit.addEventListener("click", function (e) {
+      if (moved > 14) { e.preventDefault(); e.stopPropagation(); moved = 0; }
+    }, true);
+    apply();
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
