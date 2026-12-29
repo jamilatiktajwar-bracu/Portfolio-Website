@@ -204,15 +204,40 @@
   navMenu?.classList.remove('open');document.body.classList.remove('menu-open');
   if(restoreFocus)menuButton.focus({preventScroll:true});
  };
- menuButton?.addEventListener('click',event=>{
+ const toggleMenu=(keyboard=false)=>{
   const opening=!menuIsOpen();
   menuButton.setAttribute('aria-expanded',String(opening));
   menuButton.setAttribute('aria-label',opening?'Close navigation':'Open site map');
   navMenu?.classList.toggle('open',opening);document.body.classList.toggle('menu-open',opening);
   /* Keyboard opens land on the first link; touch/mouse opens keep focus
      on the button so the page never scroll-jumps under the thumb. */
-  if(opening&&event.detail===0)menuFocusables()[0]?.focus({preventScroll:true});
+  if(opening&&keyboard)menuFocusables()[0]?.focus({preventScroll:true});
   else if(!opening)menuButton.focus({preventScroll:true});
+ };
+ /* Reliable MAP tap (2026-12-29 phone report: sometimes dead). A thumb
+    tap that drifts a few px, or lands while the header pill is still
+    settling after scroll, can release outside the button — the browser
+    then fires click on the common ancestor and the toggle is lost.
+    So: a press that STARTS on the button toggles on release anywhere
+    near it (scroll-drags over 28px cancel), and the trailing synthetic
+    click is swallowed so it never double-toggles. Keyboard/programmatic
+    clicks (detail 0, no pointer press) still toggle via click. */
+ let menuPress=null,menuClickSwallowUntil=0;
+ menuButton?.addEventListener('pointerdown',event=>{
+  menuPress={id:event.pointerId,x:event.clientX,y:event.clientY};
+ });
+ menuButton?.addEventListener('pointercancel',()=>{menuPress=null});
+ document.addEventListener('pointerup',event=>{
+  if(!menuPress||event.pointerId!==menuPress.id)return;
+  const moved=Math.hypot(event.clientX-menuPress.x,event.clientY-menuPress.y);
+  menuPress=null;
+  if(moved>28)return;
+  menuClickSwallowUntil=Date.now()+700;
+  toggleMenu(false);
+ });
+ menuButton?.addEventListener('click',event=>{
+  if(Date.now()<menuClickSwallowUntil)return;
+  toggleMenu(event.detail===0);
  });
  $$('#navMenu a').forEach(link=>link.addEventListener('click',()=>closeMenu()));
  document.addEventListener('pointerdown',event=>{

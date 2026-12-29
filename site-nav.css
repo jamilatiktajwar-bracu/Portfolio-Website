@@ -135,3 +135,15 @@ html,body{overflow-x:clip}
  .crumb-pos{flex:0 1 auto}
  .crumb-flow a{flex:1 1 0!important}
 }
+
+/* === MAP tap reliability (2026-12-29 phone report) ===
+   Header always above page noise/rail/reading-line (below command and
+   shortcut overlays), MAP pill is a fat 48px thumb target that can
+   never shrink, and taps register instantly with no double-tap zoom
+   delay or highlight flash. */
+.header{z-index:80}
+html.js-enabled .header .nav .menu-button{min-width:84px;height:48px;flex:none;position:relative;z-index:2;
+ touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+@media(max-width:760px){
+ html.js-enabled .header .nav .menu-button{min-width:82px;height:48px}
+}
