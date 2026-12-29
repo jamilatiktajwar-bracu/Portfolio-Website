@@ -385,8 +385,18 @@
      with a route-hued spotlight; taps and links stay untouched. */
   function initRoutes(reduced) {
     var cards = Array.prototype.slice.call(document.querySelectorAll(".route-card"));
-    if (!cards.length || reduced.matches) return;
+    if (!cards.length) return;
     cards.forEach(function (card) {
+      /* Aurora Route Atlas: tap pulse on any route link. */
+      card.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("pointerdown", function () {
+          if (reduced.matches) return;
+          card.classList.remove("is-pulsed"); void card.offsetWidth;
+          card.classList.add("is-pulsed");
+          setTimeout(function () { card.classList.remove("is-pulsed"); }, 600);
+        }, { passive: true });
+      });
+      if (reduced.matches) return;
       card.addEventListener("pointermove", function (e) {
         if (e.pointerType === "touch") return;
         var r = card.getBoundingClientRect();

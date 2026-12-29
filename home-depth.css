@@ -1467,3 +1467,80 @@ html[data-theme="light"] .rail-node span{
  .rail-node.is-active i,.rail-node.is-pulsed i{animation:none}}
 @media(forced-colors:active){.rail-progress,.aurora-rail{display:none}}
 @media print{.rail-progress,.aurora-rail{display:none!important}}
+
+/* Aurora Route Atlas — Start Here polish: flowing aurora headline,
+   pulsing eyebrow/tag beacons, step links as hue-glass pills with arrow
+   kick (44px desktop, 48px phone), route-go as a sheen pill, tap pulse.
+   Phone stays one clean stacked column — no new bars, no clipped labels. */
+.home-page-main .start-here .start-here-eyebrow{display:flex;align-items:center;gap:9px}
+.home-page-main .start-here .start-here-eyebrow::before{content:"";width:7px;height:7px;flex:none;
+ border-radius:50%;background:#5eead4;
+ box-shadow:0 0 0 0 rgba(94,234,212,.55);animation:route-eyebrow-beacon 2.2s ease-out infinite}
+@keyframes route-eyebrow-beacon{0%{box-shadow:0 0 0 0 rgba(94,234,212,.55)}
+ 70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.home-page-main #startHereTitle span{
+ background:linear-gradient(95deg,#5eead4,#67e8f9 30%,#a78bfa 58%,#f472b6 82%,#fbbf24);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ animation:route-title-flow 7s ease-in-out infinite alternate}
+@keyframes route-title-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.home-page-main .route-card .route-tag::before{
+ box-shadow:0 0 0 0 color-mix(in srgb,var(--route) 55%,transparent);
+ animation:route-tag-beacon 2.4s ease-out infinite}
+@keyframes route-tag-beacon{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--route) 55%,transparent)}
+ 70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.home-page-main .route-card ol{gap:8px}
+.home-page-main .route-card li a{min-height:44px;padding:8px 14px 8px 10px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--route) 32%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--route) 13%,transparent),
+  color-mix(in srgb,var(--route) 4%,transparent) 65%);
+ font-weight:600;text-decoration:none;
+ transition:transform .18s,border-color .25s,background .25s,box-shadow .25s}
+.home-page-main .route-card li a::after{content:"\2197";margin-left:auto;flex:none;
+ color:var(--route);transition:transform .2s}
+.home-page-main .route-card li a:hover{transform:translateX(3px);text-decoration:none;
+ border-color:color-mix(in srgb,var(--route) 60%,var(--line));
+ box-shadow:0 10px 24px -14px color-mix(in srgb,var(--route) 80%,transparent)}
+.home-page-main .route-card li a:hover::after{transform:translate(2px,-2px)}
+.home-page-main .route-card li a:active{transform:scale(.98)}
+.home-page-main .route-card li a:focus-visible{outline:2px solid var(--route);outline-offset:2px}
+.home-page-main .route-card .route-go{display:inline-flex;align-items:center;justify-content:center;
+ min-height:44px;margin-top:auto;padding:10px 18px;border-radius:999px;position:relative;
+ overflow:hidden;font-weight:700;text-decoration:none;
+ border:1px solid color-mix(in srgb,var(--route) 55%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--route) 24%,transparent),
+  color-mix(in srgb,var(--route) 8%,transparent) 60%);
+ transition:transform .18s,box-shadow .25s,color .25s}
+.home-page-main .route-card .route-go::after{content:"";position:absolute;top:0;bottom:0;
+ width:45%;left:-60%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+ transform:skewX(-16deg);transition:left .55s ease-out}
+.home-page-main .route-card .route-go:hover{transform:translateY(-2px);text-decoration:none;
+ box-shadow:0 14px 30px -14px color-mix(in srgb,var(--route) 75%,transparent)}
+.home-page-main .route-card .route-go:hover::after{left:125%}
+.home-page-main .route-card .route-go:active{transform:scale(.97)}
+.home-page-main .route-card .route-go:focus-visible{outline:2px solid var(--route);outline-offset:2px}
+.home-page-main .route-card.is-pulsed{animation:route-pulse .55s ease-out}
+@keyframes route-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--route) 50%,transparent)}
+ 100%{box-shadow:0 0 0 22px transparent}}
+@media(max-width:760px){
+ .home-page-main .route-card li a{min-height:48px}
+ .home-page-main .route-card .route-go{min-height:48px;width:100%}
+ .home-page-main .route-card li a:hover{transform:none}}
+html[data-theme="light"] .home-page-main .route-card li a,
+html[data-theme="light"] .home-page-main .route-card .route-go{
+ box-shadow:0 8px 20px rgba(15,40,60,.07)}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main #startHereTitle span,
+ .home-page-main .start-here .start-here-eyebrow::before,
+ .home-page-main .route-card .route-tag::before,
+ .home-page-main .route-card.is-pulsed{animation:none}
+ .home-page-main .route-card li a,.home-page-main .route-card li a::after,
+ .home-page-main .route-card .route-go,
+ .home-page-main .route-card .route-go::after{transition:none}
+ .home-page-main .route-card li a:hover,
+ .home-page-main .route-card .route-go:hover{transform:none}}
+@media(forced-colors:active){
+ .home-page-main .start-here .start-here-eyebrow::before{display:none}
+ .home-page-main #startHereTitle span{color:CanvasText;background:none;
+  -webkit-text-fill-color:CanvasText;animation:none}}
