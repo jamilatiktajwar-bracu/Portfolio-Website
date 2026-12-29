@@ -28,11 +28,11 @@
   <link rel="stylesheet" href="home-depth.css?v=20261228-1">
   <link rel="stylesheet" href="briefing.css?v=20261227-1">
   <link rel="stylesheet" href="offer.css?v=20261227-1">
-  <link rel="stylesheet" href="flagship.css?v=20261229-4">
+  <link rel="stylesheet" href="flagship.css?v=20261229-5">
   <script src="script.js?v=20261227-9" defer></script>
     <script src="homepage.js?v=20261226-3" defer></script>
   <script src="home-depth.js?v=20261228-1" defer></script>
-  <script src="flagship.js?v=20261229-4" defer></script>
+  <script src="flagship.js?v=20261229-5" defer></script>
   <script src="briefing.js?v=20261227-1" defer></script>
   <script src="offer.js?v=20261227-1" defer></script>
   <script src="pwa.js?v=20261227-1" defer></script>
@@ -83,7 +83,7 @@
         </div>
       </div>
 
-      <section class="live-strip wrap" aria-label="Live GitHub broadcast"><span class="live-strip-dot" aria-hidden="true"></span><strong>LIVE ON GITHUB</strong><span id="homeLiveText">Tuning into the latest push…</span><a href="live.html">Watch the broadcast →</a></section><link rel="stylesheet" href="live.css?v=20261228-3"><script src="live.js?v=20261228-3" defer></script><section class="sysblue" id="system-design" aria-labelledby="sysblueTitle">
+      <section class="live-strip wrap" aria-label="Live GitHub broadcast"><span class="live-strip-dot" aria-hidden="true"></span><strong>LIVE ON GITHUB</strong><span id="homeLiveText">Tuning into the latest push…</span><a href="live.html">Watch the broadcast →</a></section><link rel="stylesheet" href="live.css?v=20261228-3"><script src="live.js?v=20261228-3" defer></script><section class="sysblue" id="system-design" data-sky="midnight" aria-labelledby="sysblueTitle">
         <div class="sys-scene" aria-hidden="true">
         <svg class="sys-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Glass blueprint city of a distributed system on reflective water under aurora">
           <defs>
@@ -174,13 +174,13 @@
         </div>
         <p class="sys-overview" aria-hidden="true">01 — OVERVIEW</p>
         <div class="sys-dock">
-          <div class="sys-controls"><div class="sys-layers" role="group" aria-label="System tiers">
+          <div class="sys-compact"><button type="button" class="sys-journey" id="sysJourney">▶ SEND A REQUEST</button><button type="button" class="sys-toggle" aria-expanded="false" aria-controls="sysControls">⚙ CITY CONTROLS <span aria-hidden="true">▾</span></button></div>
+          <div class="sys-controls" id="sysControls"><div class="sys-layers" role="group" aria-label="System tiers">
             <button type="button" class="sys-layer is-active" data-tier="edge" aria-pressed="true">EDGE</button>
             <button type="button" class="sys-layer" data-tier="api" aria-pressed="false" tabindex="-1">API</button>
             <button type="button" class="sys-layer" data-tier="services" aria-pressed="false" tabindex="-1">SERVICES</button>
             <button type="button" class="sys-layer" data-tier="data" aria-pressed="false" tabindex="-1">DATA</button>
           </div>
-          <button type="button" class="sys-journey" id="sysJourney">▶ SEND A REQUEST THROUGH THE CITY</button>
           <div class="sys-traffic" role="group" aria-label="City traffic load (simulation model)"><span class="sys-traffic-label">CITY LOAD</span><button type="button" class="sys-load is-active" data-load="calm" aria-pressed="true">CALM</button><button type="button" class="sys-load" data-load="rush" aria-pressed="false">RUSH HOUR</button><button type="button" class="sys-load" data-load="peak" aria-pressed="false">PEAK</button></div>
           <div class="sys-traffic sys-skybar" role="group" aria-label="City sky"><span class="sys-traffic-label">CITY SKY</span><button type="button" class="sys-sky is-active" data-sky="auto" aria-pressed="true">◐ AUTO</button><button type="button" class="sys-sky" data-sky="midnight" aria-pressed="false">MIDNIGHT</button><button type="button" class="sys-sky" data-sky="dawn" aria-pressed="false">DAWN</button><button type="button" class="sys-sky" data-sky="blueprint" aria-pressed="false">BLUEPRINT</button></div>
           <div class="sys-traffic sys-weatherbar" role="group" aria-label="City weather"><span class="sys-traffic-label">CITY WEATHER</span><button type="button" class="sys-weather is-active" data-weather="clear" aria-pressed="true">CLEAR</button><button type="button" class="sys-weather" data-weather="monsoon" aria-pressed="false">🌧 MONSOON</button><button type="button" class="sys-weather" data-weather="mist" aria-pressed="false">MIST</button></div>

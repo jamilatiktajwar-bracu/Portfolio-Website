@@ -170,7 +170,17 @@
   const clockEl = deck.querySelector('#sysClockTime');
   const phaseEl = deck.querySelector('#sysClockPhase');
   const orb = deck.querySelector('#sysOrb');
-  let auto = true;
+  /* Phone/tablet: default MIDNIGHT reference sky (Jamil 2026-12-29) —
+     AUTO blueprint daytime read flat and ugly on his phone. */
+  let auto = false;
+  {
+    deck.dataset.sky = 'midnight';
+    buttons.forEach(x => {
+      const on = x.dataset.sky === 'midnight';
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+  }
   function phaseFor(h) {
     if (h >= 5 && h < 7.5) return ['dawn', 'FIRST LIGHT over Dhaka'];
     if (h >= 7.5 && h < 16.5) return ['blueprint', 'DHAKA DAY · blueprint hours'];
@@ -224,8 +234,9 @@
   const svg = deck.querySelector('.sys-svg');
   const readout = deck.querySelector('#sysCamReadout');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smallScreen = matchMedia('(max-width: 1024px)').matches;
   const views = {
-    overview: [0, 0, 1600, 900], edge: [800, 170, 800, 450],
+    overview: smallScreen ? [220, 90, 1380, 640] : [0, 0, 1600, 900], edge: [800, 170, 800, 450],
     api: [240, 160, 800, 450], services: [490, 250, 800, 450], data: [800, 290, 800, 450]
   };
   const labels = { overview: '● CAM 01 · OVERVIEW', edge: '● CAM 02 · EDGE — CDN SPIRES', api: '● CAM 03 · API GATEWAY', services: '● CAM 04 · MICROSERVICES', data: '● CAM 05 · CACHE + DATABASE' };
@@ -283,6 +294,7 @@
     setTimeout(() => flyTo('overview'), 4 * 1600 + 1400);
   });
   deck.dataset.cam = 'overview';
+  if (smallScreen && svg) { cur = [...views.overview]; svg.setAttribute('viewBox', cur.join(' ')); }
 })();
 
 /* City Weather (2026-12-29): Clear / Dhaka Monsoon / River Mist. */
@@ -317,4 +329,17 @@
     });
   }));
   deck.dataset.lights = 'everyday';
+})();
+
+/* City Controls collapse (2026-12-29): one compact dock; the seven control
+   bars live in a sheet opened by the CITY CONTROLS toggle. */
+(() => {
+  'use strict';
+  const deck = document.querySelector('.sysblue');
+  const toggle = deck && deck.querySelector('.sys-toggle');
+  if (!deck || !toggle) return;
+  toggle.addEventListener('click', () => {
+    const open = deck.classList.toggle('controls-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
 })();

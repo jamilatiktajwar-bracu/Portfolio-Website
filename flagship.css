@@ -365,3 +365,73 @@
 @media(max-width:760px){.sys-birds{display:none}}
 @media(prefers-reduced-motion:reduce){.sys-train,.sys-train-b,.sys-boat-a,.sys-boat-b,.sys-birds{animation:none}.sys-train{transform:translate(760px,0)}.sys-boat-a{transform:translate(820px,760px)}.sys-boat-b{transform:translate(1150px,824px) scale(-.9,.9)}}
 @media print{.sys-life{display:none}}
+
+/* CITY CONTROLS COLLAPSE (2026-12-29, Jamil phone report): seven stacked
+   control bars buried the city under a flat blueprint sky. Now: ONE compact
+   dock (Send + Controls toggle), controls live in a sheet that opens on tap,
+   midnight reference sky by default on phone/tablet widths, city scene large
+   and clean, no clipped SVG labels, detail panel below the scene. */
+.sys-compact{display:flex;gap:.6rem;align-items:center}
+.sys-toggle{display:none;background:rgba(4,6,15,.6);border:1px solid rgba(240,217,160,.5);border-radius:999px;color:var(--gold2);letter-spacing:.2em;font-size:.64rem;font-weight:700;padding:.85rem 1.3rem;cursor:pointer;backdrop-filter:blur(6px)}
+.sys-toggle span{display:inline-block;transition:transform .3s}
+.sysblue.controls-open .sys-toggle span{transform:rotate(180deg)}
+@media(min-width:1025px){
+ .sys-dock{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:.7rem 2rem;align-items:end}
+ .sys-compact{grid-column:1}
+ .sys-controls{grid-column:1}
+ .sys-detail{grid-column:2;grid-row:1/span 2;align-self:end}
+}
+@media(max-width:1024px){
+ .sysblue{display:flex;flex-direction:column;aspect-ratio:auto;min-height:0!important;padding:0!important;border-radius:22px;margin:1.6rem auto;background:linear-gradient(180deg,#04060f 0%,#08101f 52%,#04060f 100%)}
+ .sysblue[data-sky="blueprint"]{background:linear-gradient(180deg,#05224f,#083a82 55%,#05224f)}
+ .sysblue[data-sky="dawn"]{background:linear-gradient(180deg,#1a1030,#7a2e4a 58%,#2a1428)}
+ .sys-copy{order:1;position:relative;width:100%;max-width:100%;box-sizing:border-box;padding:1.6rem 1.35rem .9rem;transform:none}
+ .sys-eyebrow{font-size:.6rem;letter-spacing:.34em;margin:0 0 .9rem}
+ .sys-copy h2{font-size:clamp(2.1rem,9vw,2.9rem);line-height:1.06}
+ .sys-rule{margin:1rem 0 .8rem;width:64%}
+ .sys-sub{font-size:.56rem;letter-spacing:.22em;white-space:nowrap}
+ .sys-pill{margin-top:1rem;padding:.68rem 1.2rem;font-size:.6rem;letter-spacing:.2em}
+ .sys-overview{display:none}
+ .sys-scene{order:2;position:relative!important;inset:auto;width:100%;height:min(92vw,420px)!important;min-height:330px;overflow:hidden;transform:none;margin:0;border-top:1px solid rgba(240,217,160,.22);border-bottom:1px solid rgba(240,217,160,.22)}
+ .sys-svg{width:100%!important;height:100%!important;margin-left:0!important}
+ .sys-t,.sys-s,.sys-arc-t{display:none!important}
+ .sys-reflect{opacity:.16}
+ .sys-camframe{inset:10px;height:auto}
+ .sys-caption{display:block;order:3;margin:.7rem 1rem 0;text-align:center;font-size:.58rem;letter-spacing:.24em;line-height:1.7;color:var(--gold2);white-space:normal}
+ .sys-dock{order:4;position:relative!important;left:auto;right:auto;bottom:auto;display:flex;flex-direction:column;gap:.8rem;margin:0;padding:.9rem 1.1rem 1.25rem;transform:none}
+ .sys-compact{width:100%}
+ .sys-compact .sys-journey{flex:1.25;width:auto;padding:.9rem .5rem;font-size:.62rem;letter-spacing:.14em;text-align:center;white-space:nowrap}
+ .sys-toggle{display:block;flex:1;padding:.9rem .5rem;font-size:.62rem;letter-spacing:.14em;white-space:nowrap}
+ .sys-controls{display:none;width:100%;gap:.55rem}
+ .sysblue.controls-open .sys-controls{display:flex;background:rgba(4,6,15,.55);border:1px solid rgba(240,217,160,.28);border-radius:18px;padding:.85rem;box-sizing:border-box}
+ .sys-layers{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;width:100%}
+ .sys-layer{padding:.68rem .15rem;font-size:.6rem;letter-spacing:.14em;text-align:center}
+ .sys-traffic{width:100%;box-sizing:border-box;justify-content:center;padding:.45rem;border-radius:16px}
+ .sys-traffic-label{width:100%;text-align:center;margin:0}
+ .sys-load,.sys-sky,.sys-weather,.sys-lights,.sys-cam{flex:1;padding:.6rem .1rem;font-size:.56rem;letter-spacing:.1em;white-space:nowrap}
+ .sys-clockbar{justify-content:center;text-align:center}
+ .sys-clock-phase{width:100%}
+ .sys-meter{width:100%;box-sizing:border-box;justify-content:center;font-size:.66rem;padding:.6rem .5rem}
+ .sys-detail{width:100%;max-width:100%;box-sizing:border-box;padding:1rem 1.1rem;border-radius:16px}
+ .sys-detail h3{font-size:1.2rem;line-height:1.3}
+ .sys-detail p{font-size:.9rem;line-height:1.62}
+}
+@media(max-width:380px){.sys-copy h2{font-size:2rem}.sys-compact .sys-journey,.sys-toggle{font-size:.56rem;letter-spacing:.08em;padding:.85rem .3rem}}
+@media print{.sys-compact,.sys-toggle{display:none}}
+/* Desktop tidy: full city fits (no sliced-off CACHE/CDN labels), controls in
+   two neat columns instead of one tall stack. */
+@media(min-width:1025px){
+ .sysblue{min-height:980px;background:linear-gradient(180deg,#04060f,#08101f 55%,#04060f)}
+ .sys-scene{display:flex;align-items:center}
+ .sys-svg{width:100%;height:auto;aspect-ratio:16/9;flex:none}
+ .sys-controls{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;align-items:stretch}
+ .sys-layers{grid-column:1/-1}
+ .sys-clockbar,.sys-meter{grid-column:1/-1}
+ .sys-traffic{border-radius:18px;padding:.45rem .6rem}
+ .sys-traffic-label{width:100%}
+ .sys-load,.sys-sky,.sys-weather,.sys-lights,.sys-cam{flex:1;padding:.5rem .15rem;font-size:.56rem;letter-spacing:.12em;white-space:nowrap}
+}
+@media(max-width:1024px){.sys-scene{height:min(80vw,340px)!important;min-height:290px}}
+@media(min-width:1025px){.sysblue{min-height:1100px}.sys-copy{padding-top:3rem}.sys-copy h2{font-size:4.4rem}}
+@media(max-width:1024px){.sys-scene{height:min(74vw,315px)!important;min-height:275px}}
+@media(max-width:1024px){.sysblue .sys-svg{width:100%!important;height:100%!important;min-height:0!important;margin-left:0!important}}
