@@ -435,3 +435,26 @@
 @media(min-width:1025px){.sysblue{min-height:1100px}.sys-copy{padding-top:3rem}.sys-copy h2{font-size:4.4rem}}
 @media(max-width:1024px){.sys-scene{height:min(74vw,315px)!important;min-height:275px}}
 @media(max-width:1024px){.sysblue .sys-svg{width:100%!important;height:100%!important;min-height:0!important;margin-left:0!important}}
+/* Aurora Mirror (2026-12-29): the midnight city mirrored in its own water —
+   mint/violet aurora glitter and gold window-light streaks shimmering below
+   the horizon. Scene-only beauty: no new control bars, ever. */
+.sys-mirror path{fill:none;stroke-width:3;stroke-linecap:round;opacity:.55}
+.sys-mirror-mint{stroke:rgba(64,224,178,.65);animation:sysmirror 6s ease-in-out infinite alternate}
+.sys-mirror-violet{stroke:rgba(167,124,255,.6);animation:sysmirror 7.5s ease-in-out -2s infinite alternate-reverse}
+.sys-mirror-gold{stroke:rgba(240,201,120,.7);animation:sysmirror 5s ease-in-out -1s infinite alternate}
+@keyframes sysmirror{from{transform:translateX(-9px);opacity:.34}to{transform:translateX(9px);opacity:.68}}
+.sysblue[data-sky="midnight"] .sys-aurora-mint{fill:rgba(64,224,178,.47)}
+.sysblue[data-sky="midnight"] .sys-aurora-violet{fill:rgba(147,97,255,.5)}
+.sysblue[data-sky="midnight"][data-load="peak"] .sys-aurora-mint{fill:rgba(64,224,178,.58)}
+.sysblue[data-sky="midnight"][data-load="peak"] .sys-aurora-violet{fill:rgba(147,97,255,.6)}
+.sysblue[data-sky="blueprint"] .sys-mirror{opacity:0}
+.sysblue[data-sky="dawn"] .sys-mirror-gold{stroke:rgba(255,176,110,.85)}
+.sysblue[data-weather="monsoon"] .sys-mirror path{opacity:.85}
+.sysblue[data-weather="mist"] .sys-mirror{opacity:.4}
+@media(max-width:1024px){
+ .sysblue{background:radial-gradient(90% 42% at 88% 0%,rgba(147,97,255,.34),transparent 62%),radial-gradient(80% 38% at 62% 6%,rgba(64,224,178,.26),transparent 60%),linear-gradient(180deg,#04060f 0%,#08101f 52%,#04060f 100%)}
+ .sys-scene{height:min(88vw,384px)!important;min-height:320px}
+ .sys-reflect{opacity:.3}
+ .sys-mirror path{stroke-width:3.6}
+}
+@media(prefers-reduced-motion:reduce){.sys-mirror path{animation:none}}

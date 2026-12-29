@@ -236,7 +236,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const smallScreen = matchMedia('(max-width: 1024px)').matches;
   const views = {
-    overview: smallScreen ? [220, 90, 1380, 640] : [0, 0, 1600, 900], edge: [800, 170, 800, 450],
+    overview: smallScreen ? [220, 70, 1380, 740] : [0, 0, 1600, 900], edge: [800, 170, 800, 450],
     api: [240, 160, 800, 450], services: [490, 250, 800, 450], data: [800, 290, 800, 450]
   };
   const labels = { overview: '● CAM 01 · OVERVIEW', edge: '● CAM 02 · EDGE — CDN SPIRES', api: '● CAM 03 · API GATEWAY', services: '● CAM 04 · MICROSERVICES', data: '● CAM 05 · CACHE + DATABASE' };
