@@ -311,3 +311,69 @@ html[data-theme="light"] .home-page-main .prism-beam{mix-blend-mode:multiply;opa
  .home-page-main .sys-svg,.home-page-main .orbit-chip{transition:none}}
 @media(forced-colors:active){.home-page-main .orbit-core{box-shadow:none}}
 @media print{.home-page-main .sys-svg{transform:none}}
+
+/* === Arsenal Stack 3D (2026-12-29) ===
+   The disciplines deck becomes a layered glass stack: each layer owns an
+   accent hue, tilts toward the pointer, the selected layer lifts with a
+   coloured glow and the detail panel re-tints + sheens on change.
+   Swipe the detail panel to cycle layers. No new controls, no clutter. */
+.home-page-main .home-disciplines{position:relative;overflow:hidden;isolation:isolate}
+.home-page-main .home-disciplines::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(560px 300px at 12% 0%,rgba(23,232,162,.13),transparent 65%),
+ radial-gradient(640px 340px at 88% 100%,rgba(139,92,246,.15),transparent 65%),
+ radial-gradient(420px 240px at 55% 45%,rgba(56,189,248,.07),transparent 70%)}
+.home-page-main #disciplinesTitle span{background:linear-gradient(92deg,#17e8a2,#38bdf8 45%,#a78bfa 80%,#fbbf24);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.home-page-main .discipline-explorer{--arsenal:#17e8a2;perspective:1200px}
+.home-page-main .discipline-node{--node:#17e8a2;position:relative;overflow:hidden;border-radius:14px;
+ background:linear-gradient(155deg,color-mix(in srgb,var(--node) 7%,var(--surface-raised,var(--surface))),var(--surface) 62%);
+ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+ transition:transform .35s cubic-bezier(.2,.9,.25,1.2),border-color .25s,box-shadow .35s;will-change:transform}
+.home-page-main .discipline-node[data-discipline="software"]{--node:#38bdf8}
+.home-page-main .discipline-node[data-discipline="algorithms"]{--node:#a78bfa}
+.home-page-main .discipline-node[data-discipline="intelligence"]{--node:#f472b6}
+.home-page-main .discipline-node[data-discipline="interface"]{--node:#fbbf24}
+.home-page-main .discipline-node::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+ background:linear-gradient(90deg,var(--node),transparent 85%);opacity:.55;transition:opacity .25s}
+.home-page-main .discipline-node::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--node) 16%,transparent),transparent 65%);
+ opacity:0;transition:opacity .3s}
+.home-page-main .discipline-node:hover::after,.home-page-main .discipline-node:focus-visible::after{opacity:1}
+.home-page-main .discipline-node>span{color:var(--node);font-size:11px;letter-spacing:.14em}
+.home-page-main .discipline-node:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);
+ border-color:color-mix(in srgb,var(--node) 65%,var(--line));
+ box-shadow:0 24px 44px -22px color-mix(in srgb,var(--node) 55%,transparent)}
+.home-page-main .discipline-node.is-active{border-color:color-mix(in srgb,var(--node) 80%,var(--line));
+ background:linear-gradient(155deg,color-mix(in srgb,var(--node) 15%,var(--surface-raised,var(--surface))),var(--surface) 68%);
+ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px) scale(1.015);
+ box-shadow:0 30px 56px -24px color-mix(in srgb,var(--node) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.14)}
+.home-page-main .discipline-node.is-active::before{opacity:1}
+.home-page-main .discipline-detail{position:relative;overflow:hidden;border-radius:16px;touch-action:pan-y;
+ border-color:color-mix(in srgb,var(--arsenal) 45%,var(--line));
+ background:linear-gradient(150deg,color-mix(in srgb,var(--arsenal) 12%,var(--surface-raised,var(--surface))),var(--surface) 66%);
+ box-shadow:0 34px 70px -34px color-mix(in srgb,var(--arsenal) 65%,transparent),inset 0 1px 0 rgba(255,255,255,.12);
+ transition:border-color .45s,background .45s,box-shadow .45s}
+.home-page-main .discipline-detail::before{content:"";position:absolute;top:0;bottom:0;width:55%;left:-70%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--arsenal) 22%,transparent),transparent);
+ transform:skewX(-14deg)}
+.home-page-main .discipline-detail.is-sheening::before{animation:arsenal-sheen .8s ease-out}
+@keyframes arsenal-sheen{to{left:125%}}
+.home-page-main .discipline-detail .home-eyebrow{color:var(--arsenal);transition:color .45s}
+.home-page-main .discipline-detail.is-sheening h3{animation:arsenal-rise .5s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes arsenal-rise{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
+.home-page-main .discipline-related{border-block-color:color-mix(in srgb,var(--arsenal) 35%,var(--line))}
+@media(max-width:760px){
+ .home-page-main .discipline-node{min-height:0;padding:14px;border-radius:12px}
+ .home-page-main .discipline-node b{font-size:14px;line-height:1.25}
+ .home-page-main .discipline-node small{font-size:9.5px}
+ .home-page-main .discipline-detail{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .discipline-node,.home-page-main .discipline-detail{transition:none}
+ .home-page-main .discipline-detail.is-sheening::before,.home-page-main .discipline-detail.is-sheening h3{animation:none}
+}
+@media(forced-colors:active){
+ .home-page-main .home-disciplines::before,.home-page-main .discipline-node::after{display:none}
+ .home-page-main #disciplinesTitle span{color:CanvasText;background:none}
+}
+@media print{.home-page-main .home-disciplines::before{display:none}}

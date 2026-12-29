@@ -209,7 +209,7 @@
       ctx.globalAlpha = Math.max(0, p.life / p.max) * 0.9;
       ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.arc(p.x * dpr, p.y * dpr, p.r * dpr * (p.life / p.max), 0, 6.2832);
+      ctx.arc(p.x * dpr, p.y * dpr, Math.max(0, p.r * dpr * (p.life / p.max)), 0, 6.2832);
       ctx.fill();
     });
     ctx.globalAlpha = 1;

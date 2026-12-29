@@ -98,6 +98,7 @@
   };
   const disciplineButtons = $$('[data-discipline]');
   const disciplineTitle = $('#disciplineTitle');
+  const disciplineEyebrow = $('#disciplineEyebrow');
   const disciplineDescription = $('#disciplineDescription');
   const disciplineFocus = $('#disciplineFocus');
   const disciplineLink = $('#disciplineLink');
@@ -110,6 +111,7 @@
       other.setAttribute('aria-pressed', String(active));
       other.tabIndex = active ? 0 : -1;
     });
+    if (disciplineEyebrow) disciplineEyebrow.textContent = 'SELECTED DISCIPLINE / 0' + (disciplineButtons.indexOf(button) + 1);
     if (disciplineTitle) disciplineTitle.textContent = item.title;
     if (disciplineDescription) disciplineDescription.textContent = item.description;
     if (disciplineFocus) disciplineFocus.textContent = item.focus;

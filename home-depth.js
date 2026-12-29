@@ -62,6 +62,7 @@
     initTilt(reduced, fine);
     initParallax(reduced);
     initGestures(reduced);
+    initArsenal(reduced);
   }
 
   function initField(reduced, fine) {
@@ -285,6 +286,51 @@
       if (moved > 14) { e.preventDefault(); e.stopPropagation(); moved = 0; }
     }, true);
     apply();
+  }
+
+  /* Arsenal Stack 3D: pointer tilt + spotlight on discipline layers,
+     detail panel re-tints to the selected layer, swipe cycles layers. */
+  function initArsenal(reduced) {
+    var explorer = document.querySelector(".discipline-explorer");
+    if (!explorer) return;
+    var nodes = Array.prototype.slice.call(explorer.querySelectorAll("[data-discipline]"));
+    var detail = explorer.querySelector(".discipline-detail");
+    var hues = { systems: "#17e8a2", software: "#38bdf8", algorithms: "#a78bfa", intelligence: "#f472b6", interface: "#fbbf24" };
+    function sync() {
+      var active = explorer.querySelector(".discipline-node.is-active");
+      if (active && hues[active.dataset.discipline]) explorer.style.setProperty("--arsenal", hues[active.dataset.discipline]);
+      if (detail && !reduced) {
+        detail.classList.remove("is-sheening"); void detail.offsetWidth;
+        detail.classList.add("is-sheening");
+      }
+    }
+    nodes.forEach(function (node) {
+      node.addEventListener("click", function () { setTimeout(sync, 0); });
+      if (reduced) return;
+      node.addEventListener("pointermove", function (e) {
+        var r = node.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        node.style.setProperty("--mx", (px * 100) + "%");
+        node.style.setProperty("--my", (py * 100) + "%");
+        node.style.setProperty("--ry", ((px - .5) * 9).toFixed(2) + "deg");
+        node.style.setProperty("--rx", ((.5 - py) * 9).toFixed(2) + "deg");
+      }, { passive: true });
+      node.addEventListener("pointerleave", function () {
+        node.style.setProperty("--rx", "0deg"); node.style.setProperty("--ry", "0deg");
+      });
+    });
+    if (detail) {
+      var sx = 0, sy = 0;
+      detail.addEventListener("pointerdown", function (e) { sx = e.clientX; sy = e.clientY; }, { passive: true });
+      detail.addEventListener("pointerup", function (e) {
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        var i = nodes.findIndex(function (n) { return n.classList.contains("is-active"); });
+        var next = nodes[(i + (dx < 0 ? 1 : nodes.length - 1)) % nodes.length];
+        if (next) next.click();
+      }, { passive: true });
+    }
+    sync();
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
