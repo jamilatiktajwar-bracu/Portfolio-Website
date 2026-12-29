@@ -19,7 +19,7 @@
     "- StorySpace: Java 17 + Spring Boot discovery platform (BCrypt auth, PostgreSQL, Android APK), growing into a streaming platform.",
     "- MAC: Debian 13 + GNOME desktop experiment with a CI-verified 1.8 GB live ISO (SHA-256 checked).",
     "- Metro Dash 3D: Three.js endless runner set in Dhaka Metro, 45 commits, Node leaderboard.",
-    "- This portfolio: 31 hand-built pages, 12 interactive labs you can run, zero tracking scripts.",
+    "- This portfolio: 32 hand-built pages, 12 interactive labs you can run, zero tracking scripts.",
     "Stack: Python, C++20, Java, Spring Boot, JavaScript, React, SQL, Docker, Linux/Debian, Git/GitHub, Machine Learning, System Design.",
     "Portfolio: https://jamilatiktajwar-bracu.github.io/Portfolio-Website/",
     "GitHub: https://github.com/jamilatiktajwar-bracu",
@@ -47,6 +47,13 @@
     return { rotateY: +(cx * 2 * max).toFixed(2), rotateX: +(-cy * 2 * max).toFixed(2) };
   }
 
+  var LENSES = ["recruiter", "freelance", "research"];
+
+  function swipeDirection(dx, dy) {
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.6) return 0;
+    return dx < 0 ? 1 : -1;
+  }
+
   function nextTabIndex(current, key, count) {
     if (key === "ArrowRight") return (current + 1) % count;
     if (key === "ArrowLeft") return (current - 1 + count) % count;
@@ -66,7 +73,16 @@
     var panels = tabs.map(function (tab) {
       return doc.getElementById(tab.getAttribute("aria-controls"));
     });
+    var currentTab = 0;
     function selectTab(index, focus) {
+      var dir = index === currentTab ? 0 : (index > currentTab ? 1 : -1);
+      currentTab = index;
+      section.setAttribute("data-lens", LENSES[index] || LENSES[0]);
+      panels.forEach(function (panel) {
+        if (!panel) return;
+        panel.classList.toggle("bf-from-right", dir > 0);
+        panel.classList.toggle("bf-from-left", dir < 0);
+      });
       tabs.forEach(function (tab, i) {
         var active = i === index;
         tab.setAttribute("aria-selected", active ? "true" : "false");
@@ -81,6 +97,23 @@
         var next = nextTabIndex(i, event.key, tabs.length);
         if (next !== i) { event.preventDefault(); selectTab(next, true); }
       });
+    });
+
+    /* Swipe the panel to switch lens (touch/pen; vertical scroll untouched) */
+    panels.forEach(function (panel) {
+      if (!panel) return;
+      var startX = null, startY = null;
+      panel.addEventListener("pointerdown", function (event) {
+        if (event.pointerType === "mouse") return;
+        startX = event.clientX; startY = event.clientY;
+      });
+      panel.addEventListener("pointerup", function (event) {
+        if (startX === null) return;
+        var step = swipeDirection(event.clientX - startX, event.clientY - startY);
+        startX = startY = null;
+        if (step) selectTab((currentTab + step + tabs.length) % tabs.length, false);
+      });
+      panel.addEventListener("pointercancel", function () { startX = startY = null; });
     });
 
     /* Count-up ledger + flip-in reveals */
@@ -134,6 +167,8 @@
           var rect = card.getBoundingClientRect();
           var tilt = tiltFor((event.clientX - rect.left) / rect.width,
                              (event.clientY - rect.top) / rect.height, 8);
+          card.style.setProperty("--mx", ((event.clientX - rect.left) / rect.width * 100) + "%");
+          card.style.setProperty("--my", ((event.clientY - rect.top) / rect.height * 100) + "%");
           card.style.transform = "rotateX(" + tilt.rotateX + "deg) rotateY(" +
             tilt.rotateY + "deg) translateY(-3px)";
         });
@@ -167,6 +202,8 @@
     formatCount: formatCount,
     tiltFor: tiltFor,
     nextTabIndex: nextTabIndex,
+    swipeDirection: swipeDirection,
+    LENSES: LENSES,
     init: init
   };
 });

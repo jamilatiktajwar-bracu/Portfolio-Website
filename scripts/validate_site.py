@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v158" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Arsenal Stack")
+check("jt-portfolio-shell-v159" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Briefing Lens Deck")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1416,8 +1416,8 @@ check("32-page site" in technologies_html and "31-page site" in technologies_scr
 # The 60-Second Briefing — attractive-info dossier (2026-12-27).
 briefing_css = (ROOT / "briefing.css").read_text(encoding="utf-8")
 briefing_js = (ROOT / "briefing.js").read_text(encoding="utf-8")
-check('id="briefing"' in home_html and 'briefing.css?v=20261227-1' in home_html
-      and 'briefing.js?v=20261227-1' in home_html
+check('id="briefing"' in home_html and 'briefing.css?v=20261229-1' in home_html
+      and 'briefing.js?v=20261229-1' in home_html
       and all(k in home_html for k in ("briefPanelRecruiter", "briefPanelFreelance",
               "briefPanelResearch", "SKILL → PROOF MAP", "COPY THE BRIEFING",
               "VERIFIED", "data-count=\"100\"")),
@@ -1437,6 +1437,12 @@ check("eval(" not in briefing_js and "new Function(" not in briefing_js and "inn
       "briefing.js: unsafe HTML or dynamic code execution is not allowed")
 check(all(f'"./briefing.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: briefing assets must be cached offline")
+check('data-lens="recruiter"' in home_html and "briefing-swipe" in home_html
+      and 'data-count="32"' in home_html and "7,300+ validator checks" in home_html
+      and all(k in briefing_css for k in ("--lens", "bf-from-right", "bf-from-left",
+              "briefing-swipe", "--mx"))
+      and all(k in briefing_js for k in ("swipeDirection", "LENSES", "data-lens")),
+      "briefing lens deck: lens hues, swipe switch, spotlight or fresh counts missing")
 
 # The Offer Deck — gorgeous 3D services + attractive info (2026-12-27).
 offer_css = (ROOT / "offer.css").read_text(encoding="utf-8")
@@ -1777,8 +1783,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v158" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v158 for Arsenal Stack")
+check("jt-portfolio-shell-v159" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v159 for Briefing Lens Deck")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).

@@ -152,3 +152,56 @@ html[data-theme="light"] .briefing-s4{--stat:#b45309}
   .briefing-panel[hidden]{display:block}
   .briefing .bf-reveal{opacity:1;transform:none}
 }
+
+/* Lens Deck (2026-12-29): each audience lens re-tints the whole board —
+   recruiter mint, freelance gold, research violet. Panel slides in from
+   the swipe direction; stat plates carry a pointer spotlight. Phone tabs
+   stay one clean equal row, swipe hint shows on coarse pointers only. */
+.briefing{--lens:#34d399}
+.briefing[data-lens="freelance"]{--lens:#fbbf24}
+.briefing[data-lens="research"]{--lens:#a78bfa}
+html[data-theme="light"] .briefing{--lens:#0d7a52}
+html[data-theme="light"] .briefing[data-lens="freelance"]{--lens:#b45309}
+html[data-theme="light"] .briefing[data-lens="research"]{--lens:#6d4fc2}
+.briefing-board{transition:box-shadow .6s ease}
+.briefing-board::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(560px 300px at 85% -6%,color-mix(in srgb,var(--lens) 20%,transparent),transparent 65%),
+    radial-gradient(480px 280px at 4% 106%,color-mix(in srgb,var(--lens) 13%,transparent),transparent 65%);
+  transition:opacity .6s ease}
+.briefing-head,.briefing-tabs,.briefing-panel,.briefing-ledger,.briefing-proof,
+.briefing-bottom,.briefing-swipe{position:relative;z-index:1}
+.briefing-tab[aria-selected="true"]{background:linear-gradient(120deg,var(--lens),
+  color-mix(in srgb,var(--lens) 62%,#ffffff));border-color:transparent;color:#07130d;
+  box-shadow:0 14px 30px -12px color-mix(in srgb,var(--lens) 80%,transparent)}
+.briefing-panel{border-top:2px solid color-mix(in srgb,var(--lens) 70%,transparent);
+  box-shadow:0 24px 48px -32px color-mix(in srgb,var(--lens) 65%,transparent);
+  touch-action:pan-y;transition:border-color .5s ease,box-shadow .5s ease}
+.briefing-panel li::before{color:var(--lens)}
+.briefing-panel .briefing-cta{color:var(--lens)}
+.briefing-panel:not([hidden]).bf-from-right{animation:bfSlideR .55s cubic-bezier(.22,1,.36,1)}
+.briefing-panel:not([hidden]).bf-from-left{animation:bfSlideL .55s cubic-bezier(.22,1,.36,1)}
+@keyframes bfSlideR{from{opacity:0;transform:translateX(46px) rotateY(-5deg)}to{opacity:1;transform:none}}
+@keyframes bfSlideL{from{opacity:0;transform:translateX(-46px) rotateY(5deg)}to{opacity:1;transform:none}}
+.briefing-swipe{display:none;margin:0 0 10px;text-align:center;
+  font:700 9px var(--mono);letter-spacing:2px;color:var(--subtle)}
+@media (pointer:coarse){.briefing-swipe{display:block}}
+.briefing-stat{overflow:hidden}
+.briefing-stat::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),
+    color-mix(in srgb,var(--stat,var(--accent)) 26%,transparent),transparent 68%);
+  transition:opacity .3s ease}
+.briefing-stat:hover::after{opacity:1}
+.briefing-stat strong{position:relative;z-index:1;text-shadow:0 0 26px color-mix(in srgb,var(--stat,var(--accent)) 45%,transparent)}
+@media (max-width:560px){
+  .briefing-tabs{flex-wrap:nowrap;gap:6px}
+  .briefing-tab{flex:1 1 0;padding:11px 4px;font-size:9.5px;letter-spacing:.8px;white-space:nowrap}
+  .briefing-stamp{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .briefing-panel:not([hidden]).bf-from-right,.briefing-panel:not([hidden]).bf-from-left{animation:none}
+  .briefing-board,.briefing-panel{transition:none}
+}
+@media (forced-colors:active){
+  .briefing-board::after,.briefing-stat::after{display:none}
+  .briefing-tab[aria-selected="true"]{background:Highlight;color:HighlightText}
+}
