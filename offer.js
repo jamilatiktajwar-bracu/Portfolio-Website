@@ -14,7 +14,7 @@
   var OFFERS = {
     web: {
       label: "Web application",
-      proof: "This portfolio: 31 hand-built pages, 12 runnable labs, offline support.",
+      proof: "This portfolio: 32 hand-built pages, 12 runnable labs, offline support.",
       brief: "Hi Jamil — I need a web application. Here is the problem it has to solve, who it is for, and what \"done\" looks like. Can we talk scope and timeline?"
     },
     backend: {
@@ -89,6 +89,19 @@
       if (briefEl) briefEl.textContent = briefFor(key);
       if (proofEl) proofEl.textContent = proofFor(key);
       section.setAttribute("data-picked", key);
+      /* Offer Prism: tap pulse on the picked chip + brief slide-in */
+      if (!reduced) {
+        chips.forEach(function (chip) {
+          if (chip.getAttribute("data-offer-key") === key) {
+            chip.classList.remove("is-pulsed"); void chip.offsetWidth;
+            chip.classList.add("is-pulsed");
+          }
+        });
+        if (briefEl) {
+          briefEl.classList.remove("is-swapping"); void briefEl.offsetWidth;
+          briefEl.classList.add("is-swapping");
+        }
+      }
       return key;
     }
 
@@ -105,6 +118,30 @@
       });
     });
     select("web", false);
+
+    /* Offer Prism gestures: tap a card to pick it, swipe the deck to cycle */
+    cards.forEach(function (card) {
+      card.addEventListener("click", function (event) {
+        if (event.target.closest && event.target.closest("a")) return;
+        select(card.getAttribute("data-offer"), false);
+      });
+    });
+    var swipeStart = null;
+    section.addEventListener("touchstart", function (event) {
+      var t = event.changedTouches[0];
+      swipeStart = { x: t.clientX, y: t.clientY };
+    }, { passive: true });
+    section.addEventListener("touchend", function (event) {
+      if (!swipeStart) return;
+      var t = event.changedTouches[0];
+      var dx = t.clientX - swipeStart.x, dy = t.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      if (event.target.closest && event.target.closest("a,button")) return;
+      var cur = KEYS.indexOf(section.getAttribute("data-picked"));
+      var next = (cur + (dx < 0 ? 1 : -1) + KEYS.length) % KEYS.length;
+      select(KEYS[next], false);
+    }, { passive: true });
 
     /* Copy the brief starter */
     var copyBtn = section.querySelector(".offer-copy");

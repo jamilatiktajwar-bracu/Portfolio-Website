@@ -268,3 +268,72 @@ html[data-theme="light"] .home-page-main .offer-chip.is-picked { color: #0d1f16;
   .home-page-main .offer-deck .process-strip li { background: none; box-shadow: none; transform: none; break-inside: avoid; }
   .home-page-main .offer-deck .service-card.is-dimmed { opacity: 1; }
 }
+
+/* === Offer Prism (2026-12-29) — the picked problem re-tints the whole
+   deck: headline, orbs, chips, brief panel and process steps take the
+   offer's hue; cards gain a pulsing beacon, tap pulse and swipe-to-cycle
+   on phone. One clean picker row, no extra control bars. === */
+.home-page-main .offer-deck{--offer-hue:#17e8a2;--offer-hue2:#38bdf8}
+.home-page-main .offer-deck[data-picked="backend"]{--offer-hue:#38bdf8;--offer-hue2:#818cf8}
+.home-page-main .offer-deck[data-picked="ml"]{--offer-hue:#f472b6;--offer-hue2:#a78bfa}
+.home-page-main .offer-deck[data-picked="systems"]{--offer-hue:#fbbf24;--offer-hue2:#fb7185}
+.home-page-main #servicesTitle span{background:linear-gradient(92deg,var(--offer-hue),var(--offer-hue2) 55%,var(--offer-hue));
+ background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:offer-flow 7s ease-in-out infinite;filter:drop-shadow(0 8px 26px color-mix(in srgb,var(--offer-hue) 38%,transparent))}
+@keyframes offer-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.home-page-main .offer-deck .home-eyebrow{color:var(--offer-hue);transition:color .5s}
+.home-page-main .offer-orb-a{background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--offer-hue2) 55%,transparent),transparent 68%);transition:background .6s}
+.home-page-main .offer-orb-b{background:radial-gradient(circle at 60% 40%,color-mix(in srgb,var(--offer-hue) 48%,transparent),transparent 68%);transition:background .6s}
+.home-page-main .offer-chip{position:relative}
+.home-page-main .offer-chip.is-picked{background:linear-gradient(115deg,var(--offer-hue),var(--offer-hue2));
+ box-shadow:0 14px 34px -12px color-mix(in srgb,var(--offer-hue) 80%,transparent),0 0 0 1px color-mix(in srgb,var(--offer-hue) 55%,transparent)}
+.home-page-main .offer-chip.is-pulsed{animation:offer-pulse .55s ease-out}
+@keyframes offer-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--offer-hue) 60%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+.home-page-main .offer-deck .service-card{cursor:pointer;touch-action:pan-y}
+.home-page-main .offer-deck .service-card .now-tag{display:inline-flex;align-items:center;gap:8px;color:var(--card-accent)}
+.home-page-main .offer-deck .service-card .now-tag::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;
+ background:var(--card-accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--card-accent) 60%,transparent),0 0 10px var(--card-accent);
+ animation:offer-ping 2.2s ease-out infinite}
+@keyframes offer-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--card-accent) 55%,transparent),0 0 10px var(--card-accent)}
+ 70%,100%{box-shadow:0 0 0 11px transparent,0 0 10px var(--card-accent)}}
+.home-page-main .offer-deck .service-card.is-picked{transform:rotateX(var(--of-rx)) rotateY(var(--of-ry)) translateY(-6px) scale(1.012)}
+.home-page-main .offer-deck .service-card.is-dimmed{opacity:.62}
+.home-page-main .offer-why article:nth-child(1){--why:#17e8a2}
+.home-page-main .offer-why article:nth-child(2){--why:#38bdf8}
+.home-page-main .offer-why article:nth-child(3){--why:#f472b6}
+.home-page-main .offer-why article:nth-child(4){--why:#fbbf24}
+.home-page-main .offer-why .offer-why-num{color:var(--why,#17e8a2)}
+.home-page-main .offer-why article:hover{border-color:color-mix(in srgb,var(--why,#17e8a2) 60%,var(--line));
+ box-shadow:0 26px 50px -30px color-mix(in srgb,var(--why,#17e8a2) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.16)}
+.home-page-main .offer-brief{border-color:color-mix(in srgb,var(--offer-hue) 45%,var(--line));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 36px 72px -44px color-mix(in srgb,var(--offer-hue) 65%,transparent);
+ transition:border-color .5s,box-shadow .5s}
+.home-page-main .offer-brief-label{color:var(--offer-hue);transition:color .5s}
+.home-page-main .offer-brief-text.is-swapping{animation:offer-brief-in .55s cubic-bezier(.2,.9,.25,1.12)}
+@keyframes offer-brief-in{from{opacity:0;transform:translateY(14px) rotateX(9deg)}to{opacity:1;transform:none}}
+.home-page-main .offer-copy:hover{border-color:var(--offer-hue)}
+.home-page-main .offer-deck .process-strip span{background:linear-gradient(135deg,var(--offer-hue),var(--offer-hue2));
+ box-shadow:0 12px 26px -12px color-mix(in srgb,var(--offer-hue) 85%,transparent);transition:background .5s}
+.home-page-main .offer-swipe{display:none}
+@media(max-width:650px){
+ .home-page-main .offer-picker{gap:9px}
+ .home-page-main .offer-picker-label{flex:1 1 100%;margin:0}
+ .home-page-main .offer-chip{flex:1 1 calc(50% - 9px);min-height:48px;padding:10px 8px;font-size:9.5px;letter-spacing:.08em}
+ .home-page-main .offer-deck .service-card.is-picked{transform:none}
+ .home-page-main .offer-swipe{display:block;margin:-8px 0 18px;color:var(--subtle);
+  font:500 8.5px/1.6 var(--mono);letter-spacing:.18em;text-align:center}
+}
+html[data-theme="light"] .home-page-main .offer-deck{--offer-hue:#047857;--offer-hue2:#0369a1}
+html[data-theme="light"] .home-page-main .offer-deck[data-picked="backend"]{--offer-hue:#0369a1;--offer-hue2:#4338ca}
+html[data-theme="light"] .home-page-main .offer-deck[data-picked="ml"]{--offer-hue:#be185d;--offer-hue2:#6d28d9}
+html[data-theme="light"] .home-page-main .offer-deck[data-picked="systems"]{--offer-hue:#b45309;--offer-hue2:#be123c}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main #servicesTitle span,.home-page-main .offer-chip.is-pulsed,
+ .home-page-main .offer-deck .service-card .now-tag::before,
+ .home-page-main .offer-brief-text.is-swapping{animation:none}
+ .home-page-main .offer-deck .service-card.is-picked{transform:none}}
+@media(forced-colors:active){
+ .home-page-main #servicesTitle span{color:CanvasText;background:none}
+ .home-page-main .offer-deck .service-card .now-tag::before{display:none}}
+@media print{.home-page-main .offer-swipe{display:none}
+ .home-page-main #servicesTitle span{color:CanvasText;background:none}}
