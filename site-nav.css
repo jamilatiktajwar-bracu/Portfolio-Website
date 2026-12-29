@@ -147,3 +147,43 @@ html.js-enabled .header .nav .menu-button{min-width:84px;height:48px;flex:none;p
 @media(max-width:760px){
  html.js-enabled .header .nav .menu-button{min-width:82px;height:48px}
 }
+
+/* === Aurora Atlas MAP chrome (2026-12-29) ===
+   Clean premium navigation chrome: the sticky header is opaque enough
+   that breadcrumb pills scrolling under it never ghost through the
+   glass, the MAP opens as five hue-glass territories with a pointer
+   spotlight and pulsing group beacons, and every chrome tap target
+   is a full 44px. Fancy stays; clutter and ghosting go. */
+html .header,html .home-page .header{background:color-mix(in srgb,var(--bg) 97%,transparent);
+ -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.header::before{background:linear-gradient(90deg,transparent,#17e8a2,#22d3ee,#8b6cff,#ffb042,transparent);
+ background-size:220% 100%;animation:atlasHairline 9s linear infinite}
+@keyframes atlasHairline{to{background-position:220% 0}}
+.header .wordmark{min-height:44px;display:inline-flex;align-items:center}
+html.js-enabled .header .nav .nav-menu{--atlas-x:82%;--atlas-y:0%;
+ background:radial-gradient(560px 320px at var(--atlas-x) var(--atlas-y),color-mix(in srgb,var(--accent) 13%,transparent),transparent 68%),
+ linear-gradient(160deg,color-mix(in srgb,var(--surface) 95%,var(--accent)),var(--surface)) padding-box,
+ linear-gradient(135deg,rgba(23,232,162,.7),rgba(34,211,238,.45),rgba(139,108,255,.7),rgba(255,176,66,.55)) border-box}
+.nav-group{position:relative;padding:13px 12px 9px;border-radius:16px;
+ border:1px solid color-mix(in srgb,var(--g) 24%,var(--line));
+ background:linear-gradient(165deg,color-mix(in srgb,var(--g) 8%,transparent),transparent 62%)}
+.nav-group-label{margin-bottom:7px}
+.nav-group-label::before{animation:atlasBeacon 2.6s ease-in-out infinite}
+@keyframes atlasBeacon{0%,100%{box-shadow:0 0 6px var(--g)}50%{box-shadow:0 0 15px var(--g)}}
+.nav-group a{min-height:44px;border-radius:11px;padding-inline:10px}
+.nav-group a:hover{background:color-mix(in srgb,var(--g) 15%,transparent)}
+.nav-group a:active,.nav-group a.is-tapped{background:color-mix(in srgb,var(--g) 24%,transparent);transform:scale(.985)}
+.header .nav-menu .nav-menu-tools .nav-control{min-height:44px;padding-inline:15px;border-radius:999px}
+.crumb-flow a{min-height:44px}
+@media(max-width:760px){
+ .nav-group{padding:10px 8px 6px;border-radius:14px}
+ .nav-group a{min-height:44px;font-size:11.5px}
+ .crumb-flow a{min-height:44px!important}
+ .header .nav-menu .nav-menu-tools .nav-control{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .header::before,.nav-group-label::before{animation:none}
+ .nav-group a{transition:none}
+}
+@media(forced-colors:active){.nav-group{border:1px solid CanvasText;background:none}}
+@media print{.nav-group{border:none;background:none;padding:0}}

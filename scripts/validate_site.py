@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v177" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Dossier Aurora")
+check("jt-portfolio-shell-v178" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Atlas")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1070,7 +1070,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261229-12' in page_html and 'site-nav.css?v=20261229-8' in page_html and 'site-nav.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261229-12' in page_html and 'site-nav.css?v=20261229-9' in page_html and 'site-nav.js?v=20261229-1' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1822,8 +1822,17 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v177" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v177 for Dossier Aurora")
+check("jt-portfolio-shell-v178" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v178 for Aurora Atlas")
+atlas_css = (ROOT / "site-nav.css").read_text(encoding="utf-8")
+atlas_js = (ROOT / "site-nav.js").read_text(encoding="utf-8")
+check("Aurora Atlas" in atlas_css and "atlasHairline" in atlas_css
+      and "atlasBeacon" in atlas_css and "--atlas-x" in atlas_css
+      and "min-height:44px" in atlas_css
+      and "--atlas-x" in atlas_js and "is-tapped" in atlas_js
+      and "site-nav.css?v=20261229-9" in home_html
+      and "site-nav.js?v=20261229-1" in home_html,
+      "site-nav aurora atlas: anti-ghost header, hue territories, spotlight or 44px targets missing")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1982,9 +1991,9 @@ for i, page in enumerate(TOUR):
                   f"{page}: cross-section link to {target} must be a labelled boundary link")
 check(".crumb-boundary" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: grand-tour boundary link styles missing")
-check(all("site-nav.css?v=20261229-8" in (ROOT / page).read_text(encoding="utf-8")
+check(all("site-nav.css?v=20261229-9" in (ROOT / page).read_text(encoding="utf-8")
           for page in ALL_PAGES),
-      "every page must load site-nav.css?v=20261229-8 for the grand tour")
+      "every page must load site-nav.css?v=20261229-9 for the grand tour")
 
 
 # Live GitHub Broadcast hub + per-project live pages + total-info dashboard.
