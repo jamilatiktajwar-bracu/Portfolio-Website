@@ -185,7 +185,53 @@ html[data-theme="dark"] .home-page-main .orbit-core{background:radial-gradient(c
 .home-page-main .spark-a{left:22%;top:2%;font-size:18px}
 .home-page-main .spark-b{right:16%;top:52%;font-size:14px;color:#8b5cf6;animation-delay:-2s}
 .home-page-main .spark-c{left:14%;bottom:30%;font-size:12px;color:#10b981;animation-delay:-3s}
-@media(max-width:1024px){.home-page-main .aurora-orbit{display:none}}
+
 @media(prefers-reduced-motion:reduce){.home-page-main .orbit-halo,.home-page-main .orbit-chip,.home-page-main .orbit-spark{animation:none}}
 @media(forced-colors:active){.home-page-main .aurora-orbit{display:none}}
 @media print{.home-page-main .aurora-orbit{display:none!important}}
+
+/* === Aurora Curtain + Orbit Phone Edition (2026-12-29) ===
+   Swaying aurora curtain ribbons + shooting stars behind the hero,
+   and the Aurora Orbit finally shows on phone/tablet as ONE large
+   clean scene below the copy — no control bars, no clipped chips. */
+.home-page-main .aurora-curtain{position:absolute;top:-22%;height:78%;width:34%;border-radius:50%;
+ filter:blur(28px);opacity:.5;mix-blend-mode:screen;transform-origin:50% 0;
+ background:linear-gradient(180deg,rgba(23,232,162,.0),rgba(23,232,162,.55) 34%,rgba(139,92,246,.42) 68%,transparent);
+ -webkit-mask:linear-gradient(90deg,transparent,#000 30% 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30% 70%,transparent);
+ animation:curtain-sway 11s ease-in-out infinite alternate}
+.home-page-main .curtain-a{left:6%;transform:rotate(9deg)}
+.home-page-main .curtain-b{left:38%;width:28%;animation-delay:-4s;opacity:.42;
+ background:linear-gradient(180deg,transparent,rgba(94,234,212,.5) 36%,rgba(99,102,241,.45) 70%,transparent)}
+.home-page-main .curtain-c{right:2%;width:30%;animation-delay:-7s;opacity:.46;
+ background:linear-gradient(180deg,transparent,rgba(139,92,246,.55) 34%,rgba(244,114,182,.34) 68%,transparent)}
+@keyframes curtain-sway{from{rotate:-3.5deg;translate:-1.5% 0}to{rotate:3.5deg;translate:1.5% 2%}}
+html[data-theme="light"] .home-page-main .aurora-curtain{mix-blend-mode:multiply;opacity:.3}
+.home-page-main .shooting-star{position:absolute;width:130px;height:2px;border-radius:2px;opacity:0;
+ background:linear-gradient(90deg,#fff,rgba(94,234,212,.75) 42%,transparent);
+ filter:drop-shadow(0 0 8px rgba(94,234,212,.9));transform:rotate(-24deg)}
+.home-page-main .star-a{right:14%;top:9%;animation:shoot 7s ease-in 1.2s infinite}
+.home-page-main .star-b{left:20%;top:4%;width:96px;animation:shoot 9s ease-in 4.6s infinite}
+@keyframes shoot{0%{opacity:0;translate:0 0}4%{opacity:1}16%{opacity:0;translate:-240px 108px}100%{opacity:0;translate:-240px 108px}}
+@media(max-width:1024px){
+ .home-page-main .aurora-orbit{grid-column:1/-1;width:min(460px,100%);margin:6px auto 2px}
+ .home-page-main .orbit-chip{padding:8px 11px;border-radius:14px}
+ .home-page-main .orbit-chip b{font-size:12.5px}
+ .home-page-main .orbit-chip small{font-size:7.5px;letter-spacing:.1em}
+ .home-page-main .chip-nexa{left:1%;top:7%}
+ .home-page-main .chip-story{right:1%;top:18%}
+ .home-page-main .chip-mac{left:2%;bottom:12%}
+ .home-page-main .chip-metro{right:1%;bottom:3%}
+ .home-page-main .orbit-core{width:37%}
+ .home-page-main .orbit-core strong{font-size:24px}
+}
+@media(max-width:430px){
+ .home-page-main .aurora-orbit{width:min(400px,100%)}
+ .home-page-main .orbit-chip{padding:7px 9px}
+ .home-page-main .orbit-chip b{font-size:11.5px}
+ .home-page-main .orbit-chip small{display:none}
+ .home-page-main .orbit-core strong{font-size:20px}
+ .home-page-main .aurora-curtain{opacity:.38}
+}
+@media(prefers-reduced-motion:reduce){.home-page-main .aurora-curtain,.home-page-main .shooting-star{animation:none}.home-page-main .shooting-star{display:none}}
+@media(forced-colors:active){.home-page-main .aurora-curtain,.home-page-main .shooting-star{display:none}}
+@media print{.home-page-main .aurora-curtain,.home-page-main .shooting-star{display:none!important}}
