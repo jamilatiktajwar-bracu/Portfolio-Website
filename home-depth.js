@@ -77,6 +77,7 @@
     initSwipeDeck(reduced);
     initSignature(reduced);
     initMasthead(reduced);
+    initNow(reduced);
   }
 
   function initField(reduced, fine) {
@@ -442,6 +443,30 @@
       card.addEventListener("pointerleave", reset, { passive: true });
       card.addEventListener("pointercancel", reset, { passive: true });
       card.addEventListener("blur", reset);
+    });
+  }
+
+  /* Now Aurora: current-work cards tilt toward the pointer with a
+     hue spotlight; touch keeps the clean flat card, links untouched. */
+  function initNow(reduced) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".now-card"));
+    if (!cards.length || reduced.matches) return;
+    cards.forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = card.getBoundingClientRect();
+        var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+        var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+        card.style.setProperty("--nmx2", (px * 100) + "%");
+        card.style.setProperty("--nmy2", (py * 100) + "%");
+        card.style.setProperty("--nry2", ((px - .5) * 8).toFixed(2) + "deg");
+        card.style.setProperty("--nrx2", ((.5 - py) * 8).toFixed(2) + "deg");
+      }, { passive: true });
+      function reset() {
+        card.style.setProperty("--nrx2", "0deg"); card.style.setProperty("--nry2", "0deg");
+      }
+      card.addEventListener("pointerleave", reset, { passive: true });
+      card.addEventListener("pointercancel", reset, { passive: true });
     });
   }
 

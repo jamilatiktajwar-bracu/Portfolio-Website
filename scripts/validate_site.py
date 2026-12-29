@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v178" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Atlas")
+check("jt-portfolio-shell-v179" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Now Aurora")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1240,8 +1240,8 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20261229-26' in home_html
-      and 'home-depth.js?v=20261229-17' in home_html and home_html.count("data-tilt") >= 6,
+check('id="depthField"' in home_html and 'home-depth.css?v=20261229-27' in home_html
+      and 'home-depth.js?v=20261229-18' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
 depth_css = (ROOT / "home-depth.css").read_text(encoding="utf-8")
@@ -1254,6 +1254,8 @@ check("preserve-3d" in depth_css and "prefers-reduced-motion" in depth_css
       and "forced-colors" in depth_css and "@media print" in depth_css,
       "home-depth.css: depth layers or accessibility rules missing")
 check(depth_css.count("{") == depth_css.count("}"), "home-depth.css: unbalanced curly braces")
+check("now-beacon" in depth_css and "initNow" in depth_js and "--nmx2" in depth_css,
+      "home-depth: Now Aurora layer missing")
 check('class="aurora-orbit"' in home_html and home_html.count("orbit-chip") >= 4
       and ".aurora-orbit" in depth_css and "orbit-spin" in depth_css,
       "home-depth: Aurora Orbit hero layer missing")
@@ -1822,8 +1824,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v178" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v178 for Aurora Atlas")
+check("jt-portfolio-shell-v179" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v179 for Now Aurora")
 atlas_css = (ROOT / "site-nav.css").read_text(encoding="utf-8")
 atlas_js = (ROOT / "site-nav.js").read_text(encoding="utf-8")
 check("Aurora Atlas" in atlas_css and "atlasHairline" in atlas_css

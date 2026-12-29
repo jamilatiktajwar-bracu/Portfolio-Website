@@ -1125,3 +1125,75 @@ html[data-theme="light"] body.home-page .home-page-main .home-hero-copy h1>span:
 }
 @media print{.home-page-main .home-greeting,.home-page-main .home-hero-copy h1,
  .home-page-main .home-hero-copy h1>span:not(.km-word){color:#111;background:none;filter:none}}
+
+/* ---- Now Aurora (2026-12-29): current-work cards as hue glass with
+   beacon tags, pointer tilt + spotlight, 44px links, and a reveal that
+   never overlaps the neighbouring card on phone. ---- */
+.home-page-main .home-now #nowTitle span{
+ background:linear-gradient(95deg,#17e8a2,#22d3ee 34%,#a78bfa 68%,#fbbf24);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ animation:now-flow 7s ease-in-out infinite alternate}
+@keyframes now-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.home-page-main .home-now .now-updated{padding:14px 18px;border-radius:16px;
+ border:1px solid rgba(23,232,162,.28);
+ background:linear-gradient(135deg,rgba(23,232,162,.10),rgba(167,139,250,.08) 60%,rgba(251,191,36,.06));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.home-page-main .now-grid{gap:18px}
+.home-page-main .now-card{overflow:hidden;border-radius:24px;
+ border-color:color-mix(in srgb,var(--card-accent) 42%,var(--line));
+ background:
+  radial-gradient(420px circle at var(--nmx2,50%) var(--nmy2,50%),color-mix(in srgb,var(--card-accent) 20%,transparent),transparent 62%),
+  radial-gradient(ellipse at 88% -10%,color-mix(in srgb,var(--card-accent) 18%,transparent),transparent 55%),
+  linear-gradient(160deg,color-mix(in srgb,var(--card-accent) 9%,transparent),transparent 46%),
+  color-mix(in srgb,var(--surface) 86%,transparent);
+ box-shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.09)}
+.home-page-main .now-card::after{content:"";position:absolute;inset:0 0 auto;height:3px;
+ background:linear-gradient(90deg,transparent,var(--card-accent),transparent);
+ opacity:.85;pointer-events:none}
+.home-page-main .now-card.km-in{transform:perspective(900px) rotateX(var(--nrx2,0deg)) rotateY(var(--nry2,0deg));
+ transition:transform .28s cubic-bezier(.22,.8,.3,1),border-color .25s,box-shadow .25s,opacity .5s ease}
+.home-page-main .now-card.km-in:hover{border-color:color-mix(in srgb,var(--card-accent) 68%,var(--line));
+ box-shadow:0 26px 56px rgba(0,0,0,.42),0 0 34px color-mix(in srgb,var(--card-accent) 26%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
+/* reveal stays inside the grid gap: no card ever covers its neighbour */
+.home-page-main .now-card.km-reveal:not(.km-in){transform:translateY(10px) scale(.992)}
+.home-page-main .now-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+ padding:7px 12px;border-radius:999px;font-size:10.5px;letter-spacing:.18em;
+ color:var(--card-accent);border:1px solid color-mix(in srgb,var(--card-accent) 48%,transparent);
+ background:color-mix(in srgb,var(--card-accent) 12%,transparent)}
+.home-page-main .now-tag::before{content:"";width:7px;height:7px;border-radius:50%;
+ background:var(--card-accent);box-shadow:0 0 10px var(--card-accent);
+ animation:now-beacon 2.2s ease-in-out infinite}
+@keyframes now-beacon{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+.home-page-main .now-card h3{margin-top:16px}
+.home-page-main .now-card .home-text-link{display:inline-flex;align-items:center;gap:8px;
+ min-height:44px;padding:10px 16px;border-radius:999px;align-self:flex-start;
+ border:1px solid color-mix(in srgb,var(--card-accent) 40%,transparent);
+ background:color-mix(in srgb,var(--card-accent) 10%,transparent);
+ transition:background .25s,border-color .25s,transform .18s}
+.home-page-main .now-card .home-text-link:hover{background:color-mix(in srgb,var(--card-accent) 20%,transparent);
+ border-color:color-mix(in srgb,var(--card-accent) 66%,transparent)}
+.home-page-main .now-card .home-text-link:active{transform:scale(.97)}
+@media(max-width:760px){
+ .home-page-main .now-grid{gap:14px}
+ .home-page-main .now-card{padding:22px;border-radius:22px}
+ .home-page-main .now-card .home-text-link{width:100%;min-height:48px;justify-content:space-between}
+ .home-page-main .home-now .now-updated{max-width:none}
+}
+html[data-theme="light"] .home-page-main .home-now #nowTitle span{
+ background:linear-gradient(95deg,#047857,#0369a1 38%,#6d28d9 72%,#b45309);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] .home-page-main .now-card{box-shadow:0 16px 38px rgba(15,40,60,.14),inset 0 1px 0 rgba(255,255,255,.7)}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .home-now #nowTitle span,.home-page-main .now-tag::before{animation:none}
+ .home-page-main .now-card.km-in{transform:none;transition:none}
+ .home-page-main .now-card.km-reveal:not(.km-in){transform:none}
+}
+@media(forced-colors:active){
+ .home-page-main .home-now #nowTitle span{color:CanvasText;background:none;-webkit-text-fill-color:CanvasText}
+ .home-page-main .now-card::after{display:none}
+}
+@media print{
+ .home-page-main .home-now #nowTitle span{color:#111;background:none;-webkit-text-fill-color:#111}
+ .home-page-main .now-card{box-shadow:none}
+}
