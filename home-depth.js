@@ -69,6 +69,7 @@
     initNotes(reduced);
     initFinale(reduced);
     initMethod(reduced);
+    initAtlas(reduced);
   }
 
   function initField(reduced, fine) {
@@ -491,6 +492,43 @@
     section.addEventListener("pointerleave", function () {
       section.style.setProperty("--mrx", "0deg");
       section.style.setProperty("--mry", "0deg");
+    }, { passive: true });
+  }
+
+  /* Atlas Constellation: each site-map territory tilts toward the
+     pointer with a hue spotlight; tap/hover lights one, dims the rest. */
+  function initAtlas(reduced) {
+    var grid = document.querySelector(".sitemap-grid");
+    if (!grid) return;
+    var groups = Array.prototype.slice.call(grid.querySelectorAll(".sitemap-group"));
+    groups.forEach(function (group) {
+      function light() {
+        groups.forEach(function (g) { g.classList.remove("is-live"); });
+        group.classList.add("is-live");
+        grid.classList.add("has-live");
+      }
+      group.addEventListener("pointerenter", light, { passive: true });
+      group.addEventListener("pointerdown", light, { passive: true });
+      if (reduced.matches) return;
+      group.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = group.getBoundingClientRect();
+        var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+        var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+        group.style.setProperty("--amx", (px * 100) + "%");
+        group.style.setProperty("--amy", (py * 100) + "%");
+        group.style.setProperty("--ary", ((px - .5) * 10).toFixed(2) + "deg");
+        group.style.setProperty("--arx", ((.5 - py) * 8).toFixed(2) + "deg");
+      }, { passive: true });
+      group.addEventListener("pointerleave", function () {
+        group.style.setProperty("--arx", "0deg");
+        group.style.setProperty("--ary", "0deg");
+      }, { passive: true });
+    });
+    grid.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "touch") return;
+      grid.classList.remove("has-live");
+      groups.forEach(function (g) { g.classList.remove("is-live"); });
     }, { passive: true });
   }
 
