@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v154" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Orbit")
+check("jt-portfolio-shell-v155" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Orbit")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1240,7 +1240,7 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20261229-8' in home_html
+check('id="depthField"' in home_html and 'home-depth.css?v=20261229-9' in home_html
       and 'home-depth.js?v=20261228-1' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
@@ -1261,6 +1261,7 @@ check(home_html.count("aurora-curtain") >= 3 and "shooting-star" in home_html
       and "curtain-sway" in depth_css and "@media(max-width:1024px)" in depth_css
       and "max-width:1024px){.home-page-main .aurora-orbit{display:none}" not in depth_css,
       "home-depth: Aurora Curtain + phone orbit scene missing")
+check(home_html.count("prism-beam") >= 3 and "prism-falls" in home_html and "prism-shard" in (ROOT / "home-depth.css").read_text(encoding="utf-8"), "index.html: Prism Falls flagship layer missing")
 check("hero-aurora" in home_html and "hero-ring" in depth_css and "--scene-x" in depth_css and "--scene-x" in depth_js,
       "home-depth: gorgeous cinematic layer missing")
 check(all(f'"./home-depth.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
@@ -1771,7 +1772,7 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v154" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v155" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v154 for Aurora Curtain")
 
 
