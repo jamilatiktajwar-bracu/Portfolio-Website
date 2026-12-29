@@ -68,6 +68,7 @@
     initProof(reduced);
     initNotes(reduced);
     initFinale(reduced);
+    initMethod(reduced);
   }
 
   function initField(reduced, fine) {
@@ -457,6 +458,39 @@
       pulse.style.top = (e.clientY - r.top) + "px";
       panel.appendChild(pulse);
       window.setTimeout(function () { pulse.remove(); }, 1150);
+    }, { passive: true });
+  }
+
+  /* Method Orbit: spotlight + J. mark tilt follow the pointer; hovering
+     or tapping a method step re-tints the orbit to that step's hue. */
+  function initMethod(reduced) {
+    var section = document.querySelector(".home-about");
+    if (!section) return;
+    var hues = ["#17e8a2", "#5eead4", "#a78bfa", "#fbbf24"];
+    var steps = Array.prototype.slice.call(section.querySelectorAll(".method-orbit li"));
+    steps.forEach(function (step, i) {
+      function light() {
+        steps.forEach(function (s) { s.classList.remove("is-live"); });
+        step.classList.add("is-live");
+        section.style.setProperty("--method-hue", hues[i % hues.length]);
+      }
+      step.addEventListener("pointerenter", light, { passive: true });
+      step.addEventListener("pointerdown", light, { passive: true });
+    });
+    if (reduced.matches) return;
+    section.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = section.getBoundingClientRect();
+      var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+      var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+      section.style.setProperty("--mmx", (px * 100) + "%");
+      section.style.setProperty("--mmy", (py * 100) + "%");
+      section.style.setProperty("--mry", ((px - .5) * 16).toFixed(2) + "deg");
+      section.style.setProperty("--mrx", ((.5 - py) * 16).toFixed(2) + "deg");
+    }, { passive: true });
+    section.addEventListener("pointerleave", function () {
+      section.style.setProperty("--mrx", "0deg");
+      section.style.setProperty("--mry", "0deg");
     }, { passive: true });
   }
 

@@ -597,3 +597,56 @@ html[data-theme="light"] .home-page-main .prism-beam{mix-blend-mode:multiply;opa
 }
 @media(forced-colors:active){.home-page-main .home-contact-inner::before,.home-page-main .home-contact-inner::after{display:none}}
 @media print{.home-page-main .home-contact-inner::before,.home-page-main .home-contact-inner::after{display:none}}
+
+/* Method Orbit — How I Work: orbiting rings around the J. mark, pointer
+   tilt + spotlight, four-step method rail. Clean two-up rail on phone. */
+.home-page-main .home-about{position:relative;--mmx:18%;--mmy:30%;--method-hue:#17e8a2}
+.home-page-main .home-about::before{content:"";position:absolute;inset:24px -10px;pointer-events:none;border-radius:36px;
+ background:radial-gradient(520px 340px at var(--mmx) var(--mmy),color-mix(in srgb,var(--method-hue) 13%,transparent),transparent 68%),
+ radial-gradient(420px 300px at 92% 88%,rgba(167,139,250,.10),transparent 70%);transition:opacity .4s}
+.home-page-main .about-mark{position:relative;transform:perspective(700px) rotateX(var(--mrx,0deg)) rotateY(var(--mry,0deg)) rotate(-3deg);
+ transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s;
+ box-shadow:0 24px 54px -18px color-mix(in srgb,var(--method-hue) 45%,transparent)}
+.home-page-main .orbit-ring{position:absolute;inset:-26px;border-radius:50%;pointer-events:none;
+ border:1px dashed color-mix(in srgb,var(--method-hue) 55%,transparent);transform:translateZ(-18px) rotateX(62deg);
+ animation:orbit-spin 16s linear infinite}
+.home-page-main .orbit-ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;
+ background:var(--method-hue);box-shadow:0 0 12px var(--method-hue)}
+.home-page-main .orbit-ring-b{inset:-44px;border-style:solid;border-color:rgba(167,139,250,.30);
+ transform:translateZ(-30px) rotateX(70deg) rotateZ(28deg);animation-duration:26s;animation-direction:reverse}
+.home-page-main .orbit-ring-b::after{background:#a78bfa;box-shadow:0 0 12px #a78bfa}
+@keyframes orbit-spin{from{rotate:0deg}to{rotate:360deg}}
+.home-page-main .home-about h2 span{background:linear-gradient(92deg,#17e8a2,#5eead4 38%,#a78bfa 72%,#fbbf24);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:finale-flow 7s ease-in-out infinite}
+.home-page-main .method-orbit{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+ margin:30px 0 6px;padding:0;list-style:none;perspective:900px}
+.home-page-main .method-orbit::before{content:"";position:absolute;left:6%;right:6%;top:26px;height:1px;pointer-events:none;
+ background:repeating-linear-gradient(90deg,rgba(94,234,212,.5) 0 7px,transparent 7px 14px)}
+.home-page-main .method-orbit li{--step:#17e8a2;position:relative;padding:16px 15px 14px;border-radius:18px;overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--step) 34%,var(--line));
+ background:linear-gradient(160deg,color-mix(in srgb,var(--step) 9%,var(--surface)),var(--surface) 64%);
+ transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.9,.25,1.25),border-color .3s,box-shadow .32s}
+.home-page-main .method-orbit li:nth-child(2){--step:#5eead4}
+.home-page-main .method-orbit li:nth-child(3){--step:#a78bfa}
+.home-page-main .method-orbit li:nth-child(4){--step:#fbbf24}
+.home-page-main .method-orbit li:hover,.home-page-main .method-orbit li.is-live{transform:translateY(-5px) translateZ(14px);
+ border-color:color-mix(in srgb,var(--step) 62%,var(--line));
+ box-shadow:0 22px 42px -18px color-mix(in srgb,var(--step) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.14)}
+.home-page-main .method-orbit span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+ border:1px solid color-mix(in srgb,var(--step) 55%,transparent);color:var(--step);
+ background:color-mix(in srgb,var(--step) 12%,transparent);font:700 10px var(--mono);transform:translateZ(22px)}
+.home-page-main .method-orbit b{display:block;margin:11px 0 3px;font:600 19px/1.1 var(--display);letter-spacing:-.03em;transform:translateZ(26px)}
+.home-page-main .method-orbit p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.55;transform:translateZ(16px)}
+@media(max-width:700px){
+ .home-page-main .method-orbit{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+ .home-page-main .method-orbit::before{display:none}
+ .home-page-main .orbit-ring{inset:-16px}.home-page-main .orbit-ring-b{inset:-28px}
+ .home-page-main .about-copy .home-text-link{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .orbit-ring,.home-page-main .home-about h2 span{animation:none}
+ .home-page-main .about-mark,.home-page-main .method-orbit li{transform:none;transition:none}
+}
+@media(forced-colors:active){.home-page-main .home-about::before,.home-page-main .orbit-ring{display:none}}
+@media print{.home-page-main .home-about::before,.home-page-main .orbit-ring{display:none}}
