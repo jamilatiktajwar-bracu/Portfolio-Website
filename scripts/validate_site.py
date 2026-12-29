@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v162" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for MAP instant toggle")
+check("jt-portfolio-shell-v162" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Route Constellation cache-bust restore")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -995,7 +995,7 @@ try:
     check(re.search(r"""const CACHE_NAME\s*=\s*["']jt-portfolio-shell-v\d+["']""", service_worker) is not None, "sw.js: app-shell cache name must use a numbered version")
     e2e_spec = (ROOT / "tests" / "e2e" / "site.spec.cjs").read_text(encoding="utf-8")
     check(re.search(r"jt-portfolio-shell-v\d", e2e_spec) is None, "tests/e2e/site.spec.cjs: must not hard-code the app-shell cache version (it breaks CI on every cache bump)")
-    check("await self.skipWaiting()" in service_worker, "sw.js: updates must apply immediately, never strand phones on stale JS")
+    check("await self.skipWaiting()" not in service_worker, "sw.js: new versions must wait for visitor approval")
     check("event.data?.type==='SKIP_WAITING'" in service_worker and "self.skipWaiting()" in service_worker, "sw.js: missing explicit update activation message")
     check("offline.html" in service_worker and "cache.match(request,{ignoreSearch:true})" in service_worker, "sw.js: missing cached-page and offline fallback handling")
     check("const response=await fetch(request);" in service_worker and "await cache.match(request)" in service_worker, "sw.js: static assets must refresh online and use cache fallback offline")
@@ -1070,7 +1070,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261229-11' in page_html and 'site-nav.css?v=20261229-8' in page_html and 'site-nav.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261229-10' in page_html and 'site-nav.css?v=20261229-8' in page_html and 'site-nav.js?v=20261227-2' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1240,8 +1240,8 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20261229-12' in home_html
-      and 'home-depth.js?v=20261229-4' in home_html and home_html.count("data-tilt") >= 6,
+check('id="depthField"' in home_html and 'home-depth.css?v=20261229-13' in home_html
+      and 'home-depth.js?v=20261229-5' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
 depth_css = (ROOT / "home-depth.css").read_text(encoding="utf-8")
@@ -1266,6 +1266,7 @@ check("hero-aurora" in home_html and "hero-ring" in depth_css and "--scene-x" in
       "home-depth: gorgeous cinematic layer missing")
 check("initGestures" in depth_js and "Gesture Orbit" in depth_css and "--spin" in depth_css, "home-depth: Gesture Orbit polish missing")
 check("initLabs" in depth_js and "Instrument Deck" in depth_css and "--lry" in depth_css, "home-depth: Instrument Deck labs layer missing")
+check("initRoutes" in depth_js and "Route Constellation" in depth_css and "--rry" in depth_css, "home-depth: Route Constellation layer missing")
 check("initArsenal" in depth_js and "Arsenal Stack" in depth_css and "--arsenal" in depth_css, "home-depth: Arsenal Stack 3D layer missing")
 check(all(f'"./home-depth.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: depth field assets must be cached offline")
@@ -1785,7 +1786,7 @@ for page in ("404.html", "offline.html"):
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
 check("jt-portfolio-shell-v162" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v162 for MAP instant toggle")
+      "sw.js: shell cache must be v162 for Route Constellation cache-bust restore")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1970,8 +1971,8 @@ check("bc-aurora" in live_html and "bc-aurora" in repo_html and "bc-wave" in bc3
 check(bc3d_css.count("{") == bc3d_css.count("}"), "live-3d.css: unbalanced curly braces")
 
 # MAP tap reliability (2026-12-29 phone report: MAP sometimes dead).
-check("menuPressAt" in (ROOT/"script.js").read_text(encoding="utf-8")
-      and "Toggle on pointerDOWN" in (ROOT/"script.js").read_text(encoding="utf-8"),
+check("menuClickSwallowUntil" in (ROOT/"script.js").read_text(encoding="utf-8")
+      and "moved>28" in (ROOT/"script.js").read_text(encoding="utf-8"),
       "script.js: reliable MAP pointer toggle missing")
 check(".header{z-index:80}" in (ROOT/"site-nav.css").read_text(encoding="utf-8")
       and "touch-action:none" in (ROOT/"site-nav.css").read_text(encoding="utf-8"),
