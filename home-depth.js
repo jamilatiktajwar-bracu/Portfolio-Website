@@ -316,14 +316,20 @@
     function sync() {
       var active = explorer.querySelector(".discipline-node.is-active");
       if (active && hues[active.dataset.discipline]) explorer.style.setProperty("--arsenal", hues[active.dataset.discipline]);
-      if (detail && !reduced) {
+      if (detail && !reduced.matches) {
         detail.classList.remove("is-sheening"); void detail.offsetWidth;
         detail.classList.add("is-sheening");
       }
     }
     nodes.forEach(function (node) {
-      node.addEventListener("click", function () { setTimeout(sync, 0); });
-      if (reduced) return;
+      node.addEventListener("click", function () {
+        setTimeout(sync, 0);
+        if (!reduced.matches) {
+          node.classList.remove("is-pulsed"); void node.offsetWidth;
+          node.classList.add("is-pulsed");
+        }
+      });
+      if (reduced.matches) return;
       node.addEventListener("pointermove", function (e) {
         var r = node.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
