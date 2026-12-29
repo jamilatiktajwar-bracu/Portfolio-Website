@@ -370,7 +370,7 @@ check("Open to freelance" in home_html or "open to freelance" in home_html, "ind
 check('class="sysblue"' in home_html and 'id="system-design"' in home_html and "flag-reactor" not in home_html
       and "home-cpu-console" not in home_html and "Run a tiny computer" not in home_html,
       "index.html: system-design blueprint missing or retired tiny computer still present")
-check('flagship.css?v=20261229-2' in home_html and 'flagship.js?v=20261229-2' in home_html
+check('flagship.css?v=20261229-3' in home_html and 'flagship.js?v=20261229-3' in home_html
       and "cpu-core.js" not in home_html,
       "index.html: flagship assets missing or CPU engine still loaded on homepage")
 flag_js = (ROOT / "flagship.js").read_text(encoding="utf-8")
@@ -397,6 +397,9 @@ check('data-sky="auto"' in home_html and 'id="sysClockTime"' in home_html and 'i
 check('data-weather="monsoon"' in home_html and 'data-weather="mist"' in home_html and "sys-weather" in flag_js
       and 'data-weather="monsoon"' in flag_css and 'data-weather="mist"' in flag_css and "sys-rain" in flag_css,
       "index.html: city weather switcher missing")
+check('data-lights="festival"' in home_html and 'data-lights="fireworks"' in home_html and "sys-lights" in flag_js
+      and 'data-lights="festival"' in flag_css and 'data-lights="fireworks"' in flag_css and "sys-burst" in flag_css,
+      "index.html: city lights switcher missing")
 legacy_home_links = any(
     f'href="{source}"' in home_html or f'href="{source}?' in home_html
     for source in HOMEPAGE_CSS_SOURCES
@@ -778,7 +781,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v147" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Dhaka time")
+check("jt-portfolio-shell-v148" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for City Lights")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1750,8 +1753,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v147" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v147 for Dhaka time")
+check("jt-portfolio-shell-v148" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v148 for City Lights")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).

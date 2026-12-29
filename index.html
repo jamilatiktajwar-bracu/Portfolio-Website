@@ -28,11 +28,11 @@
   <link rel="stylesheet" href="home-depth.css?v=20261228-1">
   <link rel="stylesheet" href="briefing.css?v=20261227-1">
   <link rel="stylesheet" href="offer.css?v=20261227-1">
-  <link rel="stylesheet" href="flagship.css?v=20261229-2">
+  <link rel="stylesheet" href="flagship.css?v=20261229-3">
   <script src="script.js?v=20261227-9" defer></script>
     <script src="homepage.js?v=20261226-3" defer></script>
   <script src="home-depth.js?v=20261228-1" defer></script>
-  <script src="flagship.js?v=20261229-2" defer></script>
+  <script src="flagship.js?v=20261229-3" defer></script>
   <script src="briefing.js?v=20261227-1" defer></script>
   <script src="offer.js?v=20261227-1" defer></script>
   <script src="pwa.js?v=20261227-1" defer></script>
@@ -154,6 +154,7 @@
         </svg>
         <div class="sys-camframe" aria-hidden="true"><i class="sys-cam-corner tl"></i><i class="sys-cam-corner tr"></i><i class="sys-cam-corner bl"></i><i class="sys-cam-corner br"></i><span class="sys-cam-readout" id="sysCamReadout">● CAM 01 · OVERVIEW</span></div>
         <div class="sys-weather-fx" aria-hidden="true"><i class="sys-rain"></i><i class="sys-rain sys-rain-b"></i><i class="sys-mist"></i><i class="sys-mist sys-mist-b"></i><i class="sys-flash"></i></div>
+        <div class="sys-lights-fx" aria-hidden="true"><svg class="sys-strings" viewBox="0 0 1600 900" preserveAspectRatio="none"><path class="sys-string sys-string-a" d="M60 150 Q430 330 800 190"/><path class="sys-string sys-string-b" d="M800 190 Q1180 330 1540 140"/><path class="sys-string sys-string-c" d="M220 300 Q800 470 1380 290"/></svg><i class="sys-burst sys-burst-a"></i><i class="sys-burst sys-burst-b"></i><i class="sys-burst sys-burst-c"></i><i class="sys-glow"></i></div>
         </div>
         <p class="sys-caption" aria-hidden="true">GATEWAY · SERVICES · QUEUE · CACHE · CDN</p>
         <div class="sys-copy">
@@ -175,6 +176,7 @@
           <div class="sys-traffic" role="group" aria-label="City traffic load (simulation model)"><span class="sys-traffic-label">CITY LOAD</span><button type="button" class="sys-load is-active" data-load="calm" aria-pressed="true">CALM</button><button type="button" class="sys-load" data-load="rush" aria-pressed="false">RUSH HOUR</button><button type="button" class="sys-load" data-load="peak" aria-pressed="false">PEAK</button></div>
           <div class="sys-traffic sys-skybar" role="group" aria-label="City sky"><span class="sys-traffic-label">CITY SKY</span><button type="button" class="sys-sky is-active" data-sky="auto" aria-pressed="true">◐ AUTO</button><button type="button" class="sys-sky" data-sky="midnight" aria-pressed="false">MIDNIGHT</button><button type="button" class="sys-sky" data-sky="dawn" aria-pressed="false">DAWN</button><button type="button" class="sys-sky" data-sky="blueprint" aria-pressed="false">BLUEPRINT</button></div>
           <div class="sys-traffic sys-weatherbar" role="group" aria-label="City weather"><span class="sys-traffic-label">CITY WEATHER</span><button type="button" class="sys-weather is-active" data-weather="clear" aria-pressed="true">CLEAR</button><button type="button" class="sys-weather" data-weather="monsoon" aria-pressed="false">🌧 MONSOON</button><button type="button" class="sys-weather" data-weather="mist" aria-pressed="false">MIST</button></div>
+          <div class="sys-traffic sys-lightsbar" role="group" aria-label="City lights"><span class="sys-traffic-label">CITY LIGHTS</span><button type="button" class="sys-lights is-active" data-lights="everyday" aria-pressed="true">EVERYDAY</button><button type="button" class="sys-lights" data-lights="festival" aria-pressed="false">✦ FESTIVAL</button><button type="button" class="sys-lights" data-lights="fireworks" aria-pressed="false">🎆 FIREWORKS</button></div>
           <div class="sys-traffic sys-clockbar" role="group" aria-label="Live Dhaka time driving the city sky"><span class="sys-traffic-label">DHAKA TIME</span><span class="sys-clock-dot" aria-hidden="true"></span><b class="sys-clock-time" id="sysClockTime">--:--:--</b><span class="sys-clock-phase" id="sysClockPhase">syncing with Dhaka…</span></div>
           <div class="sys-traffic sys-cambar" role="group" aria-label="City camera"><span class="sys-traffic-label">CITY CAMERA</span><button type="button" class="sys-cam is-active" data-cam="overview" aria-pressed="true">OVERVIEW</button><button type="button" class="sys-cam" data-cam="tour" aria-pressed="false">▶ DISTRICT TOUR</button></div>
           <p class="sys-meter" id="sysMeter" aria-live="polite"><span>MODEL</span><b id="sysMeterReq">120 req/s</b><i>·</i><b id="sysMeterCache">94% cache hit</b><i>·</i><b id="sysMeterP95">p95 38 ms</b></p>

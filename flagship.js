@@ -301,3 +301,20 @@
   }));
   deck.dataset.weather = 'clear';
 })();
+
+/* City Lights (2026-12-29): Everyday / Festival string lights / Fireworks. */
+(() => {
+  'use strict';
+  const deck = document.querySelector('.sysblue');
+  if (!deck) return;
+  const buttons = [...deck.querySelectorAll('.sys-lights')];
+  buttons.forEach(b => b.addEventListener('click', () => {
+    deck.dataset.lights = b.dataset.lights;
+    buttons.forEach(x => {
+      const on = x === b;
+      x.classList.toggle('is-active', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+  }));
+  deck.dataset.lights = 'everyday';
+})();
