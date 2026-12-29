@@ -458,3 +458,61 @@
  .sys-mirror path{stroke-width:3.6}
 }
 @media(prefers-reduced-motion:reduce){.sys-mirror path{animation:none}}
+
+/* Concept rebuild (2026-12-29, Jamil: "hoyni ektuo valo"): toward the clean
+   premium concept — headline in calm sky, ONE huge full city island on
+   reflective water, vast negative space, a single elegant pill. The SVG now
+   uses meet (never slice-cropped), clutter layers hide by default on phone,
+   controls stay behind one ghost toggle on every width. */
+.sysblue{border-radius:28px}
+.sys-grid,.sys-clockarc,.sys-camframe{display:none}
+.sysblue[data-sky="blueprint"] .sys-grid{display:block}
+.sys-arcs{opacity:.4}
+.sys-windows path{stroke:rgba(255,227,168,.95);stroke-width:3.6;filter:drop-shadow(0 0 5px rgba(240,201,120,.8))}
+.sys-spire,.sys-towers rect,.sys-dome,.sys-cdn{stroke:rgba(235,242,255,.95);filter:drop-shadow(0 0 10px rgba(170,200,255,.4))}
+.sys-island{filter:drop-shadow(0 0 18px rgba(201,164,92,.5))}
+.sys-reflect{opacity:.42}
+.sys-toggle{display:block}
+@media(min-width:1025px){
+ .sysblue{min-height:940px}
+ .sys-controls{display:none}
+ .sysblue.controls-open .sys-controls{display:grid;background:rgba(4,6,15,.55);border:1px solid rgba(240,217,160,.25);border-radius:20px;padding:.9rem;backdrop-filter:blur(10px)}
+ .sys-journey{background:transparent;border:1px solid rgba(240,217,160,.65);color:var(--gold2);box-shadow:none;font-weight:700}
+ .sys-detail{background:rgba(4,6,15,.42);border-color:rgba(216,221,230,.14);border-radius:18px}
+}
+@media(max-width:1024px){
+ .sysblue{border-radius:26px;margin:1.4rem auto;background:radial-gradient(110% 46% at 86% -4%,rgba(147,97,255,.36),transparent 62%),radial-gradient(90% 40% at 58% 2%,rgba(64,224,178,.28),transparent 60%),linear-gradient(180deg,#03050d 0%,#060d1e 46%,#04060f 100%)}
+ .sys-copy{padding:2.3rem 1.6rem 0}
+ .sys-eyebrow{font-size:.58rem;letter-spacing:.38em;color:rgba(240,217,160,.85);margin:0 0 1.2rem}
+ .sys-copy h2{font-size:clamp(2.35rem,10.5vw,3.1rem);line-height:1.07;letter-spacing:-.01em;color:#f7f2e7}
+ .sys-copy h2 em{color:#f0d9a0}
+ .sys-rule{width:72px;margin:1.35rem 0 1rem;background:linear-gradient(90deg,rgba(240,217,160,.9),transparent)}
+ .sys-sub{font-size:.54rem;letter-spacing:.3em;color:rgba(200,210,228,.8)}
+ .sys-pill{margin-top:1.25rem;padding:.58rem 1.15rem;font-size:.58rem;letter-spacing:.24em;border-color:rgba(240,217,160,.55);color:#f0d9a0;background:rgba(4,6,15,.25)}
+ .sys-scene{height:min(66vw,292px)!important;min-height:248px;border:0;margin-top:.4rem;background:radial-gradient(90% 60% at 78% 8%,rgba(147,97,255,.30),transparent 64%),radial-gradient(80% 55% at 55% 14%,rgba(64,224,178,.22),transparent 62%),linear-gradient(180deg,rgba(3,5,13,0) 0%,#050a18 42%,#03050d 100%)}
+ .sys-life,.sys-caption,.sys-stations{display:none!important}
+ .sys-route{opacity:.45}
+ .sys-dock{padding:.4rem 1.3rem 1.5rem;gap:1rem}
+ .sys-compact{justify-content:center;gap:.55rem}
+ .sys-compact .sys-journey{flex:none;background:transparent;border:1px solid rgba(240,217,160,.7);color:#f0d9a0;box-shadow:none;font-weight:700;padding:.72rem 1.25rem;font-size:.6rem;letter-spacing:.2em}
+ .sys-toggle{flex:none;background:transparent;border-color:rgba(216,221,230,.32);color:rgba(232,236,244,.85);padding:.72rem 1.1rem;font-size:.6rem;letter-spacing:.2em}
+ .sys-detail{background:transparent;border:0;border-top:1px solid rgba(240,217,160,.22);border-radius:0;padding:1.15rem .15rem 0;backdrop-filter:none}
+ .sys-detail h3{font-size:1.28rem;color:#f7f2e7}
+ .sys-detail p{color:#a7b3c9}
+}
+@media(prefers-reduced-motion:reduce){.sys-windows path{filter:none}}
+
+@media(max-width:1024px){
+ .sys-copy{padding-top:2rem}
+ .sys-scene{margin-top:0}
+ .sys-spire,.sys-towers rect,.sys-dome,.sys-cdn{stroke-width:2.3;fill:rgba(190,214,255,.13)}
+ .sys-windows path{stroke-width:5}
+ .sys-island{fill:rgba(10,16,34,.9)}
+ .sys-reflect{opacity:.28}
+ .sys-mirror{opacity:.55}
+ .sysblue{background:radial-gradient(100% 34% at 88% -2%,rgba(147,97,255,.26),transparent 62%),radial-gradient(84% 30% at 56% 0%,rgba(64,224,178,.20),transparent 60%),linear-gradient(180deg,#03050d 0%,#060d1e 46%,#04060f 100%)}
+}
+.sys-t,.sys-s,.sys-life,.sys-leader,.sys-node{display:none!important}
+@media(min-width:1025px){.sys-copy{max-width:560px}.sys-copy h2{font-size:4rem}}
+@media(max-width:1024px){.sys-scene{background:transparent}}
+@media(min-width:1025px){.sys-sub{white-space:nowrap;font-size:.64rem}}

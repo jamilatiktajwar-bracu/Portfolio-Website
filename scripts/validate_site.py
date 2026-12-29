@@ -370,7 +370,7 @@ check("Open to freelance" in home_html or "open to freelance" in home_html, "ind
 check('class="sysblue"' in home_html and 'id="system-design"' in home_html and "flag-reactor" not in home_html
       and "home-cpu-console" not in home_html and "Run a tiny computer" not in home_html,
       "index.html: system-design blueprint missing or retired tiny computer still present")
-check('flagship.css?v=20261229-6' in home_html and 'flagship.js?v=20261229-6' in home_html
+check('flagship.css?v=20261229-7' in home_html and 'flagship.js?v=20261229-7' in home_html
       and "cpu-core.js" not in home_html,
       "index.html: flagship assets missing or CPU engine still loaded on homepage")
 flag_js = (ROOT / "flagship.js").read_text(encoding="utf-8")
@@ -385,6 +385,9 @@ check("preserve-3d" in flag_css and "prefers-reduced-motion" in flag_css
 check('class="sys-toggle"' in home_html and 'id="sysControls"' in home_html and 'data-sky="midnight"' in home_html
       and "controls-open" in flag_js and "sys-compact" in flag_css,
       "index.html: Architecture City controls must collapse behind one toggle, midnight default")
+check('preserveAspectRatio="xMidYMax meet"' in home_html and "Concept rebuild" in flag_css
+      and ".sys-life,.sys-caption,.sys-stations{display:none!important}" in flag_css,
+      "index.html: Architecture City must show the full uncropped city, clutter hidden by default")
 check(all(f'"./flagship.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: flagship assets must be cached offline")
 check('data-cam="tour"' in home_html and 'id="sysCamReadout"' in home_html and "sys-camframe" in home_html
@@ -789,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v151" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Mirror")
+check("jt-portfolio-shell-v152" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Concept City")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1761,8 +1764,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v151" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v151 for Aurora Mirror")
+check("jt-portfolio-shell-v152" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v152 for Concept City")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
