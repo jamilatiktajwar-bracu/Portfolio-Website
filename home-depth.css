@@ -459,3 +459,48 @@ html[data-theme="light"] .home-page-main .prism-beam{mix-blend-mode:multiply;opa
 @media(prefers-reduced-motion:reduce){
  .home-page-main .route-card{transform:none;transition:none}
 }
+
+/* Now Signal Board — the current queue as glowing signal cards */
+.home-page-main .home-now{position:relative;isolation:isolate}
+.home-page-main .home-now::before{content:"";position:absolute;inset:-20px -6vw;z-index:-1;pointer-events:none;
+ background:radial-gradient(540px 300px at 10% 4%,rgba(139,92,246,.12),transparent 65%),
+ radial-gradient(580px 320px at 92% 22%,rgba(23,232,162,.10),transparent 65%),
+ radial-gradient(520px 300px at 55% 108%,rgba(245,196,81,.08),transparent 70%)}
+.home-page-main .now-grid{perspective:1400px}
+.home-page-main .now-card{--nmx:50%;--nmy:0%;--nrx:0deg;--nry:0deg;overflow:hidden;
+ border-color:color-mix(in srgb,var(--card-accent) 30%,var(--line));
+ background:radial-gradient(340px 230px at var(--nmx) var(--nmy),color-mix(in srgb,var(--card-accent) 17%,transparent),transparent 70%),
+ linear-gradient(165deg,color-mix(in srgb,var(--card-accent) 9%,var(--surface)),var(--surface) 64%);
+ transform:rotateX(var(--nrx)) rotateY(var(--nry));transform-style:preserve-3d;will-change:transform;
+ transition:transform .35s cubic-bezier(.2,.8,.25,1),border-color .3s,box-shadow .35s}
+.home-page-main .now-card::before{content:attr(data-now);position:absolute;top:6px;right:16px;pointer-events:none;
+ font:700 64px/1 var(--display);letter-spacing:-.04em;color:transparent;
+ -webkit-text-stroke:1px color-mix(in srgb,var(--card-accent) 34%,transparent);opacity:.55;transform:translateZ(8px)}
+.home-page-main .now-card::after{content:"";position:absolute;inset:0 0 auto;height:2px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,var(--card-accent),transparent);opacity:.8}
+.home-page-main .now-card:hover{transform:rotateX(var(--nrx)) rotateY(var(--nry)) translateY(-4px);
+ border-color:color-mix(in srgb,var(--card-accent) 58%,var(--line));
+ box-shadow:0 26px 50px -20px color-mix(in srgb,var(--card-accent) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.14)}
+.home-page-main .now-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;
+ border:1px solid color-mix(in srgb,var(--card-accent) 42%,transparent);border-radius:999px;
+ background:color-mix(in srgb,var(--card-accent) 11%,transparent);transform:translateZ(28px)}
+.home-page-main .now-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--card-accent);
+ box-shadow:0 0 10px var(--card-accent);animation:now-pulse 2.2s ease-in-out infinite}
+@keyframes now-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.home-page-main .now-card h3{transform:translateZ(22px);padding-right:52px}
+.home-page-main .now-card>p:not(.now-tag){transform:translateZ(14px)}
+.home-page-main .now-card .home-text-link{transform:translateZ(20px);transition:color .25s,letter-spacing .25s}
+.home-page-main .now-card:hover .home-text-link{color:var(--card-accent)}
+.home-page-main #nowDhakaTime{color:var(--aurora-mint,#17e8a2);font-variant-numeric:tabular-nums}
+@media(max-width:650px){
+ .home-page-main .now-card{transform:none;padding:20px}
+ .home-page-main .now-card::before{font-size:48px;top:4px;right:12px}
+ .home-page-main .now-card h3{padding-right:44px}
+ .home-page-main .now-card .home-text-link{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .now-card{transform:none;transition:none}
+ .home-page-main .now-tag::before{animation:none}
+}
+@media(forced-colors:active){.home-page-main .home-now::before{display:none}}
+@media print{.home-page-main .home-now::before{display:none}}
