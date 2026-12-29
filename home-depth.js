@@ -66,6 +66,7 @@
     initLabs(reduced);
     initRoutes(reduced);
     initProof(reduced);
+    initNotes(reduced);
   }
 
   function initField(reduced, fine) {
@@ -406,6 +407,31 @@
       }
       card.addEventListener("pointerleave", reset, { passive: true });
       card.addEventListener("pointercancel", reset, { passive: true });
+    });
+  }
+
+  /* Margin Notes: notebook plates tilt toward the pointer with a
+     note-hued spotlight; touch keeps the clean flat plate. */
+  function initNotes(reduced) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".notebook-item"));
+    if (!cards.length || reduced.matches) return;
+    cards.forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = card.getBoundingClientRect();
+        var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+        var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+        card.style.setProperty("--nmx", (px * 100) + "%");
+        card.style.setProperty("--nmy", (py * 100) + "%");
+        card.style.setProperty("--nry", ((px - .5) * 10).toFixed(2) + "deg");
+        card.style.setProperty("--nrx", ((.5 - py) * 10).toFixed(2) + "deg");
+      }, { passive: true });
+      function reset() {
+        card.style.setProperty("--nrx", "0deg"); card.style.setProperty("--nry", "0deg");
+      }
+      card.addEventListener("pointerleave", reset, { passive: true });
+      card.addEventListener("pointercancel", reset, { passive: true });
+      card.addEventListener("blur", reset);
     });
   }
 

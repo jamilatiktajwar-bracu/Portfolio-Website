@@ -504,3 +504,48 @@ html[data-theme="light"] .home-page-main .prism-beam{mix-blend-mode:multiply;opa
 }
 @media(forced-colors:active){.home-page-main .home-evidence-section::before{display:none}}
 @media print{.home-page-main .home-evidence-section::before{display:none}}
+
+/* Margin Notes — notebook cards as ruled glass manuscript plates */
+.home-page-main .home-notebook{position:relative;isolation:isolate}
+.home-page-main .home-notebook::before{content:"";position:absolute;inset:-30px -6vw;z-index:-1;pointer-events:none;
+ background:radial-gradient(520px 300px at 6% 10%,rgba(167,139,250,.10),transparent 65%),
+ radial-gradient(540px 300px at 94% 30%,rgba(23,232,162,.08),transparent 65%),
+ radial-gradient(500px 280px at 50% 112%,rgba(251,191,36,.09),transparent 70%)}
+.home-page-main .notebook-grid{perspective:1300px;counter-reset:note}
+.home-page-main .notebook-item{--note:#a78bfa;--nmx:50%;--nmy:0%;--nrx:0deg;--nry:0deg;counter-increment:note;
+ position:relative;overflow:hidden;
+ border-color:color-mix(in srgb,var(--note) 26%,var(--line));
+ background:radial-gradient(340px 220px at var(--nmx) var(--nmy),color-mix(in srgb,var(--note) 15%,transparent),transparent 70%),
+ repeating-linear-gradient(180deg,transparent 0 27px,color-mix(in srgb,var(--note) 7%,transparent) 27px 28px),
+ linear-gradient(165deg,color-mix(in srgb,var(--note) 8%,var(--surface)),var(--surface) 62%);
+ transform:rotateX(var(--nrx)) rotateY(var(--nry));transform-style:preserve-3d;will-change:transform;
+ transition:transform .35s cubic-bezier(.2,.8,.25,1),border-color .3s,box-shadow .35s}
+.home-page-main .notebook-item:nth-child(2){--note:#17e8a2}
+.home-page-main .notebook-item:nth-child(3){--note:#fbbf24}
+.home-page-main .notebook-item::before{content:"0" counter(note);position:absolute;left:auto;right:14px;top:6px;height:auto;background:none;pointer-events:none;
+ font:700 54px/1 var(--display);letter-spacing:-.04em;color:transparent;
+ -webkit-text-stroke:1px color-mix(in srgb,var(--note) 34%,transparent);opacity:.75;transform:translateZ(12px)}
+.home-page-main .notebook-item::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;pointer-events:none;
+ background:linear-gradient(180deg,transparent,var(--note),transparent);opacity:.85}
+.home-page-main .notebook-item:hover{border-color:color-mix(in srgb,var(--note) 58%,var(--line));
+ box-shadow:0 26px 50px -22px color-mix(in srgb,var(--note) 52%,transparent),inset 0 1px 0 rgba(255,255,255,.14)}
+.home-page-main .notebook-item>span{display:inline-flex;width:fit-content;max-width:100%;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--note) 42%,transparent);color:var(--note);
+ background:color-mix(in srgb,var(--note) 10%,transparent);transform:translateZ(26px)}
+.home-page-main .notebook-item>span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--note);
+ box-shadow:0 0 10px var(--note);animation:proof-beacon 2.6s ease-in-out infinite}
+.home-page-main .notebook-item h3{transform:translateZ(34px);text-shadow:0 10px 24px rgba(0,0,0,.26)}
+.home-page-main .notebook-item p{transform:translateZ(20px)}
+.home-page-main .notebook-item b{transform:translateZ(28px);color:var(--note);transition:letter-spacing .25s,text-shadow .25s}
+.home-page-main .notebook-item:hover b{letter-spacing:.6px;text-shadow:0 0 14px color-mix(in srgb,var(--note) 60%,transparent)}
+@media(max-width:600px){
+ .home-page-main .notebook-item{transform:none;padding:20px}
+ .home-page-main .notebook-item::before{font-size:42px}
+ .home-page-main .notebook-item b{display:flex;align-items:center;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .notebook-item{transform:none;transition:none}
+ .home-page-main .notebook-item>span::before{animation:none}
+}
+@media(forced-colors:active){.home-page-main .home-notebook::before{display:none}}
+@media print{.home-page-main .home-notebook::before{display:none}}
