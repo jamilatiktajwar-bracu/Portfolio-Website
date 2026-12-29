@@ -176,6 +176,44 @@
       });
     }
 
+    /* Dossier Aurora: pointer over the board steers the headline and
+       copy-button gradients (--bf-x); proof rows spotlight the pointer
+       (--rmx/--rmy) and pulse on tap. Links navigate as before. */
+    if (!reduced) {
+      var board = section.querySelector(".briefing-board");
+      if (board) {
+        board.addEventListener("pointermove", function (event) {
+          if (event.pointerType === "touch") return;
+          var rect = board.getBoundingClientRect();
+          var x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+          section.style.setProperty("--bf-x", (x * 100) + "%");
+        }, { passive: true });
+      }
+      var title = doc.getElementById("briefingTitle");
+      if (title) {
+        title.addEventListener("click", function () {
+          title.classList.remove("is-shining");
+          void title.offsetWidth;
+          title.classList.add("is-shining");
+          setTimeout(function () { title.classList.remove("is-shining"); }, 1000);
+        });
+      }
+      section.querySelectorAll(".briefing-proof a").forEach(function (row) {
+        row.addEventListener("pointermove", function (event) {
+          if (event.pointerType === "touch") return;
+          var rect = row.getBoundingClientRect();
+          row.style.setProperty("--rmx", ((event.clientX - rect.left) / rect.width * 100) + "%");
+          row.style.setProperty("--rmy", ((event.clientY - rect.top) / rect.height * 100) + "%");
+        }, { passive: true });
+        row.addEventListener("click", function () {
+          row.classList.remove("is-pulsed");
+          void row.offsetWidth;
+          row.classList.add("is-pulsed");
+          setTimeout(function () { row.classList.remove("is-pulsed"); }, 600);
+        });
+      });
+    }
+
     /* Copy the briefing */
     var copyBtn = section.querySelector(".briefing-copy");
     var status = section.querySelector(".briefing-status");

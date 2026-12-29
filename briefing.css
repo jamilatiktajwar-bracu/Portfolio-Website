@@ -205,3 +205,122 @@ html[data-theme="light"] .briefing[data-lens="research"]{--lens:#6d4fc2}
   .briefing-board::after,.briefing-stat::after{display:none}
   .briefing-tab[aria-selected="true"]{background:Highlight;color:HighlightText}
 }
+
+/* Dossier Aurora (2026-12-29): second pass over the parts Lens Deck left
+   plain. The outline-only "One scan." becomes bright flowing gradient
+   type steered by the pointer (--bf-x, tap to shine); skill-to-proof
+   rows get per-row hues, beacons and a pointer spotlight; FAQ and the
+   copy plate go hue glass. Phone fixes folded in: tabs 35px -> 48px,
+   proof rows stack clean instead of squeezing into tall columns,
+   panel CTA a real 44px target. No new bars, no clutter. */
+.briefing{--bf-x:50%}
+.briefing-head .home-eyebrow{color:var(--lens);transition:color .5s ease}
+.briefing-head h2 span{color:transparent;-webkit-text-stroke:0;
+  background:linear-gradient(95deg,var(--lens),#22d3ee 52%,#a78bfa);
+  background-size:160% 100%;background-position:var(--bf-x) 50%;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 10px 26px color-mix(in srgb,var(--lens) 38%,transparent));
+  transition:background-position .5s cubic-bezier(.22,1,.36,1)}
+html[data-theme="light"] .briefing-head h2 span{
+  background:linear-gradient(95deg,var(--lens),#0e7490 52%,#6d28d9);
+  background-size:160% 100%;background-position:var(--bf-x) 50%;
+  -webkit-background-clip:text;background-clip:text;filter:none}
+.briefing-head h2.is-shining span{animation:bfShine .95s cubic-bezier(.22,1,.36,1)}
+@keyframes bfShine{0%{background-position:96% 50%}100%{background-position:4% 50%}}
+.briefing-stamp{border-color:color-mix(in srgb,var(--lens) 70%,transparent);color:var(--lens);
+  box-shadow:0 0 34px -8px color-mix(in srgb,var(--lens) 65%,transparent),
+    inset 0 0 24px -10px color-mix(in srgb,var(--lens) 70%,transparent);
+  transition:color .5s ease,border-color .5s ease}
+.briefing-tab{min-height:48px}
+.briefing-panel .briefing-cta{display:inline-flex;align-items:center;min-height:44px;
+  padding:6px 16px;border:1px solid color-mix(in srgb,var(--lens) 55%,transparent);
+  border-radius:999px;background:color-mix(in srgb,var(--lens) 12%,transparent);
+  transition:transform .35s cubic-bezier(.2,1.8,.3,1),background .25s ease}
+.briefing-panel .briefing-cta:hover{text-decoration:none;transform:translateY(-2px);
+  background:color-mix(in srgb,var(--lens) 22%,transparent)}
+.briefing-panel .briefing-cta:active{transform:scale(.97)}
+
+/* Skill-to-proof rows: one hue each, beacon, spotlight, arrow kick */
+.briefing-proof li{--row:#34d399}
+.briefing-proof li:nth-child(2){--row:#fbbf24}
+.briefing-proof li:nth-child(3){--row:#22d3ee}
+.briefing-proof li:nth-child(4){--row:#f472b6}
+.briefing-proof li:nth-child(5){--row:#a78bfa}
+.briefing-proof li:nth-child(6){--row:#f97316}
+html[data-theme="light"] .briefing-proof li{--row:#0d7a52}
+html[data-theme="light"] .briefing-proof li:nth-child(2){--row:#b45309}
+html[data-theme="light"] .briefing-proof li:nth-child(3){--row:#0e7490}
+html[data-theme="light"] .briefing-proof li:nth-child(4){--row:#be185d}
+html[data-theme="light"] .briefing-proof li:nth-child(5){--row:#6d28d9}
+html[data-theme="light"] .briefing-proof li:nth-child(6){--row:#c2410c}
+.briefing-proof a{position:relative;overflow:hidden;min-height:52px}
+.briefing-proof a::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(300px circle at var(--rmx,50%) var(--rmy,50%),
+    color-mix(in srgb,var(--row) 20%,transparent),transparent 68%);
+  transition:opacity .3s ease}
+.briefing-proof a:hover::before,.briefing-proof a:focus-visible::before{opacity:1}
+.briefing-proof a:hover{background:color-mix(in srgb,var(--row) 7%,transparent)}
+.briefing-proof b{position:relative;padding-left:18px}
+.briefing-proof b::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;
+  border-radius:50%;background:var(--row);transform:translateY(-50%);
+  box-shadow:0 0 0 0 color-mix(in srgb,var(--row) 55%,transparent);
+  animation:bfBeacon 2.6s ease-out infinite}
+@keyframes bfBeacon{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--row) 55%,transparent)}
+  70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.briefing-proof i{color:var(--row);transition:transform .35s cubic-bezier(.2,1.8,.3,1)}
+.briefing-proof a:hover i{transform:translateX(5px)}
+.briefing-proof small{color:var(--row)}
+.briefing-proof a.is-pulsed{animation:bfPulse .55s ease-out}
+@keyframes bfPulse{0%{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--row) 75%,transparent)}
+  100%{box-shadow:inset 0 0 0 2px transparent}}
+
+/* FAQ + copy plate in lens glass */
+.briefing-faq details{transition:border-color .35s ease,box-shadow .35s ease}
+.briefing-faq details[open]{border-color:color-mix(in srgb,var(--lens) 55%,transparent);
+  box-shadow:0 18px 36px -26px color-mix(in srgb,var(--lens) 70%,transparent)}
+.briefing-faq summary{min-height:52px}
+.briefing-faq summary::after{color:var(--lens)}
+.briefing-share{border-color:color-mix(in srgb,var(--lens) 45%,transparent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--lens) 16%,transparent),
+    color-mix(in srgb,var(--bg) 66%,transparent));
+  box-shadow:0 24px 48px -34px color-mix(in srgb,var(--lens) 75%,transparent);
+  transition:border-color .5s ease,box-shadow .5s ease}
+.briefing-copy{position:relative;overflow:hidden;min-height:48px;
+  background:linear-gradient(115deg,var(--lens),#22d3ee 58%,#a78bfa);
+  background-size:170% 100%;background-position:var(--bf-x) 50%;color:#07130d;
+  box-shadow:0 16px 32px -14px color-mix(in srgb,var(--lens) 85%,transparent);
+  transition:transform .35s cubic-bezier(.2,1.8,.3,1),background-position .5s ease}
+html[data-theme="light"] .briefing-copy{
+  background:linear-gradient(115deg,var(--lens),#0e7490 58%,#6d28d9);
+  background-size:170% 100%;background-position:var(--bf-x) 50%;color:#ffffff}
+.briefing-copy::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.45) 50%,transparent 62%);
+  transform:translateX(-130%);transition:transform .7s ease}
+.briefing-copy:hover::after{transform:translateX(130%)}
+.briefing-status{color:var(--lens)}
+
+@media (max-width:640px){
+  .briefing-proof a{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;
+    padding:14px 16px;align-items:start}
+  .briefing-proof b{grid-column:1;font-size:15px}
+  .briefing-proof i{grid-column:2;grid-row:1;padding-top:2px}
+  .briefing-proof em{grid-column:1/-1;font-size:13.5px;line-height:1.5}
+  .briefing-copy{width:100%;justify-self:stretch;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .briefing-head h2.is-shining span,.briefing-proof b::before,
+  .briefing-proof a.is-pulsed{animation:none}
+  .briefing-head h2 span,.briefing-copy,.briefing-proof i,
+  .briefing-panel .briefing-cta{transition:none}
+  .briefing-copy::after{display:none}
+}
+@media (forced-colors:active){
+  .briefing-head h2 span{color:CanvasText;background:none;filter:none}
+  .briefing-proof a::before,.briefing-copy::after{display:none}
+  .briefing-proof b::before{background:CanvasText;box-shadow:none;animation:none}
+  .briefing-copy{background:Highlight;color:HighlightText}
+}
+@media print{
+  .briefing-head h2 span{color:#111;background:none;filter:none}
+  .briefing-proof b::before{display:none}
+}
