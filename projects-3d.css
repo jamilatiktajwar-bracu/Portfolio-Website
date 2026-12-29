@@ -131,3 +131,51 @@ html[data-theme="dark"] .page-intro h1{text-shadow:0 1px 0 rgba(0,0,0,.6),0 3px 
 @media(prefers-reduced-motion:reduce){.proj-aurora .orb,.proj-ring{animation:none}}
 @media(forced-colors:active){.proj-aurora{display:none}}
 @media print{.proj-aurora{display:none!important}}
+
+/* === Spotlight Stage (2026-12-29) ===
+   Cinematic accent spotlight over the coverflow: swaying cone, glowing
+   floor pool that follows the active project's accent, sheen sweep on
+   the centre card, live drag-follow gesture with flick snap. No new
+   control bars — clean premium stage, phone included. */
+.deck3d-stage{--stage-accent:#57d9a3}
+.deck3d-stage[data-accent="violet"]{--stage-accent:#b79cff}
+.deck3d-stage[data-accent="cyan"]{--stage-accent:#63c7dd}
+.deck3d-stage[data-accent="amber"]{--stage-accent:#f2b04e}
+html[data-theme="light"] .deck3d-stage{--stage-accent:#177a52}
+html[data-theme="light"] .deck3d-stage[data-accent="violet"]{--stage-accent:#6a45c9}
+html[data-theme="light"] .deck3d-stage[data-accent="cyan"]{--stage-accent:#14708a}
+html[data-theme="light"] .deck3d-stage[data-accent="amber"]{--stage-accent:#9a6206}
+.deck3d-spot{position:absolute;inset:-46px 0 0;pointer-events:none;z-index:0}
+.deck3d-cone{position:absolute;left:50%;top:-30px;width:min(640px,92vw);height:430px;
+  transform:translateX(-50%);transform-origin:50% 0;
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--stage-accent) 26%,transparent),color-mix(in srgb,var(--stage-accent) 7%,transparent) 62%,transparent 88%);
+  clip-path:polygon(44% 0,56% 0,96% 100%,4% 100%);
+  filter:blur(6px);opacity:.85;animation:deck-sway 9s ease-in-out infinite alternate}
+@keyframes deck-sway{from{transform:translateX(-50%) rotate(-1.6deg)}to{transform:translateX(-50%) rotate(1.6deg)}}
+.deck3d-pool{position:absolute;left:50%;bottom:2%;width:min(560px,88vw);height:110px;
+  transform:translateX(-50%) rotateX(64deg);transform-origin:50% 50%;border-radius:50%;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--stage-accent) 42%,transparent),color-mix(in srgb,var(--stage-accent) 14%,transparent) 55%,transparent 74%);
+  filter:blur(10px);animation:deck-pool 5.5s ease-in-out infinite alternate}
+@keyframes deck-pool{from{opacity:.75;scale:.96}to{opacity:1;scale:1.04}}
+.deck3d-card{z-index:1}
+.deck3d-card.is-active{border-color:color-mix(in srgb,var(--deck-accent) 55%,var(--line-strong))}
+.deck3d-card.is-active::before{background:
+  linear-gradient(112deg,transparent 32%,rgba(255,255,255,.16) 48%,transparent 64%),
+  radial-gradient(560px 300px at var(--gx,50%) var(--gy,0%),color-mix(in srgb,var(--deck-accent) 30%,transparent),transparent 62%);
+  background-size:240% 100%,100% 100%;animation:deck-sheen 4.6s ease-in-out infinite}
+@keyframes deck-sheen{0%,55%{background-position:130% 0,0 0}85%,100%{background-position:-60% 0,0 0}}
+.deck3d-stage.is-dragging .deck3d-card{transition:none}
+.deck3d-stage.is-dragging{cursor:grabbing}
+.deck3d-dot{transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s,width .35s cubic-bezier(.22,1,.36,1),border-radius .35s}
+.deck3d-dot[aria-current="true"]{width:30px;border-radius:999px;transform:none;
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff));
+  box-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%,transparent)}
+@media(max-width:640px){.deck3d-cone{height:390px}.deck3d-pool{bottom:5%}}
+@media(prefers-reduced-motion:reduce){.deck3d-cone,.deck3d-pool,.deck3d-card.is-active::before{animation:none}}
+@media(forced-colors:active){.deck3d-spot{display:none}.deck3d-card.is-active::before{background:none}}
+@media print{.deck3d-spot{display:none}}
+
+.deck3d-card{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+@media(max-width:640px){.deck3d-stage{height:388px}.deck3d-card{min-height:322px}
+  .deck3d-stats{gap:7px}.deck3d-stats span{font-size:.64rem;padding:6px 8px}
+  .deck3d-open{bottom:20px}}

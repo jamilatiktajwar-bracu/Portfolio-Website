@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v156" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Orbit")
+check("jt-portfolio-shell-v157" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Spotlight Stage")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1274,8 +1274,8 @@ check("dimension.html" in palette_script and "3d dimension renderer hologram" in
 # The Coverflow Deck — projects page full 3D.
 projects_html = (ROOT / "projects.html").read_text(encoding="utf-8")
 check('id="deck3dStage"' in projects_html and projects_html.count("deck3d-card") >= 4
-      and 'projects-3d.css?v=20261228-1' in projects_html
-      and 'projects-3d.js?v=20261227-1' in projects_html,
+      and 'projects-3d.css?v=20261229-1' in projects_html
+      and 'projects-3d.js?v=20261229-1' in projects_html,
       "projects.html: coverflow deck stage, cards or assets missing")
 deck_js = (ROOT / "projects-3d.js").read_text(encoding="utf-8")
 deck_css = (ROOT / "projects-3d.css").read_text(encoding="utf-8")
@@ -1290,6 +1290,9 @@ check("preserve-3d" in deck_css and "perspective" in deck_css
       and "@media print" in deck_css,
       "projects-3d.css: 3D layers or accessibility rules missing")
 check(deck_css.count("{") == deck_css.count("}"), "projects-3d.css: unbalanced curly braces")
+check("deck3d-spot" in projects_html and "deck3d-cone" in deck_css and "deck3d-pool" in deck_css
+      and "is-dragging" in deck_js and "velocity" in deck_js and "data-accent" in deck_js,
+      "projects spotlight stage / drag-follow gesture missing")
 check(".page-intro.intro-visible{filter:blur(0)" in (ROOT / "signature-motion.css").read_text(encoding="utf-8"),
       "signature-motion.css: mobile intro must un-blur when visible")
 check("proj-aurora" in projects_html and "proj-ring" in deck_css and "proj-beam" in deck_css,
@@ -1773,8 +1776,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v156" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v154 for Aurora Curtain")
+check("jt-portfolio-shell-v157" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v157 for Spotlight Stage")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).

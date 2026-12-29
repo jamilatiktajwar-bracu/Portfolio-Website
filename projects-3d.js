@@ -10,10 +10,11 @@
      offset 0 = centre card; neighbours rotate away and recede. */
   function coverflowTransform(offset) {
     var abs = Math.abs(offset), sign = offset < 0 ? -1 : 1;
-    if (abs === 0) return "translateX(0px) translateZ(0px) rotateY(0deg) scale(1)";
-    return "translateX(" + sign * (360 + (abs - 1) * 210) + "px)" +
-      " translateZ(" + (-230 * abs) + "px)" +
-      " rotateY(" + (-sign * 46) + "deg) scale(" + (1 - abs * 0.06) + ")";
+    var x = abs <= 1 ? offset * 360 : sign * (360 + (abs - 1) * 210);
+    var rot = abs <= 1 ? -offset * 46 : -sign * 46;
+    return "translateX(" + x.toFixed(1) + "px)" +
+      " translateZ(" + (-230 * abs).toFixed(1) + "px)" +
+      " rotateY(" + rot.toFixed(2) + "deg) scale(" + (1 - abs * 0.06).toFixed(3) + ")";
   }
   function clampIndex(i, n) { return Math.max(0, Math.min(n - 1, i)); }
 
@@ -22,7 +23,7 @@
     var cards = Array.prototype.slice.call(stage.querySelectorAll(".deck3d-card"));
     var dotsWrap = document.getElementById("deck3dDots");
     var status = document.getElementById("deck3dStatus");
-    var index = 0, dragX = null, dragged = false;
+    var index = 0, dragX = null, dragged = false, dragFrac = 0, lastX = 0, lastT = 0, velocity = 0;
     var dots = cards.map(function (card, i) {
       var dot = document.createElement("button");
       dot.type = "button"; dot.className = "deck3d-dot";
@@ -31,16 +32,23 @@
       dotsWrap.appendChild(dot);
       return dot;
     });
-    function render() {
+    function paint(frac) {
       cards.forEach(function (card, i) {
-        var offset = i - index;
+        var offset = i - frac;
         card.style.transform = coverflowTransform(offset);
         card.style.zIndex = String(20 - Math.abs(offset));
         card.style.opacity = Math.abs(offset) > 2 ? "0" : String(1 - Math.abs(offset) * 0.22);
-        card.style.filter = offset === 0 ? "none" : "saturate(.75) brightness(.82)";
+        card.style.filter = Math.abs(offset) < 0.02 ? "none" : "saturate(.78) brightness(.84)";
         card.style.pointerEvents = Math.abs(offset) > 2 ? "none" : "auto";
-        card.setAttribute("aria-hidden", offset === 0 ? "false" : "true");
-        card.tabIndex = offset === 0 ? 0 : -1;
+        card.classList.toggle("is-active", i === index);
+      });
+    }
+    function render() {
+      paint(index);
+      stage.setAttribute("data-accent", cards[index].getAttribute("data-accent") || "mint");
+      cards.forEach(function (card, i) {
+        card.setAttribute("aria-hidden", i === index ? "false" : "true");
+        card.tabIndex = i === index ? 0 : -1;
       });
       dots.forEach(function (dot, i) {
         dot.setAttribute("aria-current", i === index ? "true" : "false");
@@ -70,21 +78,41 @@
         });
       }
     });
+    stage.addEventListener("dragstart", function (event) { event.preventDefault(); });
     stage.addEventListener("pointerdown", function (event) {
-      dragX = event.clientX; dragged = false;
+      try { stage.setPointerCapture(event.pointerId); } catch (e) {}
+      dragX = event.clientX; dragged = false; dragFrac = index;
+      lastX = event.clientX; lastT = event.timeStamp; velocity = 0;
     });
     stage.addEventListener("pointermove", function (event) {
-      if (dragX !== null && Math.abs(event.clientX - dragX) > 8) dragged = true;
+      if (dragX === null) return;
+      var dx = event.clientX - dragX;
+      if (Math.abs(dx) > 8) dragged = true;
+      if (!dragged) return;
+      stage.classList.add("is-dragging");
+      var dt = Math.max(1, event.timeStamp - lastT);
+      velocity = 0.7 * velocity + 0.3 * ((event.clientX - lastX) / dt);
+      lastX = event.clientX; lastT = event.timeStamp;
+      var frac = index - dx / 300;
+      if (frac < 0) frac *= 0.35;
+      if (frac > cards.length - 1) frac = cards.length - 1 + (frac - (cards.length - 1)) * 0.35;
+      dragFrac = frac;
+      paint(frac);
     });
     function endDrag(event) {
       if (dragX === null) return;
-      var dx = event.clientX - dragX;
-      if (Math.abs(dx) > 48) go(index + (dx < 0 ? 1 : -1));
+      stage.classList.remove("is-dragging");
+      if (dragged) {
+        var flick = Math.abs(velocity) > 0.45 ? (velocity < 0 ? 0.55 : -0.55) : 0;
+        go(Math.round(dragFrac + flick));
+      }
       dragX = null;
       window.setTimeout(function () { dragged = false; }, 0);
     }
     stage.addEventListener("pointerup", endDrag);
-    stage.addEventListener("pointercancel", function () { dragX = null; dragged = false; });
+    stage.addEventListener("pointercancel", function () {
+      dragX = null; dragged = false; stage.classList.remove("is-dragging"); render();
+    });
     render();
   }
 
