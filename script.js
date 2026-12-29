@@ -214,29 +214,21 @@
   if(opening&&keyboard)menuFocusables()[0]?.focus({preventScroll:true});
   else if(!opening)menuButton.focus({preventScroll:true});
  };
- /* Reliable MAP tap (2026-12-29 phone report: sometimes dead). A thumb
-    tap that drifts a few px, or lands while the header pill is still
-    settling after scroll, can release outside the button — the browser
-    then fires click on the common ancestor and the toggle is lost.
-    So: a press that STARTS on the button toggles on release anywhere
-    near it (scroll-drags over 28px cancel), and the trailing synthetic
-    click is swallowed so it never double-toggles. Keyboard/programmatic
-    clicks (detail 0, no pointer press) still toggle via click. */
- let menuPress=null,menuClickSwallowUntil=0;
+ /* Reliable MAP tap (2026-12-29 phone reports x2: MAP would not open).
+    Toggle on pointerDOWN itself — the earliest, guaranteed event of a
+    tap. Waiting for pointerup/click lost taps when Android cancelled
+    the pointer or the release landed outside the pill. The trailing
+    pointerup/click of the same tap are swallowed so it never
+    double-toggles; keyboard/programmatic clicks (detail 0, no pointer
+    press) still toggle via click. */
+ let menuPressAt=0;
  menuButton?.addEventListener('pointerdown',event=>{
-  menuPress={id:event.pointerId,x:event.clientX,y:event.clientY};
- });
- menuButton?.addEventListener('pointercancel',()=>{menuPress=null});
- document.addEventListener('pointerup',event=>{
-  if(!menuPress||event.pointerId!==menuPress.id)return;
-  const moved=Math.hypot(event.clientX-menuPress.x,event.clientY-menuPress.y);
-  menuPress=null;
-  if(moved>28)return;
-  menuClickSwallowUntil=Date.now()+700;
+  event.preventDefault();
+  menuPressAt=Date.now();
   toggleMenu(false);
  });
  menuButton?.addEventListener('click',event=>{
-  if(Date.now()<menuClickSwallowUntil)return;
+  if(Date.now()-menuPressAt<700)return;
   toggleMenu(event.detail===0);
  });
  $$('#navMenu a').forEach(link=>link.addEventListener('click',()=>closeMenu()));
