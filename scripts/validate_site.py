@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v174" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Flagship Swipe Deck")
+check("jt-portfolio-shell-v175" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Signature")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1240,8 +1240,8 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20261229-24' in home_html
-      and 'home-depth.js?v=20261229-15' in home_html and home_html.count("data-tilt") >= 6,
+check('id="depthField"' in home_html and 'home-depth.css?v=20261229-25' in home_html
+      and 'home-depth.js?v=20261229-16' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
 depth_css = (ROOT / "home-depth.css").read_text(encoding="utf-8")
@@ -1285,6 +1285,10 @@ check("initSwipeDeck" in depth_js and "Flagship Swipe Deck" in depth_css
       and "deck-in-next" in depth_css and "deck-hint" in depth_js
       and "touch-action:pan-y" in depth_css and "project-stage" in home_html,
       "home-depth: Flagship Swipe Deck layer missing")
+check("initSignature" in depth_js and "Aurora Signature" in depth_css
+      and "sig-flow" in depth_css and "--smx" in depth_css
+      and "home-button-primary" in home_html,
+      "home-depth: Aurora Signature CTA layer missing")
 check("initRoutes" in depth_js and "Route Constellation" in depth_css and "--rry" in depth_css, "home-depth: Route Constellation layer missing")
 check("initArsenal" in depth_js and "Arsenal Stack" in depth_css and "--arsenal" in depth_css, "home-depth: Arsenal Stack 3D layer missing")
 check(all(f'"./home-depth.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
@@ -1808,8 +1812,8 @@ for page in ("404.html", "offline.html"):
           f"{page}: utility position pill missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v174" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v174 for Flagship Swipe Deck")
+check("jt-portfolio-shell-v175" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+      "sw.js: shell cache must be v175 for Aurora Signature")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).

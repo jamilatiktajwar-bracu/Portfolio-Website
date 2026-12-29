@@ -75,6 +75,7 @@
     initColophon(reduced);
     initBeacon(reduced);
     initSwipeDeck(reduced);
+    initSignature(reduced);
   }
 
   function initField(reduced, fine) {
@@ -742,6 +743,29 @@
     stage.addEventListener("click", function (e) {
       if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; }
     }, true);
+  }
+
+  /* Aurora Signature: pointer spotlight + tap pulse on the hero CTA
+     trio. Navigation is never touched — the pulse rides the click. */
+  function initSignature(reduced) {
+    var ctas = document.querySelectorAll(".home-actions .home-button");
+    if (!ctas.length) return;
+    Array.prototype.forEach.call(ctas, function (cta) {
+      cta.addEventListener("click", function () {
+        if (reduced.matches) return;
+        cta.classList.remove("is-pulsed");
+        void cta.offsetWidth;
+        cta.classList.add("is-pulsed");
+        setTimeout(function () { cta.classList.remove("is-pulsed"); }, 600);
+      });
+      if (reduced.matches) return;
+      cta.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = cta.getBoundingClientRect();
+        cta.style.setProperty("--smx", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
+        cta.style.setProperty("--smy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
+      }, { passive: true });
+    });
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
