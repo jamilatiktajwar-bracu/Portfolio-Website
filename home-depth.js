@@ -67,6 +67,7 @@
     initRoutes(reduced);
     initProof(reduced);
     initNotes(reduced);
+    initFinale(reduced);
   }
 
   function initField(reduced, fine) {
@@ -433,6 +434,30 @@
       card.addEventListener("pointercancel", reset, { passive: true });
       card.addEventListener("blur", reset);
     });
+  }
+
+  /* Signal Finale: spotlight follows the pointer over the closing panel;
+     a tap/click sends one expanding signal pulse from that point. */
+  function initFinale(reduced) {
+    var panel = document.querySelector(".home-contact-inner");
+    if (!panel || reduced.matches) return;
+    panel.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = panel.getBoundingClientRect();
+      panel.style.setProperty("--fmx", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
+      panel.style.setProperty("--fmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
+    }, { passive: true });
+    panel.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("a,button")) return;
+      var r = panel.getBoundingClientRect();
+      var pulse = document.createElement("span");
+      pulse.className = "finale-pulse";
+      pulse.setAttribute("aria-hidden", "true");
+      pulse.style.left = (e.clientX - r.left) + "px";
+      pulse.style.top = (e.clientY - r.top) + "px";
+      panel.appendChild(pulse);
+      window.setTimeout(function () { pulse.remove(); }, 1150);
+    }, { passive: true });
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
