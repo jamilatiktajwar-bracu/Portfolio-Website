@@ -76,6 +76,7 @@
     initBeacon(reduced);
     initSwipeDeck(reduced);
     initSignature(reduced);
+    initMasthead(reduced);
   }
 
   function initField(reduced, fine) {
@@ -766,6 +767,28 @@
         cta.style.setProperty("--smy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
       }, { passive: true });
     });
+  }
+
+  /* Masthead Aurora: pointer over the hero copy steers the headline
+     gradient (--mast-x); tapping the headline sweeps a shine through
+     it. Type only — no navigation or layout is touched. */
+  function initMasthead(reduced) {
+    var copy = document.querySelector(".home-hero-copy");
+    var title = document.getElementById("homeTitle");
+    if (!copy || !title) return;
+    if (!reduced.matches) {
+      copy.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = copy.getBoundingClientRect();
+        copy.style.setProperty("--mast-x", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
+      }, { passive: true });
+      title.addEventListener("click", function () {
+        title.classList.remove("is-shining");
+        void title.offsetWidth;
+        title.classList.add("is-shining");
+        setTimeout(function () { title.classList.remove("is-shining"); }, 1000);
+      });
+    }
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };

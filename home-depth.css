@@ -1069,3 +1069,59 @@ html[data-theme="light"] .home-page-main .home-actions .home-button:nth-child(3)
 }
 @media(forced-colors:active){.home-page-main .home-actions .home-button::before,
  .home-page-main .home-actions .home-button::after{display:none}}
+
+/* Masthead Aurora — hero eyebrow, greeting, headline and lede as one
+   bright signature: flowing aurora gradient type (fixes the washed-out
+   dim headline on phone), pulsing eyebrow beacon, gradient greeting,
+   aurora lede rule. Pointer over the copy steers the gradient
+   (--mast-x); tapping the headline sweeps a shine through it. */
+.home-page-main .home-hero-copy{--mast-x:50%}
+.home-page-main .home-hero-copy>.home-eyebrow{position:relative;overflow:hidden;
+ border-color:color-mix(in srgb,#17e8a2 45%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,#17e8a2 14%,var(--surface)),color-mix(in srgb,#a78bfa 12%,var(--surface)));
+ box-shadow:0 10px 30px -14px rgba(23,232,162,.65),inset 0 1px 0 rgba(255,255,255,.18)}
+.home-page-main .home-hero-copy>.home-eyebrow>span{width:8px;height:8px;border-radius:50%;flex:none;
+ background:#17e8a2;box-shadow:0 0 0 0 rgba(23,232,162,.55);animation:mast-beacon 2.4s ease-out infinite}
+@keyframes mast-beacon{0%{box-shadow:0 0 0 0 rgba(23,232,162,.55)}70%{box-shadow:0 0 0 9px rgba(23,232,162,0)}100%{box-shadow:0 0 0 0 rgba(23,232,162,0)}}
+.home-page-main .home-greeting{background:linear-gradient(95deg,#ecfdf5,#6ee7b7 38%,#67e8f9 68%,#c4b5fd);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 6px 22px rgba(23,232,162,.28))}
+body.home-page .home-page-main .home-hero-copy h1{background:linear-gradient(102deg,#f0fdf9 0%,#2ee6a8 22%,#38bdf8 46%,#a78bfa 70%,#fbbf24 96%);
+ background-size:150% 100%;background-position:var(--mast-x) 50%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;
+ filter:drop-shadow(0 2px 0 rgba(2,32,26,.45)) drop-shadow(0 16px 40px rgba(34,211,238,.34));
+ transition:background-position .5s cubic-bezier(.22,1,.36,1)}
+body.home-page .home-page-main .home-hero-copy h1>span:not(.km-word){background:linear-gradient(95deg,#fcd34d,#f472b6 55%,#a78bfa);
+ background-size:150% 100%;background-position:var(--mast-x) 50%;
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ text-decoration-color:rgba(249,168,212,.55)}
+.home-page-main .home-hero-copy h1.is-shining{animation:mast-shine .95s cubic-bezier(.22,1,.36,1)}
+@keyframes mast-shine{0%{background-position:96% 50%}100%{background-position:4% 50%}}
+.home-page-main .home-lede{position:relative;padding-left:18px}
+.home-page-main .home-lede::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;
+ background:linear-gradient(180deg,#17e8a2,#22d3ee 45%,#a78bfa 80%,#fbbf24);
+ box-shadow:0 0 16px rgba(34,211,238,.55)}
+html[data-theme="light"] .home-page-main .home-greeting{background:linear-gradient(95deg,#064e3b,#047857 40%,#0369a1 72%,#6d28d9);
+ -webkit-background-clip:text;background-clip:text;filter:none}
+html[data-theme="light"] body.home-page .home-page-main .home-hero-copy h1{background:linear-gradient(102deg,#052e22 4%,#047857 30%,#0369a1 55%,#6d28d9 80%,#b45309 98%);
+ background-size:180% 100%;background-position:var(--mast-x) 50%;
+ -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 10px 30px rgba(4,120,87,.22))}
+html[data-theme="light"] body.home-page .home-page-main .home-hero-copy h1>span:not(.km-word){background:linear-gradient(95deg,#b45309,#be185d 55%,#6d28d9);
+ background-size:180% 100%;background-position:var(--mast-x) 50%;
+ -webkit-background-clip:text;background-clip:text}
+@media(max-width:760px){
+ .home-page-main .home-hero-copy>.home-eyebrow{max-width:100%;white-space:nowrap}
+ .home-page-main .home-lede{padding-left:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .home-hero-copy>.home-eyebrow>span,
+ .home-page-main .home-hero-copy h1.is-shining{animation:none}
+ .home-page-main .home-hero-copy h1{transition:none}
+}
+@media(forced-colors:active){
+ .home-page-main .home-greeting,.home-page-main .home-hero-copy h1,
+ .home-page-main .home-hero-copy h1>span:not(.km-word){color:CanvasText;background:none;filter:none}
+ .home-page-main .home-lede::before{display:none}
+}
+@media print{.home-page-main .home-greeting,.home-page-main .home-hero-copy h1,
+ .home-page-main .home-hero-copy h1>span:not(.km-word){color:#111;background:none;filter:none}}
