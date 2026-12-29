@@ -63,6 +63,7 @@
     initParallax(reduced);
     initGestures(reduced);
     initArsenal(reduced);
+    initLabs(reduced);
   }
 
   function initField(reduced, fine) {
@@ -331,6 +332,30 @@
       }, { passive: true });
     }
     sync();
+  }
+
+  /* Instrument Deck: lab cards tilt toward the pointer with a
+     spotlight that follows it; touch drags tilt too, taps still open. */
+  function initLabs(reduced) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".home-lab-card"));
+    if (!cards.length || reduced.matches) return;
+    cards.forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+        var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+        card.style.setProperty("--lmx", (px * 100) + "%");
+        card.style.setProperty("--lmy", (py * 100) + "%");
+        card.style.setProperty("--lry", ((px - .5) * 11).toFixed(2) + "deg");
+        card.style.setProperty("--lrx", ((.5 - py) * 11).toFixed(2) + "deg");
+      }, { passive: true });
+      function reset() {
+        card.style.setProperty("--lrx", "0deg"); card.style.setProperty("--lry", "0deg");
+      }
+      card.addEventListener("pointerleave", reset, { passive: true });
+      card.addEventListener("pointercancel", reset, { passive: true });
+      card.addEventListener("blur", reset);
+    });
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };

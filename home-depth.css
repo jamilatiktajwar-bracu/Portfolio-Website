@@ -377,3 +377,40 @@ html[data-theme="light"] .home-page-main .prism-beam{mix-blend-mode:multiply;opa
  .home-page-main #disciplinesTitle span{color:CanvasText;background:none}
 }
 @media print{.home-page-main .home-disciplines::before{display:none}}
+
+/* Instrument Deck — labs cards as tilting glass instruments */
+.home-page-main .home-labs{position:relative;isolation:isolate}
+.home-page-main .home-labs::before{content:"";position:absolute;inset:-40px -6vw;z-index:-1;pointer-events:none;
+ background:radial-gradient(520px 300px at 8% 12%,rgba(23,232,162,.10),transparent 65%),
+ radial-gradient(620px 340px at 92% 30%,rgba(139,92,246,.12),transparent 65%),
+ radial-gradient(480px 300px at 50% 105%,rgba(56,189,248,.08),transparent 70%)}
+.home-page-main .home-lab-grid{perspective:1100px}
+.home-page-main .home-lab-card{transform-style:preserve-3d;will-change:transform;
+ transform:rotateX(var(--lrx,0deg)) rotateY(var(--lry,0deg)) translateY(var(--lift,0px));
+ background:radial-gradient(260px circle at var(--lmx,50%) var(--lmy,0%),color-mix(in srgb,var(--card-accent) 17%,transparent),transparent 65%),
+ linear-gradient(160deg,color-mix(in srgb,var(--card-accent) 8%,var(--surface-raised,var(--surface))),var(--surface) 64%);
+ transition:transform .4s cubic-bezier(.2,.9,.25,1.15),border-color .25s,box-shadow .4s}
+.home-page-main .home-lab-card:hover,.home-page-main .home-lab-card:focus-visible{
+ transform:rotateX(var(--lrx,0deg)) rotateY(var(--lry,0deg)) translateY(-6px) scale(1.012);
+ border-color:color-mix(in srgb,var(--card-accent) 68%,var(--line));
+ box-shadow:0 30px 54px -24px color-mix(in srgb,var(--card-accent) 62%,transparent),inset 0 1px 0 rgba(255,255,255,.16)}
+.home-page-main .home-lab-card:active{transform:rotateX(var(--lrx,0deg)) rotateY(var(--lry,0deg)) translateY(-2px) scale(.992)}
+.home-page-main .home-lab-card>span{transform:translateZ(26px);padding-right:44px}
+.home-page-main .home-lab-card>b{transform:translateZ(38px);text-shadow:0 10px 24px rgba(0,0,0,.28)}
+.home-page-main .home-lab-card p{transform:translateZ(20px)}
+.home-page-main .home-lab-card>i{transform:translateZ(30px)}
+.home-page-main .home-lab-card>i b{transition:transform .3s cubic-bezier(.2,.9,.25,1.4)}
+.home-page-main .home-lab-card:hover>i b,.home-page-main .home-lab-card:focus-visible>i b{transform:translate(3px,-3px) scale(1.25)}
+.home-page-main .home-lab-card::after{transform:translateZ(44px);box-shadow:0 0 18px color-mix(in srgb,var(--card-accent) 55%,transparent)}
+.home-page-main .home-more-labs a{transition:color .2s,text-shadow .2s}
+.home-page-main .home-more-labs a:hover{color:var(--aurora-mint,#17e8a2);text-shadow:0 0 14px rgba(23,232,162,.45)}
+@media(max-width:760px){
+ .home-page-main .home-lab-card>span{padding-right:38px;letter-spacing:.04em}
+ .home-page-main .home-lab-card{box-shadow:0 18px 34px -22px color-mix(in srgb,var(--card-accent) 55%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .home-lab-card,.home-page-main .home-lab-card>i b{transition:none}
+ .home-page-main .home-lab-card:hover{transform:none}
+}
+@media(forced-colors:active){.home-page-main .home-labs::before{display:none}}
+@media print{.home-page-main .home-labs::before{display:none}}
