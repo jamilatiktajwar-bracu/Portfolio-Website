@@ -414,3 +414,48 @@ html[data-theme="light"] .home-page-main .prism-beam{mix-blend-mode:multiply;opa
 }
 @media(forced-colors:active){.home-page-main .home-labs::before{display:none}}
 @media print{.home-page-main .home-labs::before{display:none}}
+
+/* Route Constellation — Start Here routes as glowing star charts */
+.home-page-main .start-here{position:relative;isolation:isolate}
+.home-page-main .start-here::before{content:"";position:absolute;inset:-30px -6vw;z-index:-1;pointer-events:none;
+ background:radial-gradient(480px 280px at 6% 0%,rgba(23,232,162,.09),transparent 65%),
+ radial-gradient(560px 320px at 94% 18%,rgba(139,92,246,.11),transparent 65%),
+ radial-gradient(520px 300px at 50% 110%,rgba(56,189,248,.07),transparent 70%)}
+.home-page-main .route-grid{perspective:1400px}
+.home-page-main .route-card{--route:#17e8a2;--rmx:50%;--rmy:0%;--rrx:0deg;--rry:0deg;position:relative;overflow:hidden;
+ border-color:color-mix(in srgb,var(--route) 26%,var(--line));
+ background:radial-gradient(340px 220px at var(--rmx) var(--rmy),color-mix(in srgb,var(--route) 16%,transparent),transparent 70%),
+ linear-gradient(165deg,color-mix(in srgb,var(--route) 9%,var(--surface)),var(--surface) 62%);
+ transform:rotateX(var(--rrx)) rotateY(var(--rry));transform-style:preserve-3d;will-change:transform;
+ transition:transform .35s cubic-bezier(.2,.8,.25,1),border-color .3s,box-shadow .35s}
+.home-page-main .route-card:nth-child(2){--route:#f5c451}
+.home-page-main .route-card:nth-child(3){--route:#8b5cf6}
+.home-page-main .route-card:nth-child(4){--route:#38bdf8}
+.home-page-main .route-card::after{content:"";position:absolute;inset:0 0 auto;height:2px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,var(--route),transparent);opacity:.75}
+.home-page-main .route-card:hover{border-color:color-mix(in srgb,var(--route) 55%,var(--line));
+ box-shadow:0 22px 44px -18px color-mix(in srgb,var(--route) 45%,transparent)}
+.home-page-main .route-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;
+ border:1px solid color-mix(in srgb,var(--route) 40%,transparent);border-radius:999px;color:var(--route);
+ background:color-mix(in srgb,var(--route) 10%,transparent);transform:translateZ(26px)}
+.home-page-main .route-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--route);
+ box-shadow:0 0 10px var(--route)}
+.home-page-main .route-card h3{transform:translateZ(20px)}
+.home-page-main .route-card ol{position:relative;transform:translateZ(14px)}
+.home-page-main .route-card ol::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:0;
+ border-left:1.5px dashed color-mix(in srgb,var(--route) 45%,transparent)}
+.home-page-main .route-card li a{position:relative;z-index:1}
+.home-page-main .route-card li a::before{display:grid;place-items:center;width:19px;height:19px;flex:none;
+ border:1px solid color-mix(in srgb,var(--route) 55%,transparent);border-radius:50%;
+ background:var(--surface);color:var(--route)}
+.home-page-main .route-card li a:hover{background:color-mix(in srgb,var(--route) 12%,transparent)}
+.home-page-main .route-go{transform:translateZ(22px);transition:color .25s,letter-spacing .25s}
+.home-page-main .route-card:hover .route-go{color:var(--route);letter-spacing:.9px}
+@media(max-width:600px){
+ .home-page-main .route-card{padding:18px;transform:none}
+ .home-page-main .route-card li a{min-height:44px}
+ .home-page-main .route-go{display:flex;align-items:center;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .route-card{transform:none;transition:none}
+}

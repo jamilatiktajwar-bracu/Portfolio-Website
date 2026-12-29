@@ -64,6 +64,7 @@
     initGestures(reduced);
     initArsenal(reduced);
     initLabs(reduced);
+    initRoutes(reduced);
   }
 
   function initField(reduced, fine) {
@@ -351,6 +352,31 @@
       }, { passive: true });
       function reset() {
         card.style.setProperty("--lrx", "0deg"); card.style.setProperty("--lry", "0deg");
+      }
+      card.addEventListener("pointerleave", reset, { passive: true });
+      card.addEventListener("pointercancel", reset, { passive: true });
+      card.addEventListener("blur", reset);
+    });
+  }
+
+  /* Route Constellation: Start Here cards tilt toward the pointer
+     with a route-hued spotlight; taps and links stay untouched. */
+  function initRoutes(reduced) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".route-card"));
+    if (!cards.length || reduced.matches) return;
+    cards.forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = card.getBoundingClientRect();
+        var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+        var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+        card.style.setProperty("--rmx", (px * 100) + "%");
+        card.style.setProperty("--rmy", (py * 100) + "%");
+        card.style.setProperty("--rry", ((px - .5) * 10).toFixed(2) + "deg");
+        card.style.setProperty("--rrx", ((.5 - py) * 10).toFixed(2) + "deg");
+      }, { passive: true });
+      function reset() {
+        card.style.setProperty("--rrx", "0deg"); card.style.setProperty("--rry", "0deg");
       }
       card.addEventListener("pointerleave", reset, { passive: true });
       card.addEventListener("pointercancel", reset, { passive: true });
