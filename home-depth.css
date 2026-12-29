@@ -927,7 +927,7 @@ body.home-page .footer.colophon .footer-map{width:min(var(--max-width),calc(100%
 .home-page-main .home-proof span:nth-child(2)::before{animation-delay:.7s}
 .home-page-main .home-proof span:nth-child(3)::before{animation-delay:1.4s}
 .home-page-main .showcase-projects{align-items:center;gap:10px}
-.home-page-main .showcase-projects .home-art-label{letter-spacing:.22em;white-space:nowrap;width:auto;min-height:0}
+.home-page-main .showcase-projects .home-art-label{letter-spacing:.22em;white-space:nowrap;width:auto;min-height:0;flex:0 0 100%;margin:0 0 2px}
 .home-page-main .showcase-projects a{--beacon:#17e8a2;position:relative;overflow:hidden;
  display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 16px;border-radius:999px;
  border:1px solid color-mix(in srgb,var(--beacon) 42%,transparent);
