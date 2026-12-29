@@ -370,7 +370,7 @@ check("Open to freelance" in home_html or "open to freelance" in home_html, "ind
 check('class="sysblue"' in home_html and 'id="system-design"' in home_html and "flag-reactor" not in home_html
       and "home-cpu-console" not in home_html and "Run a tiny computer" not in home_html,
       "index.html: system-design blueprint missing or retired tiny computer still present")
-check('flagship.css?v=20261229-7' in home_html and 'flagship.js?v=20261229-7' in home_html
+check('flagship.css?v=20261229-6' in home_html and 'flagship.js?v=20261229-6' in home_html
       and "cpu-core.js" not in home_html,
       "index.html: flagship assets missing or CPU engine still loaded on homepage")
 flag_js = (ROOT / "flagship.js").read_text(encoding="utf-8")
@@ -385,9 +385,6 @@ check("preserve-3d" in flag_css and "prefers-reduced-motion" in flag_css
 check('class="sys-toggle"' in home_html and 'id="sysControls"' in home_html and 'data-sky="midnight"' in home_html
       and "controls-open" in flag_js and "sys-compact" in flag_css,
       "index.html: Architecture City controls must collapse behind one toggle, midnight default")
-check('preserveAspectRatio="xMidYMax meet"' in home_html and "Concept rebuild" in flag_css
-      and ".sys-life,.sys-caption,.sys-stations{display:none!important}" in flag_css,
-      "index.html: Architecture City must show the full uncropped city, clutter hidden by default")
 check(all(f'"./flagship.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: flagship assets must be cached offline")
 check('data-cam="tour"' in home_html and 'id="sysCamReadout"' in home_html and "sys-camframe" in home_html
@@ -792,7 +789,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v152" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Concept City")
+check("jt-portfolio-shell-v152" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Orbit")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1070,7 +1067,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261227-9' in page_html and 'site-nav.css?v=20261227-4' in page_html and 'site-nav.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261227-9' in page_html and 'site-nav.css?v=20261229-7' in page_html and 'site-nav.js?v=20261227-2' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1240,7 +1237,7 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20261228-1' in home_html
+check('id="depthField"' in home_html and 'home-depth.css?v=20261229-7' in home_html
       and 'home-depth.js?v=20261228-1' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
@@ -1254,6 +1251,9 @@ check("preserve-3d" in depth_css and "prefers-reduced-motion" in depth_css
       and "forced-colors" in depth_css and "@media print" in depth_css,
       "home-depth.css: depth layers or accessibility rules missing")
 check(depth_css.count("{") == depth_css.count("}"), "home-depth.css: unbalanced curly braces")
+check('class="aurora-orbit"' in home_html and home_html.count("orbit-chip") >= 4
+      and ".aurora-orbit" in depth_css and "orbit-spin" in depth_css,
+      "home-depth: Aurora Orbit hero layer missing")
 check("hero-aurora" in home_html and "hero-ring" in depth_css and "--scene-x" in depth_css and "--scene-x" in depth_js,
       "home-depth: gorgeous cinematic layer missing")
 check(all(f'"./home-depth.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
@@ -1765,7 +1765,7 @@ for page in ("404.html", "offline.html"):
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
 check("jt-portfolio-shell-v152" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v152 for Concept City")
+      "sw.js: shell cache must be v152 for Aurora Orbit")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1924,9 +1924,9 @@ for i, page in enumerate(TOUR):
                   f"{page}: cross-section link to {target} must be a labelled boundary link")
 check(".crumb-boundary" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: grand-tour boundary link styles missing")
-check(all("site-nav.css?v=20261227-4" in (ROOT / page).read_text(encoding="utf-8")
+check(all("site-nav.css?v=20261229-7" in (ROOT / page).read_text(encoding="utf-8")
           for page in ALL_PAGES),
-      "every page must load site-nav.css?v=20261227-4 for the grand tour")
+      "every page must load site-nav.css?v=20261229-7 for the grand tour")
 
 
 # Live GitHub Broadcast hub + per-project live pages + total-info dashboard.

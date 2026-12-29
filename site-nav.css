@@ -121,3 +121,17 @@ html,body{overflow-x:clip}
  .crumb-flow a{min-height:34px!important;padding:6px 10px!important;font-size:10px!important;flex:1 1 0;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  body{padding-bottom:96px}
 }
+
+/* Aurora Orbit quality fold (2026-12-29): phone tour pills must never clip
+   off-screen — allow flex items to shrink below content size. */
+@media(max-width:760px){
+ .crumb-flow{min-width:0}
+ .crumb-pos{min-width:0;overflow:hidden;text-overflow:ellipsis}
+ .crumb-flow a{min-width:0}
+}
+@media(max-width:760px){
+ .crumb{box-sizing:border-box;max-width:100vw;overflow:hidden}
+ .crumb-flow{flex:1 1 auto;max-width:100%;overflow:hidden}
+ .crumb-pos{flex:0 1 auto}
+ .crumb-flow a{flex:1 1 0!important}
+}
