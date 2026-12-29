@@ -80,6 +80,7 @@
     initNow(reduced);
     initDock(reduced);
     initFlagshipTabs(reduced);
+    initRail(reduced);
   }
 
   function initField(reduced, fine) {
@@ -869,6 +870,86 @@
         tab.style.setProperty("--tmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
       }, { passive: true });
     });
+  }
+
+
+  /* Aurora Constellation Rail: section constellation + scroll progress.
+     Desktop nodes jump between homepage sections; phone keeps only the
+     slim aurora hairline. Scrollspy via IntersectionObserver, progress
+     via rAF-throttled scroll. Reduced motion: instant jumps, no pulse. */
+  function initRail(reduced) {
+    var stops = [
+      ["home", "Home", "#5eead4"], ["system-design", "City", "#67e8f9"],
+      ["briefing", "Briefing", "#a78bfa"], ["work", "Work", "#f472b6"],
+      ["disciplines", "Layers", "#fbbf24"], ["labs", "Labs", "#5eead4"],
+      ["about", "About", "#67e8f9"], ["services", "Services", "#a78bfa"],
+      ["contact", "Contact", "#f472b6"]
+    ];
+    var present = stops.filter(function (s) { return document.getElementById(s[0]); });
+    if (present.length < 3) return;
+    var bar = document.createElement("div");
+    bar.className = "rail-progress";
+    bar.setAttribute("aria-hidden", "true");
+    var rail = document.createElement("nav");
+    rail.className = "aurora-rail";
+    rail.setAttribute("aria-label", "Homepage sections");
+    var nodes = {};
+    present.forEach(function (s) {
+      var a = document.createElement("a");
+      a.className = "rail-node";
+      a.href = "#" + s[0];
+      a.style.setProperty("--node", s[2]);
+      a.setAttribute("aria-label", "Jump to " + s[1]);
+      var label = document.createElement("span");
+      label.textContent = s[1];
+      var dot = document.createElement("i");
+      dot.setAttribute("aria-hidden", "true");
+      a.appendChild(label); a.appendChild(dot);
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var target = document.getElementById(s[0]);
+        if (!target) return;
+        target.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" });
+        if (window.history && history.replaceState) history.replaceState(null, "", "#" + s[0]);
+        if (!reduced.matches) {
+          a.classList.remove("is-pulsed"); void a.offsetWidth;
+          a.classList.add("is-pulsed");
+          setTimeout(function () { a.classList.remove("is-pulsed"); }, 600);
+        }
+      });
+      nodes[s[0]] = a;
+      rail.appendChild(a);
+    });
+    document.body.appendChild(bar);
+    document.body.appendChild(rail);
+    function setActive(id) {
+      present.forEach(function (s) {
+        var on = s[0] === id;
+        nodes[s[0]].classList.toggle("is-active", on);
+        if (on) nodes[s[0]].setAttribute("aria-current", "true");
+        else nodes[s[0]].removeAttribute("aria-current");
+      });
+    }
+    setActive(present[0][0]);
+    if ("IntersectionObserver" in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+      }, { rootMargin: "-42% 0px -52% 0px" });
+      present.forEach(function (s) { spy.observe(document.getElementById(s[0])); });
+    }
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
+      bar.style.setProperty("--rail-p", p);
+      rail.style.setProperty("--rail-p", p);
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(paint); }
+    }, { passive: true });
+    window.addEventListener("resize", paint, { passive: true });
+    paint();
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
