@@ -814,3 +814,97 @@ html[data-theme="light"] .home-page-main .evidence-item:nth-child(3){--tri:#6d28
 @media(forced-colors:active){.home-page-main .home-evidence::before,.home-page-main .evidence-item::before{display:none}
  .home-page-main .evidence-item strong{color:CanvasText;background:none}}
 @media print{.home-page-main .home-evidence::before,.home-page-main .evidence-item::before{display:none}}
+
+/* Aurora Colophon — homepage footer as the closing signature: flowing
+   serif motto in mint/gold/violet, hue glass link plates with pulsing
+   beacons, pointer spotlight, tap pulse, live Dhaka clock chip and a
+   sheen back-to-top pill. One clean stack on phone, 44px links. */
+body.home-page .footer.colophon{--cmx:50%;--cmy:0%;position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(560px 240px at 12% 0%,rgba(23,232,162,.10),transparent 70%),
+ radial-gradient(560px 240px at 88% 0%,rgba(167,139,250,.12),transparent 70%),
+ radial-gradient(420px 200px at 50% 115%,rgba(251,191,36,.08),transparent 70%),
+ linear-gradient(180deg,color-mix(in srgb,var(--surface) 55%,var(--bg)),var(--bg))}
+body.home-page .footer.colophon::before{height:2px;top:0;
+ background:linear-gradient(90deg,transparent,#17e8a2 28%,#fbbf24 52%,#a78bfa 76%,transparent);
+ background-size:220% 100%;animation:finale-flow 9s ease-in-out infinite}
+body.home-page .footer.colophon::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(380px 220px at var(--cmx) var(--cmy),rgba(94,234,212,.10),transparent 72%)}
+body.home-page .footer.colophon>*{position:relative;z-index:1}
+body.home-page .colophon-motto{margin:0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;
+ font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:.01em;text-align:center}
+body.home-page .colophon-motto span{background:linear-gradient(100deg,#17e8a2,#22d3ee 70%,#17e8a2);
+ background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:finale-flow 7s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(23,232,162,.35))}
+body.home-page .colophon-motto span:nth-child(2){background-image:linear-gradient(100deg,#fbbf24,#fb7185 70%,#fbbf24);
+ animation-delay:1.2s;filter:drop-shadow(0 6px 18px rgba(251,191,36,.35))}
+body.home-page .colophon-motto span:nth-child(3){background-image:linear-gradient(100deg,#a78bfa,#22d3ee 70%,#a78bfa);
+ animation-delay:2.4s;filter:drop-shadow(0 6px 18px rgba(167,139,250,.4))}
+body.home-page .footer.colophon .footer-main{min-height:118px;padding-block:26px}
+body.home-page .footer.colophon .footer-top-link{display:inline-flex;align-items:center;min-height:48px;
+ padding:0 20px;border-radius:999px;font-size:8.5px;letter-spacing:.18em;color:var(--text);
+ border:1px solid color-mix(in srgb,#17e8a2 45%,transparent);
+ background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%),
+ linear-gradient(150deg,rgba(23,232,162,.14),rgba(167,139,250,.12));
+ background-size:240% 100%,100% 100%;animation:signal-sheen 6s ease-in-out infinite;
+ box-shadow:0 16px 34px -18px rgba(23,232,162,.65),inset 0 1px 0 rgba(255,255,255,.14)}
+body.home-page .footer.colophon .footer-links{align-items:stretch;border-top:0;padding-block:8px 22px;gap:16px}
+body.home-page .footer.colophon .footer-link-group{--colo:#17e8a2;align-content:flex-start;
+ padding:18px 20px;border-radius:20px;
+ border:1px solid color-mix(in srgb,var(--colo) 34%,transparent);
+ background:linear-gradient(150deg,color-mix(in srgb,var(--colo) 8%,var(--surface)),var(--surface) 60%);
+ box-shadow:0 22px 42px -26px color-mix(in srgb,var(--colo) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.10);
+ transition:border-color .3s,box-shadow .35s}
+body.home-page .footer.colophon .footer-link-group:nth-child(2){--colo:#fbbf24}
+body.home-page .footer.colophon .footer-link-group:nth-child(3){--colo:#a78bfa}
+body.home-page .footer.colophon .footer-link-group:hover{border-color:color-mix(in srgb,var(--colo) 68%,transparent);
+ box-shadow:0 28px 50px -24px color-mix(in srgb,var(--colo) 78%,transparent),inset 0 1px 0 rgba(255,255,255,.15)}
+body.home-page .footer.colophon .footer-link-group.is-pulsed{animation:colophon-pulse .55s ease-out}
+@keyframes colophon-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--colo) 55%,transparent)}100%{box-shadow:0 0 0 20px transparent}}
+body.home-page .footer.colophon .footer-link-label{display:inline-flex;align-items:center;gap:8px;
+ color:var(--colo);font-size:8.5px;letter-spacing:.22em;margin-bottom:6px}
+body.home-page .footer.colophon .footer-link-label::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;
+ background:var(--colo);box-shadow:0 0 0 0 color-mix(in srgb,var(--colo) 60%,transparent),0 0 10px var(--colo);
+ animation:atlas-ping 2.1s ease-out infinite}
+body.home-page .footer.colophon .footer-link-group:nth-child(2) .footer-link-label::before{animation-delay:.7s}
+body.home-page .footer.colophon .footer-link-group:nth-child(3) .footer-link-label::before{animation-delay:1.4s}
+body.home-page .footer.colophon .footer-link-group>a{font-size:12.5px;padding:4px 2px;border-radius:8px}
+body.home-page .footer.colophon .footer-link-group>a:hover{color:var(--colo)}
+body.home-page .footer.colophon .footer-link-group>a:focus-visible{outline:2px solid var(--colo);outline-offset:3px}
+body.home-page .footer.colophon .footer-shortcut{align-self:center;justify-content:center;
+ padding:16px 18px;border-radius:20px;border:1px dashed color-mix(in srgb,#22d3ee 42%,transparent);
+ background:linear-gradient(150deg,rgba(34,211,238,.08),transparent 65%)}
+body.home-page .colophon-clock{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+ border:1px solid rgba(23,232,162,.4);background:rgba(23,232,162,.08);color:var(--text);letter-spacing:.14em}
+body.home-page .colophon-clock i{flex:none;width:7px;height:7px;border-radius:50%;background:#17e8a2;
+ box-shadow:0 0 0 0 rgba(23,232,162,.6),0 0 10px #17e8a2;animation:atlas-ping 1.8s ease-out infinite}
+body.home-page .colophon-clock b{font-weight:600;color:#17e8a2;font-variant-numeric:tabular-nums}
+@media(max-width:820px){
+ body.home-page .footer.colophon .footer-main{align-items:center;text-align:center;gap:18px;padding-block:30px 22px}
+ body.home-page .colophon-motto{font-size:32px}
+ body.home-page .footer.colophon .footer-links{grid-template-columns:1fr;gap:12px;padding-block:4px 18px}
+ body.home-page .footer.colophon .footer-link-group{padding:16px 18px;border-radius:18px;gap:4px 18px}
+ body.home-page .footer.colophon .footer-link-group>a{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px}
+ body.home-page .footer.colophon .footer-shortcut{grid-column:auto;min-height:52px}
+ body.home-page .footer.colophon .footer-bottom{align-items:center;text-align:center;gap:12px;padding-block:18px 26px;font-size:8px}
+}
+html[data-theme="light"] body.home-page .colophon-motto span{filter:none}
+html[data-theme="light"] body.home-page .colophon-motto span:nth-child(1){background-image:linear-gradient(100deg,#047857,#0369a1 70%,#047857)}
+html[data-theme="light"] body.home-page .colophon-motto span:nth-child(2){background-image:linear-gradient(100deg,#b45309,#be123c 70%,#b45309)}
+html[data-theme="light"] body.home-page .colophon-motto span:nth-child(3){background-image:linear-gradient(100deg,#6d28d9,#0369a1 70%,#6d28d9)}
+html[data-theme="light"] body.home-page .footer.colophon .footer-link-group:nth-child(1){--colo:#047857}
+html[data-theme="light"] body.home-page .footer.colophon .footer-link-group:nth-child(2){--colo:#b45309}
+html[data-theme="light"] body.home-page .footer.colophon .footer-link-group:nth-child(3){--colo:#6d28d9}
+html[data-theme="light"] body.home-page .colophon-clock b{color:#047857}
+@media(prefers-reduced-motion:reduce){
+ body.home-page .footer.colophon::before,body.home-page .colophon-motto span,
+ body.home-page .footer.colophon .footer-top-link,body.home-page .footer.colophon .footer-link-label::before,
+ body.home-page .colophon-clock i,body.home-page .footer.colophon .footer-link-group.is-pulsed{animation:none}
+ body.home-page .footer.colophon .footer-link-group{transition:none}
+}
+@media(forced-colors:active){body.home-page .footer.colophon::after{display:none}
+ body.home-page .colophon-motto span{color:CanvasText;background:none}}
+@media print{body.home-page .footer.colophon::after,body.home-page .colophon-clock{display:none}}
+/* Colophon quality fix: the footer site-map had no wrap, so its first
+   column clipped at the viewport edge — align it with the plates. */
+body.home-page .footer.colophon .footer-map{width:min(var(--max-width),calc(100% - 64px));margin-inline:auto}
+@media(max-width:820px){body.home-page .footer.colophon .footer-map{width:calc(100% - 40px)}}

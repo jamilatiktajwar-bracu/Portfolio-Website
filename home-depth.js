@@ -72,6 +72,7 @@
     initAtlas(reduced);
     initSignal(reduced);
     initTriptych(reduced);
+    initColophon(reduced);
   }
 
   function initField(reduced, fine) {
@@ -603,6 +604,43 @@
       });
     }, { threshold: .45 });
     plates.forEach(function (plate) { io.observe(plate); });
+  }
+
+
+  /* Aurora Colophon: footer spotlight follows the pointer, link plates
+     pulse on tap, and the clock chip ticks real Asia/Dhaka time. */
+  function initColophon(reduced) {
+    var footer = document.querySelector(".footer.colophon");
+    if (!footer) return;
+    var clock = document.getElementById("colophonClock");
+    if (clock) {
+      var fmt = null;
+      try {
+        fmt = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit",
+          second: "2-digit", hour12: false
+        });
+      } catch (err) { fmt = null; }
+      var tick = function () {
+        clock.textContent = fmt ? fmt.format(new Date()) : "--:--:--";
+      };
+      tick();
+      window.setInterval(tick, 1000);
+    }
+    footer.querySelectorAll(".footer-link-group").forEach(function (plate) {
+      plate.addEventListener("pointerdown", function () {
+        plate.classList.remove("is-pulsed");
+        void plate.offsetWidth;
+        plate.classList.add("is-pulsed");
+      }, { passive: true });
+    });
+    if (reduced.matches) return;
+    footer.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = footer.getBoundingClientRect();
+      footer.style.setProperty("--cmx", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
+      footer.style.setProperty("--cmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
+    }, { passive: true });
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
