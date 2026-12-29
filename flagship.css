@@ -329,3 +329,39 @@
 @media(max-width:760px){.sys-lights{flex:1;padding:.6rem .1rem;font-size:.56rem;letter-spacing:.1em;white-space:nowrap}.sys-burst{width:200px;height:200px}.sys-burst-b{width:240px;height:240px}.sys-burst-c{width:170px;height:170px}}
 @media(prefers-reduced-motion:reduce){.sysblue[data-lights] .sys-strings{animation:none}.sysblue[data-lights="fireworks"] .sys-burst{animation:none;opacity:.8;transform:scale(.9)}.sys-strings,.sys-glow{transition:none}}
 @media print{.sys-lights-fx{display:none}}
+
+/* River Life (2026-12-29): metro train, glowing boats and birds; CITY LOAD sets the pace. */
+.sys-life{pointer-events:none}
+.sys-viaduct{stroke:rgba(159,232,210,.4);stroke-width:3;stroke-linecap:round}
+.sys-viaduct-posts{stroke:rgba(159,232,210,.22);stroke-width:4}
+.sys-train{animation:sysTrain 26s linear infinite;will-change:transform}
+.sys-train-b{opacity:0;animation:sysTrainB 19s linear infinite}
+.sys-train-body{fill:rgba(16,34,52,.92);stroke:rgba(159,232,210,.75);stroke-width:1.6;filter:drop-shadow(0 0 10px rgba(120,240,205,.45))}
+.sys-train-win{stroke:#ffe9b0;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,217,138,.9))}
+.sys-train-stripe{stroke:#f0a6ff;stroke-width:2.4;filter:drop-shadow(0 0 6px rgba(240,166,255,.8))}
+.sys-train-head{fill:#fff3cf;filter:drop-shadow(0 0 12px rgba(255,233,176,1))}
+.sys-boat-a{animation:sysBoatA 34s ease-in-out infinite alternate;will-change:transform}
+.sys-boat-b{animation:sysBoatB 27s ease-in-out infinite alternate;will-change:transform}
+.sys-boat-hull{fill:rgba(20,26,48,.94);stroke:rgba(255,217,138,.8);stroke-width:1.6}
+.sys-boat-cabin{fill:rgba(24,40,64,.92);stroke:rgba(159,232,210,.65);stroke-width:1.4}
+.sys-boat-win{stroke:#ffe9b0;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,217,138,.9))}
+.sys-boat-string{fill:none;stroke:#ffd98a;stroke-width:5;stroke-linecap:round;stroke-dasharray:.1 13;filter:drop-shadow(0 0 6px rgba(255,200,100,.95))}
+.sys-boat-lamp{fill:#fff3cf;filter:drop-shadow(0 0 10px rgba(255,233,176,1))}
+.sys-boat-wake{fill:none;stroke:rgba(159,232,210,.4);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 9}
+.sys-birds{animation:sysBirds 44s linear infinite;will-change:transform}
+.sys-birds path{fill:none;stroke:rgba(216,240,255,.75);stroke-width:2.6;stroke-linecap:round}
+.sysblue[data-load="rush"] .sys-train{animation-duration:17s}
+.sysblue[data-load="rush"] .sys-boat-a{animation-duration:24s}
+.sysblue[data-load="peak"] .sys-train{animation-duration:11s}
+.sysblue[data-load="peak"] .sys-train-b{opacity:1}
+.sysblue[data-load="peak"] .sys-boat-a{animation-duration:16s}
+.sysblue[data-load="peak"] .sys-boat-b{animation-duration:13s}
+.sysblue[data-weather="monsoon"] .sys-birds{opacity:0}
+@keyframes sysTrain{from{transform:translate(300px,0)}to{transform:translate(1650px,0)}}
+@keyframes sysTrainB{from{transform:translate(1650px,0) scale(-1,1)}to{transform:translate(280px,0) scale(-1,1)}}
+@keyframes sysBoatA{from{transform:translate(560px,758px)}to{transform:translate(1180px,766px)}}
+@keyframes sysBoatB{from{transform:translate(1330px,822px) scale(-.9,.9)}to{transform:translate(820px,830px) scale(-.9,.9)}}
+@keyframes sysBirds{from{transform:translate(240px,300px)}to{transform:translate(1420px,210px)}}
+@media(max-width:760px){.sys-birds{display:none}}
+@media(prefers-reduced-motion:reduce){.sys-train,.sys-train-b,.sys-boat-a,.sys-boat-b,.sys-birds{animation:none}.sys-train{transform:translate(760px,0)}.sys-boat-a{transform:translate(820px,760px)}.sys-boat-b{transform:translate(1150px,824px) scale(-.9,.9)}}
+@media print{.sys-life{display:none}}
