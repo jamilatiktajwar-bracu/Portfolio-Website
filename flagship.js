@@ -158,21 +158,60 @@
   deck.dataset.load = 'calm';
 })();
 
-/* City Sky: Midnight / Dawn / Blueprint over Architecture City. */
+/* City Sky + Dhaka Time (2026-12-29): AUTO sky follows the real Asia/Dhaka
+   clock — dawn at first/golden light, blueprint through the working day,
+   midnight after dark. A celestial orb rides a 24h arc over the city and a
+   live clock ticks in the dock. Manual sky buttons override AUTO. */
 (() => {
   'use strict';
   const deck = document.querySelector('.sysblue');
   if (!deck) return;
   const buttons = [...deck.querySelectorAll('.sys-sky')];
+  const clockEl = deck.querySelector('#sysClockTime');
+  const phaseEl = deck.querySelector('#sysClockPhase');
+  const orb = deck.querySelector('#sysOrb');
+  let auto = true;
+  function phaseFor(h) {
+    if (h >= 5 && h < 7.5) return ['dawn', 'FIRST LIGHT over Dhaka'];
+    if (h >= 7.5 && h < 16.5) return ['blueprint', 'DHAKA DAY · blueprint hours'];
+    if (h >= 16.5 && h < 19) return ['dawn', 'GOLDEN HOUR over Dhaka'];
+    if (h >= 19 && h < 23) return ['midnight', 'CITY LIGHTS · Dhaka evening'];
+    return ['midnight', 'DEEP NIGHT in Dhaka'];
+  }
+  function dhakaNow() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date());
+      const get = t => Number(parts.find(p => p.type === t).value) % 24;
+      return { h: get('hour'), m: get('minute'), s: get('second') };
+    } catch (e) { const d = new Date(); return { h: d.getHours(), m: d.getMinutes(), s: d.getSeconds() }; }
+  }
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const t = dhakaNow();
+    const hours = t.h + t.m / 60 + t.s / 3600;
+    const [sky, phase] = phaseFor(hours);
+    if (clockEl) clockEl.textContent = pad(t.h) + ':' + pad(t.m) + ':' + pad(t.s) + ' BST';
+    if (phaseEl) phaseEl.textContent = phase + (auto ? ' · sky on AUTO' : ' · sky manual');
+    if (orb) {
+      const k = hours / 24;
+      const x = 520 + 960 * k, y = 640 - Math.sin(Math.PI * k) * 550;
+      orb.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
+      orb.classList.toggle('is-sun', hours >= 5 && hours < 19);
+    }
+    if (auto) deck.dataset.sky = sky;
+  }
   buttons.forEach(b => b.addEventListener('click', () => {
-    deck.dataset.sky = b.dataset.sky;
+    auto = b.dataset.sky === 'auto';
+    if (!auto) deck.dataset.sky = b.dataset.sky;
     buttons.forEach(x => {
       const on = x === b;
       x.classList.toggle('is-active', on);
       x.setAttribute('aria-pressed', String(on));
     });
+    tick();
   }));
-  deck.dataset.sky = 'midnight';
+  tick();
+  setInterval(tick, 1000);
 })();
 
 /* City Camera (2026-12-28): fly the viewBox camera into each district.

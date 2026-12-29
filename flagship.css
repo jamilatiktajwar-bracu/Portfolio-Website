@@ -280,3 +280,23 @@
 @media(max-width:760px){.sys-rain{background-size:185px 185px,285px 285px}.sys-rain-b{background-size:235px 235px}}
 @media(min-width:761px){.sysblue{min-height:1020px}}
 @media(max-width:760px){.sys-rain{background-image:repeating-linear-gradient(102deg,transparent 0 22px,rgba(190,225,255,.55) 22px 23px,transparent 23px 45px),repeating-linear-gradient(102deg,transparent 0 34px,rgba(159,232,210,.36) 34px 35px,transparent 35px 68px);background-size:170px 170px,260px 260px}.sys-rain-b{background-image:repeating-linear-gradient(99deg,transparent 0 28px,rgba(220,240,255,.4) 28px 29px,transparent 29px 57px);background-size:210px 210px}}
+
+/* Dhaka Time (2026-12-29): live clock bar + 24h celestial arc over the city. */
+.sys-clockbar{gap:.6rem}
+.sys-clock-dot{width:8px;height:8px;border-radius:50%;background:#9fe8d2;box-shadow:0 0 10px rgba(159,232,210,.95);animation:sysClockPulse 1.6s ease-in-out infinite}
+.sys-clock-time{color:#ffe9b0;font-variant-numeric:tabular-nums;letter-spacing:.14em;font-size:.82rem}
+.sys-clock-phase{color:#aeb9cf;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.sys-arc-track{fill:none;stroke:rgba(240,217,160,.34);stroke-width:1.4;stroke-dasharray:3 9;stroke-linecap:round}
+.sys-arc-t{fill:rgba(216,221,230,.55);font-size:15px;letter-spacing:.2em;text-anchor:middle}
+.sys-orb-halo{fill:rgba(240,217,160,.16);filter:blur(5px)}
+.sys-orb-disc{fill:#f6ecd2;filter:drop-shadow(0 0 18px rgba(240,217,160,.9))}
+.sys-orb-core{fill:#fff8e6}
+.sys-orb.is-sun .sys-orb-halo{fill:rgba(255,170,90,.3)}
+.sys-orb.is-sun .sys-orb-disc{fill:#ffd9a0;filter:drop-shadow(0 0 30px rgba(255,170,90,1))}
+.sysblue[data-sky="blueprint"] .sys-arc-track{stroke:rgba(190,225,255,.45)}
+.sysblue[data-sky="blueprint"] .sys-orb-disc{fill:#eaf6ff;filter:drop-shadow(0 0 22px rgba(170,225,255,.95))}
+@keyframes sysClockPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+@media(min-width:761px){.sysblue{min-height:1095px}}
+@media(max-width:760px){.sys-clockbar{justify-content:center;text-align:center}.sys-clock-phase{width:100%}.sys-arc-t{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.sys-clock-dot{animation:none}}
+@media(max-width:760px){.sys-sky{flex:1;padding:.6rem .1rem;font-size:.56rem;letter-spacing:.1em;white-space:nowrap}}
