@@ -70,6 +70,7 @@
     initFinale(reduced);
     initMethod(reduced);
     initAtlas(reduced);
+    initSignal(reduced);
   }
 
   function initField(reduced, fine) {
@@ -529,6 +530,33 @@
       if (e.pointerType === "touch") return;
       grid.classList.remove("has-live");
       groups.forEach(function (g) { g.classList.remove("is-live"); });
+    }, { passive: true });
+  }
+
+  /* ON AIR Signal Rail: live strip tilts toward the pointer with a
+     broadcast spotlight; tap sends one pulse ring. */
+  function initSignal(reduced) {
+    var rail = document.querySelector(".live-strip");
+    if (!rail) return;
+    rail.addEventListener("pointerdown", function () {
+      rail.classList.remove("is-pulsed");
+      void rail.offsetWidth;
+      rail.classList.add("is-pulsed");
+    }, { passive: true });
+    if (reduced.matches) return;
+    rail.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = rail.getBoundingClientRect();
+      var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+      var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+      rail.style.setProperty("--smx", (px * 100) + "%");
+      rail.style.setProperty("--smy", (py * 100) + "%");
+      rail.style.setProperty("--sry", ((px - .5) * 5).toFixed(2) + "deg");
+      rail.style.setProperty("--srx", ((.5 - py) * 7).toFixed(2) + "deg");
+    }, { passive: true });
+    rail.addEventListener("pointerleave", function () {
+      rail.style.setProperty("--srx", "0deg");
+      rail.style.setProperty("--sry", "0deg");
     }, { passive: true });
   }
 
