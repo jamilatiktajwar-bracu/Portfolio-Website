@@ -1197,3 +1197,73 @@ html[data-theme="light"] .home-page-main .now-card{box-shadow:0 16px 38px rgba(1
  .home-page-main .home-now #nowTitle span{color:#111;background:none;-webkit-text-fill-color:#111}
  .home-page-main .now-card{box-shadow:none}
 }
+
+/* ---- Observatory Dock (2026-12-29): the labs footer becomes one clean
+   hue-glass dock — every extra lab a real 44px pill (48px two-up on
+   phone) instead of 11px inline links, under a flowing Run it. ---- */
+.home-page-main .home-labs #labsTitle span{
+ background:linear-gradient(95deg,#17e8a2,#22d3ee 34%,#a78bfa 68%,#fbbf24);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ animation:dock-flow 7s ease-in-out infinite alternate}
+@keyframes dock-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.home-page-main .home-more-labs{display:flex;align-items:center;gap:16px;
+ margin-top:22px;padding:18px 20px;border-radius:26px;
+ border:1px solid rgba(34,211,238,.28);
+ background:linear-gradient(135deg,rgba(23,232,162,.09),rgba(34,211,238,.07) 38%,rgba(167,139,250,.09) 72%,rgba(251,191,36,.06));
+ box-shadow:0 18px 44px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.09)}
+.home-page-main .dock-label{flex:0 0 auto;padding:9px 14px;border-radius:999px;
+ font-size:10.5px;letter-spacing:.22em;white-space:nowrap;color:var(--ink);
+ border:1px solid rgba(23,232,162,.45);background:rgba(23,232,162,.12)}
+.home-page-main .dock-pills{display:flex;flex-wrap:wrap;gap:10px}
+.home-page-main .dock-pills a{--dock:#17e8a2;position:relative;overflow:hidden;
+ display:inline-flex;align-items:center;gap:9px;min-height:44px;
+ padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;
+ text-decoration:none;color:var(--ink);
+ border:1px solid color-mix(in srgb,var(--dock) 48%,transparent);
+ background:radial-gradient(180px circle at var(--dmx,50%) var(--dmy,50%),color-mix(in srgb,var(--dock) 26%,transparent),transparent 65%),
+  color-mix(in srgb,var(--dock) 11%,transparent);
+ transition:transform .18s,border-color .25s,box-shadow .25s}
+.home-page-main .dock-pills a::before{content:"";flex:0 0 auto;width:7px;height:7px;
+ border-radius:50%;background:var(--dock);box-shadow:0 0 10px var(--dock);
+ animation:dock-beacon 2.2s ease-in-out infinite}
+@keyframes dock-beacon{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+.home-page-main .dock-pills a:nth-child(2){--dock:#22d3ee}
+.home-page-main .dock-pills a:nth-child(3){--dock:#a78bfa}
+.home-page-main .dock-pills a:nth-child(4){--dock:#fbbf24}
+.home-page-main .dock-pills a:nth-child(5){--dock:#fb7185}
+.home-page-main .dock-pills a:nth-child(6){--dock:#2dd4bf}
+.home-page-main .dock-pills a:nth-child(7){--dock:#60a5fa}
+.home-page-main .dock-pills a:hover{transform:translateY(-2px);
+ border-color:color-mix(in srgb,var(--dock) 75%,transparent);
+ box-shadow:0 12px 28px rgba(0,0,0,.32),0 0 24px color-mix(in srgb,var(--dock) 30%,transparent)}
+.home-page-main .dock-pills a:active{transform:scale(.97)}
+.home-page-main .dock-pills a.is-pulsed{animation:dock-pulse .55s ease-out}
+@keyframes dock-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--dock) 55%,transparent)}
+ 100%{box-shadow:0 0 0 16px transparent}}
+@media(max-width:760px){
+ .home-page-main .home-more-labs{flex-direction:column;align-items:stretch;gap:12px;padding:16px;border-radius:22px}
+ .home-page-main .dock-label{align-self:flex-start}
+ .home-page-main .dock-pills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .home-page-main .dock-pills a{min-height:48px;justify-content:center;text-align:center;padding:10px 6px;font-size:12px;gap:7px;white-space:nowrap}
+ .home-page-main .dock-pills a:first-child{grid-column:1/-1}
+}
+html[data-theme="light"] .home-page-main .home-labs #labsTitle span{
+ background:linear-gradient(95deg,#047857,#0369a1 38%,#6d28d9 72%,#b45309);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] .home-page-main .home-more-labs{box-shadow:0 16px 38px rgba(15,40,60,.13),inset 0 1px 0 rgba(255,255,255,.7)}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .home-labs #labsTitle span,
+ .home-page-main .dock-pills a::before,
+ .home-page-main .dock-pills a.is-pulsed{animation:none}
+ .home-page-main .dock-pills a{transition:none}
+ .home-page-main .dock-pills a:hover{transform:none}
+}
+@media(forced-colors:active){
+ .home-page-main .home-labs #labsTitle span{color:CanvasText;background:none;-webkit-text-fill-color:CanvasText}
+ .home-page-main .dock-pills a::before{display:none}
+}
+@media print{
+ .home-page-main .home-labs #labsTitle span{color:#111;background:none;-webkit-text-fill-color:#111}
+ .home-page-main .home-more-labs{box-shadow:none}
+}

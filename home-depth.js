@@ -78,6 +78,7 @@
     initSignature(reduced);
     initMasthead(reduced);
     initNow(reduced);
+    initDock(reduced);
   }
 
   function initField(reduced, fine) {
@@ -814,6 +815,30 @@
         setTimeout(function () { title.classList.remove("is-shining"); }, 1000);
       });
     }
+  }
+
+
+  /* Observatory Dock: pointer spotlight + tap pulse on the extra-lab
+     pills under the lab grid. Navigation is never touched. */
+  function initDock(reduced) {
+    var pills = document.querySelectorAll(".dock-pills a");
+    if (!pills.length) return;
+    Array.prototype.forEach.call(pills, function (pill) {
+      pill.addEventListener("click", function () {
+        if (reduced.matches) return;
+        pill.classList.remove("is-pulsed");
+        void pill.offsetWidth;
+        pill.classList.add("is-pulsed");
+        setTimeout(function () { pill.classList.remove("is-pulsed"); }, 600);
+      });
+      if (reduced.matches) return;
+      pill.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = pill.getBoundingClientRect();
+        pill.style.setProperty("--dmx", (clamp((e.clientX - r.left) / r.width, 0, 1) * 100) + "%");
+        pill.style.setProperty("--dmy", (clamp((e.clientY - r.top) / r.height, 0, 1) * 100) + "%");
+      }, { passive: true });
+    });
   }
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
