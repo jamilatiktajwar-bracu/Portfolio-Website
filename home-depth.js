@@ -65,7 +65,7 @@
     initArsenal(reduced);
     initLabs(reduced);
     initRoutes(reduced);
-    initNow(reduced);
+    initProof(reduced);
   }
 
   function initField(reduced, fine) {
@@ -385,23 +385,10 @@
     });
   }
 
-  /* Now Signal Board: current-work cards tilt toward the pointer with
-     an accent spotlight; the Dhaka clock in the heading ticks live. */
-  function initNow(reduced) {
-    var clock = document.getElementById("nowDhakaTime");
-    if (clock) {
-      var tick = function () {
-        try {
-          clock.textContent = new Intl.DateTimeFormat("en-GB", {
-            hour: "2-digit", minute: "2-digit", hour12: false,
-            timeZone: "Asia/Dhaka"
-          }).format(new Date());
-        } catch (err) { clock.textContent = "--:--"; }
-      };
-      tick();
-      setInterval(tick, 30000);
-    }
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".now-card"));
+  /* Proof Vault: evidence plates tilt toward the pointer with a
+     state-hued spotlight; touch keeps the clean flat plate. */
+  function initProof(reduced) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".evidence-card"));
     if (!cards.length || reduced.matches) return;
     cards.forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
@@ -409,13 +396,13 @@
         var r = card.getBoundingClientRect();
         var px = clamp((e.clientX - r.left) / r.width, 0, 1);
         var py = clamp((e.clientY - r.top) / r.height, 0, 1);
-        card.style.setProperty("--nmx", (px * 100) + "%");
-        card.style.setProperty("--nmy", (py * 100) + "%");
-        card.style.setProperty("--nry", ((px - .5) * 9).toFixed(2) + "deg");
-        card.style.setProperty("--nrx", ((.5 - py) * 9).toFixed(2) + "deg");
+        card.style.setProperty("--pmx", (px * 100) + "%");
+        card.style.setProperty("--pmy", (py * 100) + "%");
+        card.style.setProperty("--pry", ((px - .5) * 10).toFixed(2) + "deg");
+        card.style.setProperty("--prx", ((.5 - py) * 10).toFixed(2) + "deg");
       }, { passive: true });
       function reset() {
-        card.style.setProperty("--nrx", "0deg"); card.style.setProperty("--nry", "0deg");
+        card.style.setProperty("--prx", "0deg"); card.style.setProperty("--pry", "0deg");
       }
       card.addEventListener("pointerleave", reset, { passive: true });
       card.addEventListener("pointercancel", reset, { passive: true });

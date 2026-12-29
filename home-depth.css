@@ -460,47 +460,47 @@ html[data-theme="light"] .home-page-main .prism-beam{mix-blend-mode:multiply;opa
  .home-page-main .route-card{transform:none;transition:none}
 }
 
-/* Now Signal Board — the current queue as glowing signal cards */
-.home-page-main .home-now{position:relative;isolation:isolate}
-.home-page-main .home-now::before{content:"";position:absolute;inset:-20px -6vw;z-index:-1;pointer-events:none;
- background:radial-gradient(540px 300px at 10% 4%,rgba(139,92,246,.12),transparent 65%),
- radial-gradient(580px 320px at 92% 22%,rgba(23,232,162,.10),transparent 65%),
- radial-gradient(520px 300px at 55% 108%,rgba(245,196,81,.08),transparent 70%)}
-.home-page-main .now-grid{perspective:1400px}
-.home-page-main .now-card{--nmx:50%;--nmy:0%;--nrx:0deg;--nry:0deg;overflow:hidden;
- border-color:color-mix(in srgb,var(--card-accent) 30%,var(--line));
- background:radial-gradient(340px 230px at var(--nmx) var(--nmy),color-mix(in srgb,var(--card-accent) 17%,transparent),transparent 70%),
- linear-gradient(165deg,color-mix(in srgb,var(--card-accent) 9%,var(--surface)),var(--surface) 64%);
- transform:rotateX(var(--nrx)) rotateY(var(--nry));transform-style:preserve-3d;will-change:transform;
+/* Proof Vault — evidence cards as sealed glass proof plates */
+.home-page-main .home-evidence-section{position:relative;isolation:isolate}
+.home-page-main .home-evidence-section::before{content:"";position:absolute;inset:-36px -6vw;z-index:-1;pointer-events:none;
+ background:radial-gradient(500px 280px at 4% 6%,rgba(23,232,162,.09),transparent 65%),
+ radial-gradient(560px 320px at 96% 22%,rgba(56,189,248,.10),transparent 65%),
+ radial-gradient(520px 300px at 52% 108%,rgba(167,139,250,.10),transparent 70%)}
+.home-page-main .evidence-grid{perspective:1300px}
+.home-page-main .evidence-card{--proof:#17e8a2;--pmx:50%;--pmy:0%;--prx:0deg;--pry:0deg;position:relative;overflow:hidden;
+ border-color:color-mix(in srgb,var(--proof) 28%,var(--line));
+ background:radial-gradient(340px 220px at var(--pmx) var(--pmy),color-mix(in srgb,var(--proof) 15%,transparent),transparent 70%),
+ linear-gradient(165deg,color-mix(in srgb,var(--proof) 8%,var(--surface)),var(--surface) 62%);
+ transform:rotateX(var(--prx)) rotateY(var(--pry));transform-style:preserve-3d;will-change:transform;
  transition:transform .35s cubic-bezier(.2,.8,.25,1),border-color .3s,box-shadow .35s}
-.home-page-main .now-card::before{content:attr(data-now);position:absolute;top:6px;right:16px;pointer-events:none;
- font:700 64px/1 var(--display);letter-spacing:-.04em;color:transparent;
- -webkit-text-stroke:1px color-mix(in srgb,var(--card-accent) 34%,transparent);opacity:.55;transform:translateZ(8px)}
-.home-page-main .now-card::after{content:"";position:absolute;inset:0 0 auto;height:2px;pointer-events:none;
- background:linear-gradient(90deg,transparent,var(--card-accent),transparent);opacity:.8}
-.home-page-main .now-card:hover{transform:rotateX(var(--nrx)) rotateY(var(--nry)) translateY(-4px);
- border-color:color-mix(in srgb,var(--card-accent) 58%,var(--line));
- box-shadow:0 26px 50px -20px color-mix(in srgb,var(--card-accent) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.14)}
-.home-page-main .now-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;
- border:1px solid color-mix(in srgb,var(--card-accent) 42%,transparent);border-radius:999px;
- background:color-mix(in srgb,var(--card-accent) 11%,transparent);transform:translateZ(28px)}
-.home-page-main .now-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--card-accent);
- box-shadow:0 0 10px var(--card-accent);animation:now-pulse 2.2s ease-in-out infinite}
-@keyframes now-pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.home-page-main .now-card h3{transform:translateZ(22px);padding-right:52px}
-.home-page-main .now-card>p:not(.now-tag){transform:translateZ(14px)}
-.home-page-main .now-card .home-text-link{transform:translateZ(20px);transition:color .25s,letter-spacing .25s}
-.home-page-main .now-card:hover .home-text-link{color:var(--card-accent)}
-.home-page-main #nowDhakaTime{color:var(--aurora-mint,#17e8a2);font-variant-numeric:tabular-nums}
-@media(max-width:650px){
- .home-page-main .now-card{transform:none;padding:20px}
- .home-page-main .now-card::before{font-size:48px;top:4px;right:12px}
- .home-page-main .now-card h3{padding-right:44px}
- .home-page-main .now-card .home-text-link{display:inline-flex;align-items:center;min-height:44px}
+.home-page-main .evidence-card:nth-child(2){--proof:#38bdf8}
+.home-page-main .evidence-card:nth-child(3){--proof:#a78bfa}
+.home-page-main .evidence-card::after{content:"";position:absolute;inset:0 0 auto;height:2px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,var(--proof),transparent);opacity:.8}
+.home-page-main .evidence-card:hover{border-color:color-mix(in srgb,var(--proof) 58%,var(--line));
+ box-shadow:0 26px 50px -22px color-mix(in srgb,var(--proof) 52%,transparent),inset 0 1px 0 rgba(255,255,255,.14)}
+.home-page-main .evidence-card-top{transform:translateZ(26px)}
+.home-page-main .evidence-state{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--proof) 42%,transparent);color:var(--proof);
+ background:color-mix(in srgb,var(--proof) 10%,transparent)}
+.home-page-main .evidence-state::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--proof);
+ box-shadow:0 0 10px var(--proof);animation:proof-beacon 2.4s ease-in-out infinite}
+@keyframes proof-beacon{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+.home-page-main .evidence-card h3{transform:translateZ(34px);text-shadow:0 10px 24px rgba(0,0,0,.26)}
+.home-page-main .evidence-card>p{transform:translateZ(20px)}
+.home-page-main .evidence-card .evidence-next b{color:var(--proof)}
+.home-page-main .evidence-card>a{transform:translateZ(28px);color:var(--proof);transition:letter-spacing .25s,text-shadow .25s}
+.home-page-main .evidence-card>a:hover{letter-spacing:.6px;text-shadow:0 0 14px color-mix(in srgb,var(--proof) 60%,transparent)}
+.home-page-main .evidence-card>a span{transition:transform .3s cubic-bezier(.2,.9,.25,1.4)}
+.home-page-main .evidence-card:hover>a span{transform:translate(3px,-3px) scale(1.25)}
+@media(max-width:600px){
+ .home-page-main .evidence-card{transform:none;padding:20px}
+ .home-page-main .evidence-card>a{display:flex;align-items:center;min-height:44px}
+ .home-page-main .evidence-state{letter-spacing:.03em}
 }
 @media(prefers-reduced-motion:reduce){
- .home-page-main .now-card{transform:none;transition:none}
- .home-page-main .now-tag::before{animation:none}
+ .home-page-main .evidence-card{transform:none;transition:none}
+ .home-page-main .evidence-state::before{animation:none}
 }
-@media(forced-colors:active){.home-page-main .home-now::before{display:none}}
-@media print{.home-page-main .home-now::before{display:none}}
+@media(forced-colors:active){.home-page-main .home-evidence-section::before{display:none}}
+@media print{.home-page-main .home-evidence-section::before{display:none}}

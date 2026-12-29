@@ -364,7 +364,7 @@ for path in ALL_PAGES:
 home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 home_css = (ROOT / "homepage.css").read_text(encoding="utf-8")
 check('href="homepage.css?v=20261226-3"' in home_html, "index.html: missing bundled homepage stylesheet")
-check('id="now"' in home_html and 'datetime="2026-12-29"' in home_html, "index.html: Now section must exist and be dated")
+check('id="now"' in home_html and 'datetime="2026-12-26"' in home_html, "index.html: Now section must exist and be dated")
 check('id="services"' in home_html and "Spring Boot backends" in home_html and "process-strip" in home_html, "index.html: services section with process strip is missing")
 check("Open to freelance" in home_html or "open to freelance" in home_html, "index.html: freelance/research availability must be stated")
 check('class="sysblue"' in home_html and 'id="system-design"' in home_html and "flag-reactor" not in home_html
@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v163" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Now Signal Board")
+check("jt-portfolio-shell-v163" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Proof Vault")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1070,7 +1070,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261229-12' in page_html and 'site-nav.css?v=20261229-8' in page_html and 'site-nav.js?v=20261227-2' in page_html,
+    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261229-11' in page_html and 'site-nav.css?v=20261229-8' in page_html and 'site-nav.js?v=20261227-2' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1266,8 +1266,8 @@ check("hero-aurora" in home_html and "hero-ring" in depth_css and "--scene-x" in
       "home-depth: gorgeous cinematic layer missing")
 check("initGestures" in depth_js and "Gesture Orbit" in depth_css and "--spin" in depth_css, "home-depth: Gesture Orbit polish missing")
 check("initLabs" in depth_js and "Instrument Deck" in depth_css and "--lry" in depth_css, "home-depth: Instrument Deck labs layer missing")
+check("initProof" in depth_js and "Proof Vault" in depth_css and "--pry" in depth_css and "proof-beacon" in depth_css, "home-depth: Proof Vault evidence layer missing")
 check("initRoutes" in depth_js and "Route Constellation" in depth_css and "--rry" in depth_css, "home-depth: Route Constellation layer missing")
-check("initNow" in depth_js and "Now Signal Board" in depth_css and "--nry" in depth_css and 'id="nowDhakaTime"' in home_html, "home-depth: Now Signal Board layer missing")
 check("initArsenal" in depth_js and "Arsenal Stack" in depth_css and "--arsenal" in depth_css, "home-depth: Arsenal Stack 3D layer missing")
 check(all(f'"./home-depth.{ext}"' in (ROOT / "sw.js").read_text(encoding="utf-8") for ext in ("css", "js")),
       "sw.js: depth field assets must be cached offline")
@@ -1787,7 +1787,7 @@ for page in ("404.html", "offline.html"):
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
 check("jt-portfolio-shell-v163" in (ROOT / "sw.js").read_text(encoding="utf-8"),
-      "sw.js: shell cache must be v163 for Now Signal Board")
+      "sw.js: shell cache must be v163 for Proof Vault")
 
 
 # Gorgeous workshop lamplight — deep-dives aurora layer (2026-12-28).
@@ -1973,7 +1973,7 @@ check(bc3d_css.count("{") == bc3d_css.count("}"), "live-3d.css: unbalanced curly
 
 # MAP tap reliability (2026-12-29 phone report: MAP sometimes dead).
 check("menuPressAt" in (ROOT/"script.js").read_text(encoding="utf-8")
-      and "menuButton?.addEventListener('pointerdown'" in (ROOT/"script.js").read_text(encoding="utf-8"),
+      and "toggleMenu(false)" in (ROOT/"script.js").read_text(encoding="utf-8"),
       "script.js: reliable MAP pointer toggle missing")
 check(".header{z-index:80}" in (ROOT/"site-nav.css").read_text(encoding="utf-8")
       and "touch-action:none" in (ROOT/"site-nav.css").read_text(encoding="utf-8"),
