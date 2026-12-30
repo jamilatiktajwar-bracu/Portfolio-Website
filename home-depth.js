@@ -1052,3 +1052,35 @@
   ribbon.addEventListener('pointerup', release, { passive: true });
   ribbon.addEventListener('pointercancel', release, { passive: true });
 })();
+
+/* Aurora Process Seal: ignite the five process steps in hue sequence when
+   the strip scrolls into view, and pulse the copy pill on tap. No scroll
+   trapping, no extra controls; reduced-motion gets the lit state at once. */
+(() => {
+  'use strict';
+  const strip = document.querySelector('.home-services .process-strip');
+  if (strip) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      strip.classList.add('process-lit');
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            strip.classList.add('process-lit');
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      io.observe(strip);
+    }
+  }
+  const copy = document.querySelector('.home-services .offer-copy');
+  if (copy) {
+    copy.addEventListener('click', () => {
+      copy.classList.remove('seal-pulsed');
+      void copy.offsetWidth;
+      copy.classList.add('seal-pulsed');
+    }, { passive: true });
+  }
+})();
