@@ -1202,3 +1202,22 @@
     }, { passive: true });
   });
 })();
+
+/* Aurora Colophon Map: pointer spotlight across each footer-map
+   plate, tap pulse on the plate. Passive listeners only; every
+   link tap stays a plain navigation tap. */
+(() => {
+  'use strict';
+  document.querySelectorAll('.footer.colophon .footer-map > div').forEach((plate) => {
+    plate.addEventListener('pointermove', (event) => {
+      const r = plate.getBoundingClientRect();
+      plate.style.setProperty('--fmx', ((event.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      plate.style.setProperty('--fmy', ((event.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }, { passive: true });
+    plate.addEventListener('click', () => {
+      plate.classList.remove('colomap-pulsed');
+      void plate.offsetWidth;
+      plate.classList.add('colomap-pulsed');
+    }, { passive: true });
+  });
+})();

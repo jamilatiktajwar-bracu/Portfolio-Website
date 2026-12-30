@@ -2316,3 +2316,80 @@ html[data-theme="light"] .home-page-main .depth-hud a{color:#5b21b6}
  .home-page-main .contact-actions .home-button-primary span{transition:none}}
 @media(forced-colors:active){.home-page-main .home-contact::before{display:none}}
 @media print{.home-page-main .home-contact::before{display:none}}
+
+/* Aurora Colophon Map: the plain five-column footer map becomes five
+   sealed hue-glass plates (Work mint, Labs cyan, Story violet, Proof
+   gold, Start rose) with pulsing heading beacons, hue-dot link rows
+   and sliding arrows. Every row is a real 44px target (48px phone),
+   pointer spotlight + tap pulse, no new controls or clutter. */
+body.home-page .footer.colophon .footer-map{align-items:start;gap:14px;padding:26px 0 34px;
+ border-top:1px solid transparent;
+ background:linear-gradient(92deg,transparent,rgba(23,232,162,.45) 22%,rgba(94,234,212,.4) 42%,rgba(167,139,250,.45) 64%,rgba(251,191,36,.4) 84%,transparent) top/100% 1px no-repeat}
+body.home-page .footer.colophon .footer-map>div{--fmap:#17e8a2;--fmx:50%;--fmy:0%;
+ position:relative;overflow:hidden;padding:16px 14px 12px;border-radius:18px;
+ border:1px solid color-mix(in srgb,var(--fmap) 32%,var(--line));
+ background:radial-gradient(240px 160px at var(--fmx) var(--fmy),color-mix(in srgb,var(--fmap) 14%,transparent),transparent 70%),
+  linear-gradient(160deg,color-mix(in srgb,var(--fmap) 8%,var(--surface)),var(--surface) 62%);
+ box-shadow:0 22px 42px -26px color-mix(in srgb,var(--fmap) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.10);
+ transition:border-color .3s,box-shadow .35s}
+body.home-page .footer.colophon .footer-map>div:nth-child(2){--fmap:#22d3ee}
+body.home-page .footer.colophon .footer-map>div:nth-child(3){--fmap:#a78bfa}
+body.home-page .footer.colophon .footer-map>div:nth-child(4){--fmap:#fbbf24}
+body.home-page .footer.colophon .footer-map>div:nth-child(5){--fmap:#fb7185}
+body.home-page .footer.colophon .footer-map>div:hover{border-color:color-mix(in srgb,var(--fmap) 62%,transparent);
+ box-shadow:0 28px 50px -24px color-mix(in srgb,var(--fmap) 78%,transparent),inset 0 1px 0 rgba(255,255,255,.15)}
+body.home-page .footer.colophon .footer-map>div.colomap-pulsed{animation:colomap-tap-pulse .55s ease-out}
+@keyframes colomap-tap-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fmap) 55%,transparent)}
+ 100%{box-shadow:0 0 0 18px transparent}}
+body.home-page .footer.colophon .footer-map h3{display:flex;align-items:center;gap:8px;
+ color:var(--fmap);font-size:9px;letter-spacing:.22em;margin:0 0 8px;padding:0 10px}
+body.home-page .footer.colophon .footer-map h3::before{content:"";flex:none;width:7px;height:7px;
+ border-radius:50%;background:var(--fmap);
+ box-shadow:0 0 0 0 color-mix(in srgb,var(--fmap) 60%,transparent),0 0 10px var(--fmap);
+ animation:colomap-beacon 2.2s ease-out infinite}
+body.home-page .footer.colophon .footer-map>div:nth-child(2) h3::before{animation-delay:.45s}
+body.home-page .footer.colophon .footer-map>div:nth-child(3) h3::before{animation-delay:.9s}
+body.home-page .footer.colophon .footer-map>div:nth-child(4) h3::before{animation-delay:1.35s}
+body.home-page .footer.colophon .footer-map>div:nth-child(5) h3::before{animation-delay:1.8s}
+@keyframes colomap-beacon{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fmap) 60%,transparent),0 0 10px var(--fmap)}
+ 70%{box-shadow:0 0 0 9px transparent,0 0 10px var(--fmap)}100%{box-shadow:0 0 0 0 transparent,0 0 10px var(--fmap)}}
+body.home-page .footer.colophon .footer-map a{display:flex;align-items:center;gap:8px;
+ min-height:44px;padding:0 10px;border-radius:12px;font-size:12.5px;color:var(--muted);
+ transition:color .25s,background .25s,transform .25s}
+body.home-page .footer.colophon .footer-map a::before{content:"";flex:none;width:6px;height:6px;
+ border-radius:50%;background:var(--fmap);opacity:.45;box-shadow:0 0 8px var(--fmap);
+ transition:opacity .25s,transform .25s}
+body.home-page .footer.colophon .footer-map a::after{content:"↗";margin-left:auto;flex:none;
+ font-size:11px;color:var(--fmap);opacity:0;transform:translate(-4px,4px);
+ transition:opacity .25s,transform .25s}
+body.home-page .footer.colophon .footer-map a:hover{color:var(--text);
+ background:color-mix(in srgb,var(--fmap) 11%,transparent);transform:translateX(2px)}
+body.home-page .footer.colophon .footer-map a:hover::before,
+body.home-page .footer.colophon .footer-map a:focus-visible::before{opacity:1;transform:scale(1.35)}
+body.home-page .footer.colophon .footer-map a:hover::after,
+body.home-page .footer.colophon .footer-map a:focus-visible::after{opacity:1;transform:none}
+body.home-page .footer.colophon .footer-map a:active{transform:scale(.98)}
+body.home-page .footer.colophon .footer-map a:focus-visible{outline:2px solid var(--fmap);outline-offset:2px}
+@media(max-width:760px){
+ body.home-page .footer.colophon .footer-map{gap:10px;padding:20px 0 28px}
+ body.home-page .footer.colophon .footer-map>div{padding:13px 10px 9px;border-radius:16px}
+ body.home-page .footer.colophon .footer-map h3{padding:0 8px}
+ body.home-page .footer.colophon .footer-map a{min-height:48px;padding:0 8px;gap:7px}
+ body.home-page .footer.colophon .footer-map a::after{opacity:.5;transform:none}
+ body.home-page .footer.colophon .footer-map a:hover{transform:none}}
+html[data-theme="light"] body.home-page .footer.colophon .footer-map>div:nth-child(1){--fmap:#047857}
+html[data-theme="light"] body.home-page .footer.colophon .footer-map>div:nth-child(2){--fmap:#0369a1}
+html[data-theme="light"] body.home-page .footer.colophon .footer-map>div:nth-child(3){--fmap:#6d28d9}
+html[data-theme="light"] body.home-page .footer.colophon .footer-map>div:nth-child(4){--fmap:#b45309}
+html[data-theme="light"] body.home-page .footer.colophon .footer-map>div:nth-child(5){--fmap:#be123c}
+@media(prefers-reduced-motion:reduce){
+ body.home-page .footer.colophon .footer-map h3::before,
+ body.home-page .footer.colophon .footer-map>div.colomap-pulsed{animation:none}
+ body.home-page .footer.colophon .footer-map>div,
+ body.home-page .footer.colophon .footer-map a,
+ body.home-page .footer.colophon .footer-map a::before,
+ body.home-page .footer.colophon .footer-map a::after{transition:none}}
+@media(forced-colors:active){
+ body.home-page .footer.colophon .footer-map h3::before,
+ body.home-page .footer.colophon .footer-map a::before{display:none}}
+@media print{body.home-page .footer.colophon .footer-map{display:none!important}}
