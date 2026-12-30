@@ -1747,3 +1747,51 @@ html[data-theme="light"] .home-page-main .about-copy .home-text-link{box-shadow:
  .home-page-main .about-copy .home-text-link:hover{transform:none}}
 @media(forced-colors:active){
  .home-page-main .home-about .home-eyebrow::before{display:none}}
+
+/* ---- Aurora Runway (2026-12-30): the eight lab cards ignite in
+   sequence as the Run it. section scrolls in — each card wakes in
+   its own hue with a staggered glow, its call-to-action becomes a
+   hue-glass pill, and a tap sends a pulse ring. No new bars or
+   controls; the phone grid stays exactly as clean as before. ---- */
+.home-page-main .home-labs .home-eyebrow{display:flex;align-items:center;gap:9px}
+.home-page-main .home-labs .home-eyebrow::before{content:"";width:7px;height:7px;flex:none;
+ border-radius:50%;background:#22d3ee;
+ box-shadow:0 0 0 0 rgba(34,211,238,.55);
+ animation:runway-eyebrow-beacon 2.2s ease-out infinite}
+@keyframes runway-eyebrow-beacon{0%{box-shadow:0 0 0 0 rgba(34,211,238,.55)}
+ 70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.home-page-main .home-lab-grid.runway-armed .home-lab-card{opacity:.32;filter:saturate(.55) brightness(.82)}
+.home-page-main .home-lab-grid.runway-armed .home-lab-card.is-ignited{opacity:1;filter:none;
+ transition:opacity .65s ease,filter .65s ease,transform .4s cubic-bezier(.2,.9,.25,1.15),border-color .25s,box-shadow .4s;
+ transition-delay:calc(var(--ignite-i,0)*90ms),calc(var(--ignite-i,0)*90ms),0s,0s,0s}
+.home-page-main .home-lab-card.is-pulsed{animation:runway-pulse .55s ease-out}
+@keyframes runway-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--card-accent) 52%,transparent)}
+ 100%{box-shadow:0 0 0 20px transparent}}
+.home-page-main .home-lab-card>i{display:inline-flex;align-items:center;justify-content:space-between;
+ gap:10px;align-self:flex-start;min-height:36px;margin-top:auto;padding:8px 14px;border-radius:999px;
+ position:relative;overflow:hidden;font-weight:700;letter-spacing:.02em;
+ border:1px solid color-mix(in srgb,var(--card-accent) 46%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--card-accent) 18%,transparent),
+  color-mix(in srgb,var(--card-accent) 5%,transparent) 65%);
+ transition:border-color .25s,box-shadow .25s,background .3s}
+.home-page-main .home-lab-card>i::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;
+ pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);
+ transform:skewX(-16deg);transition:left .55s ease-out}
+.home-page-main .home-lab-card:hover>i,.home-page-main .home-lab-card:focus-visible>i{
+ border-color:color-mix(in srgb,var(--card-accent) 74%,var(--line));
+ box-shadow:0 12px 26px -12px color-mix(in srgb,var(--card-accent) 80%,transparent)}
+.home-page-main .home-lab-card:hover>i::after,.home-page-main .home-lab-card:focus-visible>i::after{left:125%}
+.home-page-main .home-lab-card:focus-visible{outline:2px solid var(--card-accent);outline-offset:3px}
+@media(max-width:760px){
+ .home-page-main .home-lab-card>i{display:flex;align-self:stretch;justify-content:center;min-height:42px;width:100%}}
+html[data-theme="light"] .home-page-main .home-lab-card>i{box-shadow:0 6px 16px rgba(15,40,60,.07)}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .home-labs .home-eyebrow::before,
+ .home-page-main .home-lab-card.is-pulsed{animation:none}
+ .home-page-main .home-lab-grid.runway-armed .home-lab-card{opacity:1;filter:none}
+ .home-page-main .home-lab-card>i{transition:none}}
+@media(forced-colors:active){
+ .home-page-main .home-labs .home-eyebrow::before{display:none}
+ .home-page-main .home-lab-grid.runway-armed .home-lab-card{opacity:1;filter:none}}
+@media print{
+ .home-page-main .home-lab-grid.runway-armed .home-lab-card{opacity:1;filter:none}}

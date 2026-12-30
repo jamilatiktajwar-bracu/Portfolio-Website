@@ -361,7 +361,31 @@
      spotlight that follows it; touch drags tilt too, taps still open. */
   function initLabs(reduced) {
     var cards = Array.prototype.slice.call(document.querySelectorAll(".home-lab-card"));
-    if (!cards.length || reduced.matches) return;
+    if (!cards.length) return;
+    /* Aurora Runway: cards ignite in sequence on scroll-in, and a
+       tap sends a hue pulse ring. Reduced motion skips both. */
+    cards.forEach(function (card, i) {
+      card.style.setProperty("--ignite-i", i);
+      card.addEventListener("pointerdown", function () {
+        if (reduced.matches) return;
+        card.classList.remove("is-pulsed"); void card.offsetWidth;
+        card.classList.add("is-pulsed");
+        setTimeout(function () { card.classList.remove("is-pulsed"); }, 600);
+      }, { passive: true });
+    });
+    var grid = document.querySelector(".home-lab-grid");
+    if (grid && !reduced.matches && "IntersectionObserver" in window) {
+      grid.classList.add("runway-armed");
+      var ignite = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          cards.forEach(function (card) { card.classList.add("is-ignited"); });
+          ignite.disconnect();
+        });
+      }, { threshold: 0.12 });
+      ignite.observe(grid);
+    }
+    if (reduced.matches) return;
     cards.forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         var r = card.getBoundingClientRect();
