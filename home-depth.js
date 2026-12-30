@@ -1166,3 +1166,24 @@
     }, { passive: true });
   });
 })();
+
+/* Aurora Atlas Seal: pointer spotlight across each site-map plate,
+   tap pulse on the plate. Passive listeners only; every link tap
+   stays a plain navigation tap. */
+(() => {
+  'use strict';
+  document.querySelectorAll('.sitemap-group').forEach((plate) => {
+    plate.addEventListener('pointermove', (event) => {
+      const r = plate.getBoundingClientRect();
+      plate.style.setProperty('--amx', ((event.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      plate.style.setProperty('--amy', ((event.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      plate.classList.add('atlas-lit');
+    }, { passive: true });
+    plate.addEventListener('pointerleave', () => plate.classList.remove('atlas-lit'), { passive: true });
+    plate.addEventListener('click', () => {
+      plate.classList.remove('atlas-pulsed');
+      void plate.offsetWidth;
+      plate.classList.add('atlas-pulsed');
+    }, { passive: true });
+  });
+})();

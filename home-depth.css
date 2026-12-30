@@ -2219,3 +2219,51 @@ html[data-theme="light"] .home-page-main .depth-hud a{color:#5b21b6}
 @media(forced-colors:active){
  .home-page-main .project-panel-copy::before,.home-page-main .project-feature-list::before{display:none}
  .home-page-main .project-panel-copy h3{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}}
+
+/* Aurora Atlas Seal: the homepage site map becomes five sealed aurora
+   plates — flowing five-hue headline, count pills igniting in
+   sequence, each link row lit by a hue dot with a sliding arrow,
+   pointer spotlight per plate and a tap pulse on the plate. Phone
+   keeps the same clean stacked plates, 44px rows, no clipped
+   labels and no new controls. */
+.home-page-main .site-map .start-here-eyebrow{display:flex;align-items:center;gap:9px}
+.home-page-main .site-map .start-here-eyebrow::before{content:"";width:7px;height:7px;flex:none;
+ border-radius:50%;background:#17e8a2;box-shadow:0 0 0 0 rgba(23,232,162,.55),0 0 12px #17e8a2;
+ animation:atlas-seal-beacon 2.2s ease-out infinite}
+@keyframes atlas-seal-beacon{0%{box-shadow:0 0 0 0 rgba(23,232,162,.55),0 0 12px #17e8a2}
+ 70%{box-shadow:0 0 0 10px transparent,0 0 12px #17e8a2}100%{box-shadow:0 0 0 0 transparent,0 0 12px #17e8a2}}
+.home-page-main #siteMapTitle span{background:linear-gradient(92deg,#17e8a2,#fbbf24 28%,#5eead4 52%,#a78bfa 76%,#fb7185,#17e8a2);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;animation:atlas-seal-flow 7s linear infinite}
+@keyframes atlas-seal-flow{to{background-position:220% 0}}
+.home-page-main .sitemap-group{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px -28px color-mix(in srgb,var(--atlas) 70%,transparent)}
+.home-page-main .sitemap-group.atlas-lit{border-color:color-mix(in srgb,var(--atlas) 68%,var(--line))}
+.home-page-main .atlas-count{animation:atlas-count-ignite 3.8s ease-in-out infinite}
+.home-page-main .sitemap-group:nth-child(2) .atlas-count{animation-delay:.5s}
+.home-page-main .sitemap-group:nth-child(3) .atlas-count{animation-delay:1s}
+.home-page-main .sitemap-group:nth-child(4) .atlas-count{animation-delay:1.5s}
+.home-page-main .sitemap-group:nth-child(5) .atlas-count{animation-delay:2s}
+@keyframes atlas-count-ignite{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px -6px var(--atlas)}
+ 50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 6px 18px -4px var(--atlas)}}
+.home-page-main .sitemap-group>a{display:flex;align-items:center;gap:9px;border-radius:10px}
+.home-page-main .sitemap-group>a::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;
+ background:var(--atlas);opacity:.45;box-shadow:0 0 8px var(--atlas);transition:opacity .25s,transform .25s}
+.home-page-main .sitemap-group>a::after{content:"↗";margin-left:auto;flex:none;font-size:11px;
+ color:var(--atlas);opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
+.home-page-main .sitemap-group>a:hover::before,.home-page-main .sitemap-group>a:focus-visible::before{opacity:1;transform:scale(1.35)}
+.home-page-main .sitemap-group>a:hover::after,.home-page-main .sitemap-group>a:focus-visible::after{opacity:1;transform:none}
+.home-page-main .sitemap-group>a:active{transform:translateZ(16px) scale(.985)}
+.home-page-main .sitemap-group.atlas-pulsed{animation:atlas-tap-pulse .55s ease-out}
+@keyframes atlas-tap-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--atlas) 55%,transparent)}
+ 100%{box-shadow:0 0 0 18px transparent}}
+@media(max-width:760px){
+ .home-page-main .sitemap-group>a{gap:8px}
+ .home-page-main .sitemap-group>a::after{opacity:.55;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .site-map .start-here-eyebrow::before,.home-page-main #siteMapTitle span,
+ .home-page-main .atlas-count,.home-page-main .sitemap-group.atlas-pulsed{animation:none}
+ .home-page-main .sitemap-group>a::before,.home-page-main .sitemap-group>a::after{transition:none}}
+@media(forced-colors:active){
+ .home-page-main .site-map .start-here-eyebrow::before,
+ .home-page-main .sitemap-group>a::before{display:none}
+ .home-page-main #siteMapTitle span{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}}
