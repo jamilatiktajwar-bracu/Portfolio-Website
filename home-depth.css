@@ -2138,3 +2138,84 @@ html[data-theme="light"] .home-page-main .depth-hud a{color:#5b21b6}
  .home-page-main .project-visual::before{display:none}
  .home-page-main .story-visual-window em{background:none;color:CanvasText;
   -webkit-text-fill-color:CanvasText}}
+
+/* Aurora Panel Seal: the flagship panel copy column becomes a sealed
+   aurora plate — per-flagship hue, tag chips igniting in sequence,
+   feature markers pulsing down a flowing thread, the question sealed
+   in glass, the honest limit as an amber-beacon pill, pointer
+   spotlight and tap pulse on the actions. Phone stays one clean
+   column with wrapping chips and no clipped labels. */
+.home-page-main .project-panel{--panel:#17e8a2;--panel2:#38bdf8}
+.home-page-main .home-work-story{--panel:#a78bfa;--panel2:#f472b6}
+.home-page-main .home-work-mac{--panel:#fbbf24;--panel2:#fb7185}
+.home-page-main .project-panel-copy{position:relative}
+.home-page-main .project-panel-copy::before{content:"";position:absolute;inset:-14px -18px;pointer-events:none;
+ border-radius:22px;opacity:0;transition:opacity .45s;
+ background:radial-gradient(340px circle at var(--panel-x,50%) var(--panel-y,30%),
+  color-mix(in srgb,var(--panel) 13%,transparent),transparent 68%)}
+.home-page-main .project-panel.panel-lit .project-panel-copy::before{opacity:1}
+.home-page-main .project-panel-copy h3{background:linear-gradient(94deg,var(--text) 30%,var(--panel) 72%,var(--panel2));
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.home-page-main .project-tags span{position:relative;overflow:hidden;border-radius:999px;padding:7px 12px;
+ border-color:color-mix(in srgb,var(--panel) 45%,var(--line));
+ color:color-mix(in srgb,var(--panel) 72%,var(--text));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--panel) 14%,transparent),
+  color-mix(in srgb,var(--panel2) 10%,transparent));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px -10px var(--panel);
+ animation:panel-tag-ignite 3.6s ease-in-out infinite}
+.home-page-main .project-tags span:nth-child(2){animation-delay:.45s}
+.home-page-main .project-tags span:nth-child(3){animation-delay:.9s}
+.home-page-main .project-tags span:nth-child(4){animation-delay:1.35s}
+.home-page-main .project-tags span:nth-child(5){animation-delay:1.8s}
+@keyframes panel-tag-ignite{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px -10px var(--panel)}
+ 50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 22px -8px var(--panel2)}}
+.home-page-main .project-feature-list{position:relative;padding-left:2px}
+.home-page-main .project-feature-list::before{content:"";position:absolute;left:2px;top:8px;bottom:8px;width:2px;
+ border-radius:2px;background:linear-gradient(180deg,var(--panel),var(--panel2),transparent);
+ background-size:100% 220%;animation:panel-thread-flow 4.5s linear infinite;opacity:.75}
+@keyframes panel-thread-flow{to{background-position:0 220%}}
+.home-page-main .project-feature-list li{padding-left:22px}
+.home-page-main .project-feature-list li::before{left:0;top:.55em;width:7px;height:7px;border-radius:2px;
+ transform:rotate(45deg);background:linear-gradient(135deg,var(--panel),var(--panel2));
+ box-shadow:0 0 10px var(--panel);animation:panel-marker-pulse 3s ease-in-out infinite}
+.home-page-main .project-feature-list li:nth-child(2)::before{animation-delay:.5s}
+.home-page-main .project-feature-list li:nth-child(3)::before{animation-delay:1s}
+@keyframes panel-marker-pulse{0%,100%{opacity:.65}50%{opacity:1;box-shadow:0 0 16px var(--panel2)}}
+.home-page-main .home-work-question{position:relative;border-radius:14px;padding:14px 16px 14px 18px;
+ border:1px solid color-mix(in srgb,var(--panel) 34%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--panel) 9%,transparent),transparent 62%);
+ box-shadow:inset 3px 0 0 var(--panel),0 14px 30px -22px var(--panel)}
+.home-page-main .home-work-question strong{color:var(--panel)}
+.home-page-main .project-actions .home-button-primary{position:relative;overflow:hidden;
+ box-shadow:0 14px 30px -14px var(--panel)}
+.home-page-main .project-actions .home-button-primary::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.38) 50%,transparent 68%);
+ transform:translateX(-130%);transition:transform .7s ease}
+.home-page-main .project-actions .home-button-primary:hover::after,
+.home-page-main .project-actions .home-button-primary:focus-visible::after{transform:translateX(130%)}
+.home-page-main .project-panel.panel-pulsed .project-actions .home-button-primary{animation:panel-tap-pulse .55s ease-out}
+@keyframes panel-tap-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--panel) 65%,transparent)}
+ 100%{box-shadow:0 0 0 18px transparent}}
+.home-page-main .project-boundary{display:flex;align-items:flex-start;gap:9px;border-left:none;
+ border-radius:12px;padding:11px 13px;
+ border:1px solid color-mix(in srgb,#fbbf24 30%,var(--line));
+ background:linear-gradient(120deg,rgba(251,191,36,.08),transparent 65%)}
+.home-page-main .project-boundary::before{content:"";flex:0 0 auto;width:8px;height:8px;margin-top:4px;
+ border-radius:50%;background:#fbbf24;box-shadow:0 0 12px #fbbf24;animation:panel-beacon 2.6s ease-in-out infinite}
+@keyframes panel-beacon{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:760px){
+ .home-page-main .project-panel-copy::before{inset:-8px -6px}
+ .home-page-main .project-tags{gap:6px}
+ .home-page-main .project-tags span{padding:7px 10px;font-size:8px}
+ .home-page-main .home-work-question{padding:13px 14px}
+ .home-page-main .project-actions .home-button-primary{min-height:46px}
+ .home-page-main .project-boundary{width:100%;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .project-tags span,.home-page-main .project-feature-list::before,
+ .home-page-main .project-feature-list li::before,.home-page-main .project-boundary::before,
+ .home-page-main .project-panel.panel-pulsed .project-actions .home-button-primary{animation:none}
+ .home-page-main .project-panel-copy::before,
+ .home-page-main .project-actions .home-button-primary::after{transition:none}}
+@media(forced-colors:active){
+ .home-page-main .project-panel-copy::before,.home-page-main .project-feature-list::before{display:none}
+ .home-page-main .project-panel-copy h3{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}}

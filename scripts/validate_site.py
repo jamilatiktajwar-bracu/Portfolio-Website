@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v194" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
+check("jt-portfolio-shell-v195" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1240,8 +1240,8 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20261230-12' in home_html
-      and 'home-depth.js?v=20261230-12' in home_html and home_html.count("data-tilt") >= 6,
+check('id="depthField"' in home_html and 'home-depth.css?v=20261230-13' in home_html
+      and 'home-depth.js?v=20261230-13' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
 depth_css = (ROOT / "home-depth.css").read_text(encoding="utf-8")
@@ -1834,12 +1834,12 @@ check("Flagship Beacon Tabs" in (ROOT / "home-depth.css").read_text(encoding="ut
 check("Aurora Constellation Rail" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
       and "initRail" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
       and "rail-beacon" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "home-depth.css?v=20261230-12" in home_html
-      and "home-depth.js?v=20261230-12" in home_html,
+      and "home-depth.css?v=20261230-13" in home_html
+      and "home-depth.js?v=20261230-13" in home_html,
       "index.html: Aurora Constellation Rail section constellation missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v194" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v195" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v192 for Aurora Ascent")
 check("Aurora Route Atlas" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
       and "route-title-flow" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
@@ -1907,6 +1907,12 @@ check("Aurora Stage Windows" in (ROOT / "home-depth.css").read_text(encoding="ut
       and "Aurora Stage Windows" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
       and "project-visual-nexa" in home_html,
       "home-depth: Aurora Stage Windows flagship visual polish missing")
+check("Aurora Panel Seal" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
+      and "panel-tag-ignite" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
+      and "panel-tap-pulse" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
+      and "Aurora Panel Seal" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
+      and "project-tags" in home_html,
+      "home-depth: Aurora Panel Seal flagship copy polish missing")
 atlas_css = (ROOT / "site-nav.css").read_text(encoding="utf-8")
 atlas_js = (ROOT / "site-nav.js").read_text(encoding="utf-8")
 check("Aurora Atlas" in atlas_css and "atlasHairline" in atlas_css

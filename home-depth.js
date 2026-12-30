@@ -1144,3 +1144,25 @@
     }, { passive: true });
   });
 })();
+
+/* Aurora Panel Seal: pointer spotlight across the flagship copy
+   column, tap pulse on the panel actions. Passive listeners only;
+   swipe-to-cycle, tabs and link taps stay untouched. */
+(() => {
+  'use strict';
+  document.querySelectorAll('.project-panel').forEach((panel) => {
+    panel.addEventListener('pointermove', (event) => {
+      const r = panel.getBoundingClientRect();
+      panel.style.setProperty('--panel-x', ((event.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      panel.style.setProperty('--panel-y', ((event.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      panel.classList.add('panel-lit');
+    }, { passive: true });
+    panel.addEventListener('pointerleave', () => panel.classList.remove('panel-lit'), { passive: true });
+    const cta = panel.querySelector('.project-actions .home-button-primary');
+    if (cta) cta.addEventListener('click', () => {
+      panel.classList.remove('panel-pulsed');
+      void panel.offsetWidth;
+      panel.classList.add('panel-pulsed');
+    }, { passive: true });
+  });
+})();
