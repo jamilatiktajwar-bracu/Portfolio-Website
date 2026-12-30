@@ -1221,3 +1221,35 @@
     }, { passive: true });
   });
 })();
+
+/* Aurora Horizon Lines: insert a decorative aurora hairline before
+   each major homepage section; it ignites when scrolled into view.
+   Aria-hidden, pointer-events none — taps and scroll untouched. */
+(() => {
+  'use strict';
+  const main = document.querySelector('.home-page-main');
+  if (!main) return;
+  const ids = ['start-here','briefing','work','disciplines','evidence','labs',
+    'notebook','about','now','services','site-map','contact'];
+  const lines = [];
+  ids.forEach((id) => {
+    const section = document.getElementById(id);
+    if (!section || !main.contains(section)) return;
+    const line = document.createElement('div');
+    line.className = 'aurora-horizon';
+    line.setAttribute('aria-hidden', 'true');
+    line.appendChild(document.createElement('i'));
+    section.parentNode.insertBefore(line, section);
+    lines.push(line);
+  });
+  if (!('IntersectionObserver' in window)) {
+    lines.forEach((line) => line.classList.add('is-lit'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add('is-lit');
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  lines.forEach((line) => io.observe(line));
+})();
