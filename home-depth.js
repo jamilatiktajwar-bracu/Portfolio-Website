@@ -1187,3 +1187,18 @@
     }, { passive: true });
   });
 })();
+
+/* Aurora Farewell Seal: tap pulse on the closing contact actions.
+   Passive listeners only; both links stay plain navigation taps. */
+(() => {
+  'use strict';
+  const inner = document.querySelector('.home-contact-inner');
+  if (!inner) return;
+  inner.querySelectorAll('.contact-actions a').forEach((link) => {
+    link.addEventListener('click', () => {
+      inner.classList.remove('farewell-pulsed');
+      void inner.offsetWidth;
+      inner.classList.add('farewell-pulsed');
+    }, { passive: true });
+  });
+})();
