@@ -420,7 +420,16 @@
      state-hued spotlight; touch keeps the clean flat plate. */
   function initProof(reduced) {
     var cards = Array.prototype.slice.call(document.querySelectorAll(".evidence-card"));
-    if (!cards.length || reduced.matches) return;
+    if (!cards.length) return;
+    /* Aurora Proof Seal: tap pulse on any evidence plate. */
+    if (!reduced.matches) cards.forEach(function (card) {
+      card.addEventListener("pointerdown", function () {
+        card.classList.remove("is-pulsed"); void card.offsetWidth;
+        card.classList.add("is-pulsed");
+        setTimeout(function () { card.classList.remove("is-pulsed"); }, 600);
+      }, { passive: true });
+    });
+    if (reduced.matches) return;
     cards.forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         if (e.pointerType === "touch") return;

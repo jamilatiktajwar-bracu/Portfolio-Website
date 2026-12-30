@@ -1613,3 +1613,84 @@ html[data-theme="light"] .home-page-main .notebook-item b{
  .home-page-main .home-notebook .home-eyebrow::before{display:none}
  .home-page-main #notebookTitle span{color:CanvasText;background:none;
   -webkit-text-fill-color:CanvasText;animation:none}}
+
+/* Aurora Proof Seal — Evidence polish: flowing aurora "proving next"
+   headline, pulsing eyebrow beacon, header + per-plate evidence links
+   as hue-glass sheen pills (44px desktop, 48px full-width phone),
+   honesty note as a sealed glass plate, tap pulse on each plate.
+   Phone stays one clean column, no new bars. */
+.home-page-main .home-evidence-section .home-eyebrow{display:flex;align-items:center;gap:9px}
+.home-page-main .home-evidence-section .home-eyebrow::before{content:"";width:7px;height:7px;flex:none;
+ border-radius:50%;background:#17e8a2;
+ box-shadow:0 0 0 0 rgba(23,232,162,.55);animation:seal-eyebrow-beacon 2.2s ease-out infinite}
+@keyframes seal-eyebrow-beacon{0%{box-shadow:0 0 0 0 rgba(23,232,162,.55)}
+ 70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.home-page-main #evidenceTitle span{
+ background:linear-gradient(95deg,#17e8a2,#38bdf8 34%,#a78bfa 62%,#fbbf24 88%,#5eead4);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ animation:seal-title-flow 7s ease-in-out infinite alternate}
+@keyframes seal-title-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.home-page-main .home-evidence-section .home-section-heading .home-text-link,
+.home-page-main .evidence-card>a{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+ padding:10px 18px;border-radius:999px;position:relative;overflow:hidden;
+ font-weight:700;text-decoration:none;letter-spacing:0;
+ border:1px solid color-mix(in srgb,var(--proof,#17e8a2) 48%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--proof,#17e8a2) 20%,transparent),
+  color-mix(in srgb,var(--proof,#17e8a2) 6%,transparent) 65%);
+ transition:transform .18s,box-shadow .25s,border-color .25s}
+.home-page-main .evidence-card>a{margin-top:6px;align-self:flex-start}
+.home-page-main .home-evidence-section .home-section-heading .home-text-link::after,
+.home-page-main .evidence-card>a::after{content:"";position:absolute;top:0;bottom:0;
+ width:45%;left:-60%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+ transform:skewX(-16deg);transition:left .55s ease-out}
+.home-page-main .home-evidence-section .home-section-heading .home-text-link:hover,
+.home-page-main .evidence-card>a:hover{transform:translateY(-2px);text-decoration:none;letter-spacing:0;
+ border-color:color-mix(in srgb,var(--proof,#17e8a2) 72%,var(--line));
+ box-shadow:0 14px 30px -14px color-mix(in srgb,var(--proof,#17e8a2) 78%,transparent)}
+.home-page-main .home-evidence-section .home-section-heading .home-text-link:hover::after,
+.home-page-main .evidence-card>a:hover::after{left:125%}
+.home-page-main .home-evidence-section .home-section-heading .home-text-link:active,
+.home-page-main .evidence-card>a:active{transform:scale(.97)}
+.home-page-main .home-evidence-section .home-section-heading .home-text-link:focus-visible,
+.home-page-main .evidence-card>a:focus-visible{outline:2px solid var(--proof,#17e8a2);outline-offset:2px}
+.home-page-main .evidence-note{display:flex;align-items:center;gap:11px;
+ padding:16px 20px;border-radius:18px;
+ border:1px solid color-mix(in srgb,#38bdf8 32%,var(--line));
+ background:linear-gradient(120deg,rgba(23,232,162,.09),rgba(56,189,248,.07) 55%,rgba(167,139,250,.09))}
+.home-page-main .evidence-note::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;
+ background:#38bdf8;box-shadow:0 0 12px #38bdf8;animation:proof-beacon 2.4s ease-in-out infinite}
+.home-page-main .evidence-card.is-pulsed{animation:seal-pulse .55s ease-out}
+@keyframes seal-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--proof) 50%,transparent)}
+ 100%{box-shadow:0 0 0 22px transparent}}
+@media(max-width:760px){
+ .home-page-main .home-evidence-section .home-section-heading .home-text-link,
+ .home-page-main .evidence-card>a{display:flex;min-height:48px;width:100%}
+ .home-page-main .home-evidence-section .home-section-heading .home-text-link:hover,
+ .home-page-main .evidence-card>a:hover{transform:none}}
+html[data-theme="light"] .home-page-main .home-evidence-section .home-section-heading .home-text-link,
+html[data-theme="light"] .home-page-main .evidence-card>a,
+html[data-theme="light"] .home-page-main .evidence-note{box-shadow:0 8px 20px rgba(15,40,60,.07)}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main #evidenceTitle span,
+ .home-page-main .home-evidence-section .home-eyebrow::before,
+ .home-page-main .evidence-note::before,
+ .home-page-main .evidence-card.is-pulsed{animation:none}
+ .home-page-main .home-evidence-section .home-section-heading .home-text-link,
+ .home-page-main .evidence-card>a{transition:none}
+ .home-page-main .home-evidence-section .home-section-heading .home-text-link:hover,
+ .home-page-main .evidence-card>a:hover{transform:none}}
+@media(forced-colors:active){
+ .home-page-main .home-evidence-section .home-eyebrow::before,
+ .home-page-main .evidence-note::before{display:none}
+ .home-page-main #evidenceTitle span{color:CanvasText;background:none;
+  -webkit-text-fill-color:CanvasText;animation:none}}
+/* Aurora Proof Seal quality fix: reveal stays inside the grid gap on
+   phone, so a not-yet-revealed plate never covers its neighbour. */
+.home-page-main .evidence-card.km-reveal:not(.km-in){transform:translateY(10px) scale(.992)}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .evidence-card.km-reveal:not(.km-in){transform:none}}
+@media(max-width:760px){
+ .home-page-main .evidence-card.km-reveal{transform:none}}
