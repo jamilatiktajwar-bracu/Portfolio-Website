@@ -1360,3 +1360,77 @@
     if (!raf) raf = requestAnimationFrame(frame);
   }, { passive: true });
 })();
+
+/* Aurora Comet Trail: pointer movement leaves hue-cycling comet sparks
+   that drift, shrink and fade within a second. Passive listener +
+   pointer-events:none canvas: MAP, dock, taps and scrolling untouched.
+   Touch only trails while dragging sideways-ish so vertical scroll
+   stays clean. Skipped for reduced motion / forced colors. */
+(() => {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(forced-colors: active)').matches) return;
+  const hues = ['#17e8a2', '#22d3ee', '#a78bfa', '#fbbf24', '#fb7185'];
+  const canvas = document.createElement('canvas');
+  canvas.className = 'aurora-comet-trail';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
+  let dpr = 1, sparks = [], raf = 0, last = null, hueAt = 0;
+  const size = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+  };
+  size();
+  addEventListener('resize', size, { passive: true });
+  const frame = (now) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    sparks = sparks.filter((s) => now - s.t0 < 1150);
+    sparks.forEach((s) => {
+      const p = (now - s.t0) / 1150;
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.globalAlpha = (1 - p) * 0.9;
+      ctx.fillStyle = s.hue;
+      ctx.shadowColor = s.hue;
+      ctx.shadowBlur = 24 * (1 - p);
+      ctx.beginPath();
+      ctx.arc(s.x + s.vx * p * 46, s.y + s.vy * p * 46 - p * 18,
+              s.r * (1 - p) + 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+    raf = sparks.length ? requestAnimationFrame(frame) : 0;
+    if (!raf) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  addEventListener('pointermove', (ev) => {
+    if (ev.pointerType === 'touch' && !ev.buttons) return;
+    if (last) {
+      const dx = ev.clientX - last.x, dy = ev.clientY - last.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 14) return;
+      if (ev.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) * 1.6) {
+        last = { x: ev.clientX, y: ev.clientY }; return;
+      }
+      const steps = Math.min(6, Math.max(1, Math.round(dist / 18)));
+      for (let i = 0; i < steps; i++) {
+        const t = (i + 1) / (steps + 1);
+        sparks.push({
+          x: last.x + dx * t + (Math.random() - 0.5) * 7,
+          y: last.y + dy * t + (Math.random() - 0.5) * 7,
+          vx: -dx / dist * (0.4 + Math.random() * 0.5),
+          vy: -dy / dist * (0.4 + Math.random() * 0.5),
+          r: 3.8 + Math.random() * 3.2,
+          hue: hues[hueAt++ % hues.length],
+          t0: performance.now()
+        });
+      }
+      if (sparks.length > 90) sparks.splice(0, sparks.length - 90);
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    last = { x: ev.clientX, y: ev.clientY };
+  }, { passive: true });
+  addEventListener('pointerleave', () => { last = null; }, { passive: true });
+})();

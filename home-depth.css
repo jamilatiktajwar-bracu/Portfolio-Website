@@ -2460,3 +2460,11 @@ html[data-theme="light"] .home-page-main .aurora-seal::before{box-shadow:0 0 6px
  pointer-events:none;z-index:80}
 @media(forced-colors:active){.aurora-tap-bloom{display:none}}
 @media print{.aurora-tap-bloom{display:none!important}}
+
+/* Aurora Comet Trail: moving the pointer paints a short fading aurora
+   comet behind it. Gesture delight only - canvas never intercepts a
+   tap, no controls, nothing stays on screen, phone stays clean. */
+.aurora-comet-trail{position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:79}
+@media(forced-colors:active){.aurora-comet-trail{display:none}}
+@media print{.aurora-comet-trail{display:none!important}}
