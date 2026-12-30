@@ -1282,3 +1282,81 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   seals.forEach((s) => io.observe(s));
 })();
+
+/* Aurora Tap Bloom: tap/click anywhere and an aurora ring blooms
+   with sparks at that point, hue cycling mint-cyan-violet-amber-rose.
+   Passive listener + pointer-events:none canvas: taps, MAP, dock and
+   scrolling are never touched. Skipped for reduced motion. */
+(() => {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(forced-colors: active)').matches) return;
+  const hues = ['#17e8a2', '#22d3ee', '#a78bfa', '#fbbf24', '#fb7185'];
+  const canvas = document.createElement('canvas');
+  canvas.className = 'aurora-tap-bloom';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
+  let dpr = 1, blooms = [], hueAt = 0, raf = 0;
+  const size = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+  };
+  size();
+  addEventListener('resize', size, { passive: true });
+  const frame = (now) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    blooms = blooms.filter((b) => now - b.t0 < 980);
+    blooms.forEach((b) => {
+      const p = Math.min(1, Math.max(0, (now - b.t0) / 980)), e = 1 - Math.pow(1 - p, 3);
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.globalAlpha = (1 - p) * 0.85;
+      ctx.strokeStyle = b.hue;
+      ctx.lineWidth = 3.4 * (1 - p) + 0.8;
+      ctx.shadowColor = b.hue;
+      ctx.shadowBlur = 26 * (1 - p);
+      const glow = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 10 + 88 * e);
+      glow.addColorStop(0, b.hue);
+      glow.addColorStop(1, b.hue + '00');
+      ctx.globalAlpha = (1 - p) * 0.22;
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 10 + 88 * e, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = (1 - p) * 0.9;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 10 + 88 * e, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = (1 - p) * 0.5;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 5 + 48 * e, 0, Math.PI * 2);
+      ctx.stroke();
+      b.sparks.forEach((s) => {
+        const d = 16 + 96 * e * s.v;
+        ctx.globalAlpha = (1 - p) * 0.95;
+        ctx.fillStyle = s.hue;
+        ctx.beginPath();
+        ctx.arc(b.x + Math.cos(s.a) * d, b.y + Math.sin(s.a) * d,
+                3.2 * (1 - p) + 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    });
+    raf = blooms.length ? requestAnimationFrame(frame) : 0;
+    if (!raf) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  addEventListener('pointerdown', (ev) => {
+    const hue = hues[hueAt++ % hues.length];
+    const sparks = Array.from({ length: 10 }, (_, i) => ({
+      a: (i / 10) * Math.PI * 2 + Math.random() * 0.35,
+      v: 0.75 + Math.random() * 0.5,
+      hue: hues[(hueAt + i) % hues.length]
+    }));
+    blooms.push({ x: ev.clientX, y: ev.clientY, t0: performance.now(), hue, sparks });
+    if (blooms.length > 6) blooms.shift();
+    if (!raf) raf = requestAnimationFrame(frame);
+  }, { passive: true });
+})();

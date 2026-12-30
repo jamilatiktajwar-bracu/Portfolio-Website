@@ -2451,3 +2451,12 @@ html[data-theme="light"] .home-page-main .aurora-seal::before{box-shadow:0 0 6px
 @media(forced-colors:active){
  .home-page-main .aurora-seal::before,.home-page-main .aurora-seal::after{display:none}}
 @media print{.home-page-main .aurora-seal::before,.home-page-main .aurora-seal::after{display:none!important}}
+
+/* Aurora Tap Bloom: every tap or click blooms a hue-cycling aurora
+   ring with sparks at the touch point, then fades clean away.
+   Gesture delight only — canvas never intercepts a tap, no controls,
+   nothing left on screen, phone stays clean premium. */
+.aurora-tap-bloom{position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:80}
+@media(forced-colors:active){.aurora-tap-bloom{display:none}}
+@media print{.aurora-tap-bloom{display:none!important}}
