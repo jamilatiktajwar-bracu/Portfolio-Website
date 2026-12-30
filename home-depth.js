@@ -1110,3 +1110,16 @@
     orb.classList.add('ascent-pulsed');
   }, { passive: true });
 })();
+
+/* Aurora Depth HUD: tap pulse on the hero 3D controls. The pause state
+   itself stays home-depth's own toggle; this only adds the pulse ring. */
+(() => {
+  'use strict';
+  document.querySelectorAll('.depth-hud button, .depth-hud a').forEach((el) => {
+    el.addEventListener('click', () => {
+      el.classList.remove('hud-pulsed');
+      void el.offsetWidth;
+      el.classList.add('hud-pulsed');
+    }, { passive: true });
+  });
+})();

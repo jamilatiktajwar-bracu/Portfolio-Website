@@ -1980,3 +1980,73 @@ html[data-theme="light"] body.home-page .back-top{color:#047857;border-color:rgb
 @media(forced-colors:active){
  body.home-page .back-top::before,body.home-page .back-top::after{display:none}
  body.home-page .back-top{border-color:CanvasText;color:CanvasText}}
+
+/* Aurora Depth HUD: the hero's 3D control bar becomes one sealed glass
+   pill — pulsing live dot on the label, state-aware pause button (mint
+   while the depth field runs, amber while paused), sheen renderer pill,
+   tap pulse. Phone keeps one compact row, 44px targets, no new bars;
+   the clean premium standard holds. */
+.home-page-main .depth-hud{gap:8px;padding:6px;border-radius:999px;
+ border:1px solid rgba(94,234,212,.28);
+ background:linear-gradient(120deg,rgba(23,232,162,.10),rgba(34,211,238,.06) 45%,rgba(167,139,250,.10)),
+  rgba(8,15,14,.55);
+ box-shadow:0 16px 38px -16px rgba(23,232,162,.45),0 12px 30px rgba(0,0,0,.4),
+  inset 0 1px 0 rgba(255,255,255,.12);
+ -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.home-page-main .depth-hud-label{display:inline-flex;align-items:center;gap:8px;
+ padding-inline:10px 4px;opacity:.85;color:#a7f3d0}
+.home-page-main .depth-hud-label::before{content:"";flex:none;width:7px;height:7px;
+ border-radius:50%;background:#17e8a2;box-shadow:0 0 10px #17e8a2;
+ animation:hud-beacon 2.2s ease-in-out infinite}
+@keyframes hud-beacon{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+.home-page-main .depth-hud button,.home-page-main .depth-hud a{
+ position:relative;overflow:hidden;min-height:36px;padding:8px 16px;white-space:nowrap;
+ display:inline-flex;align-items:center;gap:7px;border-radius:999px;
+ transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .25s,background .25s,box-shadow .25s}
+.home-page-main .depth-hud button{--hud:#17e8a2;color:#a7f3d0;
+ border-color:rgba(23,232,162,.45);
+ background:linear-gradient(140deg,rgba(23,232,162,.18),rgba(23,232,162,.05))}
+.home-page-main .depth-hud button[aria-pressed="true"]{--hud:#fbbf24;color:#fde68a;
+ border-color:rgba(251,191,36,.55);
+ background:linear-gradient(140deg,rgba(251,191,36,.20),rgba(251,191,36,.05))}
+.home-page-main .depth-hud a{--hud:#a78bfa;color:#ddd6fe;
+ border-color:rgba(167,139,250,.45);
+ background:linear-gradient(140deg,rgba(167,139,250,.18),rgba(34,211,238,.06))}
+.home-page-main .depth-hud a::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);
+ transform:translateX(-120%);transition:transform .6s ease}
+.home-page-main .depth-hud a:hover::after{transform:translateX(120%)}
+.home-page-main .depth-hud button:hover,.home-page-main .depth-hud a:hover{
+ transform:translateY(-2px);border-color:var(--hud);
+ box-shadow:0 12px 26px -12px var(--hud)}
+.home-page-main .depth-hud button:active,.home-page-main .depth-hud a:active{transform:scale(.96)}
+.home-page-main .depth-hud button:focus-visible,.home-page-main .depth-hud a:focus-visible{
+ outline:2px solid #22d3ee;outline-offset:2px}
+.home-page-main .depth-hud .hud-pulsed{animation:hud-pulse .55s ease-out}
+@keyframes hud-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--hud) 55%,transparent)}
+ 100%{box-shadow:0 0 0 18px transparent}}
+@media(max-width:760px){
+ .home-page-main .depth-hud{padding:5px;gap:6px;width:fit-content;max-width:100%}
+ .home-page-main .depth-hud-label{display:none}
+ .home-page-main .depth-hud button,.home-page-main .depth-hud a{
+  min-height:44px;padding:8px 15px;white-space:nowrap}}
+html[data-theme="light"] .home-page-main .depth-hud{
+ border-color:rgba(4,120,87,.35);
+ background:linear-gradient(120deg,rgba(23,232,162,.14),rgba(167,139,250,.10)),
+  rgba(255,255,255,.72);
+ box-shadow:0 14px 32px -16px rgba(4,120,87,.4),0 10px 24px rgba(20,50,40,.16),
+  inset 0 1px 0 #fff}
+html[data-theme="light"] .home-page-main .depth-hud-label{color:#065f46}
+html[data-theme="light"] .home-page-main .depth-hud button{color:#065f46}
+html[data-theme="light"] .home-page-main .depth-hud button[aria-pressed="true"]{color:#92400e}
+html[data-theme="light"] .home-page-main .depth-hud a{color:#5b21b6}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .depth-hud-label::before,
+ .home-page-main .depth-hud .hud-pulsed{animation:none}
+ .home-page-main .depth-hud button,.home-page-main .depth-hud a,
+ .home-page-main .depth-hud a::after{transition:none}
+ .home-page-main .depth-hud button:hover,.home-page-main .depth-hud a:hover{transform:none}}
+@media(forced-colors:active){
+ .home-page-main .depth-hud-label::before,.home-page-main .depth-hud a::after{display:none}
+ .home-page-main .depth-hud{border-color:CanvasText}}
+@media print{.home-page-main .depth-hud{display:none!important}}
