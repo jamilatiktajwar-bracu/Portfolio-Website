@@ -1123,3 +1123,24 @@
     }, { passive: true });
   });
 })();
+
+/* Aurora Stage Windows: pointer spotlight across each flagship visual
+   stage, tap pulse on the window. Passive listeners only; swipe-to-cycle
+   and link taps stay untouched. */
+(() => {
+  'use strict';
+  document.querySelectorAll('.project-visual').forEach((stage) => {
+    stage.addEventListener('pointermove', (event) => {
+      const r = stage.getBoundingClientRect();
+      stage.style.setProperty('--stage-x', ((event.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      stage.style.setProperty('--stage-y', ((event.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      stage.classList.add('stage-lit');
+    }, { passive: true });
+    stage.addEventListener('pointerleave', () => stage.classList.remove('stage-lit'), { passive: true });
+    stage.addEventListener('click', () => {
+      stage.classList.remove('stage-pulsed');
+      void stage.offsetWidth;
+      stage.classList.add('stage-pulsed');
+    }, { passive: true });
+  });
+})();
