@@ -1084,3 +1084,29 @@
     }, { passive: true });
   }
 })();
+
+/* Aurora Ascent: feed the back-to-top orb its reading progress so the
+   aurora ring fills as the page scrolls, and pulse it on tap. Passive
+   rAF-throttled scroll listener; the click itself stays script.js's. */
+(() => {
+  'use strict';
+  const orb = document.getElementById('backTop');
+  if (!orb) return;
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    orb.style.setProperty('--ascent-p', p.toFixed(4));
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(paint); }
+  }, { passive: true });
+  window.addEventListener('resize', paint, { passive: true });
+  paint();
+  orb.addEventListener('click', () => {
+    orb.classList.remove('ascent-pulsed');
+    void orb.offsetWidth;
+    orb.classList.add('ascent-pulsed');
+  }, { passive: true });
+})();

@@ -1928,3 +1928,55 @@ html[data-theme="light"] .home-page-main .home-services .offer-why .offer-why-nu
  .home-page-main .home-services .offer-copy::after{display:none}
  .home-page-main .home-services .process-strip li>span,
  .home-page-main .home-services .offer-why .offer-why-num{color:CanvasText;border-color:CanvasText}}
+
+/* Aurora Ascent: the back-to-top button becomes a floating aurora orb —
+   a mint-to-violet progress ring fills as you read down the page, the
+   arrow glows inside glass, hover lifts it, tap sends a pulse ring.
+   On phones it rises above the thumb deck instead of hiding under it
+   (it sat at bottom:15px, beneath the deck's z-index). One compact
+   orb, no new bars; the clean phone standard holds. */
+body.home-page .back-top{--ascent-p:0;width:52px;height:52px;border-radius:50%;z-index:85;
+ border:1px solid rgba(126,226,184,.35);color:#7ee2b8;font-size:20px;line-height:1;
+ background:radial-gradient(circle at 32% 26%,rgba(126,226,184,.28),transparent 55%),
+  radial-gradient(circle at 74% 82%,rgba(183,156,255,.24),transparent 58%),
+  linear-gradient(160deg,rgba(23,36,32,.92),rgba(9,16,14,.94));
+ box-shadow:0 18px 40px -14px rgba(23,232,162,.45),0 14px 34px rgba(0,0,0,.45),
+  inset 0 1px 0 rgba(255,255,255,.14);
+ -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+ text-shadow:0 0 14px rgba(126,226,184,.85);
+ transform:translateY(14px) scale(.82);
+ transition:opacity .3s,transform .38s cubic-bezier(.22,1,.36,1),box-shadow .3s,border-color .3s}
+body.home-page .back-top.visible{opacity:1;pointer-events:auto;transform:none}
+body.home-page .back-top::before,body.home-page .back-top::after{content:"";position:absolute;inset:0;
+ border-radius:50%;pointer-events:none;
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+body.home-page .back-top::before{background:rgba(126,226,184,.16)}
+body.home-page .back-top::after{background:conic-gradient(from -90deg,
+ #17e8a2 0deg,#22d3ee calc(var(--ascent-p)*180deg),#a78bfa calc(var(--ascent-p)*360deg),
+ transparent calc(var(--ascent-p)*360deg));
+ filter:drop-shadow(0 0 6px rgba(34,211,238,.65))}
+body.home-page .back-top:not(:disabled):hover{transform:translateY(-4px) scale(1.05);
+ border-color:rgba(126,226,184,.7);
+ box-shadow:0 24px 48px -14px rgba(23,232,162,.6),0 16px 36px rgba(0,0,0,.45),
+  inset 0 1px 0 rgba(255,255,255,.18)}
+body.home-page .back-top:active{transform:scale(.93)}
+body.home-page .back-top:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+body.home-page .back-top.ascent-pulsed{animation:ascent-pulse .55s ease-out}
+@keyframes ascent-pulse{0%{box-shadow:0 0 0 0 rgba(126,226,184,.55)}100%{box-shadow:0 0 0 24px transparent}}
+@media(max-width:820px){
+ body.home-page .back-top{width:50px;height:50px;
+  bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+html[data-theme="light"] body.home-page .back-top{color:#047857;border-color:rgba(4,120,87,.4);
+ background:radial-gradient(circle at 32% 26%,rgba(23,232,162,.3),transparent 55%),
+  radial-gradient(circle at 74% 82%,rgba(167,139,250,.28),transparent 58%),
+  linear-gradient(160deg,rgba(255,255,255,.94),rgba(238,245,240,.94));
+ box-shadow:0 16px 36px -14px rgba(4,120,87,.45),0 12px 30px rgba(20,50,40,.2),inset 0 1px 0 #fff;
+ text-shadow:none}
+@media(prefers-reduced-motion:reduce){
+ body.home-page .back-top{transition:opacity .2s;transform:none}
+ body.home-page .back-top.ascent-pulsed{animation:none}
+ body.home-page .back-top:not(:disabled):hover{transform:none}}
+@media(forced-colors:active){
+ body.home-page .back-top::before,body.home-page .back-top::after{display:none}
+ body.home-page .back-top{border-color:CanvasText;color:CanvasText}}
