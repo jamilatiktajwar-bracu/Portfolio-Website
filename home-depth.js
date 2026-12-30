@@ -1014,3 +1014,41 @@
 
   return { clamp: clamp, makeField: makeField, project: project, tiltAngles: tiltAngles, init: init };
 });
+
+/* Aurora Ribbon: drag the disciplines marquee sideways to scrub it, then
+   let go and it flows on. Vertical page scroll is never trapped
+   (touch-action: pan-y in CSS), and reduced-motion visitors keep the
+   still ribbon. */
+(() => {
+  'use strict';
+  const ribbon = document.querySelector('.home-marquee');
+  const track = ribbon && ribbon.querySelector('.home-marquee-track');
+  if (!ribbon || !track || !track.getAnimations) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let dragging = false, startX = 0, startTime = 0, anim = null, groupW = 0;
+  ribbon.addEventListener('pointerdown', (event) => {
+    anim = track.getAnimations()[0];
+    if (!anim) return;
+    const group = track.querySelector('.home-marquee-group');
+    groupW = group ? group.getBoundingClientRect().width : 0;
+    if (!groupW) return;
+    dragging = true; startX = event.clientX; startTime = anim.currentTime || 0;
+    anim.pause();
+    ribbon.classList.add('ribbon-drag');
+    try { ribbon.setPointerCapture(event.pointerId); } catch (e) {}
+  }, { passive: true });
+  ribbon.addEventListener('pointermove', (event) => {
+    if (!dragging || !anim) return;
+    const dur = (anim.effect && anim.effect.getTiming().duration) || 32000;
+    const shift = ((startX - event.clientX) / groupW) * dur;
+    anim.currentTime = ((startTime + shift) % dur + dur) % dur;
+  }, { passive: true });
+  const release = () => {
+    if (!dragging) return;
+    dragging = false;
+    ribbon.classList.remove('ribbon-drag');
+    if (anim) anim.play();
+  };
+  ribbon.addEventListener('pointerup', release, { passive: true });
+  ribbon.addEventListener('pointercancel', release, { passive: true });
+})();

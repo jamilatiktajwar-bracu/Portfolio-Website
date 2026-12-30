@@ -1795,3 +1795,59 @@ html[data-theme="light"] .home-page-main .home-lab-card>i{box-shadow:0 6px 16px 
  .home-page-main .home-lab-grid.runway-armed .home-lab-card{opacity:1;filter:none}}
 @media print{
  .home-page-main .home-lab-grid.runway-armed .home-lab-card{opacity:1;filter:none}}
+
+/* Aurora Ribbon: the disciplines marquee becomes a flowing aurora ribbon —
+   gradient hairlines top and bottom, each phrase lit in its own hue, the
+   serif phrases flowing mint-cyan-violet-gold, amber sparks pulsing in
+   sequence, and a soft aurora wash behind the type. Drag it sideways to
+   scrub the ribbon (vertical scroll untouched); phone stays one slim,
+   clean line with no extra controls. */
+.home-page-main .home-marquee{position:relative;isolation:isolate;cursor:grab;
+ touch-action:pan-y;user-select:none;-webkit-user-select:none;
+ background:linear-gradient(90deg,rgba(126,226,184,.07),rgba(111,211,231,.05) 34%,rgba(183,156,255,.07) 62%,rgba(255,180,84,.05) 88%,rgba(126,226,184,.07))}
+.home-page-main .home-marquee.ribbon-drag{cursor:grabbing}
+.home-page-main .home-marquee::before,.home-page-main .home-marquee::after{
+ content:"";position:absolute;left:0;right:0;height:2px;z-index:2;pointer-events:none;
+ background:linear-gradient(90deg,#7ee2b8,#6fd3e7,#b79cff,#ffb454,#7ee2b8);
+ background-size:220% 100%;opacity:.85}
+.home-page-main .home-marquee::before{top:0}
+.home-page-main .home-marquee::after{bottom:0;opacity:.55}
+.home-page-main .home-marquee-group>span:nth-of-type(1){color:#a9f0cd;text-shadow:0 0 22px rgba(126,226,184,.35)}
+.home-page-main .home-marquee-group>span:nth-of-type(3){color:#b7e6f5;text-shadow:0 0 22px rgba(111,211,231,.35)}
+.home-page-main .home-marquee-group>span:nth-of-type(5){color:#d6c6ff;text-shadow:0 0 22px rgba(183,156,255,.35)}
+.home-page-main .home-marquee-group>.home-marquee-alt{
+ background:linear-gradient(92deg,#7ee2b8,#6fd3e7 34%,#b79cff 62%,#ffb454 88%,#7ee2b8);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 14px rgba(140,200,255,.28))}
+.home-page-main .home-marquee-group>i{color:#ffb454;text-shadow:0 0 12px rgba(255,180,84,.8)}
+@media(max-width:760px){
+ .home-page-main .home-marquee{padding-block:13px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+ .home-page-main .home-marquee-group{gap:22px;padding-right:22px}
+ .home-page-main .home-marquee-group>span{font-size:19px}
+ .home-page-main .home-marquee-group>.home-marquee-alt{font-size:23px}}
+html[data-theme="light"] .home-page-main .home-marquee-group>span:nth-of-type(1){color:#0c6b45;text-shadow:none}
+html[data-theme="light"] .home-page-main .home-marquee-group>span:nth-of-type(3){color:#0a5d7d;text-shadow:none}
+html[data-theme="light"] .home-page-main .home-marquee-group>span:nth-of-type(5){color:#5a3fa8;text-shadow:none}
+html[data-theme="light"] .home-page-main .home-marquee-group>.home-marquee-alt{filter:none}
+@media(prefers-reduced-motion:no-preference){
+ .home-page-main .home-marquee::before{animation:ribbon-flow 8s linear infinite}
+ .home-page-main .home-marquee::after{animation:ribbon-flow 11s linear infinite reverse}
+ .home-page-main .home-marquee-group>.home-marquee-alt{animation:ribbon-flow 9s linear infinite}
+ @keyframes ribbon-flow{to{background-position:220% 0}}
+ .home-page-main .home-marquee-group>i{animation:ribbon-spark 2.4s ease-in-out infinite}
+ .home-page-main .home-marquee-group>i:nth-of-type(2){animation-delay:.4s}
+ .home-page-main .home-marquee-group>i:nth-of-type(3){animation-delay:.8s}
+ .home-page-main .home-marquee-group>i:nth-of-type(4){animation-delay:1.2s}
+ .home-page-main .home-marquee-group>i:nth-of-type(5){animation-delay:1.6s}
+ .home-page-main .home-marquee-group>i:nth-of-type(6){animation-delay:2s}
+ @keyframes ribbon-spark{0%,100%{opacity:.45;transform:scale(.8) rotate(0deg)}
+  50%{opacity:1;transform:scale(1.35) rotate(45deg)}}}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .home-marquee::before,.home-page-main .home-marquee::after,
+ .home-page-main .home-marquee-group>.home-marquee-alt,
+ .home-page-main .home-marquee-group>i{animation:none}}
+@media(forced-colors:active){
+ .home-page-main .home-marquee::before,.home-page-main .home-marquee::after{display:none}
+ .home-page-main .home-marquee-group>span{color:CanvasText;text-shadow:none}}
