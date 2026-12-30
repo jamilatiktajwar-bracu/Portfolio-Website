@@ -31,3 +31,27 @@
     link.addEventListener('pointerdown', () => link.classList.add('is-tapped'), { passive: true });
   });
 })();
+
+/* Aurora Switchboard: hue spotlight follows the pointer across command
+   palette rows, and a tapped destination pulses in its group hue. */
+(() => {
+  'use strict';
+  const dialog = document.querySelector('.command-dialog.switchboard');
+  if (!dialog) return;
+  dialog.addEventListener('pointermove', (event) => {
+    const item = event.target.closest('.command-item');
+    if (!item) return;
+    const rect = item.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    item.style.setProperty('--sb-x', (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%');
+    item.style.setProperty('--sb-y', (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%');
+  }, { passive: true });
+  dialog.addEventListener('pointerdown', (event) => {
+    const item = event.target.closest('.command-item');
+    if (!item) return;
+    item.classList.remove('switchboard-pulse');
+    void item.offsetWidth;
+    item.classList.add('switchboard-pulse');
+    setTimeout(() => item.classList.remove('switchboard-pulse'), 620);
+  }, { passive: true });
+})();
