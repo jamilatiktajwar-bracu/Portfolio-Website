@@ -1694,3 +1694,56 @@ html[data-theme="light"] .home-page-main .evidence-note{box-shadow:0 8px 20px rg
  .home-page-main .evidence-card.km-reveal:not(.km-in){transform:none}}
 @media(max-width:760px){
  .home-page-main .evidence-card.km-reveal{transform:none}}
+
+/* Aurora Method Seal — How I Work polish: pulsing eyebrow beacon,
+   live method step gets a breathing hue beacon + tap pulse ring,
+   full-story link as hue-glass sheen pill (44px desktop, 48px
+   full-width phone). No new bars; phone stays clean two-up. */
+.home-page-main .home-about .home-eyebrow{display:flex;align-items:center;gap:9px}
+.home-page-main .home-about .home-eyebrow::before{content:"";width:7px;height:7px;flex:none;
+ border-radius:50%;background:var(--method-hue,#17e8a2);
+ box-shadow:0 0 0 0 color-mix(in srgb,var(--method-hue,#17e8a2) 55%,transparent);
+ animation:method-eyebrow-beacon 2.2s ease-out infinite;transition:background .3s}
+@keyframes method-eyebrow-beacon{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--method-hue,#17e8a2) 55%,transparent)}
+ 70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.home-page-main .method-orbit li.is-live span{
+ box-shadow:0 0 0 0 color-mix(in srgb,var(--step) 55%,transparent);
+ animation:method-step-beacon 1.8s ease-out infinite}
+@keyframes method-step-beacon{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--step) 55%,transparent)}
+ 70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.home-page-main .method-orbit li.is-pulsed{animation:method-pulse .55s ease-out}
+@keyframes method-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--step) 50%,transparent)}
+ 100%{box-shadow:0 0 0 22px transparent}}
+.home-page-main .about-copy .home-text-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+ margin-top:18px;padding:10px 20px;border-radius:999px;position:relative;overflow:hidden;
+ font-weight:700;text-decoration:none;letter-spacing:0;
+ border:1px solid color-mix(in srgb,var(--method-hue,#17e8a2) 48%,var(--line));
+ background:linear-gradient(120deg,color-mix(in srgb,var(--method-hue,#17e8a2) 20%,transparent),
+  color-mix(in srgb,var(--method-hue,#17e8a2) 6%,transparent) 65%);
+ transition:transform .18s,box-shadow .25s,border-color .25s,background .3s}
+.home-page-main .about-copy .home-text-link::after{content:"";position:absolute;top:0;bottom:0;
+ width:45%;left:-60%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+ transform:skewX(-16deg);transition:left .55s ease-out}
+.home-page-main .about-copy .home-text-link b{transition:transform .25s}
+.home-page-main .about-copy .home-text-link:hover{transform:translateY(-2px);text-decoration:none;letter-spacing:0;
+ border-color:color-mix(in srgb,var(--method-hue,#17e8a2) 72%,var(--line));
+ box-shadow:0 14px 30px -14px color-mix(in srgb,var(--method-hue,#17e8a2) 78%,transparent)}
+.home-page-main .about-copy .home-text-link:hover::after{left:125%}
+.home-page-main .about-copy .home-text-link:hover b{transform:translate(3px,-3px)}
+.home-page-main .about-copy .home-text-link:active{transform:scale(.97)}
+.home-page-main .about-copy .home-text-link:focus-visible{outline:2px solid var(--method-hue,#17e8a2);outline-offset:2px}
+@media(max-width:760px){
+ .home-page-main .about-copy .home-text-link{display:flex;min-height:48px;width:100%}
+ .home-page-main .about-copy .home-text-link:hover{transform:none}}
+html[data-theme="light"] .home-page-main .about-copy .home-text-link{box-shadow:0 8px 20px rgba(15,40,60,.07)}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .home-about .home-eyebrow::before,
+ .home-page-main .method-orbit li.is-live span,
+ .home-page-main .method-orbit li.is-pulsed{animation:none}
+ .home-page-main .about-copy .home-text-link,
+ .home-page-main .about-copy .home-text-link b{transition:none}
+ .home-page-main .about-copy .home-text-link:hover{transform:none}}
+@media(forced-colors:active){
+ .home-page-main .home-about .home-eyebrow::before{display:none}}

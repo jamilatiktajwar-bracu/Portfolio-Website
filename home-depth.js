@@ -531,7 +531,7 @@
     }, { passive: true });
   }
 
-  /* Method Orbit: spotlight + J. mark tilt follow the pointer; hovering
+  /* Aurora Method Seal / Method Orbit: spotlight + J. mark tilt follow the pointer; hovering
      or tapping a method step re-tints the orbit to that step's hue. */
   function initMethod(reduced) {
     var section = document.querySelector(".home-about");
@@ -545,7 +545,15 @@
         section.style.setProperty("--method-hue", hues[i % hues.length]);
       }
       step.addEventListener("pointerenter", light, { passive: true });
-      step.addEventListener("pointerdown", light, { passive: true });
+      step.addEventListener("pointerdown", function () {
+        light();
+        /* Aurora Method Seal: tap pulse ring on the chosen step. */
+        if (!reduced.matches) {
+          step.classList.remove("is-pulsed"); void step.offsetWidth;
+          step.classList.add("is-pulsed");
+          setTimeout(function () { step.classList.remove("is-pulsed"); }, 600);
+        }
+      }, { passive: true });
     });
     if (reduced.matches) return;
     section.addEventListener("pointermove", function (e) {
