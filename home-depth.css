@@ -2424,3 +2424,30 @@ html[data-theme="light"] .home-page-main .aurora-horizon.is-lit{opacity:.55}
  .home-page-main .aurora-horizon i{display:none}}
 @media(forced-colors:active){.home-page-main .aurora-horizon{display:none}}
 @media print{.home-page-main .aurora-horizon{display:none!important}}
+
+/* Aurora Chapter Seal: every homepage chapter eyebrow gains a pulsing
+   hue beacon and a flowing hairline that draws itself in on scroll.
+   Decoration only — no new controls, labels stay fully readable. */
+.home-page-main .aurora-seal{--seal:#17e8a2;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.home-page-main .aurora-seal::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;
+ background:var(--seal);box-shadow:0 0 10px var(--seal),0 0 22px var(--seal);
+ animation:seal-beacon 2.6s ease-in-out infinite}
+.home-page-main .aurora-seal::after{content:"";flex:0 1 52px;height:1px;
+ background:linear-gradient(90deg,var(--seal),#22d3ee 45%,#a78bfa 75%,transparent);
+ background-size:200% 100%;min-width:0;transform:scaleX(0);transform-origin:left;opacity:0;
+ transition:transform 1s cubic-bezier(.2,.8,.25,1) .15s,opacity .6s ease .15s}
+.home-page-main .aurora-seal.is-sealed::after{transform:scaleX(1);opacity:.9;
+ animation:seal-flow 7s ease-in-out infinite}
+@keyframes seal-beacon{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
+@keyframes seal-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(max-width:760px){
+ .home-page-main .aurora-seal{gap:7px}
+ .home-page-main .aurora-seal::after{flex-basis:26px}}
+html[data-theme="light"] .home-page-main .aurora-seal::before{box-shadow:0 0 6px var(--seal)}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .aurora-seal::before{animation:none}
+ .home-page-main .aurora-seal::after{transition:none;transform:none;opacity:.8}
+ .home-page-main .aurora-seal.is-sealed::after{animation:none}}
+@media(forced-colors:active){
+ .home-page-main .aurora-seal::before,.home-page-main .aurora-seal::after{display:none}}
+@media print{.home-page-main .aurora-seal::before,.home-page-main .aurora-seal::after{display:none!important}}

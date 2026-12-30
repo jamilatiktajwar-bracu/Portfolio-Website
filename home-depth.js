@@ -1253,3 +1253,32 @@
   }, { rootMargin: '0px 0px -12% 0px' });
   lines.forEach((line) => io.observe(line));
 })();
+
+/* Aurora Chapter Seal: seal each chapter eyebrow with a cycling hue
+   beacon + self-drawing hairline, ignited on scroll into view. */
+(() => {
+  'use strict';
+  const hues = ['#17e8a2', '#22d3ee', '#a78bfa', '#fbbf24', '#fb7185'];
+  const ids = ['start-here','briefing','work','disciplines','evidence','labs',
+    'notebook','about','now','services','site-map','contact'];
+  const seals = [];
+  ids.forEach((id, i) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    const eyebrow = section.querySelector('.home-eyebrow, .start-here-eyebrow');
+    if (!eyebrow || eyebrow.id === 'disciplineEyebrow') return;
+    eyebrow.classList.add('aurora-seal');
+    eyebrow.style.setProperty('--seal', hues[i % hues.length]);
+    seals.push(eyebrow);
+  });
+  if (!('IntersectionObserver' in window)) {
+    seals.forEach((s) => s.classList.add('is-sealed'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add('is-sealed');
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  seals.forEach((s) => io.observe(s));
+})();
