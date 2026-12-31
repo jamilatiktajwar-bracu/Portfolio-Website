@@ -792,7 +792,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v209" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
+check("jt-portfolio-shell-v210" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
 check(all(x not in (ROOT / "home-depth.js").read_text(encoding="utf-8") and x not in (ROOT / "home-depth.css").read_text(encoding="utf-8") for x in ("Aurora Tap Bloom","Aurora Comet Trail","Aurora Press Halo","Aurora Double-Tap Nova","Aurora Scroll Surge","Aurora Flick Stars","Aurora Pinch Bloom","Aurora Swirl Vortex","Aurora Horizon Lines","Aurora Chapter Seal","Aurora Constellation Rail","aurora-scroll-surge","initRail")),
       "home-depth: removed side/touch animations must stay removed (Jamil 2026-12-31)")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
@@ -1072,7 +1072,7 @@ check(".command-dialog.switchboard" in palette_css and "lamp-pulse" in palette_c
       "style.css: switchboard styles, lamps or forced-colours rules missing")
 for page in ALL_PAGES:
     page_html = (ROOT / page).read_text(encoding="utf-8")
-    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261229-12' in page_html and 'site-nav.css?v=20261230-1' in page_html and 'site-nav.js?v=20261230-1' in page_html,
+    check('style.css?v=20261227-5' in page_html and 'script.js?v=20261229-13' in page_html and 'site-nav.css?v=20261230-1' in page_html and 'site-nav.js?v=20261230-1' in page_html,
           f"{page}: integrated navigation asset cache versions not bumped")
 
 # The Halo Field — physics cursor companion + magnetic controls (fine pointers only).
@@ -1835,7 +1835,7 @@ check("Flagship Beacon Tabs" in (ROOT / "home-depth.css").read_text(encoding="ut
       "index.html: Flagship Beacon Tabs hue-glass project tabs missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v209" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v210" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v198 for Aurora Ascent")
 check("Aurora Route Atlas" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
       and "route-title-flow" in (ROOT / "home-depth.css").read_text(encoding="utf-8")

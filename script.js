@@ -221,13 +221,25 @@
     pointerup/click of the same tap are swallowed so it never
     double-toggles; keyboard/programmatic clicks (detail 0, no pointer
     press) still toggle via click. */
- let menuPressAt=0;
+ let menuPressAt=0,menuClickPending=false,menuClickTimer=0;
  menuButton?.addEventListener('pointerdown',event=>{
   event.preventDefault();
   menuPressAt=Date.now();
+  /* Swallow exactly the trailing click of this press whenever it
+     lands. On a busy phone the synthesized click can arrive well
+     after a fixed guard window; if it toggled again, MAP opened on
+     pointerdown and instantly closed itself — the reported dead tap. */
+  menuClickPending=true;
+  window.clearTimeout(menuClickTimer);
+  menuClickTimer=window.setTimeout(()=>{menuClickPending=false},2500);
   toggleMenu(false);
  });
  menuButton?.addEventListener('click',event=>{
+  if(event.detail!==0&&menuClickPending){
+   menuClickPending=false;
+   window.clearTimeout(menuClickTimer);
+   return;
+  }
   if(Date.now()-menuPressAt<700)return;
   toggleMenu(event.detail===0);
  });
