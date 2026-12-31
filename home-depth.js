@@ -1434,3 +1434,97 @@
   }, { passive: true });
   addEventListener('pointerleave', () => { last = null; }, { passive: true });
 })();
+
+/* Aurora Press Halo: press and hold anywhere and a grand aurora halo
+   charges up around the touch point - three counter-rotating hue rings,
+   orbiting sparks and a breathing core - then dissolves on release.
+   Passive listeners + pointer-events:none canvas: taps, MAP, dock and
+   scrolling are never touched; any real move cancels the charge.
+   Skipped for reduced motion. */
+(() => {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(forced-colors: active)').matches) return;
+  const hues = ['#17e8a2', '#22d3ee', '#a78bfa', '#fbbf24', '#fb7185'];
+  const canvas = document.createElement('canvas');
+  canvas.className = 'aurora-press-halo';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
+  let dpr = 1, raf = 0, hold = null, hueAt = 0;
+  const size = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+  };
+  size();
+  addEventListener('resize', size, { passive: true });
+  const frame = (now) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!hold) { raf = 0; return; }
+    const age = now - hold.t0;
+    const charge = Math.max(0, Math.min(1, age / 650));
+    const fade = hold.released ? Math.max(0, 1 - (now - hold.released) / 420) : 1;
+    if (fade <= 0) { hold = null; raf = 0; return; }
+    const e = 1 - Math.pow(1 - charge, 3);
+    const breathe = 1 + Math.sin(now / 260) * 0.045 * charge;
+    const R = (26 + 96 * e) * breathe;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    const glow = ctx.createRadialGradient(hold.x, hold.y, 0, hold.x, hold.y, R * 1.5);
+    glow.addColorStop(0, hold.hue);
+    glow.addColorStop(1, hold.hue + '00');
+    ctx.globalAlpha = 0.2 * e * fade;
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(hold.x, hold.y, R * 1.5, 0, Math.PI * 2); ctx.fill();
+    [1, 0.72, 0.46].forEach((k, i) => {
+      const hue = hues[(hold.hueIdx + i) % hues.length];
+      ctx.globalAlpha = (0.95 - i * 0.22) * e * fade;
+      ctx.strokeStyle = hue;
+      ctx.lineWidth = 3.2 - i * 0.8;
+      ctx.shadowColor = hue;
+      ctx.shadowBlur = 24;
+      ctx.setLineDash([R * 0.55, R * 0.34]);
+      ctx.lineDashOffset = (i % 2 ? 1 : -1) * now / (14 + i * 7);
+      ctx.beginPath(); ctx.arc(hold.x, hold.y, R * k, 0, Math.PI * 2); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    for (let i = 0; i < 14; i++) {
+      const a = now / 900 + (i / 14) * Math.PI * 2;
+      const hue = hues[(hold.hueIdx + i) % hues.length];
+      ctx.globalAlpha = 0.95 * e * fade;
+      ctx.fillStyle = hue;
+      ctx.shadowColor = hue;
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.arc(hold.x + Math.cos(a) * R, hold.y + Math.sin(a) * R,
+              2.6 + Math.sin(now / 200 + i) * 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 0.9 * e * fade;
+    ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = hold.hue;
+    ctx.shadowBlur = 30;
+    ctx.beginPath(); ctx.arc(hold.x, hold.y, 4 + 5 * e * breathe, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    raf = requestAnimationFrame(frame);
+  };
+  addEventListener('pointerdown', (ev) => {
+    if (ev.button !== undefined && ev.button !== 0) return;
+    const idx = hueAt++ % hues.length;
+    hold = { x: ev.clientX, y: ev.clientY, t0: performance.now() + 240,
+             hue: hues[idx], hueIdx: idx, released: 0 };
+    if (!raf) raf = requestAnimationFrame(frame);
+  }, { passive: true });
+  addEventListener('pointermove', (ev) => {
+    if (hold && !hold.released &&
+        Math.hypot(ev.clientX - hold.x, ev.clientY - hold.y) > 14) {
+      hold.released = performance.now();
+    }
+  }, { passive: true });
+  const release = () => { if (hold && !hold.released) hold.released = performance.now(); };
+  addEventListener('pointerup', release, { passive: true });
+  addEventListener('pointercancel', release, { passive: true });
+  addEventListener('scroll', release, { passive: true });
+})();
