@@ -2830,3 +2830,92 @@ html[data-theme="light"] .home-page-main .home-work-metro .home-eyebrow{color:#b
  .home-page-main .offer-scene u{animation:none}}
 @media(forced-colors:active){.home-page-main .offer-scene{display:none}}
 @media print{.home-page-main .offer-scene{display:none}}
+
+/* Route Scenes — every Start Here route card carries a living miniature of
+   its route: a sealed resume, rising build blocks, an open notebook, and a
+   floating 3D cube. Ambient motion only; no side/edge lines, no
+   touch/gesture effects. */
+.home-page-main .route-scene{position:relative;display:block;height:88px;margin-top:2px;
+ border-radius:14px;overflow:hidden;pointer-events:none;transform:translateZ(16px);
+ border:1px solid color-mix(in srgb,var(--route) 38%,var(--line));
+ background:radial-gradient(230px 120px at 50% 0%,color-mix(in srgb,var(--route) 30%,transparent),transparent 72%),
+ linear-gradient(165deg,color-mix(in srgb,var(--route) 13%,#0a1018),#070b12 78%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -18px 30px -18px rgba(0,0,0,.8)}
+.home-page-main .route-scene u{position:absolute;display:block;text-decoration:none}
+@keyframes route-float{0%,100%{margin-top:0}50%{margin-top:-5px}}
+/* RECRUITER — resume sheets under a gold verdict seal */
+.home-page-main .route-judge .doc{left:50%;top:13px;width:96px;height:64px;margin-left:-58px;border-radius:8px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 24px -12px rgba(0,0,0,.9);
+ animation:route-float 4.2s ease-in-out infinite}
+.home-page-main .route-judge .doc-b{background:linear-gradient(150deg,#a78bfa,#6d28d9);
+ transform:translate(34px,4px) rotate(5deg);opacity:.8;animation-delay:.4s}
+.home-page-main .route-judge .doc-a{background:linear-gradient(155deg,#ecfdf5,#6ee7b7 55%,#059669);
+ transform:rotate(-3deg)}
+.home-page-main .route-judge .doc-a::before{content:"";position:absolute;left:11px;top:10px;width:34px;height:8px;
+ border-radius:4px;background:#065f46}
+.home-page-main .route-judge .doc-a::after{content:"";position:absolute;left:11px;right:14px;top:27px;height:26px;
+ border-radius:4px;background:repeating-linear-gradient(180deg,rgba(6,95,70,.75) 0 4px,transparent 4px 10px)}
+.home-page-main .route-judge .seal{right:14%;bottom:9px;width:34px;height:34px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#fffbeb,#fbbf24 58%,#b45309);
+ box-shadow:0 0 22px rgba(251,191,36,.95),0 10px 18px -8px rgba(0,0,0,.85);
+ animation:now-seal 2.8s ease-in-out infinite}
+.home-page-main .route-judge .seal::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+ color:#451a03;font:800 18px var(--sans,sans-serif)}
+/* FREELANCE — build blocks rising, next block being placed */
+.home-page-main .route-build .blk{bottom:11px;width:54px;border-radius:9px 9px 5px 5px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 22px -10px rgba(0,0,0,.9);
+ animation:route-float 4.4s ease-in-out infinite}
+.home-page-main .route-build .blk::after{content:"";position:absolute;inset:9px 10px;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.9) 0 5px,transparent 5px 13px);
+ -webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 17px);
+ mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 17px)}
+.home-page-main .route-build .blk-a{left:16%;height:34px;background:linear-gradient(160deg,#38bdf8,#0369a1)}
+.home-page-main .route-build .blk-b{left:50%;height:52px;margin-left:-27px;animation-delay:.35s;
+ background:linear-gradient(160deg,#fbbf24,#d97706)}
+.home-page-main .route-build .blk-c{right:16%;height:68px;animation-delay:.7s;
+ background:linear-gradient(160deg,#fb7185,#be123c)}
+.home-page-main .route-build .hook{left:50%;top:6px;width:26px;height:18px;margin-left:-13px;border-radius:6px;
+ background:linear-gradient(150deg,#a7f3d0,#059669);
+ box-shadow:0 0 18px rgba(23,232,162,.85),0 10px 16px -8px rgba(0,0,0,.85);
+ animation:route-float 2.6s ease-in-out infinite}
+/* RESEARCH — open notebook, idea spark rising from the spine */
+.home-page-main .route-read .page{top:16px;width:82px;height:58px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 24px -12px rgba(0,0,0,.9);
+ animation:route-float 4.6s ease-in-out infinite}
+.home-page-main .route-read .page-a{right:50%;border-radius:10px 3px 3px 10px;
+ background:linear-gradient(150deg,#c4b5fd,#7c3aed);transform:rotate(-4deg);transform-origin:100% 100%}
+.home-page-main .route-read .page-b{left:50%;border-radius:3px 10px 10px 3px;animation-delay:.45s;
+ background:linear-gradient(210deg,#7dd3fc,#0284c7);transform:rotate(4deg);transform-origin:0 100%}
+.home-page-main .route-read .page::after{content:"";position:absolute;inset:12px 12px 10px;border-radius:4px;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.9) 0 4px,transparent 4px 11px)}
+.home-page-main .route-read .spark{left:50%;top:5px;width:24px;height:24px;margin-left:-12px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#fff,#f472b6 58%,#9d174d);
+ box-shadow:0 0 20px rgba(244,114,182,.95),0 10px 18px -8px rgba(0,0,0,.85);
+ animation:now-seal 2.6s ease-in-out infinite}
+/* EXPLORE — isometric 3D cube with orbiting lab spheres */
+.home-page-main .route-run .cube{left:50%;top:9px;width:72px;height:72px;margin-left:-36px;
+ clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+ background:linear-gradient(150deg,#38bdf8,#0369a1 70%);
+ filter:drop-shadow(0 16px 18px rgba(0,0,0,.75)) drop-shadow(0 0 16px rgba(56,189,248,.55));
+ animation:route-float 4s ease-in-out infinite}
+.home-page-main .route-run .cube::before{content:"";position:absolute;inset:0;
+ clip-path:polygon(50% 0,100% 25%,50% 50%,0 25%);
+ background:linear-gradient(120deg,#bae6fd,#38bdf8)}
+.home-page-main .route-run .cube::after{content:"";position:absolute;inset:0;
+ clip-path:polygon(50% 50%,100% 25%,100% 75%,50% 100%);
+ background:linear-gradient(160deg,#7c3aed,#4c1d95)}
+.home-page-main .route-run .sat{width:17px;height:17px;border-radius:50%;animation:now-seal 2.7s ease-in-out infinite}
+.home-page-main .route-run .sat-a{left:17%;top:18%;background:radial-gradient(circle at 35% 32%,#fff,#17e8a2 58%,#065f46);
+ box-shadow:0 0 15px rgba(23,232,162,.95)}
+.home-page-main .route-run .sat-b{right:17%;top:30%;animation-delay:.5s;
+ background:radial-gradient(circle at 35% 32%,#fff,#fbbf24 58%,#b45309);box-shadow:0 0 15px rgba(251,191,36,.95)}
+.home-page-main .route-run .sat-c{right:24%;bottom:12%;animation-delay:1s;
+ background:radial-gradient(circle at 35% 32%,#fff,#fb7185 58%,#9f1239);box-shadow:0 0 15px rgba(251,113,133,.95)}
+.home-page-main .route-card:hover .route-scene,.home-page-main .route-card:focus-within .route-scene{
+ border-color:color-mix(in srgb,var(--route) 72%,var(--line));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 28px -16px color-mix(in srgb,var(--route) 80%,transparent)}
+@media(max-width:640px){.home-page-main .route-scene{height:82px}}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .route-scene u{animation:none}}
+@media(forced-colors:active){.home-page-main .route-scene{display:none}}
+@media print{.home-page-main .route-scene{display:none}}
