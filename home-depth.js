@@ -1838,3 +1838,125 @@
   }, { passive: true });
   addEventListener('pointercancel', () => { start = null; }, { passive: true });
 })();
+
+/* Aurora Pinch Bloom: a two-finger pinch or spread blooms three
+   expanding hue rings, a counter-rotating dashed halo, orbiting sparks
+   and a white-hot core from the pinch centre, sized by how far the
+   fingers travel. Passive pointer listeners + pointer-events:none
+   canvas: MAP, dock, taps, scrolling and browser zoom are never
+   touched. Reduced motion skips it. */
+(() => {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(forced-colors: active)').matches) return;
+  const hues = ['#17e8a2', '#22d3ee', '#a78bfa', '#fbbf24', '#fb7185'];
+  const canvas = document.createElement('canvas');
+  canvas.className = 'aurora-pinch-bloom';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
+  let dpr = 1, raf = 0;
+  const blooms = [];
+  const pointers = new Map();
+  let pinch = null;
+  const size = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+  };
+  size();
+  addEventListener('resize', size, { passive: true });
+  const frame = (now) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.lineCap = 'round';
+    for (let i = blooms.length - 1; i >= 0; i--) {
+      const b = blooms[i];
+      if (!b.started) { b.started = true; b.t0 = now; }
+      const p = (now - b.t0) / b.life;
+      if (p >= 1) { blooms.splice(i, 1); continue; }
+      const ease = 1 - Math.pow(1 - p, 3);
+      const fade = Math.sin(Math.min(1, p) * Math.PI);
+      for (let r = 0; r < 3; r++) {
+        const rad = Math.max(1, b.reach * ease * (1 - r * 0.24));
+        const hue = hues[(b.seed + r) % hues.length];
+        ctx.globalAlpha = 0.9 * fade * (1 - r * 0.22);
+        ctx.strokeStyle = hue;
+        ctx.lineWidth = 4.6 - r * 1.1;
+        ctx.shadowColor = hue;
+        ctx.shadowBlur = 34 * fade;
+        ctx.setLineDash(r === 1 ? [16, 12] : []);
+        ctx.lineDashOffset = (r === 1 ? -1 : 1) * now * 0.05;
+        ctx.beginPath(); ctx.arc(b.x, b.y, rad, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      for (let s = 0; s < 18; s++) {
+        const a = (s / 18) * Math.PI * 2 + now * 0.0011 * (s % 2 ? 1 : -1);
+        const rad = b.reach * ease;
+        const hue = hues[(b.seed + s) % hues.length];
+        ctx.globalAlpha = 0.95 * fade;
+        ctx.fillStyle = hue;
+        ctx.shadowColor = hue;
+        ctx.shadowBlur = 20 * fade;
+        ctx.beginPath();
+        ctx.arc(b.x + Math.cos(a) * rad, b.y + Math.sin(a) * rad, 3.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = fade;
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 42 * fade;
+      ctx.beginPath(); ctx.arc(b.x, b.y, 7 + 9 * (1 - p), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    raf = blooms.length ? requestAnimationFrame(frame) : 0;
+    if (!raf) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  const bloom = (x, y, travel) => {
+    blooms.push({
+      x, y,
+      reach: Math.min(340, 110 + travel * 1.15),
+      seed: Math.floor(Math.random() * hues.length),
+      life: 1150,
+      t0: performance.now()
+    });
+    if (blooms.length > 4) blooms.splice(0, blooms.length - 4);
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+  addEventListener('pointerdown', (ev) => {
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch = {
+        dist: Math.hypot(a.x - b.x, a.y - b.y),
+        travel: 0,
+        x: (a.x + b.x) / 2,
+        y: (a.y + b.y) / 2,
+        fired: false
+      };
+    }
+  }, { passive: true });
+  addEventListener('pointermove', (ev) => {
+    if (!pointers.has(ev.pointerId)) return;
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (!pinch || pointers.size !== 2) return;
+    const [a, b] = [...pointers.values()];
+    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+    pinch.travel += Math.abs(dist - pinch.dist);
+    pinch.dist = dist;
+    pinch.x = (a.x + b.x) / 2;
+    pinch.y = (a.y + b.y) / 2;
+    if (!pinch.fired && pinch.travel > 46) {
+      pinch.fired = true;
+      bloom(pinch.x, pinch.y, pinch.travel);
+    }
+  }, { passive: true });
+  const release = (ev) => {
+    pointers.delete(ev.pointerId);
+    if (pointers.size < 2) pinch = null;
+  };
+  addEventListener('pointerup', release, { passive: true });
+  addEventListener('pointercancel', release, { passive: true });
+})();
