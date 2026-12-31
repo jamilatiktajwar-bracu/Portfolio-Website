@@ -1637,3 +1637,106 @@
     if (!raf) raf = requestAnimationFrame(frame);
   }, { passive: true });
 })();
+
+/* Aurora Scroll Surge: scrolling ignites twin aurora rivers down both
+   screen edges - five hues flowing against the scroll direction with
+   streaking sparks, brightness and width driven by real scroll
+   velocity, decaying clean away when scrolling stops. Passive scroll
+   listener + pointer-events:none canvas: MAP, dock, taps and the
+   scroll itself are never touched. Skipped for reduced motion. */
+(() => {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(forced-colors: active)').matches) return;
+  const hues = ['#17e8a2', '#22d3ee', '#a78bfa', '#fbbf24', '#fb7185'];
+  const canvas = document.createElement('canvas');
+  canvas.className = 'aurora-scroll-surge';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
+  let dpr = 1, raf = 0, energy = 0, dir = 1, phase = 0;
+  let lastY = window.scrollY, lastT = performance.now();
+  const sparks = Array.from({ length: 46 }, (_, i) => ({
+    side: i % 2, y: Math.random(), off: Math.random(),
+    speed: 0.35 + Math.random() * 0.9, hue: i % hues.length,
+    len: 26 + Math.random() * 70
+  }));
+  const size = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+  };
+  size();
+  addEventListener('resize', size, { passive: true });
+  const frame = (now) => {
+    energy *= 0.92;
+    phase += 0.012 + energy * 0.05;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (energy > 0.012) {
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const W = innerWidth, H = innerHeight;
+      const band = Math.min(W * 0.13, 22 + energy * 74);
+      [0, 1].forEach((side) => {
+        const x0 = side ? W : 0, x1 = side ? W - band : band;
+        const g = ctx.createLinearGradient(x0, 0, x1, 0);
+        g.addColorStop(0, hues[side ? 2 : 0] + '59');
+        g.addColorStop(0.45, hues[side ? 4 : 1] + '2e');
+        g.addColorStop(1, '#00000000');
+        ctx.globalAlpha = Math.min(0.6, energy * 0.8);
+        ctx.fillStyle = g;
+        ctx.fillRect(side ? W - band : 0, 0, band, H);
+        for (let k = 0; k < 5; k++) {
+          const hue = hues[(k + (side ? 2 : 0)) % hues.length];
+          const inset = 3 + k * (band / 6.5);
+          const x = side ? W - inset : inset;
+          ctx.globalAlpha = Math.min(0.95, energy * 1.3) * (1 - k * 0.16);
+          ctx.strokeStyle = hue;
+          ctx.lineWidth = 3.2 - k * 0.45;
+          ctx.lineCap = 'round';
+          ctx.shadowColor = hue;
+          ctx.shadowBlur = 22 * energy;
+          ctx.setLineDash([H * 0.16, H * 0.11]);
+          ctx.lineDashOffset = dir * (phase * H * 0.55 + k * 90);
+          ctx.beginPath(); ctx.moveTo(x, -30); ctx.lineTo(x, H + 30); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      });
+      sparks.forEach((s) => {
+        s.y -= dir * s.speed * (0.0016 + energy * 0.012);
+        if (s.y < -0.08) s.y += 1.16;
+        if (s.y > 1.08) s.y -= 1.16;
+        const inset = 2 + s.off * band * 0.85;
+        const x = s.side ? W - inset : inset;
+        const y = s.y * H, len = s.len * (0.4 + energy);
+        const hue = hues[s.hue];
+        ctx.globalAlpha = Math.min(0.95, energy * 1.4);
+        ctx.strokeStyle = hue;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = hue;
+        ctx.shadowBlur = 16 * energy;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x, y + dir * len);
+        ctx.stroke();
+      });
+      ctx.restore();
+      raf = requestAnimationFrame(frame);
+    } else {
+      energy = 0; raf = 0;
+    }
+  };
+  addEventListener('scroll', () => {
+    const now = performance.now();
+    const y = window.scrollY;
+    const dy = y - lastY, dt = Math.max(1, now - lastT);
+    lastY = y; lastT = now;
+    if (!dy) return;
+    dir = dy > 0 ? 1 : -1;
+    const velocity = Math.abs(dy) / dt; /* px per ms */
+    energy = Math.min(1, energy + velocity * 0.55 + Math.abs(dy) * 0.0012);
+    if (!raf && energy > 0.05) raf = requestAnimationFrame(frame);
+  }, { passive: true });
+})();
