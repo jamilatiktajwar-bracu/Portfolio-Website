@@ -322,9 +322,16 @@ home_html = (ROOT / "index.html").read_text(encoding="utf-8")
 check("home-work-question" in home_html, "index.html: featured projects must explain the question behind each build")
 check("showcase-projects" in home_html or "home-art-label" in home_html, "index.html: hero project shortcuts are missing")
 check("home-card-bottom" in home_html, "index.html: project cards must have clear calls to action")
-check(home_html.count('class="home-work-item home-work-') == 3, "index.html: expected three featured project cards")
-for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html"):
+check(home_html.count('class="home-work-item home-work-') == 4, "index.html: expected four featured project cards")
+for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html"):
     check(f'href="{project_page}"' in home_html, f"index.html: missing featured project link to {project_page}")
+check('id="projectTabMetro"' in home_html and 'data-project="metro"' in home_html
+      and 'id="projectPanelMetro"' in home_html and 'data-project-panel="metro"' in home_html
+      and "Four flagships." in home_html and "metro-scene" in home_html,
+      "index.html: Metro Dash 3D fourth flagship tab/panel missing")
+check("project-visual-metro" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
+      and "metro-track" in (ROOT / "home-depth.css").read_text(encoding="utf-8"),
+      "home-depth.css: Metro Dash flagship visual missing")
 case_css = (ROOT / "case-study.css").read_text(encoding="utf-8")
 for project_page in ("nexa-machine.html", "storyspace.html", "mac-os.html", "metro-dash.html"):
     project_html = (ROOT / project_page).read_text(encoding="utf-8")
@@ -792,7 +799,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v210" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
+check("jt-portfolio-shell-v211" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
 check(all(x not in (ROOT / "home-depth.js").read_text(encoding="utf-8") and x not in (ROOT / "home-depth.css").read_text(encoding="utf-8") for x in ("Aurora Tap Bloom","Aurora Comet Trail","Aurora Press Halo","Aurora Double-Tap Nova","Aurora Scroll Surge","Aurora Flick Stars","Aurora Pinch Bloom","Aurora Swirl Vortex","Aurora Horizon Lines","Aurora Chapter Seal","Aurora Constellation Rail","aurora-scroll-surge","initRail")),
       "home-depth: removed side/touch animations must stay removed (Jamil 2026-12-31)")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
@@ -1242,7 +1249,7 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20261231-10' in home_html
+check('id="depthField"' in home_html and 'home-depth.css?v=20261231-11' in home_html
       and 'home-depth.js?v=20261231-10' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
@@ -1835,7 +1842,7 @@ check("Flagship Beacon Tabs" in (ROOT / "home-depth.css").read_text(encoding="ut
       "index.html: Flagship Beacon Tabs hue-glass project tabs missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v210" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v211" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v198 for Aurora Ascent")
 check("Aurora Route Atlas" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
       and "route-title-flow" in (ROOT / "home-depth.css").read_text(encoding="utf-8")

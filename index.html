@@ -25,7 +25,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css?v=20261227-5">
   <link rel="stylesheet" href="homepage.css?v=20261226-3">
-  <link rel="stylesheet" href="home-depth.css?v=20261231-10">
+  <link rel="stylesheet" href="home-depth.css?v=20261231-11">
   <link rel="stylesheet" href="briefing.css?v=20261229-2">
   <link rel="stylesheet" href="offer.css?v=20261229-1">
   <link rel="stylesheet" href="flagship.css?v=20261229-7">
@@ -222,7 +222,7 @@
     </div>
 
     <section class="home-evidence wrap" aria-label="What you can explore">
-      <a class="evidence-item" data-tilt href="projects.html" aria-label="03 flagship builds — see all projects"><strong>03</strong><span>FLAGSHIP BUILDS</span><p>A VM, a platform, a desktop. Each 100+ commits deep.</p></a>
+      <a class="evidence-item" data-tilt href="projects.html" aria-label="04 flagship builds — see all projects"><strong>04</strong><span>FLAGSHIP BUILDS</span><p>A VM, a platform, a desktop, a 3D runner. Built deep, in the open.</p></a>
       <a class="evidence-item" data-tilt href="labs.html" aria-label="12 interactive labs — open the labs hub"><strong>12</strong><span>INTERACTIVE LABS</span><p>Algorithms, ML, neural nets, contrast — run them, don't read about them.</p></a>
       <a class="evidence-item" data-tilt href="#site-map" aria-label="32 hand-built pages — jump to the full site map"><strong>32</strong><span>PAGES, HAND-BUILT</span><p>This site is vanilla HTML/CSS/JS. No framework, no build step, works offline.</p></a>
     </section>
@@ -325,7 +325,7 @@
     <section class="home-projects wrap" id="work" aria-labelledby="projectsTitle">
       <div class="prism-falls" aria-hidden="true"><i class="prism-beam beam-gold"></i><i class="prism-beam beam-rose"></i><i class="prism-beam beam-cyan"></i><i class="prism-shard shard-a"></i><i class="prism-shard shard-b"></i><i class="prism-shard shard-c"></i><i class="prism-spark spark-1"></i><i class="prism-spark spark-2"></i><i class="prism-spark spark-3"></i><i class="prism-spark spark-4"></i></div>
       <div class="home-section-heading">
-        <div><p class="home-eyebrow">FLAGSHIP WORK / 01—03</p><h2 id="projectsTitle">Built, not pitched.<br><span>Three flagships.</span></h2></div>
+        <div><p class="home-eyebrow">FLAGSHIP WORK / 01—04</p><h2 id="projectsTitle">Built, not pitched.<br><span>Four flagships.</span></h2></div>
         <a class="home-text-link" href="projects.html">All projects <b aria-hidden="true">↗</b></a>
       </div>
       <div class="project-explorer">
@@ -333,6 +333,7 @@
           <button type="button" class="project-tab is-active" id="projectTabNexa" role="tab" aria-controls="projectPanelNexa" aria-selected="true" data-project="nexa"><span>01</span><b>Nexa Machine</b><i aria-hidden="true">↗</i></button>
           <button type="button" class="project-tab" id="projectTabStorySpace" role="tab" aria-controls="projectPanelStorySpace" aria-selected="false" data-project="storyspace" tabindex="-1"><span>02</span><b>StorySpace</b><i aria-hidden="true">↗</i></button>
           <button type="button" class="project-tab" id="projectTabMac" role="tab" aria-controls="projectPanelMac" aria-selected="false" data-project="mac" tabindex="-1"><span>03</span><b>MAC</b><i aria-hidden="true">↗</i></button>
+          <button type="button" class="project-tab" id="projectTabMetro" role="tab" aria-controls="projectPanelMetro" aria-selected="false" data-project="metro" tabindex="-1"><span>04</span><b>Metro Dash 3D</b><i aria-hidden="true">↗</i></button>
         </div>
         <div class="project-stage">
           <section class="home-work-item home-work-nexa project-panel" data-tilt id="projectPanelNexa" role="tabpanel" aria-labelledby="projectTabNexa" data-project-panel="nexa">
@@ -396,6 +397,30 @@
                 <div class="mac-visual-dock"><i>◈</i><i>▤</i><i>⌕</i><i>◉</i><i>⚙</i></div>
               </div>
               <span class="visual-caption">A desktop interaction study</span>
+            </div>
+          </section>
+          <section class="home-work-item home-work-metro project-panel" data-tilt id="projectPanelMetro" role="tabpanel" aria-labelledby="projectTabMetro" data-project-panel="metro" hidden>
+            <div class="project-panel-copy">
+              <p class="home-eyebrow">REAL-TIME 3D <span>·</span> THREE.JS</p>
+              <h3>Metro Dash 3D</h3>
+              <p class="project-lede">An original Three.js endless runner through a procedural city — four power-ups, three environments including Dhaka Metro, persistent progression, and a Node leaderboard API on Render.</p>
+              <div class="project-tags"><span>Three.js</span><span>Procedural city</span><span>Dhaka Metro</span><span>Node leaderboard</span></div>
+              <ul class="project-feature-list"><li>Three environments and four power-ups, generated and paced in real time.</li><li>Persistent progression that survives between runs.</li><li>A leaderboard API behind the game, not a fake scoreboard.</li></ul>
+              <p class="home-work-question"><strong>THE QUESTION</strong> How fast can a browser world feel when every frame is earned?</p>
+<div class="project-actions"><a class="home-button home-button-primary home-card-bottom" href="metro-dash.html">Read the Metro Dash case study <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="dimension.html">Run the Dimension 3D lab</a></div>
+              <p class="project-boundary">Honest limit: leaderboard scores live in memory. Durable storage is the next step — the case study says so.</p>
+            </div>
+            <div class="project-visual project-visual-metro" aria-label="Illustrative Metro Dash 3D neon metro track">
+              <div class="metro-scene" aria-hidden="true">
+                <span class="metro-sun"></span>
+                <span class="metro-skyline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="metro-hud metro-hud-a">DHAKA METRO</span>
+                <span class="metro-hud metro-hud-b">POWER-UP ×4</span>
+                <span class="metro-orb metro-orb-a"></span><span class="metro-orb metro-orb-b"></span><span class="metro-orb metro-orb-c"></span>
+                <span class="metro-track"></span>
+                <span class="metro-train"><i></i><i></i><i></i><b>METRO DASH</b></span>
+              </div>
+              <span class="visual-caption">A neon view of the Dhaka Metro run</span>
             </div>
           </section>
         </div>
