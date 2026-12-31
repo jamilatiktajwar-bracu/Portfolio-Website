@@ -1960,3 +1960,139 @@
   addEventListener('pointerup', release, { passive: true });
   addEventListener('pointercancel', release, { passive: true });
 })();
+
+/* Aurora Swirl Vortex: drawing a circle with the pointer (mouse hover
+   or a touch/pen drag) spins up a grand aurora vortex at the circle's
+   centre — five spiral hue arms winding outward in the direction you
+   drew, a counter-rotating dashed halo, arm-tip sparks and a white-hot
+   core — then it unwinds and fades clean away. Passive listeners +
+   pointer-events:none canvas: MAP, dock, taps and scrolling are never
+   touched. Reduced motion skips it. */
+(() => {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(forced-colors: active)').matches) return;
+  const hues = ['#17e8a2', '#22d3ee', '#a78bfa', '#fbbf24', '#fb7185'];
+  const canvas = document.createElement('canvas');
+  canvas.className = 'aurora-swirl-vortex';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
+  let dpr = 1, raf = 0;
+  const vortices = [];
+  const size = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+  };
+  size();
+  addEventListener('resize', size, { passive: true });
+  const frame = (now) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.lineCap = 'round';
+    for (let i = vortices.length - 1; i >= 0; i--) {
+      const v = vortices[i];
+      const p = (now - v.t0) / v.life;
+      if (p >= 1) { vortices.splice(i, 1); continue; }
+      const ease = 1 - Math.pow(1 - p, 3);
+      const fade = Math.sin(Math.min(1, p) * Math.PI);
+      const spin = v.dir * (0.6 + ease * 2.4);
+      for (let arm = 0; arm < 5; arm++) {
+        const hue = hues[(v.seed + arm) % hues.length];
+        ctx.globalAlpha = 0.92 * fade;
+        ctx.strokeStyle = hue;
+        ctx.lineWidth = 4.4;
+        ctx.shadowColor = hue;
+        ctx.shadowBlur = 30 * fade;
+        ctx.beginPath();
+        for (let s = 0; s <= 42; s++) {
+          const t = s / 42;
+          const a = (arm / 5) * Math.PI * 2 + spin + v.dir * t * 3.6;
+          const rad = 8 + v.reach * ease * t;
+          const x = v.x + Math.cos(a) * rad;
+          const y = v.y + Math.sin(a) * rad;
+          if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        const tipA = (arm / 5) * Math.PI * 2 + spin + v.dir * 3.6;
+        ctx.globalAlpha = 0.95 * fade;
+        ctx.fillStyle = hue;
+        ctx.beginPath();
+        ctx.arc(v.x + Math.cos(tipA) * (8 + v.reach * ease),
+                v.y + Math.sin(tipA) * (8 + v.reach * ease), 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 0.75 * fade;
+      ctx.strokeStyle = hues[(v.seed + 2) % hues.length];
+      ctx.lineWidth = 2.2;
+      ctx.shadowColor = hues[(v.seed + 2) % hues.length];
+      ctx.shadowBlur = 22 * fade;
+      ctx.setLineDash([18, 14]);
+      ctx.lineDashOffset = -v.dir * now * 0.06;
+      ctx.beginPath();
+      ctx.arc(v.x, v.y, Math.max(1, (v.reach + 26) * ease), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = fade;
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 46 * fade;
+      ctx.beginPath(); ctx.arc(v.x, v.y, 8 + 10 * (1 - p), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    raf = vortices.length ? requestAnimationFrame(frame) : 0;
+    if (!raf) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  const vortex = (x, y, reach, dir) => {
+    vortices.push({
+      x, y, dir,
+      reach: Math.min(280, Math.max(110, reach)),
+      seed: Math.floor(Math.random() * hues.length),
+      life: 1450,
+      t0: performance.now()
+    });
+    if (vortices.length > 3) vortices.splice(0, vortices.length - 3);
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+  let track = null, cooldownUntil = 0;
+  const reset = () => { track = null; };
+  addEventListener('pointermove', (ev) => {
+    const now = performance.now();
+    if (now < cooldownUntil) { reset(); return; }
+    if (ev.pointerType !== 'mouse' && ev.buttons === 0) { reset(); return; }
+    if (!track || track.id !== ev.pointerId || now - track.at > 420) {
+      track = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, at: now,
+                angle: null, turn: 0, len: 0, pts: [[ev.clientX, ev.clientY]] };
+      return;
+    }
+    const dx = ev.clientX - track.x, dy = ev.clientY - track.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 7) return;
+    const angle = Math.atan2(dy, dx);
+    if (track.angle !== null) {
+      let delta = angle - track.angle;
+      while (delta > Math.PI) delta -= Math.PI * 2;
+      while (delta < -Math.PI) delta += Math.PI * 2;
+      if (Math.abs(delta) < 1.2) track.turn += delta;
+    }
+    track.angle = angle;
+    track.x = ev.clientX; track.y = ev.clientY; track.at = now;
+    track.len += dist;
+    track.pts.push([ev.clientX, ev.clientY]);
+    if (track.pts.length > 90) track.pts.shift();
+    if (Math.abs(track.turn) >= 4.6 && track.len >= 190) {
+      const n = track.pts.length;
+      const cx = track.pts.reduce((s, q) => s + q[0], 0) / n;
+      const cy = track.pts.reduce((s, q) => s + q[1], 0) / n;
+      const reach = track.pts.reduce((s, q) => s + Math.hypot(q[0] - cx, q[1] - cy), 0) / n;
+      vortex(cx, cy, reach * 1.35, track.turn > 0 ? 1 : -1);
+      cooldownUntil = now + 1100;
+      reset();
+    }
+  }, { passive: true });
+  addEventListener('pointerup', reset, { passive: true });
+  addEventListener('pointercancel', reset, { passive: true });
+})();
