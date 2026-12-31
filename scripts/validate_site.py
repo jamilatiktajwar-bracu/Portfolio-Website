@@ -799,7 +799,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v214" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
+check("jt-portfolio-shell-v215" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
 check(all(x not in (ROOT / "home-depth.js").read_text(encoding="utf-8") and x not in (ROOT / "home-depth.css").read_text(encoding="utf-8") for x in ("Aurora Tap Bloom","Aurora Comet Trail","Aurora Press Halo","Aurora Double-Tap Nova","Aurora Scroll Surge","Aurora Flick Stars","Aurora Pinch Bloom","Aurora Swirl Vortex","Aurora Horizon Lines","Aurora Chapter Seal","Aurora Constellation Rail","aurora-scroll-surge","initRail")),
       "home-depth: removed side/touch animations must stay removed (Jamil 2026-12-31)")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
@@ -1249,7 +1249,7 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20261231-14' in home_html
+check('id="depthField"' in home_html and 'home-depth.css?v=20270101-1' in home_html
       and 'home-depth.js?v=20261231-10' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
@@ -1289,6 +1289,13 @@ for _now in ("now-stream", "now-ship", "now-study", "now-ai"):
 check(home_html.count('class="now-scene ') == 4 and "Now Scenes" in depth_css
       and "now-rung" in depth_css and "now-seal" in depth_css and "now-screen" in depth_css,
       "home-depth: now scenes must cover all four NOW cards")
+# Offer Scenes — every service card carries a living miniature of the offer
+for _offer in ("offer-web", "offer-api", "offer-rank", "offer-metal"):
+    check(f'class="offer-scene {_offer}"' in home_html and f".{_offer}" in depth_css,
+          f"index.html/home-depth.css: offer scene {_offer} missing")
+check(home_html.count('class="offer-scene ') == 4 and "Offer Scenes" in depth_css
+      and "offer-pane" in depth_css and "offer-packet" in depth_css and "offer-ring" in depth_css,
+      "home-depth: offer scenes must cover all four service cards")
 check("now-beacon" in depth_css and "initNow" in depth_js and "--nmx2" in depth_css,
       "home-depth: Now Aurora layer missing")
 check('class="aurora-orbit"' in home_html and home_html.count("orbit-chip") >= 4
@@ -1868,7 +1875,7 @@ check("Flagship Beacon Tabs" in (ROOT / "home-depth.css").read_text(encoding="ut
       "index.html: Flagship Beacon Tabs hue-glass project tabs missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v214" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v215" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v198 for Aurora Ascent")
 check("Aurora Route Atlas" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
       and "route-title-flow" in (ROOT / "home-depth.css").read_text(encoding="utf-8")

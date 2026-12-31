@@ -2739,3 +2739,94 @@ html[data-theme="light"] .home-page-main .home-work-metro .home-eyebrow{color:#b
  .home-page-main .now-scene u{animation:none}}
 @media(forced-colors:active){.home-page-main .now-scene{display:none}}
 @media print{.home-page-main .now-scene{display:none}}
+
+/* Offer Scenes — every service card carries a living miniature of the offer:
+   stacked browser panes, an API request pipeline into Postgres, ranking
+   bars with the top pick lit, and kernel rings around the VM core.
+   Ambient motion only; no side/edge lines, no touch/gesture effects. */
+.home-page-main .offer-scene{position:relative;display:block;height:92px;margin:16px 0 18px;
+ border-radius:14px;overflow:hidden;pointer-events:none;
+ border:1px solid color-mix(in srgb,var(--card-accent) 38%,var(--line));
+ background:radial-gradient(240px 130px at 50% 0%,color-mix(in srgb,var(--card-accent) 30%,transparent),transparent 72%),
+ linear-gradient(165deg,color-mix(in srgb,var(--card-accent) 14%,#0a1018),#070b12 78%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -18px 30px -18px rgba(0,0,0,.8)}
+.home-page-main .offer-scene u{position:absolute;display:block;text-decoration:none}
+/* WEB — three browser panes stacked in 3D, PWA orb rising */
+.home-page-main .offer-web .pane{left:50%;top:16px;width:150px;height:58px;margin-left:-75px;border-radius:9px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 16px 24px -12px rgba(0,0,0,.9);
+ animation:offer-pane 4.2s ease-in-out infinite}
+.home-page-main .offer-web .pane-a{background:linear-gradient(150deg,#0ea5e9,#1d4ed8);transform:translate(-26px,8px) rotate(-4deg);opacity:.75}
+.home-page-main .offer-web .pane-b{background:linear-gradient(150deg,#a78bfa,#6d28d9);transform:translate(0,0);animation-delay:.35s}
+.home-page-main .offer-web .pane-c{background:linear-gradient(150deg,#17e8a2,#047857);transform:translate(26px,8px) rotate(4deg);opacity:.85;animation-delay:.7s}
+.home-page-main .offer-web .pane::before{content:"";position:absolute;left:9px;top:8px;width:40px;height:7px;border-radius:4px;
+ background:repeating-linear-gradient(90deg,#fff 0 7px,transparent 7px 11px)}
+.home-page-main .offer-web .pane::after{content:"";position:absolute;left:9px;right:34px;bottom:10px;height:16px;border-radius:5px;
+ background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,.25))}
+@keyframes offer-pane{0%,100%{margin-top:0}50%{margin-top:-5px}}
+.home-page-main .offer-web .orb{right:11%;top:10px;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#fff,#fbbf24 58%,#b45309);
+ box-shadow:0 0 20px rgba(251,191,36,.9),0 10px 18px -8px rgba(0,0,0,.85);
+ animation:now-seal 2.8s ease-in-out infinite}
+/* BACKEND — request packet travelling client → gateway → Postgres */
+.home-page-main .offer-api .pipe{left:16%;right:16%;top:50%;height:6px;margin-top:-3px;border-radius:3px;
+ background:linear-gradient(90deg,#38bdf8,#a78bfa,#17e8a2);opacity:.55;
+ box-shadow:0 0 14px rgba(56,189,248,.6)}
+.home-page-main .offer-api .node{top:50%;width:40px;height:40px;margin-top:-20px;border-radius:12px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 22px -10px rgba(0,0,0,.9);
+ animation:now-screen 4s ease-in-out infinite}
+.home-page-main .offer-api .node-a{left:9%;background:linear-gradient(150deg,#38bdf8,#0369a1)}
+.home-page-main .offer-api .node-b{left:50%;margin-left:-20px;background:linear-gradient(150deg,#a78bfa,#6d28d9);animation-delay:.4s}
+.home-page-main .offer-api .node::after{position:absolute;inset:0;display:grid;place-items:center;
+ color:#fff;font:700 10px var(--mono,monospace);letter-spacing:.06em}
+.home-page-main .offer-api .node-a::after{content:"APP"}
+.home-page-main .offer-api .node-b::after{content:"API"}
+.home-page-main .offer-api .db{right:8%;top:50%;width:44px;height:48px;margin-top:-24px;border-radius:50%/16%;
+ background:linear-gradient(180deg,#17e8a2,#047857 70%,#064e3b);
+ box-shadow:inset 0 6px 0 rgba(255,255,255,.45),inset 0 -8px 0 rgba(0,0,0,.3),0 0 20px rgba(23,232,162,.55),0 14px 22px -10px rgba(0,0,0,.9);
+ animation:now-screen 4.4s ease-in-out infinite}
+.home-page-main .offer-api .packet{left:16%;top:50%;width:13px;height:13px;margin:-6px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#fff,#fbbf24 60%,#b45309);
+ box-shadow:0 0 16px rgba(251,191,36,1);animation:offer-packet 3.2s ease-in-out infinite}
+@keyframes offer-packet{0%{left:16%;opacity:0}18%{opacity:1}82%{opacity:1}100%{left:82%;opacity:0}}
+/* ML — ranking bars, the top pick crowned with a star */
+.home-page-main .offer-rank .bar{left:10%;height:15px;border-radius:8px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 16px -8px rgba(0,0,0,.9);
+ animation:now-rung 3.4s ease-in-out infinite}
+.home-page-main .offer-rank .bar-a{top:14px;width:64%;background:linear-gradient(90deg,#fbbf24,#f97316);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 22px rgba(249,115,22,.65)}
+.home-page-main .offer-rank .bar-b{top:39px;width:49%;background:linear-gradient(90deg,#a78bfa,#6d28d9);animation-delay:.35s}
+.home-page-main .offer-rank .bar-c{top:64px;width:35%;background:linear-gradient(90deg,#38bdf8,#0369a1);animation-delay:.7s}
+.home-page-main .offer-rank .star{right:13%;top:8px;width:32px;height:32px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#fffbeb,#fbbf24 58%,#b45309);
+ box-shadow:0 0 22px rgba(251,191,36,.95),0 10px 18px -8px rgba(0,0,0,.85);
+ animation:now-seal 2.6s ease-in-out infinite}
+.home-page-main .offer-rank .star::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;
+ color:#451a03;font-size:17px}
+/* SYSTEMS — kernel rings orbiting the VM core */
+.home-page-main .offer-metal .ring{left:50%;top:50%;border-radius:50%;
+ border:2px dashed color-mix(in srgb,var(--card-accent) 75%,#fff);
+ animation:offer-ring 14s linear infinite}
+.home-page-main .offer-metal .ring-a{width:84px;height:84px;margin:-42px}
+.home-page-main .offer-metal .ring-b{width:60px;height:60px;margin:-30px;border-color:rgba(167,139,250,.8);
+ animation-direction:reverse;animation-duration:10s}
+@keyframes offer-ring{to{transform:rotate(360deg)}}
+.home-page-main .offer-metal .core{left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:10px;
+ background:linear-gradient(150deg,#fb7185,#e11d48 60%,#881337);
+ box-shadow:0 0 24px rgba(225,29,72,.75),inset 0 0 0 2px rgba(255,255,255,.45),0 14px 22px -10px rgba(0,0,0,.9);
+ animation:now-screen 4s ease-in-out infinite}
+.home-page-main .offer-metal .core::after{content:"VM";position:absolute;inset:0;display:grid;place-items:center;
+ color:#ffe4e6;font:700 11px var(--mono,monospace);letter-spacing:.08em}
+.home-page-main .offer-metal .sat{width:15px;height:15px;border-radius:50%;animation:now-seal 2.6s ease-in-out infinite}
+.home-page-main .offer-metal .sat-a{left:22%;top:20%;background:radial-gradient(circle at 35% 32%,#fff,#38bdf8 58%,#0369a1);
+ box-shadow:0 0 15px rgba(56,189,248,.95)}
+.home-page-main .offer-metal .sat-b{right:22%;bottom:20%;animation-delay:.6s;
+ background:radial-gradient(circle at 35% 32%,#fff,#17e8a2 58%,#065f46);box-shadow:0 0 15px rgba(23,232,162,.95)}
+.home-page-main .service-card:hover .offer-scene,.home-page-main .service-card:focus-within .offer-scene{
+ border-color:color-mix(in srgb,var(--card-accent) 72%,var(--line));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 28px -16px color-mix(in srgb,var(--card-accent) 80%,transparent)}
+@media(max-width:640px){.home-page-main .offer-scene{height:82px}
+ .home-page-main .offer-web .pane{width:128px;margin-left:-64px}}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .offer-scene u{animation:none}}
+@media(forced-colors:active){.home-page-main .offer-scene{display:none}}
+@media print{.home-page-main .offer-scene{display:none}}
