@@ -792,7 +792,9 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v208" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
+check("jt-portfolio-shell-v209" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
+check(all(x not in (ROOT / "home-depth.js").read_text(encoding="utf-8") and x not in (ROOT / "home-depth.css").read_text(encoding="utf-8") for x in ("Aurora Tap Bloom","Aurora Comet Trail","Aurora Press Halo","Aurora Double-Tap Nova","Aurora Scroll Surge","Aurora Flick Stars","Aurora Pinch Bloom","Aurora Swirl Vortex","Aurora Horizon Lines","Aurora Chapter Seal","Aurora Constellation Rail","aurora-scroll-surge","initRail")),
+      "home-depth: removed side/touch animations must stay removed (Jamil 2026-12-31)")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
 check("wb-pegwall" in wb_html and "Hang the work." in wb_html and "EVERY TOOL HAS ITS HOOK" in wb_html, "workbench.html: missing pegboard hero or tool tags")
 check('href="workbench.css?v=20261226-1"' in wb_html, "workbench.html: workbench asset cache version not bumped")
@@ -1240,8 +1242,8 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20261231-9' in home_html
-      and 'home-depth.js?v=20261231-9' in home_html and home_html.count("data-tilt") >= 6,
+check('id="depthField"' in home_html and 'home-depth.css?v=20261231-10' in home_html
+      and 'home-depth.js?v=20261231-10' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
 depth_css = (ROOT / "home-depth.css").read_text(encoding="utf-8")
@@ -1831,15 +1833,9 @@ check("Observatory Dock" in (ROOT / "home-depth.css").read_text(encoding="utf-8"
 check("Flagship Beacon Tabs" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
       and "initFlagshipTabs" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
       "index.html: Flagship Beacon Tabs hue-glass project tabs missing")
-check("Aurora Constellation Rail" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "initRail" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
-      and "rail-beacon" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "home-depth.css?v=20261231-9" in home_html
-      and "home-depth.js?v=20261231-9" in home_html,
-      "index.html: Aurora Constellation Rail section constellation missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v208" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v209" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v198 for Aurora Ascent")
 check("Aurora Route Atlas" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
       and "route-title-flow" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
@@ -1931,64 +1927,6 @@ check("Aurora Colophon Map" in (ROOT / "home-depth.css").read_text(encoding="utf
       and "Aurora Colophon Map" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
       and "footer-map" in home_html,
       "home-depth: Aurora Colophon Map footer polish missing")
-check("Aurora Horizon Lines" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-horizon" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "horizon-beacon" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Horizon Lines" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Horizon Lines section hairlines missing")
-check("Aurora Chapter Seal" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-seal" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "seal-beacon" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Chapter Seal" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Chapter Seal eyebrow beacons missing")
-check("Aurora Tap Bloom" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-tap-bloom" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "pointer-events:none" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Tap Bloom" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
-      and "prefers-reduced-motion" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Tap Bloom tap gesture missing")
-check("Aurora Comet Trail" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-comet-trail" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "pointer-events:none" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Comet Trail" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
-      and "prefers-reduced-motion" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Comet Trail pointer gesture missing")
-check("Aurora Press Halo" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-press-halo" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "pointer-events:none" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Press Halo" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
-      and "prefers-reduced-motion" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Press Halo press-and-hold gesture missing")
-check("Aurora Double-Tap Nova" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-double-nova" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "pointer-events:none" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Double-Tap Nova" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
-      and "prefers-reduced-motion" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Double-Tap Nova double-tap gesture missing")
-check("Aurora Scroll Surge" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-scroll-surge" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "pointer-events:none" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Scroll Surge" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
-      and "prefers-reduced-motion" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Scroll Surge scroll-velocity gesture missing")
-check("Aurora Flick Stars" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-flick-stars" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "pointer-events:none" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Flick Stars" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
-      and "prefers-reduced-motion" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Flick Stars flick gesture missing")
-check("Aurora Pinch Bloom" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-pinch-bloom" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "pointer-events:none" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Pinch Bloom" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
-      and "prefers-reduced-motion" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Pinch Bloom pinch gesture missing")
-check("Aurora Swirl Vortex" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "aurora-swirl-vortex" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "pointer-events:none" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
-      and "Aurora Swirl Vortex" in (ROOT / "home-depth.js").read_text(encoding="utf-8")
-      and "prefers-reduced-motion" in (ROOT / "home-depth.js").read_text(encoding="utf-8"),
-      "home-depth: Aurora Swirl Vortex circle gesture missing")
 atlas_css = (ROOT / "site-nav.css").read_text(encoding="utf-8")
 atlas_js = (ROOT / "site-nav.js").read_text(encoding="utf-8")
 check("Aurora Atlas" in atlas_css and "atlasHairline" in atlas_css
