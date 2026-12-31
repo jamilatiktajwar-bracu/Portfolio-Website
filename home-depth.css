@@ -2645,3 +2645,97 @@ html[data-theme="light"] .home-page-main .home-work-metro .home-eyebrow{color:#b
  .home-page-main .proof-scene u,.home-page-main .proof-cinema .screen{animation:none}}
 @media(forced-colors:active){.home-page-main .proof-scene{display:none}}
 @media print{.home-page-main .proof-scene{display:none}}
+
+
+/* Now Scenes — every NOW card carries a living miniature of the work itself:
+   the streaming ladder, the portfolio city in its browser, the BRAC books,
+   and the neural net over the VM chip. Ambient motion only;
+   no side/edge lines, no touch/gesture effects. */
+.home-page-main .now-scene{position:relative;display:block;height:88px;margin:14px 0 4px;
+ border-radius:12px;overflow:hidden;pointer-events:none;transform:translateZ(18px);
+ border:1px solid color-mix(in srgb,var(--card-accent) 36%,var(--line));
+ background:radial-gradient(220px 120px at 50% 0%,color-mix(in srgb,var(--card-accent) 28%,transparent),transparent 72%),
+ linear-gradient(165deg,color-mix(in srgb,var(--card-accent) 13%,#0a1018),#070b12 78%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -18px 30px -18px rgba(0,0,0,.8)}
+.home-page-main .now-scene u{position:absolute;display:block;text-decoration:none}
+/* BUILDING — StorySpace screen over its HLS quality ladder */
+.home-page-main .now-stream .screen{left:22%;right:22%;top:10px;height:44px;border-radius:8px;
+ background:linear-gradient(150deg,#7c3aed,#6366f1 55%,#0ea5e9);
+ box-shadow:0 0 26px rgba(124,58,237,.65),inset 0 1px 0 rgba(255,255,255,.5),0 14px 22px -12px rgba(0,0,0,.9);
+ animation:now-screen 4.5s ease-in-out infinite}
+@keyframes now-screen{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+.home-page-main .now-stream .play{left:50%;top:32px;width:0;height:0;margin:-10px 0 0 -7px;
+ border-left:17px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;
+ filter:drop-shadow(0 0 9px rgba(255,255,255,.9))}
+.home-page-main .now-stream .rung{bottom:10px;height:8px;border-radius:4px;
+ box-shadow:0 6px 12px -6px rgba(0,0,0,.85);animation:now-rung 3s ease-in-out infinite}
+.home-page-main .now-stream .rung-a{left:14%;width:18%;background:linear-gradient(90deg,#38bdf8,#0284c7)}
+.home-page-main .now-stream .rung-b{left:41%;width:18%;background:linear-gradient(90deg,#a78bfa,#7c3aed);animation-delay:.4s}
+.home-page-main .now-stream .rung-c{left:68%;width:18%;background:linear-gradient(90deg,#fbbf24,#f97316);animation-delay:.8s}
+@keyframes now-rung{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* SHIPPING — this portfolio's city inside its browser window, validator seal */
+.home-page-main .now-ship .win{left:14%;right:14%;top:10px;bottom:10px;border-radius:9px;
+ background:linear-gradient(180deg,rgba(23,232,162,.16),rgba(7,11,18,.55));
+ border:1px solid rgba(23,232,162,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 22px -12px rgba(0,0,0,.9)}
+.home-page-main .now-ship .win::before{content:"";position:absolute;left:8px;top:7px;width:34px;height:7px;border-radius:4px;
+ background:repeating-linear-gradient(90deg,#fb7185 0 7px,transparent 7px 10px,#fbbf24 10px 17px,transparent 17px 20px,#17e8a2 20px 27px)}
+.home-page-main .now-ship .tower{bottom:18px;width:24px;border-radius:4px 4px 2px 2px;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.85) 0 3px,transparent 3px 8px),linear-gradient(180deg,#38bdf8,#1d4ed8);
+ box-shadow:0 0 16px rgba(56,189,248,.55);animation:now-rung 3.4s ease-in-out infinite}
+.home-page-main .now-ship .tower-a{left:30%;height:30px}
+.home-page-main .now-ship .tower-b{left:47%;height:44px;animation-delay:.35s;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.9) 0 3px,transparent 3px 8px),linear-gradient(180deg,#a78bfa,#6d28d9);
+ box-shadow:0 0 18px rgba(167,139,250,.65)}
+.home-page-main .now-ship .tower-c{left:64%;height:24px;animation-delay:.7s;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.85) 0 3px,transparent 3px 8px),linear-gradient(180deg,#fbbf24,#b45309);
+ box-shadow:0 0 16px rgba(251,191,36,.6)}
+.home-page-main .now-ship .seal{right:9%;top:8px;width:30px;height:30px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ecfdf5,#17e8a2 58%,#065f46);
+ box-shadow:0 0 18px rgba(23,232,162,.85),0 10px 18px -8px rgba(0,0,0,.85);
+ animation:now-seal 3s ease-in-out infinite}
+.home-page-main .now-ship .seal::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+ color:#04241a;font:700 15px var(--display)}
+@keyframes now-seal{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+/* STUDYING — the BRAC stack: calculus, physics, statistics under one integral */
+.home-page-main .now-study .book{left:50%;height:15px;border-radius:4px 8px 8px 4px;
+ box-shadow:inset 3px 0 0 rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.4),0 10px 16px -8px rgba(0,0,0,.9);
+ animation:now-rung 3.6s ease-in-out infinite}
+.home-page-main .now-study .book-a{bottom:12px;width:118px;margin-left:-59px;
+ background:linear-gradient(90deg,#0369a1,#38bdf8)}
+.home-page-main .now-study .book-b{bottom:29px;width:102px;margin-left:-47px;animation-delay:.35s;
+ background:linear-gradient(90deg,#6d28d9,#a78bfa)}
+.home-page-main .now-study .book-c{bottom:46px;width:86px;margin-left:-55px;animation-delay:.7s;
+ background:linear-gradient(90deg,#b45309,#fbbf24)}
+.home-page-main .now-study .sigma{left:50%;top:6px;width:34px;height:34px;margin-left:34px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#f0f9ff,#38bdf8 58%,#075985);
+ box-shadow:0 0 20px rgba(56,189,248,.9),0 10px 18px -8px rgba(0,0,0,.85);
+ animation:now-seal 2.8s ease-in-out infinite}
+.home-page-main .now-study .sigma::after{content:"∫";position:absolute;inset:0;display:grid;place-items:center;
+ color:#082f49;font:700 18px var(--display)}
+/* DIRECTION — neural nodes feeding the C++20 VM chip */
+.home-page-main .now-ai .chip{left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:10px;
+ background:linear-gradient(150deg,#fbbf24,#f97316 60%,#c2410c);
+ box-shadow:0 0 26px rgba(249,115,22,.75),inset 0 0 0 2px rgba(255,255,255,.45),0 16px 24px -12px rgba(0,0,0,.9);
+ animation:now-screen 4s ease-in-out infinite}
+.home-page-main .now-ai .chip::before{content:"";position:absolute;inset:11px;border-radius:6px;
+ background:#431407;box-shadow:inset 0 0 0 1px rgba(251,191,36,.8)}
+.home-page-main .now-ai .chip::after{content:"VM";position:absolute;inset:0;display:grid;place-items:center;
+ color:#fde68a;font:700 12px var(--mono,monospace);letter-spacing:.08em}
+.home-page-main .now-ai .node{width:17px;height:17px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#fff,#a78bfa 58%,#5b21b6);
+ box-shadow:0 0 16px rgba(167,139,250,.9);animation:now-seal 2.6s ease-in-out infinite}
+.home-page-main .now-ai .node-a{left:14%;top:18%}
+.home-page-main .now-ai .node-b{left:14%;bottom:18%;animation-delay:.4s;
+ background:radial-gradient(circle at 35% 32%,#fff,#38bdf8 58%,#0369a1);box-shadow:0 0 16px rgba(56,189,248,.9)}
+.home-page-main .now-ai .node-c{right:14%;top:18%;animation-delay:.8s;
+ background:radial-gradient(circle at 35% 32%,#fff,#17e8a2 58%,#065f46);box-shadow:0 0 16px rgba(23,232,162,.9)}
+.home-page-main .now-ai .node-d{right:14%;bottom:18%;animation-delay:1.2s;
+ background:radial-gradient(circle at 35% 32%,#fff,#fb7185 58%,#9f1239);box-shadow:0 0 16px rgba(251,113,133,.9)}
+.home-page-main .now-card:hover .now-scene,.home-page-main .now-card:focus-within .now-scene{
+ border-color:color-mix(in srgb,var(--card-accent) 70%,var(--line));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 28px -16px color-mix(in srgb,var(--card-accent) 80%,transparent)}
+@media(max-width:640px){.home-page-main .now-scene{height:78px}}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .now-scene u{animation:none}}
+@media(forced-colors:active){.home-page-main .now-scene{display:none}}
+@media print{.home-page-main .now-scene{display:none}}
