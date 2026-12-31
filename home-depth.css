@@ -2497,3 +2497,12 @@ html[data-theme="light"] .home-page-main .aurora-seal::before{box-shadow:0 0 6px
  pointer-events:none;z-index:79}
 @media(forced-colors:active){.aurora-scroll-surge{display:none}}
 @media print{.aurora-scroll-surge{display:none!important}}
+
+/* Aurora Flick Stars: a fast swipe or flick throws a volley of hue
+   shooting stars along the flick direction, then fades clean away.
+   Gesture delight only - canvas never intercepts a tap or scroll, no
+   controls, nothing stays on screen, phone stays clean premium. */
+.aurora-flick-stars{position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:83}
+@media(forced-colors:active){.aurora-flick-stars{display:none}}
+@media print{.aurora-flick-stars{display:none!important}}

@@ -1740,3 +1740,101 @@
     if (!raf && energy > 0.05) raf = requestAnimationFrame(frame);
   }, { passive: true });
 })();
+
+/* Aurora Flick Stars: a fast swipe or flick throws twenty-two hue
+   shooting stars along the flick direction - tapered glowing trails,
+   white-hot heads and tiny cross sparkles - fading within a second.
+   Passive pointer listeners + pointer-events:none canvas: MAP, dock,
+   taps and scrolling are never touched. Reduced motion skips it. */
+(() => {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(forced-colors: active)').matches) return;
+  const hues = ['#17e8a2', '#22d3ee', '#a78bfa', '#fbbf24', '#fb7185'];
+  const canvas = document.createElement('canvas');
+  canvas.className = 'aurora-flick-stars';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
+  let dpr = 1, raf = 0, start = null;
+  const stars = [];
+  const size = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+  };
+  size();
+  addEventListener('resize', size, { passive: true });
+  const frame = (now) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.lineCap = 'round';
+    for (let i = stars.length - 1; i >= 0; i--) {
+      const s = stars[i];
+      const p = (now - s.t0) / s.life;
+      if (p >= 1) { stars.splice(i, 1); continue; }
+      const ease = 1 - Math.pow(1 - p, 3);
+      const x = s.x + s.vx * ease, y = s.y + s.vy * ease;
+      const fade = Math.sin(Math.min(1, p) * Math.PI);
+      const tx = x - s.vx * 0.58, ty = y - s.vy * 0.58;
+      const g = ctx.createLinearGradient(tx, ty, x, y);
+      g.addColorStop(0, s.hue + '00');
+      g.addColorStop(0.65, s.hue + '88');
+      g.addColorStop(1, '#ffffff');
+      ctx.globalAlpha = 0.95 * fade;
+      ctx.strokeStyle = g;
+      ctx.lineWidth = s.w;
+      ctx.shadowColor = s.hue;
+      ctx.shadowBlur = 34 * fade;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(x, y, s.w * 1.15, 0, Math.PI * 2); ctx.fill();
+      const r = 8 + s.w * 2.2;
+      ctx.strokeStyle = s.hue;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(x - r, y); ctx.lineTo(x + r, y);
+      ctx.moveTo(x, y - r); ctx.lineTo(x, y + r);
+      ctx.stroke();
+    }
+    ctx.restore();
+    raf = stars.length ? requestAnimationFrame(frame) : 0;
+    if (!raf) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  addEventListener('pointerdown', (ev) => {
+    if (ev.button !== undefined && ev.button !== 0) return;
+    start = { x: ev.clientX, y: ev.clientY, t: performance.now() };
+  }, { passive: true });
+  addEventListener('pointerup', (ev) => {
+    if (!start) return;
+    const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
+    const dt = Math.max(1, performance.now() - start.t);
+    const dist = Math.hypot(dx, dy);
+    const speed = dist / dt; /* px per ms */
+    const ox = start.x, oy = start.y;
+    start = null;
+    if (dist < 90 || speed < 0.55) return;
+    const ux = dx / dist, uy = dy / dist;
+    const now = performance.now();
+    for (let i = 0; i < 22; i++) {
+      const spread = (Math.random() - 0.5) * 0.55;
+      const cos = Math.cos(spread), sin = Math.sin(spread);
+      const reach = 260 + Math.random() * 380;
+      stars.push({
+        x: ox + (Math.random() - 0.5) * 70,
+        y: oy + (Math.random() - 0.5) * 70,
+        vx: (ux * cos - uy * sin) * reach,
+        vy: (ux * sin + uy * cos) * reach,
+        hue: hues[i % hues.length],
+        w: 3.4 + Math.random() * 3.2,
+        life: 900 + Math.random() * 520,
+        t0: now + Math.random() * 90
+      });
+    }
+    if (stars.length > 72) stars.splice(0, stars.length - 72);
+    if (!raf) raf = requestAnimationFrame(frame);
+  }, { passive: true });
+  addEventListener('pointercancel', () => { start = null; }, { passive: true });
+})();
