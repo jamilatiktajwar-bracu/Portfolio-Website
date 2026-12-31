@@ -1528,3 +1528,112 @@
   addEventListener('pointercancel', release, { passive: true });
   addEventListener('scroll', release, { passive: true });
 })();
+
+/* Aurora Double-Tap Nova: two quick taps/clicks near the same point
+   burst a grand aurora nova - 28 long hue rays, twin expanding rings,
+   orbiting sparks and a white-hot core - fading clean away in just
+   over a second. Passive listener + pointer-events:none canvas:
+   taps, MAP, dock and scrolling are never touched, and nothing is
+   prevented or delayed. Skipped for reduced motion. */
+(() => {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(forced-colors: active)').matches) return;
+  const hues = ['#17e8a2', '#22d3ee', '#a78bfa', '#fbbf24', '#fb7185'];
+  const canvas = document.createElement('canvas');
+  canvas.className = 'aurora-double-nova';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
+  let dpr = 1, novas = [], hueAt = 0, raf = 0, last = null;
+  const size = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+  };
+  size();
+  addEventListener('resize', size, { passive: true });
+  const frame = (now) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    novas = novas.filter((n) => now - n.t0 < 1250);
+    novas.forEach((n) => {
+      const p = Math.min(1, Math.max(0, (now - n.t0) / 1250));
+      const e = 1 - Math.pow(1 - p, 3);
+      const fade = Math.pow(1 - p, 1.4);
+      const R = 34 + 210 * e;
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      const glow = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, R * 1.25);
+      glow.addColorStop(0, '#ffffff');
+      glow.addColorStop(0.25, n.hue);
+      glow.addColorStop(1, n.hue + '00');
+      ctx.globalAlpha = 0.34 * fade;
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(n.x, n.y, R * 1.25, 0, Math.PI * 2); ctx.fill();
+      n.rays.forEach((r, i) => {
+        const hue = hues[(n.hueIdx + i) % hues.length];
+        const inner = 14 + 30 * e;
+        const outer = inner + r.len * e;
+        ctx.globalAlpha = 0.92 * fade;
+        ctx.strokeStyle = hue;
+        ctx.lineWidth = r.w * (1 - p * 0.7);
+        ctx.lineCap = 'round';
+        ctx.shadowColor = hue;
+        ctx.shadowBlur = 26 * fade;
+        ctx.beginPath();
+        ctx.moveTo(n.x + Math.cos(r.a) * inner, n.y + Math.sin(r.a) * inner);
+        ctx.lineTo(n.x + Math.cos(r.a) * outer, n.y + Math.sin(r.a) * outer);
+        ctx.stroke();
+        ctx.globalAlpha = 0.95 * fade;
+        ctx.fillStyle = hue;
+        ctx.beginPath();
+        ctx.arc(n.x + Math.cos(r.a) * outer, n.y + Math.sin(r.a) * outer,
+                2.4 * (1 - p) + 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      [1, 0.62].forEach((k, i) => {
+        const hue = hues[(n.hueIdx + i * 2) % hues.length];
+        ctx.globalAlpha = (0.9 - i * 0.25) * fade;
+        ctx.strokeStyle = hue;
+        ctx.lineWidth = 3.4 - i * 1.1;
+        ctx.shadowColor = hue;
+        ctx.shadowBlur = 24 * fade;
+        ctx.setLineDash([R * 0.5, R * 0.3]);
+        ctx.lineDashOffset = (i ? -1 : 1) * now / 16;
+        ctx.beginPath(); ctx.arc(n.x, n.y, R * k, 0, Math.PI * 2); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.98 * fade;
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = n.hue;
+      ctx.shadowBlur = 42 * fade;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, 5 + 15 * Math.sin(Math.min(1, p * 1.6) * Math.PI / 2) * (1 - p * 0.55),
+              0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+    raf = novas.length ? requestAnimationFrame(frame) : 0;
+    if (!raf) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  addEventListener('pointerdown', (ev) => {
+    if (ev.button !== undefined && ev.button !== 0) return;
+    const now = performance.now();
+    const isDouble = last && now - last.t < 450 &&
+      Math.hypot(ev.clientX - last.x, ev.clientY - last.y) < 56;
+    last = { x: ev.clientX, y: ev.clientY, t: now };
+    if (!isDouble) return;
+    last = null;
+    const idx = hueAt++ % hues.length;
+    const rays = Array.from({ length: 28 }, (_, i) => ({
+      a: (i / 28) * Math.PI * 2 + Math.random() * 0.12,
+      len: (i % 2 ? 96 : 168) * (0.82 + Math.random() * 0.36),
+      w: i % 2 ? 3.0 : 4.8
+    }));
+    novas.push({ x: ev.clientX, y: ev.clientY, t0: now,
+                 hue: hues[idx], hueIdx: idx, rays });
+    if (novas.length > 4) novas.shift();
+    if (!raf) raf = requestAnimationFrame(frame);
+  }, { passive: true });
+})();
