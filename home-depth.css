@@ -2919,3 +2919,105 @@ html[data-theme="light"] .home-page-main .home-work-metro .home-eyebrow{color:#b
  .home-page-main .route-scene u{animation:none}}
 @media(forced-colors:active){.home-page-main .route-scene{display:none}}
 @media print{.home-page-main .route-scene{display:none}}
+
+/* Method Scenes — every How I Work step card carries a living miniature of
+   the step: a mapped blueprint with its route pin, stacked build tiers under
+   a glowing cap, a test lens passing its check, and a publish flag flying
+   over broadcast waves. Ambient motion only; no side/edge lines, no
+   touch/gesture effects. */
+.home-page-main .method-scene{position:relative;display:block;height:84px;margin-top:12px;
+ border-radius:14px;overflow:hidden;pointer-events:none;transform:translateZ(18px);
+ border:1px solid color-mix(in srgb,var(--step) 38%,var(--line));
+ background:radial-gradient(220px 115px at 50% 0%,color-mix(in srgb,var(--step) 30%,transparent),transparent 72%),
+ linear-gradient(165deg,color-mix(in srgb,var(--step) 13%,#0a1018),#070b12 78%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -18px 30px -18px rgba(0,0,0,.8)}
+.home-page-main .method-scene u{position:absolute;display:block;text-decoration:none}
+@keyframes method-float{0%,100%{margin-top:0}50%{margin-top:-5px}}
+/* MAP — blueprint sheet, route nodes, destination pin */
+.home-page-main .method-map .sheet{left:50%;top:14px;width:112px;height:58px;margin-left:-56px;
+ border-radius:9px;transform:rotate(-3deg);animation:method-float 4.4s ease-in-out infinite;
+ background:linear-gradient(155deg,#0ea5e9,#075985 78%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 24px -12px rgba(0,0,0,.9)}
+.home-page-main .method-map .sheet::before{content:"";position:absolute;inset:8px;border-radius:6px;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1px,transparent 1px 18px),
+ repeating-linear-gradient(180deg,rgba(255,255,255,.34) 0 1px,transparent 1px 14px)}
+.home-page-main .method-map .sheet::after{content:"";position:absolute;left:14px;bottom:12px;width:78px;height:30px;
+ border-top:3px dashed rgba(167,243,208,.95);border-right:3px dashed rgba(167,243,208,.95);border-radius:0 22px 0 0}
+.home-page-main .method-map .node{width:13px;height:13px;border-radius:50%;animation:now-seal 2.8s ease-in-out infinite}
+.home-page-main .method-map .node-a{left:24%;bottom:16px;background:radial-gradient(circle at 35% 32%,#fff,#17e8a2 58%,#065f46);
+ box-shadow:0 0 14px rgba(23,232,162,.95)}
+.home-page-main .method-map .node-b{left:47%;bottom:34px;animation-delay:.5s;
+ background:radial-gradient(circle at 35% 32%,#fff,#fbbf24 58%,#b45309);box-shadow:0 0 14px rgba(251,191,36,.95)}
+.home-page-main .method-map .node-c{right:24%;top:24px;animation-delay:1s;
+ background:radial-gradient(circle at 35% 32%,#fff,#fb7185 58%,#9f1239);box-shadow:0 0 14px rgba(251,113,133,.95)}
+.home-page-main .method-map .pin{right:17%;top:5px;width:24px;height:24px;border-radius:50% 50% 50% 4px;
+ transform:rotate(-45deg);background:radial-gradient(circle at 38% 34%,#fff1f2,#fb7185 55%,#be123c);
+ box-shadow:0 0 18px rgba(251,113,133,.9),0 10px 16px -8px rgba(0,0,0,.85);
+ animation:method-float 2.7s ease-in-out infinite}
+.home-page-main .method-map .pin::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff1f2}
+/* BUILD — three stacked tiers rising to a glowing cap */
+.home-page-main .method-build .tier{left:50%;border-radius:8px 8px 5px 5px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 22px -10px rgba(0,0,0,.9);
+ animation:method-float 4.2s ease-in-out infinite}
+.home-page-main .method-build .tier::after{content:"";position:absolute;inset:6px 10px;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.92) 0 8px,transparent 8px 16px);
+ -webkit-mask:linear-gradient(180deg,#000 0 6px,transparent 6px);
+ mask:linear-gradient(180deg,#000 0 6px,transparent 6px)}
+.home-page-main .method-build .tier-a{bottom:10px;width:118px;height:20px;margin-left:-59px;
+ background:linear-gradient(160deg,#38bdf8,#0369a1)}
+.home-page-main .method-build .tier-b{bottom:33px;width:92px;height:20px;margin-left:-46px;animation-delay:.35s;
+ background:linear-gradient(160deg,#2dd4bf,#0f766e)}
+.home-page-main .method-build .tier-c{bottom:56px;width:64px;height:18px;margin-left:-32px;animation-delay:.7s;
+ background:linear-gradient(160deg,#a78bfa,#6d28d9)}
+.home-page-main .method-build .cap{left:50%;top:3px;width:22px;height:22px;margin-left:-11px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#fff,#fbbf24 58%,#b45309);
+ box-shadow:0 0 20px rgba(251,191,36,.95),0 10px 16px -8px rgba(0,0,0,.85);
+ animation:now-seal 2.6s ease-in-out infinite}
+/* TEST — magnifier lens over the work, check passing inside */
+.home-page-main .method-test .lens{left:50%;top:9px;width:58px;height:58px;margin-left:-38px;border-radius:50%;
+ border:6px solid #a78bfa;animation:method-float 4s ease-in-out infinite;
+ background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.5),rgba(167,139,250,.28) 55%,rgba(76,29,149,.55));
+ box-shadow:0 0 22px rgba(167,139,250,.75),inset 0 0 18px rgba(255,255,255,.28),0 16px 24px -12px rgba(0,0,0,.9)}
+.home-page-main .method-test .lens::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+ color:#a7f3d0;font:800 30px var(--sans,sans-serif);text-shadow:0 0 14px rgba(23,232,162,.95)}
+.home-page-main .method-test .grip{left:50%;top:56px;width:13px;height:30px;margin-left:12px;border-radius:7px;
+ transform:rotate(-42deg);transform-origin:50% 0;background:linear-gradient(160deg,#fbbf24,#b45309);
+ box-shadow:0 10px 16px -8px rgba(0,0,0,.85);animation:method-float 4s ease-in-out infinite}
+.home-page-main .method-test .tick{right:15%;top:12px;width:30px;height:30px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#ecfdf5,#34d399 58%,#065f46);
+ box-shadow:0 0 18px rgba(52,211,153,.9),0 10px 16px -8px rgba(0,0,0,.85);
+ animation:now-seal 2.7s ease-in-out infinite}
+.home-page-main .method-test .tick::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+ color:#022c22;font:800 17px var(--sans,sans-serif)}
+.home-page-main .method-test .spark{width:14px;height:14px;border-radius:50%;animation:now-seal 2.9s ease-in-out infinite}
+.home-page-main .method-test .spark-a{left:16%;top:16%;background:radial-gradient(circle at 35% 32%,#fff,#38bdf8 58%,#0369a1);
+ box-shadow:0 0 14px rgba(56,189,248,.95)}
+.home-page-main .method-test .spark-b{left:20%;bottom:13%;animation-delay:.6s;
+ background:radial-gradient(circle at 35% 32%,#fff,#f472b6 58%,#9d174d);box-shadow:0 0 14px rgba(244,114,182,.95)}
+/* PUBLISH — flag flying over broadcast waves, evidence in the open */
+.home-page-main .method-publish .base{left:50%;bottom:8px;width:118px;height:26px;margin-left:-59px;
+ border-radius:50% 50% 12px 12px;background:linear-gradient(165deg,#f59e0b,#92400e 82%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 22px -10px rgba(0,0,0,.9)}
+.home-page-main .method-publish .mast{left:50%;bottom:24px;width:6px;height:52px;margin-left:-3px;border-radius:3px;
+ background:linear-gradient(180deg,#fef3c7,#d97706);box-shadow:0 0 12px rgba(251,191,36,.8)}
+.home-page-main .method-publish .flag{left:50%;top:7px;width:46px;height:28px;margin-left:3px;
+ clip-path:polygon(0 0,100% 18%,78% 50%,100% 82%,0 100%);
+ background:linear-gradient(140deg,#fb7185,#e11d48 72%);
+ filter:drop-shadow(0 8px 12px rgba(0,0,0,.7)) drop-shadow(0 0 12px rgba(251,113,133,.65));
+ animation:method-float 3.4s ease-in-out infinite}
+.home-page-main .method-publish .wave{left:50%;bottom:34px;border-radius:50%;
+ border:3px solid rgba(251,191,36,.85);border-color:rgba(251,191,36,.85) transparent transparent transparent;
+ animation:now-seal 3s ease-in-out infinite}
+.home-page-main .method-publish .wave-a{width:64px;height:64px;margin-left:-32px}
+.home-page-main .method-publish .wave-b{width:94px;height:94px;margin-left:-47px;bottom:19px;animation-delay:.55s;
+ border-top-color:rgba(56,189,248,.75)}
+.home-page-main .method-orbit li:hover .method-scene,.home-page-main .method-orbit li.is-live .method-scene{
+ border-color:color-mix(in srgb,var(--step) 72%,var(--line));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 28px -16px color-mix(in srgb,var(--step) 80%,transparent)}
+@media(max-width:640px){.home-page-main .method-scene{height:78px}
+ .home-page-main .method-map .sheet{width:100px;margin-left:-50px}
+ .home-page-main .method-build .tier-a{width:104px;margin-left:-52px}}
+@media(prefers-reduced-motion:reduce){
+ .home-page-main .method-scene u{animation:none}}
+@media(forced-colors:active){.home-page-main .method-scene{display:none}}
+@media print{.home-page-main .method-scene{display:none}}
