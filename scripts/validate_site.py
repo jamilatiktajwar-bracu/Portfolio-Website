@@ -799,7 +799,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v224" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
+check("jt-portfolio-shell-v225" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
 check(all(x not in (ROOT / "home-depth.js").read_text(encoding="utf-8") and x not in (ROOT / "home-depth.css").read_text(encoding="utf-8") for x in ("Aurora Tap Bloom","Aurora Comet Trail","Aurora Press Halo","Aurora Double-Tap Nova","Aurora Scroll Surge","Aurora Flick Stars","Aurora Pinch Bloom","Aurora Swirl Vortex","Aurora Horizon Lines","Aurora Chapter Seal","Aurora Constellation Rail","aurora-scroll-surge","initRail")),
       "home-depth: removed side/touch animations must stay removed (Jamil 2026-12-31)")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
@@ -1249,7 +1249,7 @@ check("dimension.html" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
 check('href="dimension.html"' in (ROOT / "labs.html").read_text(encoding="utf-8")
       and 'href="dimension.html"' in (ROOT / "index.html").read_text(encoding="utf-8"),
       "labs/index: dimension engine must be discoverable")
-check('id="depthField"' in home_html and 'home-depth.css?v=20270101-10' in home_html
+check('id="depthField"' in home_html and 'home-depth.css?v=20270101-11' in home_html
       and 'home-depth.js?v=20261231-10' in home_html and home_html.count("data-tilt") >= 6,
       "index.html: depth field canvas, assets or tilt panels missing")
 depth_js = (ROOT / "home-depth.js").read_text(encoding="utf-8")
@@ -1359,6 +1359,13 @@ for _why in ("why-direct", "why-proof", "why-limits", "why-commits"):
 check(home_html.count('class="why-scene ') == 4 and "Why Scenes" in depth_css
       and "why-travel" in depth_css and ".why-proof .seal" in depth_css and ".why-limits .flag" in depth_css,
       "home-depth: why scenes must cover all four offer-why plates")
+# Process Scenes — every process-strip step carries a living miniature
+for _proc in ("proc-discover", "proc-design", "proc-build", "proc-test", "proc-ship"):
+    check(f'class="proc-scene {_proc}"' in home_html and f".{_proc}" in depth_css,
+          f"index.html/home-depth.css: process scene {_proc} missing")
+check(home_html.count('class="proc-scene ') == 5 and "Process Scenes" in depth_css
+      and "proc-launch" in depth_css and ".proc-test .shield" in depth_css and ".proc-ship .rocket" in depth_css,
+      "home-depth: process scenes must cover all five process steps")
 check("if(menuClickPending){" in (ROOT / "script.js").read_text(encoding="utf-8")
       and "event.detail!==0&&menuClickPending" not in (ROOT / "script.js").read_text(encoding="utf-8"),
       "script.js: MAP trailing click must be swallowed regardless of detail (dead-tap guard)")
@@ -1941,7 +1948,7 @@ check("Flagship Beacon Tabs" in (ROOT / "home-depth.css").read_text(encoding="ut
       "index.html: Flagship Beacon Tabs hue-glass project tabs missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v224" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v225" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v198 for Aurora Ascent")
 check("Aurora Route Atlas" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
       and "route-title-flow" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
