@@ -3710,3 +3710,83 @@ html[data-theme="light"] .home-page-main .home-work-metro .home-eyebrow{color:#b
 @media(prefers-reduced-motion:reduce){.home-page-main .proc-scene u{animation:none}}
 @media(forced-colors:active){.home-page-main .proc-scene{display:none}}
 @media print{.home-page-main .proc-scene{display:none}}
+
+/* Finale Scenes — the three ways to work with Jamil, as living plates
+   inside the closing contact panel. Ambient motion only. */
+.home-page-main .finale-plates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:640px}
+.home-page-main .finale-plate{position:relative;z-index:1}
+.home-page-main .finale-plate b{display:block;margin-top:10px;font-size:11px;letter-spacing:.16em;color:var(--text,#e8f4ff)}
+.home-page-main .finale-plate span{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--muted,#9fb4c8)}
+.home-page-main .fin-scene{position:relative;display:block;height:82px;border-radius:14px;overflow:hidden;pointer-events:none;
+ border:1px solid rgba(255,255,255,.14);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -16px 26px -16px rgba(0,0,0,.85),0 16px 30px -20px rgba(0,0,0,.9)}
+.home-page-main .fin-scene u{position:absolute;display:block;text-decoration:none}
+@keyframes fin-bob{0%,100%{margin-top:0}50%{margin-top:-4px}}
+@keyframes fin-blink{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes fin-rise{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+@keyframes fin-orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes fin-cross{0%{left:16%;top:34px;opacity:0}12%{opacity:1}50%{top:14px}88%{opacity:1}100%{left:80%;top:34px;opacity:0}}
+@keyframes fin-grow{0%,100%{transform:scaleY(.82)}50%{transform:scaleY(1)}}
+/* freelance — a laptop screen where the build keeps rising */
+.home-page-main .fin-build{background:radial-gradient(280px 120px at 50% 0%,rgba(23,232,162,.32),transparent 72%),linear-gradient(165deg,#06231a,#04100c 78%)}
+.home-page-main .fin-build .screen{left:50%;top:9px;width:86px;height:52px;margin-left:-43px;border-radius:8px;
+ background:linear-gradient(165deg,rgba(209,250,229,.20),rgba(6,78,59,.55));border:1px solid rgba(110,231,183,.65);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 22px rgba(23,232,162,.45);animation:fin-bob 4.4s ease-in-out infinite}
+.home-page-main .fin-build .bar{bottom:26px;width:15px;border-radius:4px 4px 2px 2px;transform-origin:50% 100%;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55);animation:fin-grow 3.6s ease-in-out infinite}
+.home-page-main .fin-build .bar-a{left:calc(50% - 32px);height:20px;background:linear-gradient(180deg,#67e8f9,#0369a1)}
+.home-page-main .fin-build .bar-b{left:calc(50% - 8px);height:30px;background:linear-gradient(180deg,#6ee7b7,#047857);animation-delay:.5s;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 16px rgba(23,232,162,.7)}
+.home-page-main .fin-build .bar-c{left:calc(50% + 17px);height:40px;background:linear-gradient(180deg,#fde68a,#b45309);animation-delay:1s}
+.home-page-main .fin-build .base{left:50%;bottom:13px;width:104px;height:7px;margin-left:-52px;border-radius:4px;
+ background:linear-gradient(90deg,#134e4a,#5eead4,#134e4a);box-shadow:0 6px 14px -4px rgba(0,0,0,.8)}
+.home-page-main .fin-build .spark{width:7px;height:7px;border-radius:50%;background:#a7f3d0;
+ box-shadow:0 0 10px rgba(110,231,183,.95);animation:fin-blink 2.5s ease-in-out infinite}
+.home-page-main .fin-build .sp-a{left:14%;top:14px}
+.home-page-main .fin-build .sp-b{right:13%;top:24px;animation-delay:.8s;background:#fde68a}
+/* research — a bubbling flask with an electron in orbit */
+.home-page-main .fin-research{background:radial-gradient(280px 120px at 50% 0%,rgba(167,139,250,.34),transparent 72%),linear-gradient(165deg,#1c1038,#0a0618 78%)}
+.home-page-main .fin-research .flask{left:50%;top:12px;width:44px;height:56px;margin-left:-22px;z-index:2;
+ background:linear-gradient(170deg,rgba(237,233,254,.30),rgba(76,29,149,.35));
+ clip-path:polygon(38% 0,62% 0,62% 26%,96% 88%,88% 100%,12% 100%,4% 88%,38% 26%);
+ filter:drop-shadow(0 0 14px rgba(167,139,250,.65))}
+.home-page-main .fin-research .liquid{left:50%;bottom:13px;width:36px;height:24px;margin-left:-18px;z-index:3;
+ background:linear-gradient(180deg,#c4b5fd,#7c3aed);clip-path:polygon(18% 0,82% 0,100% 82%,90% 100%,10% 100%,0 82%);
+ box-shadow:0 0 18px rgba(167,139,250,.8)}
+.home-page-main .fin-research .bubble{width:7px;height:7px;border-radius:50%;z-index:4;
+ background:radial-gradient(circle at 35% 30%,#fff,#c4b5fd 75%);animation:fin-rise 3s ease-in infinite}
+.home-page-main .fin-research .bu-a{left:calc(50% - 10px);bottom:20px}
+.home-page-main .fin-research .bu-b{left:calc(50% + 3px);bottom:18px;animation-delay:1s;width:5px;height:5px}
+.home-page-main .fin-research .bu-c{left:calc(50% - 3px);bottom:24px;animation-delay:2s;width:6px;height:6px}
+.home-page-main .fin-research .orbit{left:50%;top:16px;width:92px;height:50px;margin-left:-46px;z-index:1;
+ border:1.5px solid rgba(196,181,253,.55);border-radius:50%;transform:rotate(-16deg)}
+.home-page-main .fin-research .electron{left:50%;top:38px;width:92px;height:2px;margin-left:-46px;z-index:5;
+ transform-origin:50% 50%;animation:fin-orbit 5.5s linear infinite}
+.home-page-main .fin-research .electron::before{content:"";position:absolute;right:-4px;top:-4px;width:10px;height:10px;
+ border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef3c7,#f59e0b 80%);box-shadow:0 0 12px rgba(251,191,36,.95)}
+/* collaboration — Dhaka and the world, one bridge, packets crossing */
+.home-page-main .fin-bridge{background:radial-gradient(280px 120px at 50% 0%,rgba(251,191,36,.30),transparent 72%),linear-gradient(165deg,#2a1a08,#0d0803 78%)}
+.home-page-main .fin-bridge .tower{bottom:16px;width:26px;border-radius:6px 6px 2px 2px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 18px rgba(251,191,36,.45)}
+.home-page-main .fin-bridge .tw-a{left:11%;height:46px;background:linear-gradient(170deg,#fde68a,#b45309 88%)}
+.home-page-main .fin-bridge .tw-b{right:11%;height:38px;background:linear-gradient(170deg,#67e8f9,#0369a1 88%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 18px rgba(56,189,248,.5)}
+.home-page-main .fin-bridge .tower::before{content:"";position:absolute;left:5px;right:5px;top:8px;height:22px;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.75) 0 4px,transparent 4px 9px);border-radius:2px;opacity:.8}
+.home-page-main .fin-bridge .arc{left:16%;right:16%;top:18px;height:44px;border-radius:50%;
+ border-top:3px solid rgba(253,224,171,.9);filter:drop-shadow(0 0 8px rgba(251,191,36,.8))}
+.home-page-main .fin-bridge .packet{width:11px;height:11px;border-radius:50%;z-index:3;
+ background:radial-gradient(circle at 35% 30%,#fff,#17e8a2 80%);box-shadow:0 0 14px rgba(23,232,162,.95);
+ animation:fin-cross 4.6s ease-in-out infinite}
+.home-page-main .fin-bridge .pin{width:8px;height:8px;border-radius:50%;z-index:2;animation:fin-blink 2.6s ease-in-out infinite}
+.home-page-main .fin-bridge .pin-a{left:calc(11% + 9px);top:10px;background:#fde68a;box-shadow:0 0 10px rgba(251,191,36,.95)}
+.home-page-main .fin-bridge .pin-b{right:calc(11% + 9px);top:18px;background:#a5f3fc;box-shadow:0 0 10px rgba(103,232,249,.95);animation-delay:.9s}
+.home-page-main .fin-bridge .water{left:6%;right:6%;bottom:8px;height:5px;border-radius:3px;
+ background:linear-gradient(90deg,#f59e0b,#17e8a2,#38bdf8);box-shadow:0 0 16px rgba(23,232,162,.55)}
+@media(max-width:760px){.home-page-main .finale-plates{gap:8px}
+ .home-page-main .fin-scene{height:72px}
+ .home-page-main .finale-plate b{font-size:9px;letter-spacing:.08em}
+ .home-page-main .finale-plate span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.home-page-main .fin-scene u,.home-page-main .fin-research .electron{animation:none}}
+@media(forced-colors:active){.home-page-main .fin-scene{display:none}}
+@media print{.home-page-main .fin-scene{display:none}}
+.home-page-main .home-contact-inner>div>p{max-width:580px}
+.home-page-main .home-contact .contact-actions{flex:none}
