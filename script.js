@@ -235,7 +235,12 @@
   toggleMenu(false);
  });
  menuButton?.addEventListener('click',event=>{
-  if(event.detail!==0&&menuClickPending){
+  /* Swallow the trailing click of a pointer press whatever its detail:
+     some Android/touch stacks synthesize it with detail 0, which the old
+     detail check mistook for a keyboard click and toggled MAP straight
+     back closed — the dead tap. A keyboard-only click never sets the
+     pending flag, so it still toggles below. */
+  if(menuClickPending){
    menuClickPending=false;
    window.clearTimeout(menuClickTimer);
    return;

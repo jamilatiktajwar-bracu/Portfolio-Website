@@ -3270,3 +3270,92 @@ html[data-theme="light"] .home-page-main .home-work-metro .home-eyebrow{color:#b
 @media(prefers-reduced-motion:reduce){.home-page-main .ledger-scene u{animation:none}}
 @media(forced-colors:active){.home-page-main .ledger-scene{display:none}}
 @media print{.home-page-main .ledger-scene{display:none}}
+
+/* Atlas Scenes — every site-map territory carries a living miniature of
+   what lives there: a sunrise doorway for Start, four flagship slabs on
+   a shelf for Work, an atom for Labs, an open book for Story, and a
+   sealed proof rosette with a live dot for Proof. Ambient motion only;
+   no side/edge lines, no touch/gesture effects. */
+.home-page-main .atlas-scene{position:relative;display:block;height:72px;margin:10px 0 12px;
+ border-radius:14px;overflow:hidden;pointer-events:none;transform:translateZ(20px);
+ border:1px solid color-mix(in srgb,var(--atlas) 42%,var(--line));
+ background:radial-gradient(220px 110px at 50% 0%,color-mix(in srgb,var(--atlas) 32%,transparent),transparent 72%),
+ linear-gradient(165deg,color-mix(in srgb,var(--atlas) 14%,#0a1018),#070b12 78%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -16px 26px -16px rgba(0,0,0,.8)}
+.home-page-main .atlas-scene u{position:absolute;display:block;text-decoration:none}
+@keyframes atlas-float{0%,100%{margin-top:0}50%{margin-top:-4px}}
+@keyframes atlas-pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes atlas-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes atlas-twinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(45deg)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+/* START — sunrise through an emerald doorway, stepping stones home */
+.home-page-main .atlas-start .arch{left:50%;bottom:8px;width:46px;height:58px;margin-left:-23px;
+ border-radius:24px 24px 4px 4px;border:5px solid #34f5b0;border-bottom:0;
+ box-shadow:0 0 18px rgba(52,245,176,.55),inset 0 0 18px rgba(52,245,176,.35)}
+.home-page-main .atlas-start .sun{left:50%;bottom:16px;width:26px;height:26px;margin-left:-13px;border-radius:50%;
+ background:radial-gradient(circle at 38% 32%,#fef9c3,#f59e0b 74%);
+ box-shadow:0 0 24px rgba(245,158,11,.85);animation:atlas-float 4.2s ease-in-out infinite}
+.home-page-main .atlas-start .stone{bottom:7px;height:6px;border-radius:3px;
+ background:linear-gradient(90deg,#6ee7b7,#059669);box-shadow:0 0 10px rgba(52,211,153,.6)}
+.home-page-main .atlas-start .st-a{left:12%;width:16%}
+.home-page-main .atlas-start .st-b{left:42%;width:16%;animation:atlas-pulse 3s ease-in-out infinite}
+.home-page-main .atlas-start .st-c{left:72%;width:16%}
+/* WORK — four flagship slabs standing on one amber shelf */
+.home-page-main .atlas-work .slab{bottom:16px;width:17%;border-radius:6px 6px 2px 2px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 22px -12px rgba(0,0,0,.9)}
+.home-page-main .atlas-work .slab::before{content:"";position:absolute;left:18%;right:18%;top:8px;height:16px;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.92) 0 3px,transparent 3px 8px);opacity:.85}
+.home-page-main .atlas-work .sl-a{left:9%;height:44px;background:linear-gradient(180deg,#38bdf8,#075985);animation:atlas-float 4.6s ease-in-out infinite}
+.home-page-main .atlas-work .sl-b{left:30%;height:56px;background:linear-gradient(180deg,#f472b6,#9d174d);
+ box-shadow:0 0 20px rgba(244,114,182,.5),0 14px 22px -12px rgba(0,0,0,.9);animation:atlas-float 4.6s ease-in-out .5s infinite}
+.home-page-main .atlas-work .sl-c{left:51%;height:48px;background:linear-gradient(180deg,#a78bfa,#5b21b6);animation:atlas-float 4.6s ease-in-out 1s infinite}
+.home-page-main .atlas-work .sl-d{left:72%;height:38px;background:linear-gradient(180deg,#fbbf24,#b45309);animation:atlas-float 4.6s ease-in-out 1.5s infinite}
+.home-page-main .atlas-work .shelf{left:5%;right:5%;bottom:10px;height:6px;border-radius:3px;
+ background:linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b);box-shadow:0 0 14px rgba(251,191,36,.65)}
+/* LABS — a teal atom, three orbit rings, glowing electrons */
+.home-page-main .atlas-labs .ring{left:50%;top:50%;width:86px;height:34px;margin:-17px 0 0 -43px;border-radius:50%;
+ border:3px solid rgba(94,234,212,.75);box-shadow:0 0 12px rgba(94,234,212,.4)}
+.home-page-main .atlas-labs .rg-a{animation:atlas-orbit 9s linear infinite}
+.home-page-main .atlas-labs .rg-b{border-color:rgba(56,189,248,.7);animation:atlas-orbit 12s linear infinite reverse;transform:rotate(60deg)}
+.home-page-main .atlas-labs .rg-c{border-color:rgba(167,139,250,.7);animation:atlas-orbit 15s linear infinite;transform:rotate(120deg)}
+.home-page-main .atlas-labs .nucleus{left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
+ background:radial-gradient(circle at 38% 32%,#ccfbf1,#0d9488 74%);
+ box-shadow:0 0 24px rgba(45,212,191,.9);animation:atlas-pulse 3.4s ease-in-out infinite}
+.home-page-main .atlas-labs .electron{width:9px;height:9px;border-radius:50%;
+ box-shadow:0 0 12px currentColor}
+.home-page-main .atlas-labs .el-a{left:16%;top:18px;background:#5eead4;color:#5eead4;animation:atlas-pulse 2.6s ease-in-out infinite}
+.home-page-main .atlas-labs .el-b{left:78%;top:14px;background:#f472b6;color:#f472b6;animation:atlas-pulse 2.6s ease-in-out .6s infinite}
+.home-page-main .atlas-labs .el-c{left:70%;bottom:12px;background:#fbbf24;color:#fbbf24;animation:atlas-pulse 2.6s ease-in-out 1.2s infinite}
+/* STORY — an open violet book, ribbon bookmark, twinkling stars */
+.home-page-main .atlas-story .page{bottom:12px;width:34%;height:46px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 22px -12px rgba(0,0,0,.9)}
+.home-page-main .atlas-story .page::before{content:"";position:absolute;inset:9px 12%;
+ background:repeating-linear-gradient(180deg,rgba(76,29,149,.75) 0 3px,transparent 3px 9px)}
+.home-page-main .atlas-story .pg-l{left:16%;border-radius:10px 3px 3px 10px;transform:skewY(4deg);
+ background:linear-gradient(160deg,#ede9fe,#a78bfa 85%);animation:atlas-float 4.8s ease-in-out infinite}
+.home-page-main .atlas-story .pg-r{right:16%;border-radius:3px 10px 10px 3px;transform:skewY(-4deg);
+ background:linear-gradient(200deg,#fdf4ff,#e879f9 85%);animation:atlas-float 4.8s ease-in-out .6s infinite}
+.home-page-main .atlas-story .spine{left:50%;bottom:10px;width:5px;height:50px;margin-left:-2px;border-radius:3px;
+ background:linear-gradient(180deg,#c4b5fd,#6d28d9);box-shadow:0 0 14px rgba(167,139,250,.8)}
+.home-page-main .atlas-story .ribbon{left:62%;bottom:6px;width:10px;height:26px;
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+ background:linear-gradient(180deg,#fb7185,#be123c);box-shadow:0 0 12px rgba(251,113,133,.7)}
+.home-page-main .atlas-story .star{width:9px;height:9px;background:#fde68a;
+ box-shadow:0 0 12px rgba(253,230,138,.95);animation:atlas-twinkle 3s ease-in-out infinite}
+.home-page-main .atlas-story .sr-a{left:12%;top:12px}
+.home-page-main .atlas-story .sr-b{right:12%;top:18px;animation-delay:1.2s}
+/* PROOF — a rose seal rosette, white tick, live broadcast dot */
+.home-page-main .atlas-proof .halo{left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;
+ border:3px dashed rgba(251,113,133,.75);animation:atlas-orbit 16s linear infinite}
+.home-page-main .atlas-proof .seal{left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+ background:radial-gradient(circle at 38% 30%,#fda4af,#e11d48 74%);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 0 24px rgba(251,113,133,.75),0 14px 22px -12px rgba(0,0,0,.9);
+ animation:atlas-float 4.4s ease-in-out infinite}
+.home-page-main .atlas-proof .tick{left:50%;top:50%;width:20px;height:11px;margin:-8px 0 0 -11px;
+ border-left:5px solid #fff;border-bottom:5px solid #fff;border-radius:2px;transform:rotate(-48deg);
+ filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+.home-page-main .atlas-proof .livedot{right:14%;top:14px;width:11px;height:11px;border-radius:50%;
+ background:#fb7185;box-shadow:0 0 0 0 rgba(251,113,133,.55);animation:atlas-ping 1.8s ease-out infinite}
+@media(max-width:760px){.home-page-main .atlas-scene{height:64px;margin:8px 0 10px}}
+@media(prefers-reduced-motion:reduce){.home-page-main .atlas-scene u{animation:none}}
+@media(forced-colors:active){.home-page-main .atlas-scene{display:none}}
+@media print{.home-page-main .atlas-scene{display:none}}
