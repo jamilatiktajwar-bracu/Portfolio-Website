@@ -3196,3 +3196,77 @@ html[data-theme="light"] .home-page-main .home-work-metro .home-eyebrow{color:#b
 @media(prefers-reduced-motion:reduce){.home-page-main .disc-scene u{animation:none}}
 @media(forced-colors:active){.home-page-main .disc-scene{display:none}}
 @media print{.home-page-main .disc-scene{display:none}}
+
+/* Ledger Scenes — every 60-Second Briefing proof-ledger stat carries a
+   living miniature of its number: five flagship towers on one plinth,
+   a commit graph with a merged branch, bubbling lab flasks, and a fan
+   of hand-built pages. Ambient motion only; no side/edge lines, no
+   touch/gesture effects. */
+.home-page-main .ledger-scene{position:relative;display:block;height:76px;margin-top:12px;
+ border-radius:14px;overflow:hidden;pointer-events:none;
+ border:1px solid color-mix(in srgb,var(--stat) 42%,var(--line));
+ background:radial-gradient(220px 110px at 50% 0%,color-mix(in srgb,var(--stat) 32%,transparent),transparent 72%),
+ linear-gradient(165deg,color-mix(in srgb,var(--stat) 14%,#0a1018),#070b12 78%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -16px 26px -16px rgba(0,0,0,.8)}
+.home-page-main .ledger-scene u{position:absolute;display:block;text-decoration:none}
+@keyframes ledger-float{0%,100%{margin-top:0}50%{margin-top:-4px}}
+@keyframes ledger-pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes ledger-rise{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+/* 05 PROOF BUILDS — five flagship towers, lit windows, one plinth */
+.home-page-main .ledger-builds .tower{bottom:14px;width:13%;border-radius:6px 6px 2px 2px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 22px -12px rgba(0,0,0,.9)}
+.home-page-main .ledger-builds .tower::before{content:"";position:absolute;inset:7px 5px;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.95) 0 4px,transparent 4px 10px),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 4px,transparent 4px 10px);
+ -webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent);opacity:.85}
+.home-page-main .ledger-builds .tw-a{left:8%;height:38px;background:linear-gradient(180deg,#34f5b0,#047857);animation:ledger-float 4.6s ease-in-out infinite}
+.home-page-main .ledger-builds .tw-b{left:25%;height:54px;background:linear-gradient(180deg,#f472b6,#9d174d);animation:ledger-float 4.6s ease-in-out .5s infinite}
+.home-page-main .ledger-builds .tw-c{left:42%;height:64px;background:linear-gradient(180deg,#38bdf8,#075985);
+ box-shadow:0 0 20px rgba(56,189,248,.5),0 14px 22px -12px rgba(0,0,0,.9);animation:ledger-float 4.6s ease-in-out 1s infinite}
+.home-page-main .ledger-builds .tw-d{left:59%;height:46px;background:linear-gradient(180deg,#fbbf24,#b45309);animation:ledger-float 4.6s ease-in-out 1.5s infinite}
+.home-page-main .ledger-builds .tw-e{left:76%;height:32px;background:linear-gradient(180deg,#a78bfa,#5b21b6);animation:ledger-float 4.6s ease-in-out 2s infinite}
+.home-page-main .ledger-builds .plinth{left:5%;right:5%;bottom:8px;height:6px;border-radius:3px;
+ background:linear-gradient(90deg,#34d399,#38bdf8,#a78bfa);box-shadow:0 0 14px rgba(52,211,153,.65)}
+/* 100+ COMMITS — a main rail, a merged branch, glowing commit dots */
+.home-page-main .ledger-commits .rail{left:8%;right:8%;top:48px;height:5px;border-radius:3px;
+ background:linear-gradient(90deg,#7c3aed,#c084fc,#f472b6);box-shadow:0 0 12px rgba(167,139,250,.7)}
+.home-page-main .ledger-commits .branch{left:30%;top:22px;width:38%;height:26px;border-radius:0 0 26px 26px;
+ border:4px solid #fbbf24;border-top:0;box-shadow:0 0 12px rgba(251,191,36,.45)}
+.home-page-main .ledger-commits .cdot{width:15px;height:15px;border-radius:50%;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 10px 16px -8px rgba(0,0,0,.9)}
+.home-page-main .ledger-commits .c-a{left:10%;top:43px;background:radial-gradient(circle at 36% 30%,#ddd6fe,#7c3aed 72%);animation:ledger-pulse 2.6s ease-in-out infinite}
+.home-page-main .ledger-commits .c-b{left:27%;top:43px;background:radial-gradient(circle at 36% 30%,#fde68a,#d97706 72%);animation:ledger-pulse 2.6s ease-in-out .4s infinite}
+.home-page-main .ledger-commits .c-c{left:44%;top:15px;background:radial-gradient(circle at 36% 30%,#fbcfe8,#db2777 72%);animation:ledger-pulse 2.6s ease-in-out .8s infinite}
+.home-page-main .ledger-commits .c-d{left:61%;top:43px;background:radial-gradient(circle at 36% 30%,#fde68a,#b45309 72%);animation:ledger-pulse 2.6s ease-in-out 1.2s infinite}
+.home-page-main .ledger-commits .c-e{left:78%;top:43px;background:radial-gradient(circle at 36% 30%,#c4b5fd,#6d28d9 72%);animation:ledger-pulse 2.6s ease-in-out 1.6s infinite}
+.home-page-main .ledger-commits .c-f{left:88%;top:43px;background:radial-gradient(circle at 36% 30%,#a7f3d0,#059669 72%);
+ box-shadow:0 0 18px rgba(52,211,153,.8),0 10px 16px -8px rgba(0,0,0,.9);animation:ledger-pulse 2.6s ease-in-out 2s infinite}
+/* 12 LABS — three flasks, coloured liquids, rising bubbles */
+.home-page-main .ledger-labs .flask{bottom:10px;width:24%;height:56px;
+ clip-path:polygon(38% 0,62% 0,62% 26%,96% 100%,4% 100%,38% 26%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.home-page-main .ledger-labs .fl-a{left:8%;background:linear-gradient(180deg,rgba(224,242,254,.25) 0 34%,#22d3ee 36%,#0e7490);animation:ledger-float 4.4s ease-in-out infinite}
+.home-page-main .ledger-labs .fl-b{left:38%;height:64px;background:linear-gradient(180deg,rgba(224,242,254,.25) 0 26%,#f472b6 28%,#9d174d);
+ filter:drop-shadow(0 0 14px rgba(244,114,182,.45));animation:ledger-float 4.4s ease-in-out .6s infinite}
+.home-page-main .ledger-labs .fl-c{left:68%;background:linear-gradient(180deg,rgba(224,242,254,.25) 0 40%,#a3e635 42%,#4d7c0f);animation:ledger-float 4.4s ease-in-out 1.2s infinite}
+.home-page-main .ledger-labs .bubble{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.95);
+ box-shadow:0 0 10px rgba(255,255,255,.9);animation:ledger-rise 2.8s ease-in infinite}
+.home-page-main .ledger-labs .bu-a{left:19%;bottom:16px}
+.home-page-main .ledger-labs .bu-b{left:49%;bottom:14px;animation-delay:.7s}
+.home-page-main .ledger-labs .bu-c{left:52%;bottom:12px;width:6px;height:6px;animation-delay:1.4s}
+.home-page-main .ledger-labs .bu-d{left:79%;bottom:16px;animation-delay:2.1s}
+/* 32 PAGES — a fan of hand-built sheets, top sheet ruled with lines */
+.home-page-main .ledger-pages .sheet{left:50%;top:12px;width:38%;height:54px;margin-left:-19%;border-radius:7px;
+ transform-origin:50% 120%;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 14px 22px -12px rgba(0,0,0,.9)}
+.home-page-main .ledger-pages .sh-a{transform:rotate(-17deg);background:linear-gradient(160deg,#fde68a,#d97706 82%);animation:ledger-float 4.8s ease-in-out infinite}
+.home-page-main .ledger-pages .sh-b{transform:rotate(-6deg);background:linear-gradient(160deg,#fda4af,#be123c 82%);animation:ledger-float 4.8s ease-in-out .5s infinite}
+.home-page-main .ledger-pages .sh-c{transform:rotate(6deg);background:linear-gradient(160deg,#67e8f9,#0369a1 82%);animation:ledger-float 4.8s ease-in-out 1s infinite}
+.home-page-main .ledger-pages .sh-d{transform:rotate(16deg);background:linear-gradient(160deg,#fff7ed,#f59e0b 85%);
+ box-shadow:0 0 20px rgba(251,191,36,.45),0 14px 22px -12px rgba(0,0,0,.9);animation:ledger-float 4.8s ease-in-out 1.5s infinite}
+.home-page-main .ledger-pages .sh-d::before{content:"";position:absolute;left:12%;right:12%;top:12px;height:32px;
+ background:repeating-linear-gradient(180deg,rgba(146,64,14,.85) 0 4px,transparent 4px 10px);
+ -webkit-mask:linear-gradient(90deg,#000 0 78%,transparent 78%);mask:linear-gradient(90deg,#000 0 78%,transparent 78%)}
+@media(max-width:760px){.home-page-main .ledger-scene{height:68px;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.home-page-main .ledger-scene u{animation:none}}
+@media(forced-colors:active){.home-page-main .ledger-scene{display:none}}
+@media print{.home-page-main .ledger-scene{display:none}}
