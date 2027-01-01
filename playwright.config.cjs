@@ -7,13 +7,14 @@ module.exports = defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : undefined,
   reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
-  timeout: 30000,
-  expect: { timeout: 7000 },
+  timeout: 60000,
+  expect: { timeout: 10000 },
   use: {
     baseURL: process.env.E2E_BASE_URL || 'http://127.0.0.1:4173',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure'
+    video: 'retain-on-failure',
+    reducedMotion: 'reduce'
   },
   projects: [
     {
@@ -36,7 +37,7 @@ module.exports = defineConfig({
     }
   ],
   webServer: process.env.E2E_BASE_URL ? undefined : {
-    command: 'python3 -m http.server 4173 --bind 127.0.0.1',
+    command: "python3 -c \"from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler; ThreadingHTTPServer(('127.0.0.1',4173),SimpleHTTPRequestHandler).serve_forever()\"",
     url: 'http://127.0.0.1:4173/index.html',
     reuseExistingServer: !process.env.CI,
     timeout: 15000

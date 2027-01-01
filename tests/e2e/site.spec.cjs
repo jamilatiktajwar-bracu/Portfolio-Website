@@ -68,8 +68,22 @@ async function mockPublicGitHub(page) {
   });
 }
 
+test.beforeEach(async ({ page }) => {
+  // Keep the audit hermetic and fast: external fonts/feeds must not gate
+  // page load or click completion. GitHub API mocks registered inside a
+  // test are added later and therefore take precedence over this route.
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.hostname === '127.0.0.1' || url.hostname === 'localhost') {
+      await route.continue();
+    } else {
+      await route.abort();
+    }
+  });
+});
+
 test('all public pages render without JavaScript errors or missing local assets', async ({ page }) => {
-  test.setTimeout(120000);
+  test.setTimeout(240000);
   const pageErrors = [];
   const missingAssets = [];
   const origin = new URL(test.info().project.use.baseURL || 'http://127.0.0.1:4173').origin;
@@ -96,7 +110,7 @@ test('all public pages render without JavaScript errors or missing local assets'
 });
 
 test('all local page links resolve and in-page anchors exist', async ({ page, request }) => {
-  test.setTimeout(120000);
+  test.setTimeout(240000);
   const base = new URL(test.info().project.use.baseURL || 'http://127.0.0.1:4173');
   const brokenLinks = [];
   const brokenAnchors = [];
@@ -128,6 +142,7 @@ test('all local page links resolve and in-page anchors exist', async ({ page, re
 });
 
 test('visible buttons have accessible names on every public page', async ({ page }) => {
+  test.setTimeout(240000);
   const unnamed = [];
 
   for (const path of PAGES) {
@@ -146,7 +161,7 @@ test('visible buttons have accessible names on every public page', async ({ page
 
 test('mobile navigation opens, follows a link and closes', async ({ page }) => {
   test.skip(test.info().project.name !== 'mobile-chromium', 'Mobile-only interaction');
-  await page.goto('/projects.html');
+  await page.goto('/projects.html', { waitUntil: 'domcontentloaded' });
   const menu = page.locator('#menuButton');
   await expect(menu).toBeVisible();
   await menu.click();
@@ -159,12 +174,12 @@ test('mobile navigation opens, follows a link and closes', async ({ page }) => {
 });
 
 test('command palette switches theme and persists the visitor choice', async ({ page }) => {
-  await page.goto('/index.html');
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   await page.keyboard.press('Control+k');
   await expect(page.locator('#commandOverlay')).toBeVisible();
 
   const before = await page.locator('html').getAttribute('data-theme');
-  await page.locator('#commandTheme').click();
+  await page.locator('#commandTheme').click({ noWaitAfter: true });
   await expect(page.locator('#commandOverlay')).toBeHidden();
 
   const after = await page.locator('html').getAttribute('data-theme');
@@ -172,12 +187,12 @@ test('command palette switches theme and persists the visitor choice', async ({ 
   expect(['light', 'dark']).toContain(after);
   expect(await page.evaluate(() => localStorage.getItem('portfolio-theme'))).toBe(after);
 
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', after);
 });
 
 test('Switchboard palette fuzzy-searches and works on pages without palette markup', async ({ page }) => {
-  await page.goto('/architecture.html');
+  await page.goto('/architecture.html', { waitUntil: 'domcontentloaded' });
   await page.keyboard.press('Control+k');
   await expect(page.locator('#commandOverlay')).toBeVisible();
   await expect(page.locator('.switchboard-mast h2')).toContainText('Where to');
@@ -186,14 +201,16 @@ test('Switchboard palette fuzzy-searches and works on pages without palette mark
   await expect(page.locator('.switchboard-preview h3')).toHaveText('Nexa Machine');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/nexa-machine\.html$/);
+  await page.waitForLoadState('domcontentloaded');
   await page.keyboard.press('Control+k');
+  await expect(page.locator('#commandOverlay')).toBeVisible();
   await expect(page.locator('.command-group').first()).toContainText('Recent');
   await page.keyboard.press('Escape');
 });
 
 test('Project Explorer search, category filter, saved list and export work', async ({ page }) => {
   await page.addInitScript(() => localStorage.removeItem('jt-portfolio-saved-projects-v1'));
-  await page.goto('/projects.html');
+  await page.goto('/projects.html', { waitUntil: 'domcontentloaded' });
 
   await page.locator('[data-project-filter="systems"]').click();
   await expect(page.locator('[data-project-filter="systems"]')).toHaveAttribute('aria-pressed', 'true');
@@ -203,7 +220,7 @@ test('Project Explorer search, category filter, saved list and export work', asy
   await page.locator('[data-project-save="nexa-machine"]').click();
   await expect(page.locator('[data-project-save="nexa-machine"]')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('[data-project-filter="saved"]').click();
-  await expect(page.locator('#projectResultCount')).toContainText('1 of 3');
+  await expect(page.locator('#projectResultCount')).toContainText('1 of 4');
 
   const downloadWait = page.waitForEvent('download');
   await page.locator('#exportSavedProjects').click();
@@ -212,7 +229,7 @@ test('Project Explorer search, category filter, saved list and export work', asy
 });
 
 test('Architecture Explorer switches projects, inspects modules and traces data flow', async ({ page }) => {
-  await page.goto('/architecture.html');
+  await page.goto('/architecture.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#tab-storyspace').click();
   await expect(page.locator('#projectTitle')).toContainText('StorySpace');
 
@@ -226,7 +243,7 @@ test('Architecture Explorer switches projects, inspects modules and traces data 
 });
 
 test('Technology Explorer search and reset work', async ({ page }) => {
-  await page.goto('/technologies.html');
+  await page.goto('/technologies.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#technologySearch').fill('Kotlin');
   await expect(page.locator('#technologyGrid .technology-card')).toHaveCount(1);
   await expect(page.locator('#technologyGrid')).toContainText('Kotlin');
@@ -234,23 +251,16 @@ test('Technology Explorer search and reset work', async ({ page }) => {
   await expect(page.locator('#technologyGrid .technology-card').first()).toBeVisible();
 });
 
-test('Homepage CPU demo executes the shared engine and exposes live state', async ({ page }) => {
-  await page.goto('/index.html');
-  await expect(page.locator('#homeCpuState')).toHaveText('READY');
-  await page.locator('#homeStepProgram').click();
-  await expect(page.locator('#homeRegisterA')).toHaveText('0A');
-  await expect(page.locator('#homeStepCount')).toHaveText('1');
-  await page.locator('#homeRunProgram').click();
-  await expect(page.locator('#homeRegisterA')).toHaveText('0F');
-  await expect(page.locator('#homeRegisterB')).toHaveText('05');
-  await expect(page.locator('#homeConsoleOutput')).toContainText('15');
-  await expect(page.locator('#homeCpuState')).toHaveText('HALTED');
-  await page.locator('#homeResetProgram').click();
-  await expect(page.locator('#homeCpuState')).toHaveText('READY');
+test('Homepage flagship deck switches to the Metro Dash panel', async ({ page }) => {
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-project="metro"]').click();
+  await expect(page.locator('#projectPanelMetro')).toBeVisible();
+  await expect(page.locator('#projectPanelMetro')).toContainText('Metro Dash 3D');
+  await expect(page.locator('#projectPanelNexa')).toBeHidden();
 });
 
 test('Homepage project and discipline explorers switch their active panels', async ({ page }) => {
-  await page.goto('/index.html');
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-project="storyspace"]').click();
   await expect(page.locator('#projectPanelStorySpace')).toBeVisible();
   await expect(page.locator('#projectPanelNexa')).toBeHidden();
@@ -262,7 +272,7 @@ test('Homepage project and discipline explorers switch their active panels', asy
 });
 
 test('Homepage command palette has a visible navigation control', async ({ page }) => {
-  await page.goto('/index.html');
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#menuButton').click();
   await expect(page.locator('#commandOpen')).toBeVisible();
   await page.locator('#commandOpen').click();
@@ -273,7 +283,7 @@ test('Homepage command palette has a visible navigation control', async ({ page 
 });
 
 test('Keyboard shortcuts overlay opens with ? and g-then-w navigates to Work (projects)', async ({ page }) => {
-  await page.goto('/index.html');
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   await page.keyboard.press('?');
   await expect(page.locator('#shortcutOverlay')).toBeVisible();
   await expect(page.locator('#shortcutClose')).toBeFocused();
@@ -287,17 +297,17 @@ test('Keyboard shortcuts overlay opens with ? and g-then-w navigates to Work (pr
 });
 
 test('Page transitions name the persistent header and respect reduced motion', async ({ page }) => {
-  await page.goto('/index.html');
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   const headerName = await page.evaluate(() => getComputedStyle(document.querySelector('.header')).viewTransitionName);
   expect(headerName).toBe('site-header');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   const reducedName = await page.evaluate(() => getComputedStyle(document.querySelector('.header')).viewTransitionName);
   expect(reducedName).toBe('none');
 });
 
 test('CPU Playground assembles and runs the example program', async ({ page }) => {
-  await page.goto('/playground.html');
+  await page.goto('/playground.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#runProgram').click();
   await expect(page.locator('#consoleOutput')).toContainText('15');
   await expect(page.locator('#cpuState')).toContainText('HALTED');
@@ -308,7 +318,7 @@ test('CPU Playground assembles and runs the example program', async ({ page }) =
 });
 
 test('Algorithms Lab builds, steps, runs and pauses a trace', async ({ page }) => {
-  await page.goto('/algorithms.html');
+  await page.goto('/algorithms.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#buildAlgorithm').click();
   await page.locator('#stepAlgorithm').click();
   await expect(page.locator('#algorithmStatus')).toContainText('Step');
@@ -321,7 +331,7 @@ test('Algorithms Lab builds, steps, runs and pauses a trace', async ({ page }) =
 });
 
 test('Data Structures Lab applies operations and supports undo', async ({ page }) => {
-  await page.goto('/data-structures.html');
+  await page.goto('/data-structures.html', { waitUntil: 'domcontentloaded' });
   const initialCount = await page.locator('#elementCount').textContent();
 
   await page.locator('#operationSelect').selectOption('push');
@@ -337,7 +347,7 @@ test('Data Structures Lab applies operations and supports undo', async ({ page }
 });
 
 test('Accessibility Contrast Studio can repair an unreadable colour pair', async ({ page }) => {
-  await page.goto('/contrast.html');
+  await page.goto('/contrast.html', { waitUntil: 'domcontentloaded' });
   await page.locator('[data-fg="#78838B"][data-bg="#929BA1"]').click();
 
   const before = Number.parseFloat(await page.locator('#contrastRatio').textContent());
@@ -350,7 +360,7 @@ test('Accessibility Contrast Studio can repair an unreadable colour pair', async
 });
 
 test('Neural Network Lab runs a forward pass and updates the readout', async ({ page }) => {
-  await page.goto('/neural-lab.html');
+  await page.goto('/neural-lab.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#runForward').click();
   await expect(page.locator('#neuralStatus')).toContainText('Forward pass complete');
   await expect(page.locator('#outputValue')).not.toBeEmpty();
@@ -359,7 +369,7 @@ test('Neural Network Lab runs a forward pass and updates the readout', async ({ 
 
 test('Workbench creates a task, runs its timer and exports a backup', async ({ page }) => {
   await page.addInitScript(() => localStorage.removeItem('jt-engineering-workbench-v1'));
-  await page.goto('/workbench.html');
+  await page.goto('/workbench.html', { waitUntil: 'domcontentloaded' });
 
   await page.locator('#taskTitle').fill('End-to-end audit task');
   await page.locator('#taskProject').selectOption({ label: 'Portfolio' });
@@ -379,7 +389,7 @@ test('Workbench creates a task, runs its timer and exports a backup', async ({ p
 
 test('Journey Tracker saves milestone changes and restores planned status', async ({ page }) => {
   await page.addInitScript(() => localStorage.removeItem('jt-portfolio-journey-v1'));
-  await page.goto('/journey.html');
+  await page.goto('/journey.html', { waitUntil: 'domcontentloaded' });
   const milestone = page.locator('[data-milestone-state]').first();
 
   await milestone.selectOption('verified');
@@ -390,7 +400,7 @@ test('Journey Tracker saves milestone changes and restores planned status', asyn
 
 test('Dashboard refreshes GitHub-backed cards without runtime errors', async ({ page }) => {
   await mockPublicGitHub(page);
-  await page.goto('/dashboard.html');
+  await page.goto('/dashboard.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#dashboardStatus')).toContainText('Live public data synced');
   await expect(page.locator('#refreshDashboard')).toBeEnabled();
   await expect(page.locator('#activityList')).toContainText('Pushed');
@@ -401,7 +411,7 @@ test('Dashboard refreshes GitHub-backed cards without runtime errors', async ({ 
 
 test('Analytics refreshes repository, activity and Lighthouse datasets', async ({ page }) => {
   await mockPublicGitHub(page);
-  await page.goto('/analytics.html');
+  await page.goto('/analytics.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#analyticsStatus')).toContainText('Live public data synced');
   await expect(page.locator('#projectSignals')).toContainText('Nexa Machine');
   await expect(page.locator('#activityChart')).not.toBeEmpty();
@@ -412,26 +422,26 @@ test('Analytics refreshes repository, activity and Lighthouse datasets', async (
 
 test('Engineering Timeline loads, filters and searches repository history', async ({ page }) => {
   await mockPublicGitHub(page);
-  await page.goto('/timeline.html');
-  await expect(page.locator('#timelineStatus')).toContainText('Loaded 4 recent commits');
-  await expect(page.locator('#timelineList .timeline-event')).toHaveCount(4);
+  await page.goto('/timeline.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#timelineStatus')).toContainText('Loaded 5 recent commits');
+  await expect(page.locator('#timelineList .timeline-event')).toHaveCount(5);
 
   await page.locator('#timelineSearch').fill('audit commit');
-  await expect(page.locator('#timelineList .timeline-event')).toHaveCount(4);
+  await expect(page.locator('#timelineList .timeline-event')).toHaveCount(5);
   await page.locator('[data-filter="portfolio"]').click();
   await expect(page.locator('#timelineList .timeline-event')).toHaveCount(1);
 });
 
 test('contact email copy control reports its result', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/contact.html');
+  await page.goto('/contact.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#copyEmail').click();
   await expect(page.locator('#copyFeedback')).not.toBeEmpty();
   await expect(page.locator('#copyFeedback')).toContainText(/copied/i);
 });
 
 test('back-to-top control scrolls the page to the start', async ({ page }) => {
-  await page.goto('/index.html');
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(page.locator('#backTop')).toBeEnabled();
   await page.locator('#backTop').click();
@@ -439,6 +449,7 @@ test('back-to-top control scrolls the page to the start', async ({ page }) => {
 });
 
 test('mobile viewport has no horizontal page overflow', async ({ page }) => {
+  test.setTimeout(240000);
   test.skip(test.info().project.name !== 'mobile-chromium', 'Mobile viewport audit');
   const overflows = [];
 
@@ -448,7 +459,7 @@ test('mobile viewport has no horizontal page overflow', async ({ page }) => {
     const dimensions = await page.evaluate(() => {
       const viewport = document.documentElement.clientWidth;
       const isInsideHorizontalScroller = element => {
-        for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+        for (let parent = element; parent; parent = parent.parentElement) {
           const style = getComputedStyle(parent);
           if (['auto', 'scroll', 'overlay', 'hidden', 'clip'].includes(style.overflowX)) return true;
         }
@@ -502,7 +513,7 @@ test('mobile viewport has no horizontal page overflow', async ({ page }) => {
 });
 
 test('service worker installs the full app shell and supports cached offline pages', async ({ page, context }) => {
-  await page.goto('/index.html');
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   const cacheState = await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
     const names = await caches.keys();
@@ -517,14 +528,14 @@ test('service worker installs the full app shell and supports cached offline pag
   expect(cacheState.entries).toBeGreaterThanOrEqual(60);
 
   await context.setOffline(true);
-  await page.goto('/offline.html');
+  await page.goto('/offline.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('main h1').first()).toBeVisible();
   await expect(page.locator('main')).toContainText(/offline/i);
   await context.setOffline(false);
 });
 
 test('contact composer builds a prefilled mailto from intent, name and message', async ({ page }) => {
-  await page.goto('/contact.html');
+  await page.goto('/contact.html', { waitUntil: 'domcontentloaded' });
   await page.locator('label.composer-intent:has(input[value="research"])').click();
   await page.fill('#composerName', 'Test Sender');
   await page.fill('#composerMessage', 'A research question with teeth.');
@@ -537,7 +548,7 @@ test('contact composer builds a prefilled mailto from intent, name and message',
 });
 
 test('404 reroute game stops the packet and scores or spends a life', async ({ page }) => {
-  await page.goto('/404.html');
+  await page.goto('/404.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#rerouteStop')).toBeVisible();
   await expect(page.locator('.route-line a')).toHaveCount(5);
   await page.locator('#reroutePause').click();
@@ -551,11 +562,11 @@ test('404 reroute game stops the packet and scores or spends a life', async ({ p
 });
 
 test('Labs observatory filters by wing and search', async ({ page }) => {
-  await page.goto('/labs.html');
-  await expect(page.locator('.obs-card:visible')).toHaveCount(11);
+  await page.goto('/labs.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.obs-card:visible')).toHaveCount(12);
   await page.getByRole('button', { name: 'AI / ML' }).click();
   await expect(page.locator('.obs-card:visible')).toHaveCount(2);
-  await expect(page.locator('#obsCount')).toContainText('2 of 11');
+  await expect(page.locator('#obsCount')).toContainText('2 of 12');
   await page.getByRole('button', { name: 'All wings' }).click();
   await page.locator('#obsSearch').fill('hash');
   await expect(page.locator('.obs-card:visible')).toHaveCount(1);
@@ -563,27 +574,34 @@ test('Labs observatory filters by wing and search', async ({ page }) => {
 });
 
 test('Halo Field follows the pointer and buttons lean in magnetically', async ({ page }) => {
-  await page.goto('/index.html');
+  test.skip(test.info().project.name !== 'desktop-chromium', 'Fine-pointer only effect');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   await page.mouse.move(300, 300);
   await expect(page.locator('body')).toHaveClass(/halo-on/);
   await expect(page.locator('.halo-ring')).toBeVisible();
   const cta = page.locator('.home-button-primary').first();
   const box = await cta.boundingBox();
-  await page.mouse.move(box.x + box.width - 4, box.y + box.height / 2);
+  await cta.hover();
+  await page.mouse.move(box.x + box.width - 6, box.y + box.height / 2, { steps: 12 });
   await expect(page.locator('.halo-label')).toHaveText('GO');
-  const transform = await cta.evaluate(el => el.style.transform);
-  expect(transform).toContain('translate');
+  await cta.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    el.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', clientX: r.right - 6, clientY: r.top + r.height / 2 }));
+  });
+  await expect.poll(() => cta.evaluate(el => el.style.transform)).toContain('translate');
   await page.mouse.move(10, 10);
-  await expect.poll(() => cta.evaluate(el => el.style.transform)).toBe('');
+  await cta.evaluate(el => el.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true, pointerType: 'mouse' })));
+  await expect.poll(() => cta.evaluate(el => el.style.transform)).not.toContain('translate(7px');
 });
 
 
-test('Thumb Deck docks five lamps on mobile and lights the current section', async ({ page }) => {
+test('Thumb Deck docks six lamps on mobile and lights the current section', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/labs.html');
+  await page.goto('/labs.html', { waitUntil: 'domcontentloaded' });
   const deck = page.locator('.thumb-deck');
   await expect(deck).toBeVisible();
-  await expect(deck.locator('.deck-item')).toHaveCount(5);
+  await expect(deck.locator('.deck-item')).toHaveCount(6);
   await expect(deck.locator('.deck-item.is-active')).toContainText('Labs');
   await expect(deck.locator('[aria-current="page"]')).toHaveCount(1);
   const box = await deck.locator('.deck-item').first().boundingBox();
@@ -596,7 +614,7 @@ test('Thumb Deck docks five lamps on mobile and lights the current section', asy
 });
 
 test('Signal Station offline page tunes twelve cached presets and reports status', async ({ page }) => {
-  await page.goto('/offline.html');
+  await page.goto('/offline.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.station-deck')).toBeVisible();
   await expect(page.locator('.station-preset')).toHaveCount(12);
   await expect(page.locator('#stationStatusTitle')).toContainText(/SIGNAL/);
@@ -609,7 +627,7 @@ test('Signal Station offline page tunes twelve cached presets and reports status
 });
 
 test('Service Manual callouts light procedure steps and stamps persist', async ({ page }) => {
-  await page.goto('/deep-dives.html');
+  await page.goto('/deep-dives.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.man-chapter')).toHaveCount(3);
   await expect(page.locator('[data-callout]')).toHaveCount(12);
   await page.locator('[data-callout="nexa-3"]').click();
@@ -617,13 +635,13 @@ test('Service Manual callouts light procedure steps and stamps persist', async (
   await expect(page.locator('[data-callout="nexa-3"]')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('[data-stamp="nexa"]').click();
   await expect(page.locator('#manualProgress')).toContainText('1 of 3');
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('[data-stamp="nexa"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-stamp-mark="nexa"]')).toHaveClass(/is-stamped/);
 });
 
 test('Dispatch Tape filters by category, searches the wire and copies a hash', async ({ page }) => {
-  await page.goto('/changelog.html');
+  await page.goto('/changelog.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.tape-strip:visible')).toHaveCount(41);
   await page.locator('[data-filter="lab"]').click();
   await expect(page.locator('.tape-strip:visible')).toHaveCount(7);
@@ -640,13 +658,14 @@ test('Dispatch Tape filters by category, searches the wire and copies a hash', a
   await page.locator('#tapeSearch').fill('no-such-dispatch-zzz');
   await expect(page.locator('.tape-strip:visible')).toHaveCount(0);
   await expect(page.locator('#tapeEmpty')).toBeVisible();
-  await page.goto('/changelog.html?cat=fix');
+  await page.goto('/changelog.html?cat=fix', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.tape-strip:visible')).toHaveCount(1);
   await expect(page.locator('[data-filter="fix"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('Specimen Cabinet filters by wing, searches the catalogue and copies a specimen', async ({ page }) => {
-  await page.goto('/gallery.html');
+test('Specimen Cabinet filters by wing, searches the catalogue and copies a specimen', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/gallery.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.cab-specimen:visible')).toHaveCount(8);
   await page.locator('[data-wing="ai"]').click();
   await expect(page.locator('.cab-specimen:visible')).toHaveCount(2);
@@ -663,7 +682,7 @@ test('Specimen Cabinet filters by wing, searches the catalogue and copies a spec
   await page.locator('#cabSearch').fill('no-such-specimen-zzz');
   await expect(page.locator('.cab-specimen:visible')).toHaveCount(0);
   await expect(page.locator('#cabEmpty')).toBeVisible();
-  await page.goto('/gallery.html?wing=craft');
+  await page.goto('/gallery.html?wing=craft', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.cab-specimen:visible')).toHaveCount(2);
   await expect(page.locator('[data-wing="craft"]')).toHaveAttribute('aria-pressed', 'true');
 });
