@@ -799,7 +799,7 @@ check("db-scope" in dashboard_html and "Four channels. Four questions." in dashb
 check('href="dashboard.css?v=20261226-1"' in dashboard_html and 'src="dashboard.js?v=20261226-1"' in dashboard_html, "dashboard.html: dashboard asset cache versions not bumped")
 check("Subway_surf" in dashboard_script, "dashboard.js: Metro Dash repository is not wired into live cards")
 check("prefers-reduced-motion" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "forced-colors" in (ROOT / "dashboard.css").read_text(encoding="utf-8") and "@media print" in (ROOT / "dashboard.css").read_text(encoding="utf-8"), "dashboard.css: missing reduced-motion, forced-colours or print rules")
-check("jt-portfolio-shell-v229" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
+check("jt-portfolio-shell-v230" in (ROOT / "sw.js").read_text(encoding="utf-8"), "sw.js: cache version not bumped for Aurora Ascent")
 check(all(x not in (ROOT / "home-depth.js").read_text(encoding="utf-8") and x not in (ROOT / "home-depth.css").read_text(encoding="utf-8") for x in ("Aurora Tap Bloom","Aurora Comet Trail","Aurora Press Halo","Aurora Double-Tap Nova","Aurora Scroll Surge","Aurora Flick Stars","Aurora Pinch Bloom","Aurora Swirl Vortex","Aurora Horizon Lines","Aurora Chapter Seal","Aurora Constellation Rail","aurora-scroll-surge","initRail")),
       "home-depth: removed side/touch animations must stay removed (Jamil 2026-12-31)")
 wb_html = (ROOT / "workbench.html").read_text(encoding="utf-8")
@@ -1052,7 +1052,7 @@ check("labs.html" in shared_script and "'l','labs.html'" in shared_script,
 # The Orrery — labs 3D orbital motion (2026-12-27).
 orr_css = (ROOT / "labs-3d.css").read_text(encoding="utf-8")
 orr_js = (ROOT / "labs-3d.js").read_text(encoding="utf-8")
-check('href="labs-3d.css?v=20261228-1"' in labs_html and 'src="labs-3d.js?v=20261227-1"' in labs_html,
+check('href="labs-3d.css?v=20270102-1"' in labs_html and 'src="labs-3d.js?v=20261227-1"' in labs_html,
       "labs.html: orrery asset cache versions missing")
 check("orr-sat" in orr_css and "orr-flip" in orr_css and "orrShoot" in orr_css and "preserve-3d" in orr_css,
       "labs-3d.css: missing satellites, flip plates, shooting star or 3D dome")
@@ -1065,6 +1065,15 @@ check("eval(" not in orr_js and "new Function(" not in orr_js and "innerHTML" no
       "labs-3d.js: unsafe HTML or dynamic code execution is not allowed")
 check('"./labs-3d.css"' in (ROOT / "sw.js").read_text(encoding="utf-8") and '"./labs-3d.js"' in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: orrery assets must be cached offline")
+
+# Constellation Route Scenes — guided route cards carry star charts
+for _route in ("route-descent", "route-ascent", "route-loop"):
+    check(f'class="route-scene {_route}"' in labs_html and f".{_route}" in orr_css,
+          f"labs.html/labs-3d.css: constellation route scene {_route} missing")
+check(labs_html.count('class="route-scene ') == 3 and "Constellation Route Scenes" in orr_css
+      and "route-orbit" in orr_css and ".route-ascent .boundary" in orr_css
+      and ".route-descent .packet" in orr_css,
+      "labs-3d: constellation scenes must cover Descent, Ascent and Loop")
 
 # Command palette 2.0 — the Switchboard (script-built on every page).
 palette_script = (ROOT / "script.js").read_text(encoding="utf-8")
@@ -1479,7 +1488,7 @@ check("proj-aurora" in projects_html and "proj-ring" in deck_css and "proj-beam"
 labs_html = (ROOT / "labs.html").read_text(encoding="utf-8")
 labs3d_css = (ROOT / "labs-3d.css").read_text(encoding="utf-8")
 check("obs-nebula" in labs_html and "obs-ring" in labs3d_css and "obs-beam" in labs3d_css
-      and "labs-3d.css?v=20261228-1" in labs_html,
+      and "labs-3d.css?v=20270102-1" in labs_html,
       "labs: gorgeous nebula layer missing")
 about_html = (ROOT / "about.html").read_text(encoding="utf-8")
 about3d_css = (ROOT / "about-3d.css").read_text(encoding="utf-8")
@@ -1977,7 +1986,7 @@ check("Flagship Beacon Tabs" in (ROOT / "home-depth.css").read_text(encoding="ut
       "index.html: Flagship Beacon Tabs hue-glass project tabs missing")
 check(".crumb-pos" in (ROOT / "site-nav.css").read_text(encoding="utf-8"),
       "site-nav.css: You-are-here pill styles missing")
-check("jt-portfolio-shell-v229" in (ROOT / "sw.js").read_text(encoding="utf-8"),
+check("jt-portfolio-shell-v230" in (ROOT / "sw.js").read_text(encoding="utf-8"),
       "sw.js: shell cache must be v198 for Aurora Ascent")
 check("Aurora Route Atlas" in (ROOT / "home-depth.css").read_text(encoding="utf-8")
       and "route-title-flow" in (ROOT / "home-depth.css").read_text(encoding="utf-8")

@@ -112,3 +112,99 @@ html[data-theme="dark"] .obs-hero .obs-serif .km-word{background:linear-gradient
 @media(prefers-reduced-motion:reduce){.obs-nebula .orb,.obs-ring{animation:none}}
 @media(forced-colors:active){.obs-nebula{display:none}.obs-hero h1{text-shadow:none}.obs-hero .obs-serif{filter:none}}
 @media print{.obs-nebula{display:none!important}}
+
+/* Constellation Route Scenes — each guided route card carries a
+   living star chart of its four stops: the Descent stepping down to
+   the metal, the Ascent rising over its decision boundary, the Loop
+   orbiting measure-plan-ship. Ambient motion only, inside the card. */
+.obs-route .route-scene{position:relative;display:block;height:96px;margin:-6px -6px 20px;
+ border-radius:14px;overflow:hidden;pointer-events:none;
+ border:1px solid color-mix(in srgb,var(--wing) 42%,transparent);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -16px 26px -16px rgba(0,0,0,.85),
+  0 18px 36px -20px color-mix(in srgb,var(--wing) 80%,transparent)}
+.obs-route .route-descent{background:
+ radial-gradient(3px 3px at 22% 70%,rgba(255,255,255,.8),transparent 70%),
+ radial-gradient(2px 2px at 52% 18%,rgba(255,255,255,.7),transparent 70%),
+ radial-gradient(2.5px 2.5px at 78% 30%,rgba(255,255,255,.75),transparent 70%),
+ radial-gradient(220px 90px at 12% 0%,rgba(34,211,238,.38),transparent 72%),
+ linear-gradient(165deg,#06222e,#04101c 78%)}
+.obs-route .route-ascent{background:
+ radial-gradient(3px 3px at 18% 24%,rgba(255,255,255,.8),transparent 70%),
+ radial-gradient(2px 2px at 46% 76%,rgba(255,255,255,.7),transparent 70%),
+ radial-gradient(2.5px 2.5px at 84% 62%,rgba(255,255,255,.75),transparent 70%),
+ radial-gradient(220px 90px at 88% 0%,rgba(167,139,250,.42),transparent 72%),
+ linear-gradient(195deg,#1c1038,#0a0618 78%)}
+.obs-route .route-loop{background:
+ radial-gradient(3px 3px at 14% 30%,rgba(255,255,255,.8),transparent 70%),
+ radial-gradient(2px 2px at 88% 22%,rgba(255,255,255,.7),transparent 70%),
+ radial-gradient(2.5px 2.5px at 80% 82%,rgba(255,255,255,.75),transparent 70%),
+ radial-gradient(190px 100px at 50% 50%,rgba(251,191,36,.30),transparent 72%),
+ linear-gradient(165deg,#2a1a04,#140c02 78%)}
+.obs-route .route-scene u{position:absolute;display:block;text-decoration:none}
+.obs-route .route-scene .seg{height:2px;width:27.5%;transform-origin:0 50%;opacity:.8;
+ background:repeating-linear-gradient(90deg,var(--wing) 0 5px,transparent 5px 10px);
+ filter:drop-shadow(0 0 5px color-mix(in srgb,var(--wing) 85%,transparent))}
+.obs-route .route-descent .seg{transform:rotate(13deg)}
+.obs-route .route-descent .seg-a{left:12%;top:18px}
+.obs-route .route-descent .seg-b{left:38%;top:38px}
+.obs-route .route-descent .seg-c{left:63%;top:58px}
+.obs-route .route-ascent .seg{transform:rotate(-13deg)}
+.obs-route .route-ascent .seg-a{left:12%;top:78px}
+.obs-route .route-ascent .seg-b{left:38%;top:58px}
+.obs-route .route-ascent .seg-c{left:63%;top:38px}
+.obs-route .route-ascent .boundary{left:5%;top:88px;width:90%;height:2px;opacity:.5;
+ transform-origin:0 50%;transform:rotate(-13deg);
+ background:repeating-linear-gradient(90deg,#f472b6 0 7px,transparent 7px 13px);
+ filter:drop-shadow(0 0 6px rgba(244,114,182,.9))}
+@keyframes route-star{0%,100%{transform:translate(-50%,-50%) scale(1)}
+ 50%{transform:translate(-50%,-50%) scale(1.35)}}
+.obs-route .route-scene .star{width:12px;height:12px;border-radius:50%;z-index:2;
+ transform:translate(-50%,-50%);animation:route-star 3.2s ease-in-out infinite;
+ background:radial-gradient(circle at 38% 34%,#fff,var(--wing) 72%);
+ box-shadow:0 0 14px color-mix(in srgb,var(--wing) 95%,transparent)}
+.obs-route .route-scene .star::before,.obs-route .route-scene .star::after{content:"";
+ position:absolute;left:50%;top:50%;background:var(--wing);opacity:.75;border-radius:2px}
+.obs-route .route-scene .star::before{width:2px;height:24px;transform:translate(-50%,-50%)}
+.obs-route .route-scene .star::after{width:24px;height:2px;transform:translate(-50%,-50%)}
+.obs-route .route-scene .st-b{animation-delay:.8s}
+.obs-route .route-scene .st-c{animation-delay:1.6s}
+.obs-route .route-scene .st-d{animation-delay:2.4s}
+.obs-route .route-descent .st-a{left:12%;top:18px}
+.obs-route .route-descent .st-b{left:38%;top:38px}
+.obs-route .route-descent .st-c{left:63%;top:58px}
+.obs-route .route-descent .st-d{left:88%;top:78px}
+.obs-route .route-ascent .st-a{left:12%;top:78px}
+.obs-route .route-ascent .st-b{left:38%;top:58px}
+.obs-route .route-ascent .st-c{left:63%;top:38px}
+.obs-route .route-ascent .st-d{left:88%;top:18px}
+.obs-route .route-loop .ring{left:50%;top:50%;width:72px;height:72px;border-radius:50%;
+ transform:translate(-50%,-50%);border:2px dashed color-mix(in srgb,var(--wing) 75%,transparent);
+ filter:drop-shadow(0 0 7px color-mix(in srgb,var(--wing) 80%,transparent))}
+.obs-route .route-loop::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;
+ border-radius:50%;transform:translate(-50%,-50%);z-index:1;
+ background:radial-gradient(circle at 38% 34%,#fff,#fbbf24 74%);
+ box-shadow:0 0 18px rgba(251,191,36,.95)}
+.obs-route .route-loop .st-a{left:50%;top:12px}
+.obs-route .route-loop .st-b{left:calc(50% + 36px);top:48px}
+.obs-route .route-loop .st-c{left:50%;top:84px}
+.obs-route .route-loop .st-d{left:calc(50% - 36px);top:48px}
+@keyframes route-orbit{from{transform:translate(-50%,-50%) rotate(0deg)}
+ to{transform:translate(-50%,-50%) rotate(360deg)}}
+.obs-route .route-loop .orbit{left:50%;top:50%;width:72px;height:72px;z-index:3;
+ transform:translate(-50%,-50%);animation:route-orbit 7s linear infinite}
+.obs-route .route-scene .packet{width:8px;height:8px;border-radius:50%;z-index:3;
+ transform:translate(-50%,-50%);
+ background:radial-gradient(circle at 35% 30%,#fff,#67e8f9 78%);
+ box-shadow:0 0 15px rgba(103,232,249,1)}
+.obs-route .route-loop .orbit .packet{left:50%;top:0}
+@keyframes route-descend{0%{left:12%;top:18px;opacity:0}8%{opacity:1}
+ 30%{left:38%;top:38px}55%{left:63%;top:58px}
+ 80%{left:88%;top:78px;opacity:1}92%,100%{left:88%;top:78px;opacity:0}}
+.obs-route .route-descent .packet{animation:route-descend 4.8s ease-in-out infinite}
+@keyframes route-ascend{0%{left:12%;top:78px;opacity:0}8%{opacity:1}
+ 30%{left:38%;top:58px}55%{left:63%;top:38px}
+ 80%{left:88%;top:18px;opacity:1}92%,100%{left:88%;top:18px;opacity:0}}
+.obs-route .route-ascent .packet{animation:route-ascend 4.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.obs-route .route-scene u{animation:none}}
+@media(forced-colors:active){.obs-route .route-scene{display:none}}
+@media print{.obs-route .route-scene{display:none}}
